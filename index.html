@@ -1,1 +1,850 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>فلاش كاردز — كلمة كل يوم ومصطلحاتك</title>
+<meta name="description" content="فلاش كاردز: كروت كلمات يومية بالعربي والإنجليزي مع النطق، وقائمة مصطلحات تضيفها بنفسك.">
+<meta name="theme-color" content="#f5f2ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1311" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="فلاش كاردز">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  // set the theme before the first paint so nothing flashes
+  try {
+    var t = localStorage.getItem('flashcards:theme');
+    var dark = t === 'dark' || ((!t || t === 'auto') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  } catch (e) {}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f5f2ea; --surface:#ffffff; --surface-2:#faf7f1; --ink:#132019; --muted:#6d7a74;
+  --line:#e3ddd0; --accent:#0d7a63; --accent-ink:#ffffff; --accent-soft:#e0efe9; --gold:#c1963c;
+  --danger:#b3402f; --shadow:0 8px 24px rgba(19,32,25,.07); --shadow-lg:0 16px 40px rgba(19,32,25,.10);
+  --r:22px;
+}
+html[data-theme=dark]{
+  --bg:#0d1311; --surface:#151d1a; --surface-2:#1a2420; --ink:#e9f0ec; --muted:#96a49d;
+  --line:#25322c; --accent:#4ecfae; --accent-ink:#06231c; --accent-soft:#14302a; --gold:#d6b061;
+  --danger:#e07a68; --shadow:0 8px 24px rgba(0,0,0,.35); --shadow-lg:0 16px 40px rgba(0,0,0,.45);
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  background-image:radial-gradient(120% 70% at 100% 0%, var(--surface-2) 0%, rgba(0,0,0,0) 55%);
+  background-repeat:no-repeat;
+  color:var(--ink);
+  font-family:'Rubik',system-ui,-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:calc(env(safe-area-inset-bottom) + 20px);
+  -webkit-tap-highlight-color:transparent;
+}
+.wrap{max-width:600px;margin:0 auto;padding:14px 16px 0}
+svg.i{width:20px;height:20px;display:block;flex:none}
+button{font-family:inherit}
 
+/* header */
+.top{display:flex;align-items:center;gap:12px;padding:6px 2px 16px}
+.brand{display:flex;align-items:center;gap:11px;flex:1;min-width:0}
+.brand-mark{width:42px;height:42px;border-radius:13px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 8px 18px rgba(13,122,99,.22);flex:none}
+.brand-mark svg.i{width:23px;height:23px}
+.brand h1{font-size:20px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.2px}
+.brand p{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.icon-btn{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .12s ease}
+.icon-btn:active{transform:scale(.95)}
+
+/* tabs */
+.tabs{display:flex;gap:5px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:20px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font-size:14.5px;font-weight:500;padding:11px 6px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .15s ease,color .15s ease}
+.tab svg.i{width:18px;height:18px}
+.tab[aria-selected=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+
+/* shared section bits */
+.pane[hidden]{display:none}
+.row-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 4px 10px}
+.row-head h2{font-size:15.5px;margin:0;font-weight:600}
+.row-head .meta{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.progress{height:6px;border-radius:99px;background:var(--accent-soft);overflow:hidden;margin:0 4px 18px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;transition:width .35s ease}
+
+/* word card */
+.card{
+  width:100%;min-height:296px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);padding:26px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;text-align:center;cursor:pointer;color:inherit;position:relative;overflow:hidden;margin-bottom:14px;
+  transition:transform .15s ease;
+}
+.card:active{transform:scale(.993)}
+.card::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.eyebrow{font-size:12px;color:var(--muted);font-weight:500}
+.word-ar{font-size:46px;line-height:1.3;font-weight:600}
+.word-en{font-size:40px;line-height:1.25;font-weight:600;color:var(--accent);direction:ltr;unicode-bidi:isolate}
+.ex-en{display:block;margin:0;direction:ltr;unicode-bidi:isolate;font-size:15px;line-height:1.6;color:var(--ink);opacity:.82}
+.ex-ar{display:block;margin:0;font-size:14px;line-height:1.7;color:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted)}
+.flip{animation:flip .3s ease}
+@keyframes flip{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* buttons */
+.btn{border:0;font-size:15px;font-weight:600;border-radius:15px;padding:15px 14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;flex:1;transition:transform .12s ease,opacity .15s ease}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn-primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 10px 22px rgba(13,122,99,.20)}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn-soft{background:var(--accent-soft);color:var(--accent)}
+.btn-sm{min-height:46px;font-size:14px;border-radius:13px}
+.actions{display:flex;gap:10px;margin-bottom:12px}
+
+/* prev / next */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nav-btn{background:transparent;border:0;color:var(--muted);font-size:14px;font-weight:500;display:flex;align-items:center;gap:4px;padding:10px 6px;cursor:pointer;border-radius:10px}
+.nav-btn:disabled{opacity:.35;cursor:default}
+.nav-btn svg.i{width:17px;height:17px}
+.counter{font-size:13px;color:var(--muted)}
+
+/* done panel */
+.done{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:34px 22px;text-align:center;margin-bottom:14px}
+.done-ic{width:60px;height:60px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin:0 auto 16px}
+.done-ic svg.i{width:30px;height:30px}
+.done h3{margin:0 0 8px;font-size:19px;font-weight:600}
+.done p{margin:0 0 20px;font-size:14px;color:var(--muted);line-height:1.7}
+
+/* terms */
+.search{position:relative;margin-bottom:12px}
+.search input{width:100%;padding:14px 16px;padding-inline-start:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:inherit;font-size:15px}
+.search input::placeholder{color:var(--muted)}
+.search svg.i{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);color:var(--muted);width:19px;height:19px}
+.add-panel{display:none;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:14px;box-shadow:var(--shadow)}
+.add-panel.open{display:block;animation:flip .22s ease}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.field input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-family:inherit;font-size:15px}
+.field input.ltr{direction:ltr;text-align:right;unicode-bidi:isolate}
+.field input:focus{outline:2px solid var(--accent-soft);outline-offset:1px;border-color:var(--accent)}
+.add-actions{display:flex;gap:9px}
+.term{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 13px;margin-bottom:9px;box-shadow:var(--shadow)}
+.term-main{flex:1;min-width:0}
+.term-en{font-size:16.5px;font-weight:600;direction:ltr;text-align:right;unicode-bidi:isolate;word-break:break-word}
+.term-ar{font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.6}
+.term-acts{display:flex;gap:6px;flex:none}
+.mini{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .12s ease}
+.mini:active{transform:scale(.93)}
+.mini svg.i{width:18px;height:18px}
+.mini.en{color:var(--accent)}
+.mini.ar{color:var(--gold)}
+.mini.danger{color:var(--danger)}
+.mini.speaking{background:var(--accent-soft);border-color:var(--accent-soft)}
+.empty{text-align:center;color:var(--muted);font-size:14px;padding:34px 16px;line-height:1.8}
+
+.foot{text-align:center;color:var(--muted);font-size:11.5px;padding:26px 10px 6px;line-height:1.9}
+
+/* toast */
+.toast{position:fixed;inset-inline:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:13px 16px;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50}
+.toast.show{opacity:1;transform:none;pointer-events:auto}
+.toast span{flex:1;min-width:0}
+.toast button{background:transparent;border:0;color:var(--gold);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:4px 2px;white-space:nowrap}
+
+@media (max-width:360px){
+  .word-ar{font-size:40px}
+  .word-en{font-size:34px}
+  .brand h1{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="2.6" y="7.4" width="13" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.2 4.6H17a3.4 3.4 0 0 1 3.4 3.4v8.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="4.6" cy="6" r="1.2" fill="currentColor"/><circle cx="4.6" cy="12" r="1.2" fill="currentColor"/><circle cx="4.6" cy="18" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h3.2l4.3 3.6V6.4L7.2 10H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15 9.3a4 4 0 0 1 0 5.4M17.6 6.7a7.4 7.4 0 0 1 0 10.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.6 7V5.2h4.8V7M6.7 7l.8 12.1h9l.8-12.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5 7 7M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 13.6A8.6 8.6 0 1 1 10.4 3.6a7 7 0 0 0 10 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.7-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20.4 4.4v5.4h-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark"><svg class="i"><use href="#i-cards"></use></svg></div>
+      <div>
+        <h1>فلاش كاردز</h1>
+        <p>كلمة كل يوم، ومصطلحاتك في مكان واحد</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="themeBtn" aria-label="تغيير المظهر">
+      <svg class="i" id="themeIcon"><use href="#i-moon"></use></svg>
+    </button>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="أقسام التطبيق">
+    <button class="tab" role="tab" id="tabCards" aria-selected="true" aria-controls="paneCards">
+      <svg class="i"><use href="#i-cards"></use></svg> الكروت اليومية
+    </button>
+    <button class="tab" role="tab" id="tabTerms" aria-selected="false" aria-controls="paneTerms">
+      <svg class="i"><use href="#i-list"></use></svg> المصطلحات
+    </button>
+  </div>
+
+  <!-- ============ daily word cards ============ -->
+  <section class="pane" id="paneCards" role="tabpanel" aria-labelledby="tabCards">
+    <div class="row-head">
+      <h2 id="todayLabel">كروت اليوم</h2>
+      <div class="meta" id="todayMeta">٠ من ٨ حفظتها</div>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div id="cardArea"></div>
+  </section>
+
+  <!-- ============ terms ============ -->
+  <section class="pane" id="paneTerms" role="tabpanel" aria-labelledby="tabTerms" hidden>
+    <div class="row-head">
+      <h2>المصطلحات</h2>
+      <div class="meta" id="termsCount">٠ مصطلح</div>
+    </div>
+
+    <div class="search">
+      <svg class="i"><use href="#i-search"></use></svg>
+      <input id="searchInput" type="search" placeholder="ابحث بالعربي أو بالإنجليزي" aria-label="بحث في المصطلحات" autocomplete="off">
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-soft btn-sm" id="addToggle">
+        <svg class="i"><use href="#i-plus"></use></svg> إضافة مصطلح
+      </button>
+    </div>
+
+    <form class="add-panel" id="addPanel" autocomplete="off">
+      <div class="field">
+        <label for="enInput">المصطلح بالإنجليزي</label>
+        <input id="enInput" class="ltr" type="text" placeholder="deployment" dir="ltr" required>
+      </div>
+      <div class="field">
+        <label for="arInput">المعنى بالعربي</label>
+        <input id="arInput" type="text" placeholder="النشر" required>
+      </div>
+      <div class="add-actions">
+        <button class="btn btn-primary btn-sm" type="submit">حفظ</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="addCancel">إلغاء</button>
+      </div>
+    </form>
+
+    <div id="termsList"></div>
+  </section>
+
+  <div class="foot">كلماتك وتقدّمك محفوظة على جهازك</div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ------------------------------------------------------------------
+     starter words: everyday English with Arabic meaning and an example
+  ------------------------------------------------------------------ */
+  var WORDS = [
+    {en:'borrow',    ar:'يستلف',                 exEn:'Can I borrow your pen for a minute?',           exAr:'ممكن أستلف قلمك دقيقة؟'},
+    {en:'arrive',    ar:'يصل',                   exEn:'The train arrives at nine.',                     exAr:'يصل القطار الساعة التاسعة.'},
+    {en:'improve',   ar:'يحسّن',                 exEn:'I want to improve my English.',                  exAr:'أريد أن أحسّن لغتي الإنجليزية.'},
+    {en:'avoid',     ar:'يتجنّب',                exEn:'Try to avoid the crowded road.',                 exAr:'حاول أن تتجنّب الطريق المزدحم.'},
+    {en:'complain',  ar:'يشتكي',                 exEn:'The client complained about the delay.',         exAr:'اشتكى العميل من التأخير.'},
+    {en:'promise',   ar:'يعد',                   exEn:'He promised to finish the work today.',          exAr:'وعد بأن ينتهي من العمل اليوم.'},
+    {en:'decide',    ar:'يقرّر',                 exEn:'We decided to postpone the meeting.',            exAr:'قرّرنا تأجيل الاجتماع.'},
+    {en:'explain',   ar:'يشرح',                  exEn:'Can you explain the idea again?',                exAr:'هل يمكنك أن تشرح الفكرة مرة أخرى؟'},
+    {en:'accept',    ar:'يقبل',                  exEn:'He accepted the offer after thinking.',          exAr:'قَبِل العرض بعد تفكير.'},
+    {en:'refuse',    ar:'يرفض',                  exEn:'She refused to sign the contract.',              exAr:'رفضت توقيع العقد.'},
+    {en:'suggest',   ar:'يقترح',                 exEn:'I suggest we start early.',                      exAr:'أقترح أن نبدأ مبكرًا.'},
+    {en:'apologize', ar:'يعتذر',                 exEn:'He apologized for being late.',                  exAr:'اعتذر عن التأخير.'},
+    {en:'appreciate',ar:'يقدّر',                 exEn:'I really appreciate your help.',                 exAr:'أقدّر مساعدتك كثيرًا.'},
+    {en:'attend',    ar:'يحضر',                  exEn:'I will attend the meeting tomorrow.',            exAr:'سأحضر الاجتماع غدًا.'},
+    {en:'apply',     ar:'يتقدّم بطلب',           exEn:'He applied for a new job last week.',            exAr:'تقدّم لوظيفة جديدة الأسبوع الماضي.'},
+    {en:'afford',    ar:'يستطيع تحمّل التكلفة',  exEn:"I can't afford a new car now.",                  exAr:'لا أستطيع تحمّل تكلفة سيارة جديدة الآن.'},
+    {en:'achieve',   ar:'يحقّق',                 exEn:'She achieved her goal before the deadline.',     exAr:'حقّقت هدفها قبل الموعد النهائي.'},
+    {en:'increase',  ar:'يزيد',                  exEn:'Electricity prices increased this year.',        exAr:'زادت أسعار الكهرباء هذا العام.'},
+    {en:'decrease',  ar:'يقلّل',                 exEn:'We decreased water use at home.',                exAr:'قلّلنا استهلاك الماء في المنزل.'},
+    {en:'choose',    ar:'يختار',                 exEn:'Choose the color you like.',                     exAr:'اختر اللون الذي تحبه.'},
+    {en:'deliver',   ar:'يوصّل',                 exEn:'The order will be delivered tomorrow.',          exAr:'سيتم توصيل الطلب غدًا.'},
+    {en:'repair',    ar:'يصلّح',                 exEn:'The technician repaired the washing machine.',   exAr:'أصلح الفني الغسالة.'},
+    {en:'cancel',    ar:'يلغي',                  exEn:'I cancelled the booking because I was sick.',    exAr:'ألغيت الحجز لأنني كنت مريضًا.'},
+    {en:'remind',    ar:'يذكّر',                 exEn:'Remind me to call him tonight.',                 exAr:'ذكّرني بالاتصال به الليلة.'},
+    {en:'measure',   ar:'يقيس',                  exEn:'Measure the room before buying the carpet.',     exAr:'قِس الغرفة قبل شراء السجادة.'},
+    {en:'compare',   ar:'يقارن',                 exEn:'Compare prices before you buy.',                 exAr:'قارن الأسعار قبل الشراء.'},
+    {en:'believe',   ar:'يعتقد',                 exEn:'I believe the idea is good.',                    exAr:'أعتقد أن الفكرة جيدة.'},
+    {en:'expect',    ar:'يتوقّع',                exEn:'I expect him to arrive soon.',                   exAr:'أتوقّع وصوله قريبًا.'},
+    {en:'mention',   ar:'يذكر',                  exEn:'He mentioned your name in the meeting.',         exAr:'ذكر اسمك في الاجتماع.'},
+    {en:'require',   ar:'يتطلّب',                exEn:'This job requires two years of experience.',     exAr:'هذا العمل يتطلّب خبرة سنتين.'},
+    {en:'prepare',   ar:'يجهّز',                 exEn:'Prepare the slides before the meeting.',         exAr:'جهّز العرض قبل الاجتماع.'},
+    {en:'receive',   ar:'يستلم',                 exEn:'I received your message this morning.',          exAr:'استلمت رسالتك هذا الصباح.'},
+    {en:'return',    ar:'يعيد',                  exEn:'Return the book to the library.',                exAr:'أعد الكتاب إلى المكتبة.'},
+    {en:'spend',     ar:'ينفق',                  exEn:'He spends a lot on coffee.',                     exAr:'ينفق كثيرًا على القهوة.'},
+    {en:'save',      ar:'يوفّر',                 exEn:'Save part of your salary every month.',          exAr:'وفّر جزءًا من راتبك كل شهر.'},
+    {en:'hire',      ar:'يوظّف',                 exEn:'The company hired two new engineers.',           exAr:'وظّفت الشركة مهندسين جديدين.'},
+    {en:'quit',      ar:'يستقيل',                exEn:'He quit his job after three years.',             exAr:'استقال من العمل بعد ثلاث سنوات.'},
+    {en:'available', ar:'متاح',                  exEn:'Is the room available next week?',               exAr:'هل الغرفة متاحة الأسبوع القادم؟'},
+    {en:'busy',      ar:'مشغول',                 exEn:'I am busy until the evening.',                   exAr:'أنا مشغول حتى المساء.'},
+    {en:'enough',    ar:'كافٍ',                  exEn:'We have enough time to finish.',                 exAr:'لدينا وقت كافٍ لإنهاء العمل.'},
+    {en:'cheap',     ar:'رخيص',                  exEn:'This restaurant is cheap and good.',             exAr:'هذا المطعم رخيص ولذيذ.'},
+    {en:'quiet',     ar:'هادئ',                  exEn:'The street is quiet at night.',                  exAr:'الشارع هادئ في الليل.'},
+    {en:'honest',    ar:'صادق',                  exEn:'Be honest in your review.',                      exAr:'كن صادقًا في تقييمك.'},
+    {en:'careful',   ar:'حريص',                  exEn:'Be careful with electricity.',                   exAr:'كن حريصًا عند التعامل مع الكهرباء.'},
+    {en:'deadline',  ar:'الموعد النهائي',        exEn:'The deadline is on Sunday.',                     exAr:'الموعد النهائي يوم الأحد.'}
+  ];
+
+  /* developer and business terms that start the list */
+  var SEED_TERMS = [
+    {en:'deployment', ar:'النشر (رفع النسخة الجديدة للتشغيل)'},
+    {en:'repository', ar:'المستودع (مكان حفظ الكود)'},
+    {en:'bug',        ar:'خطأ برمجي'},
+    {en:'deadline',   ar:'الموعد النهائي'},
+    {en:'invoice',    ar:'فاتورة'},
+    {en:'quote',      ar:'عرض سعر'},
+    {en:'client',     ar:'عميل'},
+    {en:'scope',      ar:'نطاق العمل'},
+    {en:'requirement',ar:'متطلّب'},
+    {en:'feedback',   ar:'ملاحظات العميل'},
+    {en:'milestone',  ar:'مرحلة إنجاز'},
+    {en:'backup',     ar:'نسخة احتياطية'},
+    {en:'server',     ar:'خادم'},
+    {en:'database',   ar:'قاعدة بيانات'},
+    {en:'commit',     ar:'حفظ التعديلات في المستودع'},
+    {en:'branch',     ar:'فرع في المستودع'},
+    {en:'cache',      ar:'ذاكرة مؤقتة'},
+    {en:'refactor',   ar:'إعادة هيكلة الكود'},
+    {en:'responsive', ar:'متوافق مع كل الشاشات'},
+    {en:'wireframe',  ar:'مخطط أولي للشاشة'},
+    {en:'onboarding', ar:'تهيئة العميل الجديد'},
+    {en:'revenue',    ar:'الإيرادات'},
+    {en:'retainer',   ar:'اتفاقية شهرية ثابتة'},
+    {en:'prototype',  ar:'نموذج أولي'},
+    {en:'budget',     ar:'ميزانية'},
+    {en:'endpoint',   ar:'نقطة وصول في الـ API'},
+    {en:'latency',    ar:'زمن الاستجابة'}
+  ];
+
+  var DAILY_COUNT = 8;
+  var DATA_KEY = 'flashcards:v1';
+  var THEME_KEY = 'flashcards:theme';
+
+  /* ------------------------------------------------------------------
+     state
+  ------------------------------------------------------------------ */
+  function slug(s) {
+    return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  function defaults() {
+    return {
+      v: 1,
+      known: {},
+      daily: null,
+      terms: SEED_TERMS.map(function (t) { return {id: 't-' + slug(t.en), en: t.en, ar: t.ar}; })
+    };
+  }
+
+  var state = load();
+
+  function load() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(DATA_KEY) || 'null'); } catch (e) { s = null; }
+    if (!s || typeof s !== 'object') s = defaults();
+    if (!s.known || typeof s.known !== 'object') s.known = {};
+    if (!Array.isArray(s.terms) || !s.terms.length) s.terms = defaults().terms;
+    return s;
+  }
+
+  function save() {
+    try { localStorage.setItem(DATA_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------------
+     the day's set of cards (same all day, changes tomorrow)
+  ------------------------------------------------------------------ */
+  function todayKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function hashSeed(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function seededShuffle(arr, seed) {
+    var a = arr.slice();
+    var s = seed >>> 0;
+    function rnd() {
+      s = (s + 0x6D2B79F5) >>> 0;
+      var t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function buildDaily(key) {
+    var fresh = WORDS.filter(function (w) { return !state.known[w.en]; });
+    var pool = fresh.length >= DAILY_COUNT ? fresh : WORDS.slice();
+    var picked = seededShuffle(pool, hashSeed(key)).slice(0, DAILY_COUNT);
+    return picked.map(function (w) { return w.en; });
+  }
+
+  function ensureDaily() {
+    var key = todayKey();
+    var d = state.daily;
+    if (!d || d.date !== key || !Array.isArray(d.ids) || !d.ids.length) {
+      state.daily = {date: key, ids: buildDaily(key), idx: 0, revealed: false};
+      save();
+    }
+    return state.daily;
+  }
+
+  /* ------------------------------------------------------------------
+     helpers
+  ------------------------------------------------------------------ */
+  var AR_NUM = new Intl.NumberFormat('ar-EG');
+
+  function num(n) { return AR_NUM.format(n); }
+
+  function wordByEn(en) {
+    for (var i = 0; i < WORDS.length; i++) if (WORDS[i].en === en) return WORDS[i];
+    return null;
+  }
+
+  function el(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
+    });
+  }
+
+  var toastTimer = null;
+  function toast(msg, actionLabel, action) {
+    var box = document.getElementById('toast');
+    var text = document.getElementById('toastMsg');
+    text.textContent = msg;
+    var old = box.querySelector('button');
+    if (old) old.remove();
+    if (actionLabel && action) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = actionLabel;
+      b.addEventListener('click', function () {
+        box.classList.remove('show');
+        action();
+      });
+      box.appendChild(b);
+    }
+    box.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { box.classList.remove('show'); }, actionLabel ? 6000 : 2600);
+  }
+
+  /* ------------------------------------------------------------------
+     speech
+  ------------------------------------------------------------------ */
+  var voices = [];
+
+  function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    voices = window.speechSynthesis.getVoices() || [];
+  }
+  loadVoices();
+  if ('speechSynthesis' in window && typeof window.speechSynthesis.addEventListener === 'function') {
+    window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+  }
+
+  function pickVoice(lang) {
+    var want = lang.slice(0, 2).toLowerCase();
+    var list = voices.filter(function (v) { return (v.lang || '').toLowerCase().indexOf(want) === 0; });
+    if (!list.length) return null;
+    var preferred = want === 'en'
+      ? /google us english|samantha|microsoft (aria|zira|jenny|guy)|karen|daniel|alex/i
+      : /maged|majed|hamed|naayf|google.*(العربية|arabic)|ar-sa|ar-eg/i;
+    for (var i = 0; i < list.length; i++) if (preferred.test(list[i].name)) return list[i];
+    for (var j = 0; j < list.length; j++) if (list[j].lang && list[j].lang.toLowerCase() === lang.toLowerCase()) return list[j];
+    return list[0];
+  }
+
+  function speak(text, lang, btn) {
+    if (!('speechSynthesis' in window)) {
+      toast('المتصفح ده مش بيدعم النطق');
+      return;
+    }
+    if (!voices.length) loadVoices();
+    var v = pickVoice(lang);
+    if (lang.indexOf('ar') === 0 && !v) {
+      toast('صوت عربي مش متاح على الجهاز، جرّب النطق الإنجليزي');
+      return;
+    }
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.rate = lang.indexOf('en') === 0 ? 0.9 : 0.95;
+    u.pitch = 1;
+    if (v) u.voice = v;
+    if (btn) {
+      u.onstart = function () { btn.classList.add('speaking'); };
+      u.onend = function () { btn.classList.remove('speaking'); };
+      u.onerror = function () { btn.classList.remove('speaking'); };
+    }
+    window.speechSynthesis.speak(u);
+  }
+
+  /* ------------------------------------------------------------------
+     theme
+  ------------------------------------------------------------------ */
+  var themeBtn = document.getElementById('themeBtn');
+  var themeIcon = document.getElementById('themeIcon');
+
+  function currentTheme() {
+    return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  }
+
+  function paintTheme() {
+    var t = currentTheme();
+    themeIcon.innerHTML = '<use href="' + (t === 'dark' ? '#i-sun' : '#i-moon') + '"></use>';
+  }
+
+  themeBtn.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    paintTheme();
+  });
+
+  paintTheme();
+
+  /* ------------------------------------------------------------------
+     daily cards
+  ------------------------------------------------------------------ */
+  var cardArea = document.getElementById('cardArea');
+  var bar = document.getElementById('bar');
+  var todayMeta = document.getElementById('todayMeta');
+  var todayLabel = document.getElementById('todayLabel');
+
+  function dateLine() {
+    try {
+      return new Intl.DateTimeFormat('ar-EG', {weekday: 'long', day: 'numeric', month: 'long'}).format(new Date());
+    } catch (e) {
+      return 'كروت اليوم';
+    }
+  }
+
+  function renderCards() {
+    var d = ensureDaily();
+    var total = d.ids.length;
+    var knownCount = d.ids.filter(function (en) { return state.known[en]; }).length;
+
+    todayLabel.textContent = dateLine();
+    todayMeta.textContent = num(knownCount) + ' من ' + num(total) + ' حفظتها';
+    bar.style.width = (total ? Math.round((knownCount / total) * 100) : 0) + '%';
+
+    cardArea.innerHTML = '';
+
+    if (d.idx >= total) {
+      cardArea.appendChild(donePanel(knownCount, total));
+      return;
+    }
+
+    var w = wordByEn(d.ids[d.idx]);
+    if (!w) { d.idx = total; save(); cardArea.appendChild(donePanel(knownCount, total)); return; }
+
+    var card = el('button', 'card' + (d.revealed ? ' flip' : ''));
+    card.type = 'button';
+    card.setAttribute('aria-label', d.revealed ? 'الترجمة، اضغط للرجوع للكلمة' : 'الكلمة بالعربي، اضغط لعرض الترجمة');
+
+    if (!d.revealed) {
+      card.innerHTML =
+        '<span class="eyebrow">الكلمة بالعربي</span>' +
+        '<span class="word-ar">' + esc(w.ar) + '</span>' +
+        '<span class="hint">قلها بالإنجليزي، وبعدين اضغط لعرض الإجابة</span>';
+    } else {
+      card.innerHTML =
+        '<span class="eyebrow">بالإنجليزي</span>' +
+        '<span class="word-en">' + esc(w.en) + '</span>' +
+        '<span class="ex-en">' + esc(w.exEn) + '</span>' +
+        '<span class="ex-ar">' + esc(w.exAr) + '</span>';
+    }
+    card.addEventListener('click', function () {
+      d.revealed = !d.revealed;
+      save();
+      renderCards();
+    });
+    cardArea.appendChild(card);
+
+    var actions = el('div', 'actions');
+    var speakBtn = el('button', 'btn btn-ghost');
+    speakBtn.type = 'button';
+    speakBtn.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg> النطق';
+    speakBtn.addEventListener('click', function () { speak(w.en, 'en-US', speakBtn); });
+
+    var knowBtn = el('button', 'btn btn-primary');
+    knowBtn.type = 'button';
+    knowBtn.innerHTML = '<svg class="i"><use href="#i-check"></use></svg> أعرفها';
+    knowBtn.addEventListener('click', function () { advance(true); });
+
+    var laterBtn = el('button', 'btn btn-ghost');
+    laterBtn.type = 'button';
+    laterBtn.textContent = 'أراجعها بعدين';
+    laterBtn.addEventListener('click', function () { advance(false); });
+
+    actions.appendChild(speakBtn);
+    actions.appendChild(knowBtn);
+    actions.appendChild(laterBtn);
+    cardArea.appendChild(actions);
+
+    var nav = el('div', 'nav');
+    var prev = el('button', 'nav-btn');
+    prev.type = 'button';
+    prev.innerHTML = '<svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"></use></svg> السابق';
+    prev.disabled = d.idx === 0;
+    prev.addEventListener('click', function () {
+      if (d.idx > 0) { d.idx--; d.revealed = false; save(); renderCards(); }
+    });
+
+    var counter = el('div', 'counter', num(d.idx + 1) + ' / ' + num(total));
+
+    var next = el('button', 'nav-btn');
+    next.type = 'button';
+    next.innerHTML = 'التالي <svg class="i"><use href="#i-chev"></use></svg>';
+    next.disabled = d.idx >= total - 1;
+    next.addEventListener('click', function () {
+      if (d.idx < total - 1) { d.idx++; d.revealed = false; save(); renderCards(); }
+    });
+
+    nav.appendChild(prev);
+    nav.appendChild(counter);
+    nav.appendChild(next);
+    cardArea.appendChild(nav);
+  }
+
+  function advance(markKnown) {
+    var d = ensureDaily();
+    if (d.idx >= d.ids.length) return;
+    if (markKnown) state.known[d.ids[d.idx]] = true;
+    d.idx = Math.min(d.idx + 1, d.ids.length);
+    d.revealed = false;
+    save();
+    renderCards();
+    if (d.idx >= d.ids.length) {
+      var total = d.ids.length;
+      var knownCount = d.ids.filter(function (en) { return state.known[en]; }).length;
+      toast(knownCount === total ? 'حفظت كروت النهارده كلها' : 'وصلت لآخر كارت النهارده');
+    }
+  }
+
+  function donePanel(knownCount, total) {
+    var box = el('div', 'done');
+    box.innerHTML =
+      '<div class="done-ic"><svg class="i"><use href="#i-check"></use></svg></div>' +
+      '<h3>خلصت كروت النهارده</h3>' +
+      '<p>حفظت ' + num(knownCount) + ' من ' + num(total) + '. كروت جديدة هتظهر بكرة.</p>';
+
+    var acts = el('div', 'actions');
+    var again = el('button', 'btn btn-ghost');
+    again.type = 'button';
+    again.innerHTML = '<svg class="i"><use href="#i-refresh"></use></svg> راجعهم تاني';
+    again.addEventListener('click', function () {
+      var d = ensureDaily();
+      d.idx = 0;
+      d.revealed = false;
+      save();
+      renderCards();
+    });
+
+    var toTerms = el('button', 'btn btn-primary');
+    toTerms.type = 'button';
+    toTerms.textContent = 'المصطلحات';
+    toTerms.addEventListener('click', function () { switchTab('terms'); });
+
+    acts.appendChild(again);
+    acts.appendChild(toTerms);
+    box.appendChild(acts);
+    return box;
+  }
+
+  /* ------------------------------------------------------------------
+     terms
+  ------------------------------------------------------------------ */
+  var termsList = document.getElementById('termsList');
+  var termsCount = document.getElementById('termsCount');
+  var searchInput = document.getElementById('searchInput');
+  var addPanel = document.getElementById('addPanel');
+  var addToggle = document.getElementById('addToggle');
+  var addCancel = document.getElementById('addCancel');
+  var enInput = document.getElementById('enInput');
+  var arInput = document.getElementById('arInput');
+
+  function renderTerms() {
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var list = state.terms.filter(function (t) {
+      if (!q) return true;
+      return t.en.toLowerCase().indexOf(q) > -1 || t.ar.toLowerCase().indexOf(q) > -1;
+    });
+
+    termsCount.textContent = num(state.terms.length) + ' مصطلح';
+    termsList.innerHTML = '';
+
+    if (!list.length) {
+      termsList.appendChild(el('div', 'empty', q ? 'مفيش مصطلح بالاسم ده' : 'لسه مفيش مصطلحات، اضغط إضافة مصطلح'));
+      return;
+    }
+
+    list.forEach(function (t) {
+      var row = el('div', 'term');
+      row.setAttribute('data-id', t.id);
+
+      var main = el('div', 'term-main');
+      main.innerHTML = '<div class="term-en" lang="en" dir="ltr">' + esc(t.en) + '</div>' +
+                       '<div class="term-ar">' + esc(t.ar) + '</div>';
+
+      var acts = el('div', 'term-acts');
+
+      var enBtn = el('button', 'mini en');
+      enBtn.type = 'button';
+      enBtn.title = 'نطق المصطلح بالإنجليزي';
+      enBtn.setAttribute('aria-label', 'نطق ' + t.en + ' بالإنجليزي');
+      enBtn.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg>';
+      enBtn.addEventListener('click', function () { speak(t.en, 'en-US', enBtn); });
+
+      var arBtn = el('button', 'mini ar');
+      arBtn.type = 'button';
+      arBtn.title = 'نطق المعنى بالعربي';
+      arBtn.setAttribute('aria-label', 'نطق معنى ' + t.en + ' بالعربي');
+      arBtn.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg>';
+      arBtn.addEventListener('click', function () { speak(t.ar, 'ar-EG', arBtn); });
+
+      var delBtn = el('button', 'mini danger');
+      delBtn.type = 'button';
+      delBtn.title = 'حذف';
+      delBtn.setAttribute('aria-label', 'حذف ' + t.en);
+      delBtn.innerHTML = '<svg class="i"><use href="#i-trash"></use></svg>';
+      delBtn.addEventListener('click', function () { removeTerm(t.id); });
+
+      acts.appendChild(enBtn);
+      acts.appendChild(arBtn);
+      acts.appendChild(delBtn);
+      row.appendChild(main);
+      row.appendChild(acts);
+      termsList.appendChild(row);
+    });
+  }
+
+  function removeTerm(id) {
+    var i = -1;
+    for (var k = 0; k < state.terms.length; k++) if (state.terms[k].id === id) { i = k; break; }
+    if (i < 0) return;
+    var removed = state.terms.splice(i, 1)[0];
+    save();
+    renderTerms();
+    toast('تم حذف «' + removed.en + '»', 'تراجع', function () {
+      state.terms.splice(Math.min(i, state.terms.length), 0, removed);
+      save();
+      renderTerms();
+    });
+  }
+
+  function openAdd(open) {
+    addPanel.classList.toggle('open', open);
+    if (open) setTimeout(function () { enInput.focus(); }, 60);
+  }
+
+  addToggle.addEventListener('click', function () {
+    openAdd(!addPanel.classList.contains('open'));
+  });
+  addCancel.addEventListener('click', function () {
+    openAdd(false);
+    enInput.value = '';
+    arInput.value = '';
+  });
+
+  addPanel.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var en = enInput.value.trim().replace(/\s+/g, ' ');
+    var ar = arInput.value.trim().replace(/\s+/g, ' ');
+    if (!en || !ar) { toast('اكتب المصطلح بالعربي والإنجليزي'); return; }
+    var dup = state.terms.some(function (t) { return t.en.toLowerCase() === en.toLowerCase(); });
+    if (dup) { toast('المصطلح ده موجود بالفعل'); return; }
+    state.terms.unshift({id: 'c-' + Date.now(), en: en, ar: ar});
+    save();
+    enInput.value = '';
+    arInput.value = '';
+    openAdd(false);
+    searchInput.value = '';
+    renderTerms();
+    toast('تمت إضافة «' + en + '»');
+  });
+
+  searchInput.addEventListener('input', renderTerms);
+
+  /* ------------------------------------------------------------------
+     tabs
+  ------------------------------------------------------------------ */
+  var tabCards = document.getElementById('tabCards');
+  var tabTerms = document.getElementById('tabTerms');
+  var paneCards = document.getElementById('paneCards');
+  var paneTerms = document.getElementById('paneTerms');
+
+  function switchTab(name) {
+    var cards = name === 'cards';
+    tabCards.setAttribute('aria-selected', cards ? 'true' : 'false');
+    tabTerms.setAttribute('aria-selected', cards ? 'false' : 'true');
+    paneCards.hidden = !cards;
+    paneTerms.hidden = cards;
+    if (!cards) renderTerms();
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  tabCards.addEventListener('click', function () { switchTab('cards'); });
+  tabTerms.addEventListener('click', function () { switchTab('terms'); });
+
+  /* ------------------------------------------------------------------
+     boot
+  ------------------------------------------------------------------ */
+  renderCards();
+  renderTerms();
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>
