@@ -278,7 +278,7 @@ button{font-family:inherit}
     {en:'apologize', ar:'يعتذر',                 exEn:'He apologized for being late.',                  exAr:'اعتذر عن التأخير.'},
     {en:'appreciate',ar:'يقدّر',                 exEn:'I really appreciate your help.',                 exAr:'أقدّر مساعدتك كثيرًا.'},
     {en:'attend',    ar:'يحضر',                  exEn:'I will attend the meeting tomorrow.',            exAr:'سأحضر الاجتماع غدًا.'},
-    {en:'apply',     ar:'يتقدّم بطلب',           exEn:'He applied for a new job last week.',            exAr:'تقدّم لوظيفة جديدة الأسبوع الماضي.'},
+    {en:'apply',     ar:'يقدّم طلبًا',           exEn:'He applied for a new job last week.',            exAr:'تقدّم لوظيفة جديدة الأسبوع الماضي.'},
     {en:'afford',    ar:'يستطيع تحمّل التكلفة',  exEn:"I can't afford a new car now.",                  exAr:'لا أستطيع تحمّل تكلفة سيارة جديدة الآن.'},
     {en:'achieve',   ar:'يحقّق',                 exEn:'She achieved her goal before the deadline.',     exAr:'حقّقت هدفها قبل الموعد النهائي.'},
     {en:'increase',  ar:'يزيد',                  exEn:'Electricity prices increased this year.',        exAr:'زادت أسعار الكهرباء هذا العام.'},
@@ -620,7 +620,7 @@ button{font-family:inherit}
 
     var laterBtn = el('button', 'btn btn-ghost');
     laterBtn.type = 'button';
-    laterBtn.textContent = 'أراجعها بعدين';
+    laterBtn.textContent = 'لاحقًا';
     laterBtn.addEventListener('click', function () { advance(false); });
 
     actions.appendChild(speakBtn);
@@ -631,17 +631,17 @@ button{font-family:inherit}
     var nav = el('div', 'nav');
     var prev = el('button', 'nav-btn');
     prev.type = 'button';
-    prev.innerHTML = '<svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"></use></svg> السابق';
+    prev.innerHTML = '<svg class="i"><use href="#i-chev"></use></svg> السابق';
     prev.disabled = d.idx === 0;
     prev.addEventListener('click', function () {
       if (d.idx > 0) { d.idx--; d.revealed = false; save(); renderCards(); }
     });
 
-    var counter = el('div', 'counter', num(d.idx + 1) + ' / ' + num(total));
+    var counter = el('div', 'counter', 'الكارت ' + num(d.idx + 1) + ' من ' + num(total));
 
     var next = el('button', 'nav-btn');
     next.type = 'button';
-    next.innerHTML = 'التالي <svg class="i"><use href="#i-chev"></use></svg>';
+    next.innerHTML = 'التالي <svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"></use></svg>';
     next.disabled = d.idx >= total - 1;
     next.addEventListener('click', function () {
       if (d.idx < total - 1) { d.idx++; d.revealed = false; save(); renderCards(); }
