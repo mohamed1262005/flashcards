@@ -1,0 +1,20 @@
+{
+  "name": "فلاش كاردز",
+  "short_name": "فلاش كاردز",
+  "description": "كروت كلمات يومية بالعربي والإنجليزي مع النطق، وقائمة مصطلحات تضيفها بنفسك.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2ea",
+  "theme_color": "#0d7a63",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
