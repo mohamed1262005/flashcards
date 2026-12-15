@@ -92,6 +92,10 @@ button{font-family:inherit}
 .ex-en{display:block;margin:0;direction:ltr;unicode-bidi:isolate;font-size:15px;line-height:1.6;color:var(--ink);opacity:.82}
 .ex-ar{display:block;margin:0;font-size:14px;line-height:1.7;color:var(--muted)}
 .hint{font-size:12.5px;color:var(--muted)}
+.say{margin-top:4px;background:var(--surface-2);border:1px solid var(--line);color:var(--accent);font-family:inherit;font-size:13.5px;font-weight:600;border-radius:12px;padding:10px 15px;display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:transform .12s ease,background .15s ease}
+.say:active{transform:scale(.97)}
+.say svg.i{width:17px;height:17px}
+.say.speaking{background:var(--accent-soft);border-color:var(--accent-soft)}
 .flip{animation:flip .3s ease}
 @keyframes flip{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
@@ -584,8 +588,9 @@ button{font-family:inherit}
     var w = wordByEn(d.ids[d.idx]);
     if (!w) { d.idx = total; save(); cardArea.appendChild(donePanel(knownCount, total)); return; }
 
-    var card = el('button', 'card' + (d.revealed ? ' flip' : ''));
-    card.type = 'button';
+    var card = el('div', 'card' + (d.revealed ? ' flip' : ''));
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
     card.setAttribute('aria-label', d.revealed ? 'الترجمة، اضغط للرجوع للكلمة' : 'الكلمة بالعربي، اضغط لعرض الترجمة');
 
     if (!d.revealed) {
@@ -599,11 +604,25 @@ button{font-family:inherit}
         '<span class="word-en">' + esc(w.en) + '</span>' +
         '<span class="ex-en">' + esc(w.exEn) + '</span>' +
         '<span class="ex-ar">' + esc(w.exAr) + '</span>';
+
+      var say = el('button', 'say');
+      say.type = 'button';
+      say.setAttribute('aria-label', 'نطق الجملة بالإنجليزي');
+      say.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg> اسمع الجملة';
+      say.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        speak(w.exEn, 'en-US', say);
+      });
+      card.appendChild(say);
     }
-    card.addEventListener('click', function () {
+    function toggleCard() {
       d.revealed = !d.revealed;
       save();
       renderCards();
+    }
+    card.addEventListener('click', toggleCard);
+    card.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleCard(); }
     });
     cardArea.appendChild(card);
 
