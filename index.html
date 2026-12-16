@@ -149,6 +149,8 @@ button{font-family:inherit}
 .mini.danger{color:var(--danger)}
 .mini.speaking{background:var(--accent-soft);border-color:var(--accent-soft)}
 .empty{text-align:center;color:var(--muted);font-size:14px;padding:34px 16px;line-height:1.8}
+.word-tools{display:flex;gap:8px;margin-top:10px}
+.word-tools .btn{min-height:44px;font-size:13.5px;border-radius:12px}
 
 .foot{text-align:center;color:var(--muted);font-size:11.5px;padding:26px 10px 6px;line-height:1.9}
 
@@ -183,6 +185,7 @@ button{font-family:inherit}
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.7-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20.4 4.4v5.4h-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.6 19.4l.9-4.2 9.6-9.6a2.2 2.2 0 0 1 3.1 3.1l-9.6 9.6-4 .9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.9 6.6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
 </svg>
 
 <div class="wrap">
@@ -216,6 +219,36 @@ button{font-family:inherit}
       <div class="meta" id="todayMeta">٠ من ٨ حفظتها</div>
     </div>
     <div class="progress"><i id="bar"></i></div>
+
+    <div class="actions">
+      <button class="btn btn-soft btn-sm" id="wordToggle" type="button">
+        <svg class="i"><use href="#i-plus"></use></svg> إضافة كلمة
+      </button>
+    </div>
+
+    <form class="add-panel" id="wordPanel" autocomplete="off">
+      <div class="field">
+        <label for="wAr">الكلمة بالعربي</label>
+        <input id="wAr" type="text" placeholder="يستلف" required>
+      </div>
+      <div class="field">
+        <label for="wEn">الكلمة بالإنجليزي</label>
+        <input id="wEn" class="ltr" type="text" placeholder="borrow" dir="ltr" required>
+      </div>
+      <div class="field">
+        <label for="wExEn">جملة مثال بالإنجليزي (اختياري)</label>
+        <input id="wExEn" class="ltr" type="text" placeholder="Can I borrow your pen for a minute?" dir="ltr">
+      </div>
+      <div class="field">
+        <label for="wExAr">ترجمة المثال (اختياري)</label>
+        <input id="wExAr" type="text" placeholder="ممكن أستلف قلمك دقيقة؟">
+      </div>
+      <div class="add-actions">
+        <button class="btn btn-primary btn-sm" type="submit" id="wordSave">حفظ</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="wordCancel">إلغاء</button>
+      </div>
+    </form>
+
     <div id="cardArea"></div>
   </section>
 
@@ -362,6 +395,7 @@ button{font-family:inherit}
       v: 1,
       known: {},
       daily: null,
+      words: [],
       terms: SEED_TERMS.map(function (t) { return {id: 't-' + slug(t.en), en: t.en, ar: t.ar}; })
     };
   }
@@ -373,6 +407,7 @@ button{font-family:inherit}
     try { s = JSON.parse(localStorage.getItem(DATA_KEY) || 'null'); } catch (e) { s = null; }
     if (!s || typeof s !== 'object') s = defaults();
     if (!s.known || typeof s.known !== 'object') s.known = {};
+    if (!Array.isArray(s.words)) s.words = [];
     if (!Array.isArray(s.terms) || !s.terms.length) s.terms = defaults().terms;
     return s;
   }
@@ -414,11 +449,19 @@ button{font-family:inherit}
     return a;
   }
 
+  function allCards() {
+    var list = [];
+    for (var i = 0; i < WORDS.length; i++) list.push({key: WORDS[i].en, w: WORDS[i]});
+    for (var j = 0; j < state.words.length; j++) list.push({key: state.words[j].id, w: state.words[j]});
+    return list;
+  }
+
   function buildDaily(key) {
-    var fresh = WORDS.filter(function (w) { return !state.known[w.en]; });
-    var pool = fresh.length >= DAILY_COUNT ? fresh : WORDS.slice();
+    var all = allCards();
+    var fresh = all.filter(function (c) { return !state.known[c.key]; });
+    var pool = fresh.length >= DAILY_COUNT ? fresh : all;
     var picked = seededShuffle(pool, hashSeed(key)).slice(0, DAILY_COUNT);
-    return picked.map(function (w) { return w.en; });
+    return picked.map(function (c) { return c.key; });
   }
 
   function ensureDaily() {
@@ -438,8 +481,9 @@ button{font-family:inherit}
 
   function num(n) { return AR_NUM.format(n); }
 
-  function wordByEn(en) {
-    for (var i = 0; i < WORDS.length; i++) if (WORDS[i].en === en) return WORDS[i];
+  function wordByKey(key) {
+    for (var i = 0; i < WORDS.length; i++) if (WORDS[i].en === key) return {w: WORDS[i], custom: false};
+    for (var j = 0; j < state.words.length; j++) if (state.words[j].id === key) return {w: state.words[j], custom: true};
     return null;
   }
 
@@ -482,25 +526,46 @@ button{font-family:inherit}
      speech
   ------------------------------------------------------------------ */
   var voices = [];
+  var voicesReady = false;
+  var inAppSpeech = !!(window.AndroidHost && window.AndroidHost.speak);
 
   function loadVoices() {
     if (!('speechSynthesis' in window)) return;
-    voices = window.speechSynthesis.getVoices() || [];
+    try {
+      var list = window.speechSynthesis.getVoices() || [];
+      if (list.length) { voices = list; voicesReady = true; }
+    } catch (e) {}
   }
+
   loadVoices();
-  if ('speechSynthesis' in window && typeof window.speechSynthesis.addEventListener === 'function') {
-    window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+  if ('speechSynthesis' in window) {
+    if (typeof window.speechSynthesis.addEventListener === 'function') {
+      try { window.speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) {}
+    }
+    /* Safari hands the voices over late, and sometimes never says so: keep asking for a few seconds */
+    if (!inAppSpeech && !voicesReady) {
+      var voiceTries = 0;
+      var voiceTimer = setInterval(function () {
+        loadVoices();
+        if (voicesReady || ++voiceTries > 24) clearInterval(voiceTimer);
+      }, 250);
+    }
   }
 
   function pickVoice(lang) {
-    var want = lang.slice(0, 2).toLowerCase();
-    var list = voices.filter(function (v) { return (v.lang || '').toLowerCase().indexOf(want) === 0; });
+    var want = String(lang || '').slice(0, 2).toLowerCase();
+    var exact = String(lang || '').toLowerCase();
+    var list = [];
+    for (var i = 0; i < voices.length; i++) {
+      if (String(voices[i].lang || '').toLowerCase().indexOf(want) === 0) list.push(voices[i]);
+    }
     if (!list.length) return null;
     var preferred = want === 'en'
       ? /google us english|samantha|microsoft (aria|zira|jenny|guy)|karen|daniel|alex/i
       : /maged|majed|hamed|naayf|google.*(العربية|arabic)|ar-sa|ar-eg/i;
-    for (var i = 0; i < list.length; i++) if (preferred.test(list[i].name)) return list[i];
-    for (var j = 0; j < list.length; j++) if (list[j].lang && list[j].lang.toLowerCase() === lang.toLowerCase()) return list[j];
+    var k;
+    for (k = 0; k < list.length; k++) if (preferred.test(list[k].name || '')) return list[k];
+    for (k = 0; k < list.length; k++) if (String(list[k].lang || '').toLowerCase() === exact) return list[k];
     return list[0];
   }
 
@@ -509,24 +574,45 @@ button{font-family:inherit}
       toast('المتصفح ده مش بيدعم النطق');
       return;
     }
-    if (!voices.length) loadVoices();
+    if (!voicesReady) loadVoices();
+
     var v = pickVoice(lang);
-    if (lang.indexOf('ar') === 0 && !v) {
+    if (lang.indexOf('ar') === 0 && voicesReady && !v) {
       toast('صوت عربي مش متاح على الجهاز، جرّب النطق الإنجليزي');
       return;
     }
+
     try { window.speechSynthesis.cancel(); } catch (e) {}
-    var u = new SpeechSynthesisUtterance(text);
-    u.lang = lang;
-    u.rate = lang.indexOf('en') === 0 ? 0.9 : 0.95;
-    u.pitch = 1;
-    if (v) u.voice = v;
-    if (btn) {
-      u.onstart = function () { btn.classList.add('speaking'); };
-      u.onend = function () { btn.classList.remove('speaking'); };
-      u.onerror = function () { btn.classList.remove('speaking'); };
+
+    var tries = 0;
+
+    function attempt() {
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = lang.indexOf('en') === 0 ? 0.9 : 0.95;
+      u.pitch = 1;
+      var voice = v || pickVoice(lang);
+      if (voice) u.voice = voice;
+
+      var started = false;
+      u.onstart = function () { started = true; if (btn) btn.classList.add('speaking'); };
+      u.onend = function () { if (btn) btn.classList.remove('speaking'); };
+      u.onerror = function () { if (btn) btn.classList.remove('speaking'); };
+
+      try { window.speechSynthesis.speak(u); } catch (e) {}
+      try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch (e) {}
+
+      /* iOS can drop the very first utterance; if nothing started, say it once more */
+      if (inAppSpeech) return;
+      setTimeout(function () {
+        if (started || tries >= 1) return;
+        tries++;
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        attempt();
+      }, 450);
     }
-    window.speechSynthesis.speak(u);
+
+    attempt();
   }
 
   /* ------------------------------------------------------------------
@@ -585,8 +671,9 @@ button{font-family:inherit}
       return;
     }
 
-    var w = wordByEn(d.ids[d.idx]);
-    if (!w) { d.idx = total; save(); cardArea.appendChild(donePanel(knownCount, total)); return; }
+    var found = wordByKey(d.ids[d.idx]);
+    if (!found) { d.idx = total; save(); cardArea.appendChild(donePanel(knownCount, total)); return; }
+    var w = found.w;
 
     var card = el('div', 'card' + (d.revealed ? ' flip' : ''));
     card.setAttribute('role', 'button');
@@ -602,18 +689,20 @@ button{font-family:inherit}
       card.innerHTML =
         '<span class="eyebrow">بالإنجليزي</span>' +
         '<span class="word-en">' + esc(w.en) + '</span>' +
-        '<span class="ex-en">' + esc(w.exEn) + '</span>' +
-        '<span class="ex-ar">' + esc(w.exAr) + '</span>';
+        (w.exEn ? '<span class="ex-en">' + esc(w.exEn) + '</span>' : '') +
+        (w.exAr ? '<span class="ex-ar">' + esc(w.exAr) + '</span>' : '');
 
-      var say = el('button', 'say');
-      say.type = 'button';
-      say.setAttribute('aria-label', 'نطق الجملة بالإنجليزي');
-      say.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg> اسمع الجملة';
-      say.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        speak(w.exEn, 'en-US', say);
-      });
-      card.appendChild(say);
+      if (w.exEn) {
+        var say = el('button', 'say');
+        say.type = 'button';
+        say.setAttribute('aria-label', 'نطق الجملة بالإنجليزي');
+        say.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg> اسمع الجملة';
+        say.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          speak(w.exEn, 'en-US', say);
+        });
+        card.appendChild(say);
+      }
     }
     function toggleCard() {
       d.revealed = !d.revealed;
@@ -646,6 +735,21 @@ button{font-family:inherit}
     actions.appendChild(knowBtn);
     actions.appendChild(laterBtn);
     cardArea.appendChild(actions);
+
+    if (found.custom) {
+      var tools = el('div', 'word-tools');
+      var editBtn = el('button', 'btn btn-ghost btn-sm');
+      editBtn.type = 'button';
+      editBtn.innerHTML = '<svg class="i"><use href="#i-edit"></use></svg> تعديل الكلمة';
+      editBtn.addEventListener('click', function () { openWordForm(true, w); });
+      var delWordBtn = el('button', 'btn btn-ghost btn-sm');
+      delWordBtn.type = 'button';
+      delWordBtn.innerHTML = '<svg class="i"><use href="#i-trash"></use></svg> حذف';
+      delWordBtn.addEventListener('click', function () { removeWord(w.id); });
+      tools.appendChild(editBtn);
+      tools.appendChild(delWordBtn);
+      cardArea.appendChild(tools);
+    }
 
     var nav = el('div', 'nav');
     var prev = el('button', 'nav-btn');
@@ -830,6 +934,114 @@ button{font-family:inherit}
   });
 
   searchInput.addEventListener('input', renderTerms);
+
+  /* ------------------------------------------------------------------
+     his own words (added from the cards tab)
+  ------------------------------------------------------------------ */
+  var wordPanel = document.getElementById('wordPanel');
+  var wordToggle = document.getElementById('wordToggle');
+  var wordCancel = document.getElementById('wordCancel');
+  var wordSave = document.getElementById('wordSave');
+  var wAr = document.getElementById('wAr');
+  var wEn = document.getElementById('wEn');
+  var wExEn = document.getElementById('wExEn');
+  var wExAr = document.getElementById('wExAr');
+  var editId = null;
+
+  function openWordForm(open, word) {
+    wordPanel.classList.toggle('open', !!open);
+    editId = (open && word) ? word.id : null;
+    if (!open) return;
+    wAr.value = word ? word.ar : '';
+    wEn.value = word ? word.en : '';
+    wExEn.value = (word && word.exEn) ? word.exEn : '';
+    wExAr.value = (word && word.exAr) ? word.exAr : '';
+    wordSave.textContent = word ? 'حفظ التعديل' : 'حفظ';
+    setTimeout(function () { (word ? wEn : wAr).focus(); }, 60);
+  }
+
+  function clean(v) { return String(v || '').trim().replace(/\s+/g, ' '); }
+
+  function wordExists(en, skipId) {
+    var i;
+    for (i = 0; i < WORDS.length; i++) if (WORDS[i].en.toLowerCase() === en.toLowerCase()) return true;
+    for (i = 0; i < state.words.length; i++) {
+      if (state.words[i].id === skipId) continue;
+      if (state.words[i].en.toLowerCase() === en.toLowerCase()) return true;
+    }
+    return false;
+  }
+
+  wordToggle.addEventListener('click', function () {
+    openWordForm(!wordPanel.classList.contains('open'));
+  });
+
+  wordCancel.addEventListener('click', function () { openWordForm(false); });
+
+  wordPanel.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ar = clean(wAr.value);
+    var en = clean(wEn.value);
+    var exEn = clean(wExEn.value);
+    var exAr = clean(wExAr.value);
+    if (!ar || !en) { toast('اكتب الكلمة بالعربي والإنجليزي'); return; }
+    if (wordExists(en, editId)) { toast('الكلمة دي موجودة بالفعل'); return; }
+
+    if (editId) {
+      for (var i = 0; i < state.words.length; i++) {
+        if (state.words[i].id === editId) {
+          state.words[i].ar = ar;
+          state.words[i].en = en;
+          state.words[i].exEn = exEn;
+          state.words[i].exAr = exAr;
+          break;
+        }
+      }
+      save();
+      openWordForm(false);
+      renderCards();
+      toast('تم تعديل «' + en + '»');
+      return;
+    }
+
+    var id = 'w-' + Date.now();
+    state.words.unshift({id: id, ar: ar, en: en, exEn: exEn, exAr: exAr});
+    var d = ensureDaily();
+    if (d.ids.indexOf(id) < 0) d.ids.push(id);
+    save();
+    openWordForm(false);
+    renderCards();
+    toast('تمت إضافة «' + en + '» في كروت النهارده');
+  });
+
+  function removeWord(id) {
+    var i = -1;
+    for (var k = 0; k < state.words.length; k++) if (state.words[k].id === id) { i = k; break; }
+    if (i < 0) return;
+    var removed = state.words.splice(i, 1)[0];
+    var pos = -1;
+    var d = state.daily;
+    if (d && Array.isArray(d.ids)) {
+      pos = d.ids.indexOf(id);
+      if (pos > -1) {
+        d.ids.splice(pos, 1);
+        if (d.idx > pos) d.idx--;
+        if (d.idx > d.ids.length) d.idx = d.ids.length;
+      }
+    }
+    save();
+    renderCards();
+    toast('تم حذف «' + removed.en + '»', 'تراجع', function () {
+      state.words.splice(Math.min(i, state.words.length), 0, removed);
+      var dd = state.daily;
+      if (dd && Array.isArray(dd.ids) && pos > -1 && dd.ids.indexOf(removed.id) < 0) {
+        dd.ids.splice(Math.min(pos, dd.ids.length), 0, removed.id);
+        if (dd.idx > pos) dd.idx++;
+      }
+      save();
+      renderCards();
+    });
+  }
 
   /* ------------------------------------------------------------------
      tabs
