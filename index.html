@@ -64,8 +64,8 @@ button{font-family:inherit}
 .icon-btn:active{transform:scale(.95)}
 
 /* tabs */
-.tabs{display:flex;gap:5px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:20px}
-.tab{flex:1;border:0;background:transparent;color:var(--muted);font-size:14.5px;font-weight:500;padding:11px 6px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .15s ease,color .15s ease}
+.tabs{display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:20px}
+.tab{flex:1;min-width:0;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:500;padding:11px 4px;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;gap:7px;transition:background .15s ease,color .15s ease}
 .tab svg.i{width:18px;height:18px}
 .tab[aria-selected=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
 
@@ -149,6 +149,15 @@ button{font-family:inherit}
 .mini.danger{color:var(--danger)}
 .mini.speaking{background:var(--accent-soft);border-color:var(--accent-soft)}
 .empty{text-align:center;color:var(--muted);font-size:14px;padding:34px 16px;line-height:1.8}
+.pick{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:var(--shadow)}
+.pick-label{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{flex:1;min-width:60px;min-height:46px;border-radius:13px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .12s ease,background .15s ease}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip:disabled{opacity:.45;cursor:default}
+@media (max-width:360px){.tab{font-size:11.5px;gap:4px}.tab svg.i{width:15px;height:15px}}
+@media (max-width:340px){.tab svg.i{display:none}.tab{font-size:12px}}
 .word-tools{display:flex;gap:8px;margin-top:10px}
 .word-tools .btn{min-height:44px;font-size:13.5px;border-radius:12px}
 
@@ -209,6 +218,9 @@ button{font-family:inherit}
     </button>
     <button class="tab" role="tab" id="tabTerms" aria-selected="false" aria-controls="paneTerms">
       <svg class="i"><use href="#i-list"></use></svg> المصطلحات
+    </button>
+    <button class="tab" role="tab" id="tabReview" aria-selected="false" aria-controls="paneReview">
+      <svg class="i"><use href="#i-refresh"></use></svg> المراجعة
     </button>
   </div>
 
@@ -286,6 +298,27 @@ button{font-family:inherit}
     </form>
 
     <div id="termsList"></div>
+  </section>
+
+  <!-- ============ review ============ -->
+  <section class="pane" id="paneReview" role="tabpanel" aria-labelledby="tabReview" hidden>
+    <div class="row-head">
+      <h2>المراجعة</h2>
+      <div class="meta" id="reviewMeta">٠ كارت</div>
+    </div>
+    <div class="progress"><i id="reviewBar"></i></div>
+
+    <div class="pick">
+      <div class="pick-label">كام كارت تحب تراجع النهارده؟</div>
+      <div class="chips" id="reviewChips">
+        <button class="chip" type="button" data-n="10">١٠</button>
+        <button class="chip" type="button" data-n="20">٢٠</button>
+        <button class="chip" type="button" data-n="30">٣٠</button>
+        <button class="chip" type="button" data-n="50">٥٠</button>
+      </div>
+    </div>
+
+    <div id="reviewArea"></div>
   </section>
 
   <div class="foot">كلماتك وتقدّمك محفوظة على جهازك</div>
@@ -395,6 +428,7 @@ button{font-family:inherit}
       v: 1,
       known: {},
       daily: null,
+      review: null,
       words: [],
       terms: SEED_TERMS.map(function (t) { return {id: 't-' + slug(t.en), en: t.en, ar: t.ar}; })
     };
@@ -408,6 +442,7 @@ button{font-family:inherit}
     if (!s || typeof s !== 'object') s = defaults();
     if (!s.known || typeof s.known !== 'object') s.known = {};
     if (!Array.isArray(s.words)) s.words = [];
+    if (s.review && typeof s.review !== 'object') s.review = null;
     if (!Array.isArray(s.terms) || !s.terms.length) s.terms = defaults().terms;
     return s;
   }
@@ -1044,25 +1079,237 @@ button{font-family:inherit}
   }
 
   /* ------------------------------------------------------------------
+     review: his known cards plus his own words, a few at a time.
+     Reviewing never removes anything from the pool and never changes
+     what is marked as known.
+  ------------------------------------------------------------------ */
+  var reviewArea = document.getElementById('reviewArea');
+  var reviewMeta = document.getElementById('reviewMeta');
+  var reviewBar = document.getElementById('reviewBar');
+  var reviewChips = document.getElementById('reviewChips');
+  var REVIEW_STEPS = [10, 20, 30, 50];
+
+  function reviewPool() {
+    var seen = {};
+    var out = [];
+    function add(key) {
+      if (!key || seen[key] || !wordByKey(key)) return;
+      seen[key] = 1;
+      out.push(key);
+    }
+    for (var i = 0; i < WORDS.length; i++) if (state.known[WORDS[i].en]) add(WORDS[i].en);
+    for (var j = 0; j < state.words.length; j++) add(state.words[j].id);
+    return out;
+  }
+
+  function ensureReview() {
+    var key = todayKey();
+    var r = state.review;
+    if (!r || r.date !== key || !Array.isArray(r.ids)) {
+      r = {date: key, size: 0, ids: [], idx: 0, revealed: false};
+      state.review = r;
+      save();
+    }
+    if (r.ids.length) {
+      var kept = r.ids.filter(function (k) { return !!wordByKey(k); });
+      if (kept.length !== r.ids.length) {
+        r.ids = kept;
+        if (r.idx > r.ids.length) r.idx = r.ids.length;
+        save();
+      }
+    }
+    return r;
+  }
+
+  function startReview(size) {
+    var pool = reviewPool();
+    var n = Math.min(size, pool.length);
+    var r = ensureReview();
+    r.size = size;
+    r.ids = seededShuffle(pool, Math.floor(Math.random() * 2147483647)).slice(0, n);
+    r.idx = 0;
+    r.revealed = false;
+    save();
+    renderReview();
+  }
+
+  function renderReview() {
+    var pool = reviewPool();
+    var r = ensureReview();
+    var chips = reviewChips.querySelectorAll('.chip');
+    var i;
+    reviewMeta.textContent = pool.length ? (num(pool.length) + ' كارت متاح') : 'مفيش كروت';
+    for (i = 0; i < chips.length; i++) {
+      var n = parseInt(chips[i].getAttribute('data-n'), 10);
+      chips[i].setAttribute('aria-pressed', (r.ids.length && n === r.size) ? 'true' : 'false');
+      chips[i].disabled = !pool.length;
+    }
+
+    reviewArea.innerHTML = '';
+    var total = r.ids.length;
+    reviewBar.style.width = (total ? Math.round((Math.min(r.idx, total) / total) * 100) : 0) + '%';
+
+    if (!pool.length) {
+      reviewArea.appendChild(el('div', 'empty', 'لسه مفيش كروت للمراجعة. علّم كروت النهارده بزرار «أعرفها» أو ضيف كلمة من عندك، وهتلاقيها هنا.')); 
+      return;
+    }
+    if (!total) {
+      reviewArea.appendChild(el('div', 'empty', 'اختار عدد الكروت من فوق، وهنراجعهم بترتيب عشوائي.'));
+      return;
+    }
+    if (r.idx >= total) { reviewArea.appendChild(reviewDone(total)); return; }
+
+    var found = wordByKey(r.ids[r.idx]);
+    if (!found) {
+      r.ids.splice(r.idx, 1);
+      save();
+      renderReview();
+      return;
+    }
+    var w = found.w;
+
+    var card = el('div', 'card' + (r.revealed ? ' flip' : ''));
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', r.revealed ? 'الترجمة، اضغط للرجوع للكلمة' : 'الكلمة بالعربي، اضغط لعرض الترجمة');
+
+    if (!r.revealed) {
+      card.innerHTML =
+        '<span class="eyebrow">الكلمة بالعربي</span>' +
+        '<span class="word-ar">' + esc(w.ar) + '</span>' +
+        '<span class="hint">قلها بالإنجليزي، وبعدين اضغط لعرض الإجابة</span>';
+    } else {
+      card.innerHTML =
+        '<span class="eyebrow">بالإنجليزي</span>' +
+        '<span class="word-en">' + esc(w.en) + '</span>' +
+        (w.exEn ? '<span class="ex-en">' + esc(w.exEn) + '</span>' : '') +
+        (w.exAr ? '<span class="ex-ar">' + esc(w.exAr) + '</span>' : '');
+
+      if (w.exEn) {
+        var say = el('button', 'say');
+        say.type = 'button';
+        say.setAttribute('aria-label', 'نطق الجملة بالإنجليزي');
+        say.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg> اسمع الجملة';
+        say.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          speak(w.exEn, 'en-US', say);
+        });
+        card.appendChild(say);
+      }
+    }
+
+    function toggleCard() {
+      r.revealed = !r.revealed;
+      save();
+      renderReview();
+    }
+    card.addEventListener('click', toggleCard);
+    card.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleCard(); }
+    });
+    reviewArea.appendChild(card);
+
+    var actions = el('div', 'actions');
+    var speakBtn = el('button', 'btn btn-ghost');
+    speakBtn.type = 'button';
+    speakBtn.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg> النطق';
+    speakBtn.addEventListener('click', function () { speak(w.en, 'en-US', speakBtn); });
+
+    var nextBtn = el('button', 'btn btn-primary');
+    nextBtn.type = 'button';
+    nextBtn.innerHTML = (r.idx === total - 1)
+      ? '<svg class="i"><use href="#i-check"></use></svg> خلصت'
+      : 'التالي <svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"></use></svg>';
+    nextBtn.addEventListener('click', function () {
+      r.idx = Math.min(r.idx + 1, total);
+      r.revealed = false;
+      save();
+      renderReview();
+    });
+
+    actions.appendChild(speakBtn);
+    actions.appendChild(nextBtn);
+    reviewArea.appendChild(actions);
+
+    var nav = el('div', 'nav');
+    var counter = el('div', 'counter', 'الكارت ' + num(r.idx + 1) + ' من ' + num(total));
+    nav.appendChild(counter);
+    reviewArea.appendChild(nav);
+  }
+
+  function reviewDone(total) {
+    var box = el('div', 'done');
+    box.innerHTML =
+      '<div class="done-ic"><svg class="i"><use href="#i-check"></use></svg></div>' +
+      '<h3>خلصت مراجعة النهارده</h3>' +
+      '<p>راجعت ' + num(total) + ' كارت. الكروت كلها فضلت محفوظة زي ما هي، وهترجع في مراجعة تانية.</p>';
+
+    var acts = el('div', 'actions');
+    var again = el('button', 'btn btn-ghost');
+    again.type = 'button';
+    again.innerHTML = '<svg class="i"><use href="#i-refresh"></use></svg> راجعهم تاني';
+    again.addEventListener('click', function () {
+      var r = ensureReview();
+      r.idx = 0;
+      r.revealed = false;
+      save();
+      renderReview();
+    });
+
+    var other = el('button', 'btn btn-primary');
+    other.type = 'button';
+    other.textContent = 'عدد تاني';
+    other.addEventListener('click', function () {
+      var r = ensureReview();
+      r.ids = [];
+      r.size = 0;
+      r.idx = 0;
+      r.revealed = false;
+      save();
+      renderReview();
+    });
+
+    acts.appendChild(again);
+    acts.appendChild(other);
+    box.appendChild(acts);
+    return box;
+  }
+
+  reviewChips.addEventListener('click', function (ev) {
+    var b = ev.target;
+    while (b && b !== reviewChips && !b.getAttribute('data-n')) b = b.parentNode;
+    if (!b || !b.getAttribute || !b.getAttribute('data-n')) return;
+    startReview(parseInt(b.getAttribute('data-n'), 10));
+  });
+
+  /* ------------------------------------------------------------------
      tabs
   ------------------------------------------------------------------ */
   var tabCards = document.getElementById('tabCards');
   var tabTerms = document.getElementById('tabTerms');
+  var tabReview = document.getElementById('tabReview');
   var paneCards = document.getElementById('paneCards');
   var paneTerms = document.getElementById('paneTerms');
+  var paneReview = document.getElementById('paneReview');
 
   function switchTab(name) {
-    var cards = name === 'cards';
-    tabCards.setAttribute('aria-selected', cards ? 'true' : 'false');
-    tabTerms.setAttribute('aria-selected', cards ? 'false' : 'true');
-    paneCards.hidden = !cards;
-    paneTerms.hidden = cards;
-    if (!cards) renderTerms();
+    var isCards = name === 'cards';
+    var isTerms = name === 'terms';
+    var isReview = !isCards && !isTerms;
+    tabCards.setAttribute('aria-selected', isCards ? 'true' : 'false');
+    tabTerms.setAttribute('aria-selected', isTerms ? 'true' : 'false');
+    tabReview.setAttribute('aria-selected', isReview ? 'true' : 'false');
+    paneCards.hidden = !isCards;
+    paneTerms.hidden = !isTerms;
+    paneReview.hidden = !isReview;
+    if (isTerms) renderTerms();
+    if (isReview) renderReview();
     window.scrollTo({top: 0, behavior: 'smooth'});
   }
 
   tabCards.addEventListener('click', function () { switchTab('cards'); });
   tabTerms.addEventListener('click', function () { switchTab('terms'); });
+  tabReview.addEventListener('click', function () { switchTab('review'); });
 
   /* ------------------------------------------------------------------
      boot
