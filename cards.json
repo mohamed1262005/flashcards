@@ -1,7 +1,7 @@
 {
- "version": 47,
+ "version": 48,
  "updated": "2026-12-18",
- "count": 827,
+ "count": 830,
  "categories": [
   {
    "id": "basics",
@@ -7903,6 +7903,33 @@
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
+  },
+  {
+   "en": "shipping",
+   "ar": "شحن",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "التسوق أونلاين",
+   "kind": "word"
+  },
+  {
+   "en": "credit card",
+   "ar": "بطاقة ائتمان",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "التسوق أونلاين",
+   "kind": "expression"
+  },
+  {
+   "en": "cash on delivery",
+   "ar": "الدفع عند الاستلام",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "التسوق أونلاين",
+   "kind": "expression"
   }
  ]
 }
