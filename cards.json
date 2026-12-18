@@ -1,5 +1,5 @@
 {
- "version": 59,
+ "version": 60,
  "updated": "2026-12-18",
  "count": 830,
  "categories": [
@@ -6476,8 +6476,8 @@
   {
    "en": "wardrobe",
    "ar": "دولاب، خزانة ملابس",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My clothes are in the wardrobe.",
+   "exAr": "هدومي في الدولاب.",
    "cat": "home",
    "sub": "الأثاث",
    "kind": "word"
@@ -6485,8 +6485,8 @@
   {
    "en": "dresser",
    "ar": "تسريحة بأدراج",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Put your watch on the dresser.",
+   "exAr": "حط ساعتك على التسريحة.",
    "cat": "home",
    "sub": "الأثاث",
    "kind": "word"
@@ -6494,8 +6494,8 @@
   {
    "en": "pillow",
    "ar": "وسادة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This pillow is too soft.",
+   "exAr": "الوسادة دي ناعمة زيادة.",
    "cat": "home",
    "sub": "الأثاث",
    "kind": "word"
@@ -6503,8 +6503,8 @@
   {
    "en": "blanket",
    "ar": "بطانية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I need another blanket tonight.",
+   "exAr": "محتاج بطانية تانية النهاردة بالليل.",
    "cat": "home",
    "sub": "الأثاث",
    "kind": "word"
@@ -6512,8 +6512,8 @@
   {
    "en": "lamp",
    "ar": "لمبة، أباجورة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Turn on the lamp, please.",
+   "exAr": "شغّل الأباجورة لو سمحت.",
    "cat": "home",
    "sub": "الأثاث",
    "kind": "word"
@@ -6521,8 +6521,8 @@
   {
    "en": "nightstand",
    "ar": "كومودينو",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My phone is on the nightstand.",
+   "exAr": "تليفوني على الكومودينو.",
    "cat": "home",
    "sub": "الأثاث",
    "kind": "word"
@@ -6530,8 +6530,8 @@
   {
    "en": "closet",
    "ar": "خزانة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The closet is full of shoes.",
+   "exAr": "الخزانة مليانة جزمة.",
    "cat": "home",
    "sub": "الأثاث",
    "kind": "word"
@@ -6539,8 +6539,8 @@
   {
    "en": "counter",
    "ar": "سطح المطبخ",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Wipe the counter after cooking.",
+   "exAr": "امسح سطح المطبخ بعد الطبخ.",
    "cat": "home",
    "sub": "الأثاث",
    "kind": "word"
@@ -6773,8 +6773,8 @@
   {
    "en": "hot chocolate",
    "ar": "شوكولاتة ساخنة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I want a hot chocolate.",
+   "exAr": "عايز شوكولاتة ساخنة.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "expression"
@@ -6782,8 +6782,8 @@
   {
    "en": "milkshake",
    "ar": "ميلك شيك",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She ordered a milkshake.",
+   "exAr": "طلبت ميلك شيك.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
@@ -6791,8 +6791,8 @@
   {
    "en": "smoothie",
    "ar": "سموذي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I drink a smoothie every morning.",
+   "exAr": "بشرب سموذي كل صبح.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
@@ -6800,8 +6800,8 @@
   {
    "en": "wine",
    "ar": "نبيت",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They brought a bottle of wine.",
+   "exAr": "جابوا إزازة نبيت.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
@@ -6809,8 +6809,8 @@
   {
    "en": "beer",
    "ar": "بيرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He doesn't drink beer.",
+   "exAr": "هو مش بيشرب بيرة.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
@@ -6818,8 +6818,8 @@
   {
    "en": "cocktail",
    "ar": "كوكتيل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The cocktail has too much ice.",
+   "exAr": "الكوكتيل فيه تلج كتير.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
@@ -6827,8 +6827,8 @@
   {
    "en": "cup",
    "ar": "فنجان، كوباية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Can I have a cup of tea?",
+   "exAr": "ممكن فنجان شاي؟",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
@@ -6836,8 +6836,8 @@
   {
    "en": "glass",
    "ar": "كوباية زجاج",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Bring me a glass of water.",
+   "exAr": "هاتلي كوباية مية زجاج.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
@@ -6845,8 +6845,8 @@
   {
    "en": "mug",
    "ar": "كوباية بيد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My mug is on the desk.",
+   "exAr": "الكوباية بيد بتاعتي على المكتب.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
@@ -6854,8 +6854,8 @@
   {
    "en": "can",
    "ar": "علبة كانز",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Open a can of soda.",
+   "exAr": "افتح علبة كانز سودا.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
@@ -6863,8 +6863,8 @@
   {
    "en": "jug",
    "ar": "إبريق",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Fill the jug with juice.",
+   "exAr": "املا الإبريق عصير.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
@@ -6872,8 +6872,8 @@
   {
    "en": "roast",
    "ar": "يشوي في الفرن",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Roast the chicken for an hour.",
+   "exAr": "اشوي الفراخ في الفرن ساعة.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
    "kind": "word"
@@ -6881,8 +6881,8 @@
   {
    "en": "bake",
    "ar": "يخبز",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I bake bread on Fridays.",
+   "exAr": "بخبز عيش يوم الجمعة.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
    "kind": "word"
@@ -6890,8 +6890,8 @@
   {
    "en": "steam",
    "ar": "يطهو على البخار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Steam the vegetables for five minutes.",
+   "exAr": "اطهو الخضار على البخار خمس دقايق.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
    "kind": "word"
@@ -6899,8 +6899,8 @@
   {
    "en": "stir",
    "ar": "يقلّب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Stir the soup slowly.",
+   "exAr": "قلّب الشوربة على راحتك.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
    "kind": "word"
@@ -6908,8 +6908,8 @@
   {
    "en": "mix",
    "ar": "يخلط",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Mix the eggs with flour.",
+   "exAr": "اخلط البيض مع الدقيق.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
    "kind": "word"
@@ -6917,8 +6917,8 @@
   {
    "en": "pan",
    "ar": "طاسة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Heat the oil in a pan.",
+   "exAr": "سخّن الزيت في طاسة.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
    "kind": "word"
@@ -6926,8 +6926,8 @@
   {
    "en": "stove",
    "ar": "بوتاجاز، موقد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The stove is still hot.",
+   "exAr": "البوتاجاز لسه سخن.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
    "kind": "word"
@@ -6935,8 +6935,8 @@
   {
    "en": "knife",
    "ar": "سكينة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This knife is sharp.",
+   "exAr": "السكينة دي حادة.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
    "kind": "word"
@@ -6944,8 +6944,8 @@
   {
    "en": "cutting board",
    "ar": "لوح التقطيع",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Wash the cutting board after the meat.",
+   "exAr": "اغسل لوح التقطيع بعد اللحمة.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
    "kind": "expression"
@@ -6953,8 +6953,8 @@
   {
    "en": "bowl",
    "ar": "سلطانية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Put the salad in a bowl.",
+   "exAr": "حط السلطة في سلطانية.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
    "kind": "word"
@@ -6962,8 +6962,8 @@
   {
    "en": "cooking method",
    "ar": "طريقة الطهي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Every dish has its own cooking method.",
+   "exAr": "كل أكلة ليها طريقة الطهي بتاعتها.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
    "kind": "expression"
@@ -6971,8 +6971,8 @@
   {
    "en": "ingredients",
    "ar": "مكونات",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I have all the ingredients.",
+   "exAr": "عندي كل المكونات.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
    "kind": "word"
@@ -6980,8 +6980,8 @@
   {
    "en": "flour",
    "ar": "دقيق",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We need more flour.",
+   "exAr": "محتاجين دقيق أكتر.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
    "kind": "word"
@@ -6989,8 +6989,8 @@
   {
    "en": "recipe",
    "ar": "وصفة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Send me the recipe.",
+   "exAr": "ابعتلي الوصفة.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
    "kind": "word"
@@ -6998,8 +6998,8 @@
   {
    "en": "cucumber",
    "ar": "خيار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Cut the cucumber for the salad.",
+   "exAr": "قطّع الخيار للسلطة.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
    "kind": "word"
@@ -7007,8 +7007,8 @@
   {
    "en": "carrot",
    "ar": "جزر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The carrot is very sweet.",
+   "exAr": "الجزر حلو جدا.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
    "kind": "word"
@@ -7016,8 +7016,8 @@
   {
    "en": "onion",
    "ar": "بصل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Chop one onion, please.",
+   "exAr": "قطّع بصلة لو سمحت.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
    "kind": "word"
@@ -7025,8 +7025,8 @@
   {
    "en": "garlic",
    "ar": "توم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Add garlic to the sauce.",
+   "exAr": "ضيف توم للصوص.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
    "kind": "word"
@@ -7034,8 +7034,8 @@
   {
    "en": "lettuce",
    "ar": "خس",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Wash the lettuce well.",
+   "exAr": "اغسل الخس كويس.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
    "kind": "word"
@@ -7043,8 +7043,8 @@
   {
    "en": "spinach",
    "ar": "سبانخ",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I bought fresh spinach.",
+   "exAr": "اشتريت سبانخ طازة.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
    "kind": "word"
@@ -7052,8 +7052,8 @@
   {
    "en": "cabbage",
    "ar": "كرنب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The cabbage is cheap today.",
+   "exAr": "الكرنب رخيص النهاردة.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
    "kind": "word"
@@ -7061,8 +7061,8 @@
   {
    "en": "broccoli",
    "ar": "بروكلي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My son hates broccoli.",
+   "exAr": "ابني بيكره البروكلي.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
    "kind": "word"
@@ -7070,8 +7070,8 @@
   {
    "en": "cauliflower",
    "ar": "قرنبيط",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We fried the cauliflower.",
+   "exAr": "قلى القرنبيط في الزيت.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
    "kind": "word"
@@ -7079,8 +7079,8 @@
   {
    "en": "peas",
    "ar": "بسلة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Add peas to the rice.",
+   "exAr": "ضيف بسلة على الرز.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
    "kind": "word"
@@ -7088,8 +7088,8 @@
   {
    "en": "eggplant",
    "ar": "باذنجان",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The eggplant is fresh today.",
+   "exAr": "الباذنجان طازة النهاردة.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
    "kind": "word"
@@ -7097,8 +7097,8 @@
   {
    "en": "watermelon",
    "ar": "بطيخ",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This watermelon is sweet.",
+   "exAr": "البطيخ ده حلو.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
    "kind": "word"
@@ -7106,8 +7106,8 @@
   {
    "en": "exchange",
    "ar": "استبدال",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I asked for an exchange.",
+   "exAr": "طلبت استبدال.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "word"
@@ -7115,8 +7115,8 @@
   {
    "en": "fix",
    "ar": "يصلح",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Can you fix this watch?",
+   "exAr": "تقدر تصلح الساعة دي؟",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "word"
@@ -7124,8 +7124,8 @@
   {
    "en": "broken",
    "ar": "مكسور",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The screen is broken.",
+   "exAr": "الشاشة مكسورة.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "word"
