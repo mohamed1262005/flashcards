@@ -26,13 +26,13 @@
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
-  --bg:#f5f2ea; --surface:#ffffff; --surface-2:#faf7f1; --ink:#132019; --muted:#6d7a74;
+  --bg:#f5f2ea; --surface:#ffffff; --surface-2:#faf7f1; --ink:#132019; --muted:#5b6862;
   --line:#e3ddd0; --accent:#0d7a63; --accent-ink:#ffffff; --accent-soft:#e0efe9; --gold:#c1963c;
   --danger:#b3402f; --shadow:0 8px 24px rgba(19,32,25,.07); --shadow-lg:0 16px 40px rgba(19,32,25,.10);
   --r:22px;
 }
 html[data-theme=dark]{
-  --bg:#0d1311; --surface:#151d1a; --surface-2:#1a2420; --ink:#e9f0ec; --muted:#96a49d;
+  --bg:#0d1311; --surface:#151d1a; --surface-2:#1a2420; --ink:#e9f0ec; --muted:#a7b4ad;
   --line:#25322c; --accent:#4ecfae; --accent-ink:#06231c; --accent-soft:#14302a; --gold:#d6b061;
   --danger:#e07a68; --shadow:0 8px 24px rgba(0,0,0,.35); --shadow-lg:0 16px 40px rgba(0,0,0,.45);
 }
@@ -81,6 +81,9 @@ button{font-family:inherit}
 .decks.subs .deck{font-size:12px;font-weight:500;padding:7px 12px;background:var(--surface-2);color:var(--muted)}
 .decks.subs .deck[aria-selected=true]{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent);box-shadow:none;font-weight:600}
 
+/* keyboard + screen reader */
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* collection card + categories sheet */
 .coll{margin:0 0 16px}
 .coll-card{width:100%;display:flex;align-items:center;gap:13px;text-align:start;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:13px 14px;box-shadow:var(--shadow);color:var(--ink);transition:transform .12s ease,box-shadow .15s ease}
@@ -709,6 +712,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       srs: {},
       goal: 8,
       history: {},
+      reminder: {on: false, hour: 20, last: ''},
       edits: {},
       hidden: {},
       media: {},
@@ -735,6 +739,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     if (!s.edits || typeof s.edits !== 'object') s.edits = {};
     if (typeof s.goal !== 'number' || s.goal < 5 || s.goal > 50) s.goal = 8;
     if (!s.history || typeof s.history !== 'object') s.history = {};
+    if (!s.reminder || typeof s.reminder !== 'object') s.reminder = {on: false, hour: 20, last: ''};
     if (!s.hidden || typeof s.hidden !== 'object') s.hidden = {};
     if (!s.media || typeof s.media !== 'object') s.media = {};
     if (typeof s.kind !== 'string' || !s.kind) s.kind = 'all';
@@ -1503,6 +1508,109 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     }
   });
 
+
+  /* ------------------------------------------------------------------
+     reminder, keyboard shortcuts, swipe
+  ------------------------------------------------------------------ */
+  function askReminder() {
+    var r = state.reminder || (state.reminder = {on: false, hour: 20, last: ''});
+    if (r.on) { r.on = false; save(); renderSheet(); toast('اتقفل التذكير'); return; }
+    if (!('Notification' in window)) { toast('الجهاز ده مش بيدعم التنبيهات'); return; }
+    var enable = function () {
+      r.on = true;
+      save();
+      renderSheet();
+      toast('التذكير شغال الساعة ' + num(r.hour) + '، وفيه ' + num(dueCount()) + ' مستحق النهاردة');
+      checkReminder();
+    };
+    if (Notification.permission === 'granted') { enable(); return; }
+    Notification.requestPermission().then(function (perm) {
+      if (perm === 'granted') enable();
+      else toast('التنبيهات مرفوضة من إعدادات المتصفح');
+    }).catch(function () { toast('مش عرفت أطلب إذن التنبيهات'); });
+  }
+
+  function checkReminder() {
+    var r = state.reminder;
+    if (!r || !r.on) return;
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    var now = new Date();
+    var t = todayKey();
+    if (r.last === t) return;
+    if (now.getHours() < (r.hour || 20)) return;
+    var due = dueCount();
+    if (!due) return;
+    r.last = t;
+    save();
+    try {
+      new Notification('فلاش كاردز', {body: 'فيه ' + num(due) + ' كارت مستحق للمراجعة النهاردة', icon: 'icon-192.png', tag: 'fc-review'});
+    } catch (e) {}
+  }
+
+  function typingInField() {
+    var a = document.activeElement;
+    if (!a) return false;
+    var tag = (a.tagName || '').toLowerCase();
+    return tag === 'input' || tag === 'textarea' || a.isContentEditable;
+  }
+
+  function gradeVisible(txt) {
+    var b = [].filter.call(document.querySelectorAll('.actions .btn'), function (x) { return x.textContent.indexOf(txt) === 0; })[0];
+    if (b) { b.click(); return true; }
+    return false;
+  }
+
+  document.addEventListener('keydown', function (ev) {
+    if (typingInField()) return;
+    var cardsTab = document.getElementById('paneCards');
+    var reviewTab = document.getElementById('paneReview');
+    var onCards = cardsTab && !cardsTab.hidden;
+    var onReview = reviewTab && !reviewTab.hidden;
+    if (!onCards && !onReview) return;
+    var card = document.querySelector((onCards ? '#cardArea' : '#reviewArea') + ' .card');
+    if (ev.key === ' ' || ev.key === 'Enter') {
+      if (card) { ev.preventDefault(); card.click(); }
+      return;
+    }
+    if (ev.key === '1') { if (gradeVisible('صعب')) ev.preventDefault(); return; }
+    if (ev.key === '2') { if (gradeVisible('تمام')) ev.preventDefault(); return; }
+    if (ev.key === '3') { if (gradeVisible('سهل')) ev.preventDefault(); return; }
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+      var navs = document.querySelectorAll((onCards ? '#cardArea' : '#reviewArea') + ' .nav-btn');
+      if (!navs.length) return;
+      var target = ev.key === 'ArrowLeft' ? navs[navs.length - 1] : navs[0];
+      if (target && !target.disabled) { ev.preventDefault(); target.click(); }
+    }
+  });
+
+  function bindSwipe(area) {
+    if (!area) return;
+    var sx = 0, sy = 0, tracking = false;
+    area.addEventListener('touchstart', function (ev) {
+      if (!ev.touches || ev.touches.length !== 1) return;
+      var card = ev.target.closest ? ev.target.closest('.card') : null;
+      tracking = !!card;
+      sx = ev.touches[0].clientX;
+      sy = ev.touches[0].clientY;
+    }, {passive: true});
+    area.addEventListener('touchend', function (ev) {
+      if (!tracking) return;
+      tracking = false;
+      var t = ev.changedTouches && ev.changedTouches[0];
+      if (!t) return;
+      var dx = t.clientX - sx, dy = t.clientY - sy;
+      var card = area.querySelector('.card');
+      if (dy < -70 && Math.abs(dy) > Math.abs(dx)) { if (card) card.click(); return; }
+      if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy)) return;
+      if (dx < 0) gradeVisible('تمام'); else gradeVisible('صعب');
+    }, {passive: true});
+  }
+
+  bindSwipe(document.getElementById('cardArea'));
+  bindSwipe(document.getElementById('reviewArea'));
+  setInterval(checkReminder, 300000);
+  setTimeout(checkReminder, 4000);
+
   /* --------------------------------------------------- pronunciation check */
   var micTarget = null, micOut = null, micBtn = null, micFallback = null;
 
@@ -2184,6 +2292,14 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
         grid.appendChild(rw);
       }
 
+      var rm = el('button', 'src-row', '');
+      rm.type = 'button';
+      rm.setAttribute('data-toggle', 'reminder');
+      rm.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-refresh"></use></svg></span>'
+        + '<span class="src-txt"><strong>تذكير المراجعة</strong><em>تنبيه الساعة ' + num(state.reminder && state.reminder.hour ? state.reminder.hour : 20) + ' لو فيه كروت مستحقة</em></span>'
+        + '<span class="switch' + (state.reminder && state.reminder.on ? ' on' : '') + '"></span>';
+      grid.appendChild(rm);
+
       var tg = el('button', 'src-row', '');
       tg.type = 'button';
       tg.setAttribute('data-toggle', 'speak');
@@ -2261,7 +2377,9 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     }
     var tg = t.closest('[data-toggle]');
     if (tg) {
-      if (tg.getAttribute('data-toggle') === 'speak') { state.autoSpeak = !state.autoSpeak; save(); renderSheet(); }
+      var kind = tg.getAttribute('data-toggle');
+      if (kind === 'speak') { state.autoSpeak = !state.autoSpeak; save(); renderSheet(); }
+      else if (kind === 'reminder') { askReminder(); }
       return;
     }
     if (t.closest('[data-action="search"]')) { openSearch(); return; }
@@ -2408,16 +2526,19 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     var hardBtn = el('button', 'btn btn-ghost grade grade-hard');
     hardBtn.type = 'button';
     hardBtn.innerHTML = '<span>صعب</span><i class="nb">' + srsHint(w.en, 'hard') + '</i>';
+    hardBtn.setAttribute('aria-label', 'صعب، ترجع ' + srsHint(w.en, 'hard'));
     hardBtn.addEventListener('click', function () { advance('hard'); });
 
     var goodBtn = el('button', 'btn btn-primary grade grade-good');
     goodBtn.type = 'button';
     goodBtn.innerHTML = '<span>تمام</span><i class="nb">' + srsHint(w.en, 'good') + '</i>';
+    goodBtn.setAttribute('aria-label', 'تمام، ترجع ' + srsHint(w.en, 'good'));
     goodBtn.addEventListener('click', function () { advance('good'); });
 
     var easyBtn = el('button', 'btn btn-ghost grade grade-easy');
     easyBtn.type = 'button';
     easyBtn.innerHTML = '<span>سهل</span><i class="nb">' + srsHint(w.en, 'easy') + '</i>';
+    easyBtn.setAttribute('aria-label', 'سهل، ترجع ' + srsHint(w.en, 'easy'));
     easyBtn.addEventListener('click', function () { advance('easy'); });
 
     speakBtn.className = 'btn btn-ghost speak-only';
