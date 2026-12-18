@@ -81,6 +81,33 @@ button{font-family:inherit}
 .decks.subs .deck{font-size:12px;font-weight:500;padding:7px 12px;background:var(--surface-2);color:var(--muted)}
 .decks.subs .deck[aria-selected=true]{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent);box-shadow:none;font-weight:600}
 
+/* collection card + categories sheet */
+.coll{margin:0 0 16px}
+.coll-card{width:100%;display:flex;align-items:center;gap:13px;text-align:start;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:13px 14px;box-shadow:var(--shadow);color:var(--ink);transition:transform .12s ease,box-shadow .15s ease}
+.coll-card:active{transform:scale(.985)}
+.coll-ico{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:21px;background:linear-gradient(145deg,var(--accent-soft),var(--surface-2));border:1px solid var(--line)}
+.coll-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.coll-txt strong{font-size:15.5px;font-weight:600;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.coll-txt em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.coll-chev{width:18px;height:18px;color:var(--muted);flex:none;transform:scaleX(-1)}
+.sheet-wrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.sheet-wrap[hidden]{display:none}
+.sheet-back{position:absolute;inset:0;background:rgba(9,20,16,.44)}
+.sheet{position:relative;width:100%;max-width:520px;max-height:84vh;overflow:auto;background:var(--surface);border-radius:26px 26px 0 0;border:1px solid var(--line);border-bottom:0;padding:16px 16px 22px;box-shadow:0 -18px 44px rgba(19,32,25,.24);animation:sheetIn .22s ease}
+@keyframes sheetIn{from{transform:translateY(20px);opacity:.55}to{transform:none;opacity:1}}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:2px 2px 14px}
+.sheet-head h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-.2px}
+.sheet-head p{margin:5px 0 0;font-size:12.5px;color:var(--muted)}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.cat-tile{border:1px solid var(--line);background:var(--surface-2);border-radius:16px;padding:12px 12px 11px;text-align:start;font-family:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:7px;transition:transform .12s ease,background .15s ease}
+.cat-tile:active{transform:scale(.975)}
+.cat-tile[aria-selected=true]{background:var(--accent-soft);border-color:var(--accent)}
+.cat-tile .ct{font-size:14px;font-weight:600;line-height:1.35}
+.cat-tile .cn{font-size:11.5px;color:var(--muted)}
+.cat-tile .cbar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.cat-tile .cbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.sheet-note{margin:14px 4px 0;font-size:12px;color:var(--muted);line-height:1.65}
+
 /* shared section bits */
 .pane[hidden]{display:none}
 .row-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 4px 10px}
@@ -328,7 +355,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
 
   <!-- ============ daily word cards ============ -->
   <section class="pane" id="paneCards" role="tabpanel" aria-labelledby="tabCards">
-    <div class="decks" id="decks" role="tablist" aria-label="أقسام الكلمات"></div>
+    <div class="coll" id="decks"></div>
     <div class="decks subs" id="subdecks" role="tablist" aria-label="أقسام داخل المجموعة" hidden></div>
     <div class="row-head">
       <h2 id="todayLabel">كروت اليوم</h2>
@@ -422,7 +449,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       <div class="meta" id="practiceMeta">اكتب، وصحّح، واتعلّم</div>
     </div>
 
-    <div class="decks" id="practiceDecks"></div>
+    <div class="coll" id="practiceDecks"></div>
     <div class="decks subs" id="practiceSubs" hidden></div>
 
     <div class="pr-modes" id="prModes" role="tablist" aria-label="نوع التمرين">
@@ -1108,20 +1135,55 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     return '';
   }
 
+    function catCount(id) {
+    var n = 0;
+    for (var k = 0; k < WORDS.length; k++) if (id === 'all' || WORDS[k].cat === id) n++;
+    return n;
+  }
+
+  function catKnown(id) {
+    var n = 0;
+    for (var k = 0; k < WORDS.length; k++) {
+      var w = WORDS[k];
+      if ((id === 'all' || w.cat === id) && state.known[w.en]) n++;
+    }
+    return n;
+  }
+
+  function catSections() {
+    var out = [], seen = {};
+    for (var i = 0; i < CATS.length; i++) {
+      var c = CATS[i];
+      if (!c || c.id === 'all' || seen[c.id]) continue;
+      if (!catCount(c.id)) continue;
+      seen[c.id] = 1;
+      out.push({id: c.id, ar: c.ar});
+    }
+    return out;
+  }
+
+  function collCard(title, meta, id) {
+    var b = el('button', 'coll-card', '');
+    b.type = 'button';
+    if (id) b.id = id;
+    b.innerHTML = '<span class="coll-ico">\ud83d\udcda</span>'
+      + '<span class="coll-txt"><strong>' + esc(title) + '</strong><em>' + esc(meta) + '</em></span>'
+      + '<svg class="i coll-chev"><use href="#i-chev"></use></svg>';
+    return b;
+  }
+
   function renderDecks() {
     if (!decksEl) return;
+    var id = state.cat || 'all';
+    var n = catCount(id);
+    var title = id === 'all' ? '\u0623\u0647\u0645 5000 \u0643\u0644\u0645\u0629' : '\u0623\u0647\u0645 5000 \u0643\u0644\u0645\u0629 \u203a ' + catLabel(id);
+    var meta = id === 'all'
+      ? num(n) + ' \u0643\u0644\u0645\u0629 \u0645\u0646 5000 \u00b7 ' + num(catSections().length) + ' \u0642\u0633\u0645'
+      : num(n) + ' \u0643\u0644\u0645\u0629' + (state.sub ? ' \u00b7 ' + state.sub : '');
     decksEl.innerHTML = '';
-    for (var i = 0; i < CATS.length; i++) {
-      var c = CATS[i], n = 0;
-      for (var k = 0; k < WORDS.length; k++) if (c.id === 'all' || WORDS[k].cat === c.id) n++;
-      if (!n) continue;
-      var b = el('button', 'deck', esc(c.ar) + '<span class="n">' + num(n) + '</span>');
-      b.type = 'button';
-      b.setAttribute('role', 'tab');
-      b.setAttribute('data-cat', c.id);
-      b.setAttribute('aria-selected', state.cat === c.id ? 'true' : 'false');
-      decksEl.appendChild(b);
-    }
+    var b = collCard(title, meta, 'collBtn');
+    b.addEventListener('click', function () { openSheet('cards'); });
+    decksEl.appendChild(b);
   }
 
   var subdecksEl = document.getElementById('subdecks');
@@ -1174,22 +1236,67 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     });
   }
 
-  if (decksEl) {
-    decksEl.addEventListener('click', function (ev) {
-      var b = ev.target;
-      while (b && b !== decksEl && !b.getAttribute('data-cat')) b = b.parentNode;
-      if (!b || !b.getAttribute || !b.getAttribute('data-cat')) return;
-      var id = b.getAttribute('data-cat');
-      if (id === state.cat) return;
-      state.cat = id;
-      state.sub = '';
-      state.daily = null;
-      save();
-      renderDecks();
-      renderSubdecks();
-      renderCards();
-    });
+    var sheetMode = 'cards';
+
+  function sheetWrap() { return document.getElementById('catSheet'); }
+
+  function openSheet(mode) {
+    var wrap = sheetWrap();
+    if (!wrap) return;
+    var grid = document.getElementById('catGrid');
+    var subEl = document.getElementById('sheetSub');
+    var noteEl = document.getElementById('sheetNote');
+    if (!grid) return;
+    sheetMode = mode;
+    var cur = mode === 'practice' ? pr.cat : state.cat;
+    var total = catCount('all');
+    var secs = catSections();
+    grid.innerHTML = '';
+    var tiles = [{id: 'all', ar: '\u0643\u0644 \u0627\u0644\u0643\u0644\u0645\u0627\u062a'}].concat(secs);
+    for (var i = 0; i < tiles.length; i++) {
+      var t = tiles[i], n = catCount(t.id), kn = catKnown(t.id);
+      var pct = n ? Math.round((kn / n) * 100) : 0;
+      var b = el('button', 'cat-tile', '');
+      b.type = 'button';
+      b.setAttribute('data-cid', t.id);
+      b.setAttribute('aria-selected', (cur || 'all') === t.id ? 'true' : 'false');
+      b.innerHTML = '<span class="ct">' + esc(t.ar) + '</span>'
+        + '<span class="cn">' + num(n) + ' \u0643\u0644\u0645\u0629 \u00b7 \u062d\u0641\u0638\u062a ' + num(kn) + '</span>'
+        + '<span class="cbar"><i style="width:' + pct + '%"></i></span>';
+      grid.appendChild(b);
+    }
+    if (subEl) subEl.textContent = num(total) + ' \u0643\u0644\u0645\u0629 \u0645\u0646 \u0627\u0644\u0643\u062a\u0627\u0628 \u00b7 ' + num(secs.length) + ' \u0642\u0633\u0645';
+    if (noteEl) noteEl.textContent = '\u0627\u0644\u0643\u062a\u0627\u0628 \u0641\u064a\u0647 5000 \u0643\u0644\u0645\u0629\u060c \u0648\u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0641\u064a\u0647 ' + num(total) + ' \u0644\u062d\u062f \u062f\u0644\u0648\u0642\u062a\u064a.';
+    wrap.hidden = false;
   }
+
+  function closeSheet() {
+    var wrap = sheetWrap();
+    if (wrap) wrap.hidden = true;
+  }
+
+  function pickSection(id) {
+    if (sheetMode === 'practice') {
+      pr.cat = id; pr.sub = ''; pr.active = false;
+      prRenderDecks(); prRenderSubs(); renderPractice();
+    } else {
+      state.cat = id; state.sub = ''; state.daily = null; save();
+      renderDecks(); renderSubdecks(); renderCards();
+    }
+    closeSheet();
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#sheetClose') || t.closest('#sheetBack')) { closeSheet(); return; }
+    var tile = t.closest('.cat-tile');
+    if (tile && tile.getAttribute('data-cid') !== null) pickSection(tile.getAttribute('data-cid'));
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') closeSheet();
+  });
 
   var cardArea = document.getElementById('cardArea');
   var bar = document.getElementById('bar');
@@ -1881,30 +1988,18 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     return prShuffle(qs).slice(0, count);
   }
 
-  function prRenderDecks() {
+    function prRenderDecks() {
     if (!practiceDecks) return;
+    var id = pr.cat || 'all';
+    var n = catCount(id);
+    var title = id === 'all' ? '\u0623\u0647\u0645 5000 \u0643\u0644\u0645\u0629' : '\u0623\u0647\u0645 5000 \u0643\u0644\u0645\u0629 \u203a ' + catLabel(id);
+    var meta = id === 'all'
+      ? num(n) + ' \u0643\u0644\u0645\u0629 \u0645\u0646 5000 \u00b7 ' + num(catSections().length) + ' \u0642\u0633\u0645'
+      : num(n) + ' \u0643\u0644\u0645\u0629' + (pr.sub ? ' \u00b7 ' + pr.sub : '');
     practiceDecks.innerHTML = '';
-    var total = 0, i, k;
-    for (i = 0; i < WORDS.length; i++) total++;
-    var chips = [{id: 'all', ar: 'كل الكروت', n: total}];
-    for (i = 0; i < CATS.length; i++) {
-      var c = CATS[i];
-      if (c.id === 'all') continue;
-      var n = 0;
-      for (k = 0; k < WORDS.length; k++) if (WORDS[k].cat === c.id) n++;
-      if (n) chips.push({id: c.id, ar: c.ar, n: n});
-    }
-    for (i = 0; i < chips.length; i++) {
-      var b = el('button', 'deck', esc(chips[i].ar) + '<span class="n">' + num(chips[i].n) + '</span>');
-      b.type = 'button';
-      b.setAttribute('role', 'tab');
-      b.setAttribute('data-pcat', chips[i].id);
-      b.setAttribute('aria-selected', pr.cat === chips[i].id ? 'true' : 'false');
-      b.addEventListener('click', (function (id) {
-        return function () { pr.cat = id; pr.sub = ''; pr.active = false; prRenderDecks(); renderPractice(); };
-      })(chips[i].id));
-      practiceDecks.appendChild(b);
-    }
+    var b = collCard(title, meta, 'prCollBtn');
+    b.addEventListener('click', function () { openSheet('practice'); });
+    practiceDecks.appendChild(b);
   }
 
   function prRenderSubs() {
@@ -2120,5 +2215,23 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   }
 })();
 </script>
+
+  <!-- ============ categories sheet: one collection, opened into its sections ============ -->
+  <div class="sheet-wrap" id="catSheet" hidden>
+    <div class="sheet-back" id="sheetBack"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="sheetTitle">أهم 5000 كلمة</h2>
+          <p id="sheetSub"></p>
+        </div>
+        <button class="icon-btn" id="sheetClose" type="button" aria-label="إغلاق">
+          <svg class="i"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+      <p class="sheet-note" id="sheetNote"></p>
+    </div>
+  </div>
 </body>
 </html>
