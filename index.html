@@ -114,6 +114,9 @@ button{font-family:inherit}
 .src-row:active{transform:scale(.985)}
 .src-row[aria-selected=true]{background:var(--accent-soft);border-color:var(--accent)}
 .src-ico{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:18px;background:var(--surface);border:1px solid var(--line)}
+.src-ico svg.i{width:19px;height:19px}
+.src-terms .src-ico svg.i{color:#fff}
+.coll-ico svg.i{width:22px;height:22px;color:var(--accent)}
 .src-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
 .src-txt strong{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .src-txt em{font-style:normal;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -127,6 +130,19 @@ button{font-family:inherit}
 .sheet-head .back[hidden]{display:none}
 .sheet-head .back svg{width:17px;height:17px;transform:scaleX(-1)}
 .sheet-title-row{display:flex;align-items:center;gap:2px}
+.src-terms{background:linear-gradient(160deg,var(--accent),#0a6b57);border-color:transparent;color:#fff}
+.src-terms .src-ico{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.22);color:#fff}
+.src-terms .src-txt strong{color:#fff}
+.src-terms .src-txt em{color:rgba(255,255,255,.82)}
+.src-terms .src-n{color:#fff}
+.src-terms[aria-selected=true]{border-color:var(--gold);box-shadow:0 10px 24px rgba(13,122,99,.28)}
+.kind-row{display:flex;align-items:center;gap:12px;width:100%;text-align:start;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface-2);border-radius:18px;padding:16px 14px;color:var(--ink);transition:transform .12s ease}
+.kind-row:active{transform:scale(.985)}
+.kind-row[aria-selected=true]{background:var(--accent-soft);border-color:var(--accent)}
+.kind-row .kt{font-size:16px;font-weight:600}
+.kind-row .kd{font-size:12px;color:var(--muted);margin-top:3px}
+.kind-row .kn{margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--accent)}
+.kind-row.terms{background:linear-gradient(150deg,var(--accent-soft),var(--surface));border-color:var(--accent)}
 
 
 /* shared section bits */
@@ -171,6 +187,11 @@ button{font-family:inherit}
 .actions{display:flex;gap:8px;margin-bottom:12px}
 .actions .btn{font-size:14px;padding:15px 8px}
 .actions .btn.speak-only{flex:0 0 52px;padding:0}
+.actions .btn .nb{display:block;font-size:10.5px;font-weight:500;opacity:.72;margin-top:2px}
+.actions .btn.grade{flex-direction:column;gap:2px;min-height:54px}
+.actions .btn.grade-hard{color:var(--danger);border-color:rgba(179,64,47,.28)}
+.actions .btn.grade-good{color:var(--accent-ink)}
+.actions .btn.grade-easy{color:var(--accent);border-color:var(--accent-soft)}
 
 /* prev / next */
 .nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -624,6 +645,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     return {
       v: 1,
       src: 'taleek',
+      kind: 'all',
       cat: 'all',
       sub: '',
       known: {},
@@ -648,6 +670,8 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     if (!s.streak || typeof s.streak !== 'object') s.streak = {count: 0, last: '', day: '', done: 0};
     if (typeof s.src !== 'string' || !s.src) s.src = (s.cat === 'shifra') ? 'shifra' : 'taleek';
     if (typeof s.autoSpeak !== 'boolean') s.autoSpeak = true;
+    if (typeof s.kind !== 'string' || !s.kind) s.kind = 'all';
+    if (s.srs) { for (var sk in s.srs) if (s.srs.hasOwnProperty(sk) && !s.srs[sk].due) delete s.srs[sk]; }
     if (!s.cat) s.cat = 'all';
     if (typeof s.sub !== 'string') s.sub = '';
     if (!Array.isArray(s.words)) s.words = [];
@@ -698,17 +722,13 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     var cat = state.cat || 'all';
     var sub = state.sub || '';
     var src = state.src || 'taleek';
-    var weak = src === 'weak' ? weakList() : null;
-    for (var i = 0; i < WORDS.length; i++) {
-      if (src === 'mine') break;
-      if (weak) { if (weak.indexOf(WORDS[i].en) < 0) continue; }
-      else if (wordSrc(WORDS[i]) !== src) continue;
-      if (cat !== 'all' && WORDS[i].cat !== cat) continue;
-      if (sub && WORDS[i].sub !== sub) continue;
-      list.push({key: WORDS[i].en, w: WORDS[i]});
-    }
-    if (src === 'mine') {
-      for (var j = 0; j < state.words.length; j++) list.push({key: state.words[j].id, w: state.words[j]});
+    var kind = state.kind || 'all';
+    var pool = srcWordList(src, kind);
+    for (var i = 0; i < pool.length; i++) {
+      var w = pool[i];
+      if (cat !== 'all' && w.cat !== cat) continue;
+      if (sub && w.sub !== sub) continue;
+      list.push({key: w.en || w.id, w: w});
     }
     return list;
   }
@@ -745,8 +765,8 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   function ensureDaily() {
     var key = todayKey();
     var d = state.daily;
-    if (!d || d.date !== key || d.src !== state.src || d.cat !== state.cat || (d.sub || '') !== (state.sub || '') || !Array.isArray(d.ids) || !d.ids.length) {
-      state.daily = {date: key, src: state.src, cat: state.cat, sub: state.sub || '', ids: buildDaily(key, 0), idx: 0, revealed: false, round: 0};
+    if (!d || d.date !== key || d.src !== state.src || d.kind !== state.kind || d.cat !== state.cat || (d.sub || '') !== (state.sub || '') || !Array.isArray(d.ids) || !d.ids.length) {
+      state.daily = {date: key, src: state.src, kind: state.kind, cat: state.cat, sub: state.sub || '', ids: buildDaily(key, 0), idx: 0, revealed: false, round: 0};
       save();
     }
     return state.daily;
@@ -1180,6 +1200,17 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   function srcLabel(id) {
     for (var i = 0; i < SOURCES.length; i++) if (SOURCES[i].id === id) return SOURCES[i].ar;
     if (id === 'weak') return 'الكلمات الصعبة';
+    if (id === 'terms') return 'المصطلحات والجمل';
+    return '';
+  }
+
+  function wordKind(w) {
+    return (w && w.kind === 'expression') ? 'expression' : 'word';
+  }
+
+  function kindLabel(k) {
+    if (k === 'expression') return 'المصطلحات';
+    if (k === 'word') return 'الكلمات';
     return '';
   }
 
@@ -1195,28 +1226,73 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     return todayKey(d);
   }
 
-  function srsOf(key) {
-    if (!state.srs[key]) state.srs[key] = {lv: 0, due: '', wrong: 0};
-    return state.srs[key];
+  function srsCard(key) {
+    var s = state.srs[key];
+    if (!s) s = state.srs[key] = {};
+    if (typeof s.ef !== 'number') s.ef = 2.5;
+    if (typeof s.iv !== 'number') s.iv = 0;
+    if (typeof s.reps !== 'number') s.reps = 0;
+    if (typeof s.lapses !== 'number') s.lapses = 0;
+    if (typeof s.wrong !== 'number') s.wrong = 0;
+    if (!s.iv && s.lv) s.iv = SRS_DAYS[Math.min(s.lv, SRS_DAYS.length) - 1] || 0;
+    return s;
   }
 
-  function srsKnow(key) {
-    var s = srsOf(key);
-    s.lv = Math.min((s.lv || 0) + 1, SRS_DAYS.length);
-    s.due = addDaysKey(SRS_DAYS[s.lv - 1]);
+  /* SM-2 style: صعب resets to a day, تمام grows by the ease factor,
+     سهل grows faster and raises the ease. First answers give 1 / 3 / 7 days. */
+  function srsPeek(key) {
+    var s = state.srs[key] || {};
+    var iv = typeof s.iv === 'number' ? s.iv : 0;
+    if (!iv && s.lv) iv = SRS_DAYS[Math.min(s.lv, SRS_DAYS.length) - 1] || 0;
+    return {iv: iv, ef: typeof s.ef === 'number' ? s.ef : 2.5};
   }
 
-  function srsHard(key) {
-    var s = srsOf(key);
-    s.wrong = (s.wrong || 0) + 1;
-    s.lv = 1;
-    s.due = todayKey();
+  function srsNext(key, grade) {
+    var p = srsPeek(key);
+    var iv = p.iv, ef = p.ef;
+    if (grade === 'hard') {
+      ef = Math.max(1.3, ef - 0.2);
+      iv = 1;
+    } else if (grade === 'good') {
+      iv = iv ? Math.round(iv * ef) : 3;
+    } else {
+      ef = Math.min(3.0, ef + 0.15);
+      iv = iv ? Math.round(iv * ef * 1.3) : 7;
+    }
+    if (iv < 1) iv = 1;
+    if (iv > 365) iv = 365;
+    return {iv: iv, ef: ef};
   }
 
-  function srsLater(key) {
-    var s = srsOf(key);
-    if (!s.lv) s.lv = 1;
-    s.due = todayKey();
+  function srsGrade(key, grade) {
+    var s = srsCard(key);
+    var n = srsNext(key, grade);
+    s.iv = n.iv;
+    s.ef = n.ef;
+    s.due = addDaysKey(n.iv);
+    s.reps = (s.reps || 0) + 1;
+    if (grade === 'hard') {
+      s.lapses = (s.lapses || 0) + 1;
+      s.wrong = (s.wrong || 0) + 1;
+    } else {
+      state.known[key] = true;
+    }
+    return s;
+  }
+
+  function daysLabel(n) {
+    if (n <= 1) return 'يوم';
+    if (n === 2) return 'يومين';
+    if (n === 7) return 'أسبوع';
+    if (n === 14) return 'أسبوعين';
+    if (n < 7) return num(n) + ' أيام';
+    if (n < 14) return num(n) + ' يوم';
+    if (n < 60) return num(Math.round(n / 7)) + ' أسابيع';
+    return num(Math.round(n / 30)) + ' شهر';
+  }
+
+  function srsHint(key, grade) {
+    return daysLabel(srsNext(key, grade).iv);
   }
 
   function noteWrong(key) {
@@ -1248,29 +1324,40 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     return out;
   }
 
-  function srcWordList(id) {
+  function srcWordList(id, kind) {
     var out = [], i;
+    var k = kind || 'all';
+    var ok = function (w) { return k === 'all' || wordKind(w) === k; };
     if (id === 'mine') {
-      for (i = 0; i < state.words.length; i++) out.push(state.words[i]);
+      for (i = 0; i < state.words.length; i++) if (ok(state.words[i])) out.push(state.words[i]);
       return out;
     }
     if (id === 'weak') {
       var weak = weakList();
-      for (i = 0; i < WORDS.length; i++) if (weak.indexOf(WORDS[i].en) >= 0) out.push(WORDS[i]);
+      for (i = 0; i < WORDS.length; i++) if (weak.indexOf(WORDS[i].en) >= 0 && ok(WORDS[i])) out.push(WORDS[i]);
       return out;
     }
-    for (i = 0; i < WORDS.length; i++) if (wordSrc(WORDS[i]) === id) out.push(WORDS[i]);
+    if (id === 'terms') {
+      for (i = 0; i < WORDS.length; i++) if (wordKind(WORDS[i]) === 'expression') out.push(WORDS[i]);
+      for (i = 0; i < state.words.length; i++) if (wordKind(state.words[i]) === 'expression') out.push(state.words[i]);
+      return out;
+    }
+    for (i = 0; i < WORDS.length; i++) if (wordSrc(WORDS[i]) === id && ok(WORDS[i])) out.push(WORDS[i]);
     return out;
   }
 
-  function catCount(id, src) {
-    var list = srcWordList(src || state.src || 'taleek'), n = 0;
+  function kindCounts(id) {
+    return {expression: srcWordList(id, 'expression').length, word: srcWordList(id, 'word').length};
+  }
+
+  function catCount(id, src, kind) {
+    var list = srcWordList(src || state.src || 'taleek', kind || state.kind || 'all'), n = 0;
     for (var k = 0; k < list.length; k++) if (id === 'all' || list[k].cat === id) n++;
     return n;
   }
 
-  function catKnown(id, src) {
-    var list = srcWordList(src || state.src || 'taleek'), n = 0;
+  function catKnown(id, src, kind) {
+    var list = srcWordList(src || state.src || 'taleek', kind || state.kind || 'all'), n = 0;
     for (var k = 0; k < list.length; k++) {
       var w = list[k];
       if (id !== 'all' && w.cat !== id) continue;
@@ -1279,12 +1366,12 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     return n;
   }
 
-  function srcSections(src) {
+  function srcSections(src, kind) {
     var out = [], seen = {};
     for (var i = 0; i < CATS.length; i++) {
       var c = CATS[i];
       if (!c || c.id === 'all' || seen[c.id]) continue;
-      if (!catCount(c.id, src)) continue;
+      if (!catCount(c.id, src, kind)) continue;
       seen[c.id] = 1;
       out.push({id: c.id, ar: c.ar});
     }
@@ -1327,7 +1414,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     var b = el('button', 'coll-card', '');
     b.type = 'button';
     if (id) b.id = id;
-    b.innerHTML = '<span class="coll-ico">\ud83d\udcda</span>'
+    b.innerHTML = '<span class="coll-ico"><svg class="i"><use href="#i-cards"></use></svg></span>'
       + '<span class="coll-txt"><strong>' + esc(title) + '</strong><em>' + esc(meta) + '</em></span>'
       + '<svg class="i coll-chev"><use href="#i-chev"></use></svg>';
     return b;
@@ -1336,18 +1423,18 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   function renderDecks() {
     if (!decksEl) return;
     var src = state.src || 'taleek';
+    var kind = state.kind || 'all';
     var id = state.cat || 'all';
-    var list = srcWordList(src);
-    var n = 0;
-    for (var k = 0; k < list.length; k++) if (id === 'all' || list[k].cat === id) n++;
+    var n = catCount(id, src, kind);
     var title = srcLabel(src) || 'المكتبة';
+    if (kind !== 'all' && src !== 'terms') title += ' · ' + kindLabel(kind);
     if (id !== 'all' && catLabel(id)) title += ' › ' + catLabel(id);
     var meta;
     if (id === 'all') {
-      var secs = srcSections(src).length;
-      meta = num(n) + ' كلمة' + (secs > 1 ? ' · ' + num(secs) + ' قسم' : '');
+      var secs = srcSections(src, kind).length;
+      meta = num(n) + (kind === 'expression' ? ' مصطلح' : ' كلمة') + (secs > 1 ? ' · ' + num(secs) + ' قسم' : '');
     } else {
-      meta = num(n) + ' كلمة' + (state.sub ? ' · ' + state.sub : '');
+      meta = num(n) + (kind === 'expression' ? ' مصطلح' : ' كلمة') + (state.sub ? ' · ' + state.sub : '');
     }
     decksEl.innerHTML = '';
     var b = collCard(title, meta, 'collBtn');
@@ -1361,7 +1448,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   function deckSubs() {
     var out = [], seen = {};
     if (!state.cat || state.cat === 'all') return out;
-    var list = srcWordList(state.src || 'taleek');
+    var list = srcWordList(state.src || 'taleek', state.kind || 'all');
     for (var i = 0; i < list.length; i++) {
       var w = list[i];
       if (w.cat !== state.cat || !w.sub || seen[w.sub]) continue;
@@ -1410,6 +1497,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     var sheetMode = 'cards';
   var sheetStep = 'src';
   var sheetSrc = 'taleek';
+  var sheetKind = 'all';
 
   function sheetWrap() { return document.getElementById('catSheet'); }
 
@@ -1434,76 +1522,111 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     var noteEl = document.getElementById('sheetNote');
     var backBtn = document.getElementById('sheetBack2');
     if (!grid) return;
-    var curSrc = sheetMode === 'practice' ? (pr.src || 'taleek') : (state.src || 'taleek');
-    var curCat = sheetMode === 'practice' ? (pr.cat || 'all') : (state.cat || 'all');
+    var cur = sheetMode === 'practice'
+      ? {src: pr.src || 'taleek', kind: pr.kind || 'all', cat: pr.cat || 'all'}
+      : {src: state.src || 'taleek', kind: state.kind || 'all', cat: state.cat || 'all'};
     grid.innerHTML = '';
-    grid.className = sheetStep === 'src' ? 'src-list' : 'cat-grid';
+    grid.className = sheetStep === 'cat' ? 'cat-grid' : 'src-list';
 
     if (sheetStep === 'src') {
       if (backBtn) backBtn.hidden = true;
       if (titleEl) titleEl.textContent = 'المكتبة';
-      var totalAll = 0;
-      for (var s = 0; s < SOURCES.length; s++) {
+      var totalAll = 0, s, i;
+      var tr = el('button', 'src-row src-terms', '');
+      tr.type = 'button';
+      tr.setAttribute('data-src', 'terms');
+      tr.setAttribute('aria-selected', cur.src === 'terms' ? 'true' : 'false');
+      tr.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-list"></use></svg></span>'
+        + '<span class="src-txt"><strong>المصطلحات والجمل</strong><em>كل الجمل والتعبيرات في التطبيق</em></span>'
+        + '<span class="src-n">' + num(srcWordList('terms').length) + '</span>';
+      grid.appendChild(tr);
+
+      for (s = 0; s < SOURCES.length; s++) {
         var sid = SOURCES[s].id;
         var list = srcWordList(sid);
         totalAll += list.length;
         var row = el('button', 'src-row', '');
         row.type = 'button';
         row.setAttribute('data-src', sid);
-        row.setAttribute('aria-selected', curSrc === sid ? 'true' : 'false');
-        row.innerHTML = '<span class="src-ico">' + (sid === 'mine' ? '✍️' : '📚') + '</span>'
+        row.setAttribute('aria-selected', cur.src === sid ? 'true' : 'false');
+        row.innerHTML = '<span class="src-ico"><svg class="i"><use href="#' + (sid === 'mine' ? 'i-pen' : 'i-cards') + '"></use></svg></span>'
           + '<span class="src-txt"><strong>' + esc(SOURCES[s].ar) + '</strong><em>' + esc(SOURCES[s].note) + '</em></span>'
           + '<span class="src-n">' + num(list.length) + '</span>';
         grid.appendChild(row);
       }
+
       var weak = weakList();
       if (weak.length) {
         var rw = el('button', 'src-row src-weak', '');
         rw.type = 'button';
         rw.setAttribute('data-src', 'weak');
-        rw.setAttribute('aria-selected', curSrc === 'weak' ? 'true' : 'false');
-        rw.innerHTML = '<span class="src-ico">🔥</span>'
+        rw.setAttribute('aria-selected', cur.src === 'weak' ? 'true' : 'false');
+        rw.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-refresh"></use></svg></span>'
           + '<span class="src-txt"><strong>الكلمات الصعبة</strong><em>اللي بتغلط فيها أكتر من مرة</em></span>'
           + '<span class="src-n">' + num(weak.length) + '</span>';
         grid.appendChild(rw);
       }
+
       var tg = el('button', 'src-row', '');
       tg.type = 'button';
       tg.setAttribute('data-toggle', 'speak');
-      tg.innerHTML = '<span class="src-ico">🔊</span>'
+      tg.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-sound"></use></svg></span>'
         + '<span class="src-txt"><strong>النطق التلقائي</strong><em>ينطق الكلمة أول ما تكشف الكارت</em></span>'
         + '<span class="switch' + (state.autoSpeak ? ' on' : '') + '"></span>';
       grid.appendChild(tg);
+
       if (subEl) subEl.textContent = num(totalAll) + ' كلمة في ' + num(SOURCES.length) + ' أقسام';
-      if (noteEl) noteEl.textContent = 'كل قسم لوحده: كورس طليق، شفرة أمريكا، وكلماتك. وجوّه كل قسم تقسيماته.';
-    } else {
+      if (noteEl) noteEl.textContent = 'كل قسم لوحده، وجوّه كل قسم بتختار المصطلحات أو الكلمات.';
+    } else if (sheetStep === 'kind') {
       if (backBtn) backBtn.hidden = false;
       if (titleEl) titleEl.textContent = srcLabel(sheetSrc) || 'الأقسام';
-      var secs = srcSections(sheetSrc);
-      var tiles = [{id: 'all', ar: 'كل ' + (srcLabel(sheetSrc) || 'الكلمات')}].concat(secs);
-      for (var i = 0; i < tiles.length; i++) {
-        var t = tiles[i], n = catCount(t.id, sheetSrc), kn = catKnown(t.id, sheetSrc);
+      var kc = kindCounts(sheetSrc);
+      var rows = [];
+      if (kc.expression) rows.push({k: 'expression', t: 'المصطلحات', d: 'جمل وتعبيرات كاملة بتتقال في الكلام', n: kc.expression});
+      if (kc.word) rows.push({k: 'word', t: 'الكلمات', d: 'كلمات مفردة ومعناها', n: kc.word});
+      for (var r = 0; r < rows.length; r++) {
+        var kr = el('button', 'kind-row' + (rows[r].k === 'expression' ? ' terms' : ''), '');
+        kr.type = 'button';
+        kr.setAttribute('data-kind', rows[r].k);
+        kr.setAttribute('aria-selected', (cur.src === sheetSrc && cur.kind === rows[r].k) ? 'true' : 'false');
+        kr.innerHTML = '<span class="src-ico"><svg class="i"><use href="#' + (rows[r].k === 'expression' ? 'i-list' : 'i-cards') + '"></use></svg></span>'
+          + '<span><span class="kt">' + rows[r].t + '</span><div class="kd">' + rows[r].d + '</div></span>'
+          + '<span class="kn">' + num(rows[r].n) + '</span>';
+        grid.appendChild(kr);
+      }
+      if (subEl) subEl.textContent = num(kc.expression + kc.word) + ' كلمة · اختار النوع';
+      if (noteEl) noteEl.textContent = '';
+    } else {
+      if (backBtn) backBtn.hidden = false;
+      if (titleEl) titleEl.textContent = sheetSrc === 'terms'
+        ? 'المصطلحات والجمل'
+        : ((srcLabel(sheetSrc) || 'الأقسام') + (sheetKind !== 'all' ? ' · ' + kindLabel(sheetKind) : ''));
+      var secs = srcSections(sheetSrc, sheetKind);
+      var tiles = [{id: 'all', ar: 'كل ' + (kindLabel(sheetKind) || srcLabel(sheetSrc) || 'الكلمات')}].concat(secs);
+      for (var i2 = 0; i2 < tiles.length; i2++) {
+        var t = tiles[i2], n = catCount(t.id, sheetSrc, sheetKind), kn = catKnown(t.id, sheetSrc, sheetKind);
         var pct = n ? Math.round((kn / n) * 100) : 0;
         var b = el('button', 'cat-tile', '');
         b.type = 'button';
         b.setAttribute('data-cid', t.id);
-        b.setAttribute('aria-selected', (curSrc === sheetSrc && (curCat || 'all') === t.id) ? 'true' : 'false');
+        b.setAttribute('aria-selected', (cur.src === sheetSrc && cur.kind === sheetKind && (cur.cat || 'all') === t.id) ? 'true' : 'false');
         b.innerHTML = '<span class="ct">' + esc(t.ar) + '</span>'
-          + '<span class="cn">' + num(n) + ' كلمة · حفظت ' + num(kn) + '</span>'
+          + '<span class="cn">' + num(n) + (sheetKind === 'expression' ? ' مصطلح · ' : ' كلمة · ') + 'حفظت ' + num(kn) + '</span>'
           + '<span class="cbar"><i style="width:' + pct + '%"></i></span>';
         grid.appendChild(b);
       }
-      if (subEl) subEl.textContent = num(catCount('all', sheetSrc)) + ' كلمة · ' + num(secs.length) + ' قسم';
+      if (subEl) subEl.textContent = num(catCount('all', sheetSrc, sheetKind)) + (sheetKind === 'expression' ? ' مصطلح · ' : ' كلمة · ') + num(secs.length) + ' قسم';
       if (noteEl) noteEl.textContent = '';
     }
   }
 
-  function pickSection(src, cat) {
+  function pickSection(src, kind, cat) {
     if (sheetMode === 'practice') {
-      pr.src = src; pr.cat = cat || 'all'; pr.sub = ''; pr.active = false;
+      pr.src = src; pr.kind = kind || 'all'; pr.cat = cat || 'all'; pr.sub = ''; pr.active = false;
       prRenderDecks(); prRenderSubs(); renderPractice();
     } else {
-      state.src = src; state.cat = cat || 'all'; state.sub = ''; state.daily = null;
+      state.src = src; state.kind = kind || 'all'; state.cat = cat || 'all'; state.sub = '';
+      state.daily = null;
       save();
       renderDecks(); renderSubdecks(); renderCards(); renderStreak();
     }
@@ -1514,22 +1637,43 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     var t = ev.target;
     if (!t || !t.closest) return;
     if (t.closest('#sheetClose') || t.closest('#sheetBack')) { closeSheet(); return; }
-    if (t.closest('#sheetBack2')) { sheetStep = 'src'; renderSheet(); return; }
+    if (t.closest('#sheetBack2')) {
+      sheetStep = (sheetStep === 'cat' && sheetKind !== 'all' && kindCounts(sheetSrc).expression && kindCounts(sheetSrc).word) ? 'kind' : 'src';
+      renderSheet();
+      return;
+    }
     var tg = t.closest('[data-toggle]');
     if (tg) {
       if (tg.getAttribute('data-toggle') === 'speak') { state.autoSpeak = !state.autoSpeak; save(); renderSheet(); }
       return;
     }
-    var row = t.closest('.src-row');
-    if (row && row.getAttribute('data-src')) {
+    var krow = t.closest('[data-kind]');
+    if (krow) {
+      sheetKind = krow.getAttribute('data-kind');
+      if (srcSections(sheetSrc, sheetKind).length > 1) { sheetStep = 'cat'; renderSheet(); return; }
+      pickSection(sheetSrc, sheetKind, 'all');
+      return;
+    }
+    var row = t.closest('[data-src]');
+    if (row) {
       var id = row.getAttribute('data-src');
       if (id === 'mine' && !state.words.length) { closeSheet(); toast('لسه مضفتش كلمات. اضغط «إضافة كلمة» في تاب الكروت.'); return; }
-      if (id === 'weak' || srcSections(id).length <= 1) { pickSection(id, 'all'); return; }
-      sheetSrc = id; sheetStep = 'cat'; renderSheet();
+      if (id === 'terms') {
+        sheetSrc = 'terms'; sheetKind = 'expression';
+        if (srcSections('terms', 'expression').length > 1) { sheetStep = 'cat'; renderSheet(); return; }
+        pickSection('terms', 'expression', 'all');
+        return;
+      }
+      sheetSrc = id; sheetKind = 'all';
+      var kc = kindCounts(id);
+      if (kc.expression && kc.word) { sheetStep = 'kind'; renderSheet(); return; }
+      var only = kc.expression ? 'expression' : 'word';
+      if (srcSections(id, only).length > 1) { sheetKind = only; sheetStep = 'cat'; renderSheet(); return; }
+      pickSection(id, only, 'all');
       return;
     }
     var tile = t.closest('.cat-tile');
-    if (tile && tile.getAttribute('data-cid') !== null) pickSection(sheetSrc, tile.getAttribute('data-cid'));
+    if (tile && tile.getAttribute('data-cid') !== null) pickSection(sheetSrc, sheetKind, tile.getAttribute('data-cid'));
   });
 
   document.addEventListener('keydown', function (ev) {
@@ -1579,14 +1723,14 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     var card = el('div', 'card' + (d.revealed ? ' flip' : ''));
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
-    card.setAttribute('aria-label', d.revealed ? 'الترجمة، اضغط للرجوع للكلمة' : 'الكلمة بالعربي، اضغط لعرض الترجمة');
+    card.setAttribute('aria-label', d.revealed ? 'الترجمة، اضغط للرجوع' : 'الكلمة بالعربي، اضغط لعرض الترجمة');
 
     if (!d.revealed) {
       card.innerHTML =
         (w.kind === 'expression' ? '<span class="kind-chip">مصطلح</span>' : '') +
-        '<span class="eyebrow">' + esc((catLabel(w.cat) ? catLabel(w.cat) + ' · ' : '') + 'الكلمة بالعربي') + '</span>' +
+        '<span class="eyebrow">' + esc((catLabel(w.cat) ? catLabel(w.cat) + ' · ' : '') + (wordKind(w) === 'expression' ? 'المصطلح بالعربي' : 'الكلمة بالعربي')) + '</span>' +
         '<span class="word-ar">' + esc(w.ar) + '</span>' +
-        '<span class="hint">قلها بالإنجليزي، وبعدين اضغط لعرض الإجابة</span>';
+        '<span class="hint">' + (wordKind(w) === 'expression' ? 'قولها بالإنجليزي، وبعدين اضغط لعرض الإجابة' : 'قلها بالإنجليزي، وبعدين اضغط لعرض الإجابة') + '</span>';
     } else {
       card.innerHTML =
         '<span class="eyebrow">بالإنجليزي</span>' +
@@ -1638,20 +1782,20 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     speakBtn.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg> النطق';
     speakBtn.addEventListener('click', function () { speak(w.en, 'en-US', speakBtn); });
 
-    var knowBtn = el('button', 'btn btn-primary');
-    knowBtn.type = 'button';
-    knowBtn.innerHTML = '<svg class="i"><use href="#i-check"></use></svg> أعرفها';
-    knowBtn.addEventListener('click', function () { advance('know'); });
-
-    var hardBtn = el('button', 'btn btn-ghost');
+    var hardBtn = el('button', 'btn btn-ghost grade grade-hard');
     hardBtn.type = 'button';
-    hardBtn.textContent = 'صعبة';
+    hardBtn.innerHTML = '<span>صعب</span><i class="nb">' + srsHint(w.en, 'hard') + '</i>';
     hardBtn.addEventListener('click', function () { advance('hard'); });
 
-    var laterBtn = el('button', 'btn btn-ghost');
-    laterBtn.type = 'button';
-    laterBtn.textContent = 'لاحقًا';
-    laterBtn.addEventListener('click', function () { advance('later'); });
+    var goodBtn = el('button', 'btn btn-primary grade grade-good');
+    goodBtn.type = 'button';
+    goodBtn.innerHTML = '<span>تمام</span><i class="nb">' + srsHint(w.en, 'good') + '</i>';
+    goodBtn.addEventListener('click', function () { advance('good'); });
+
+    var easyBtn = el('button', 'btn btn-ghost grade grade-easy');
+    easyBtn.type = 'button';
+    easyBtn.innerHTML = '<span>سهل</span><i class="nb">' + srsHint(w.en, 'easy') + '</i>';
+    easyBtn.addEventListener('click', function () { advance('easy'); });
 
     speakBtn.className = 'btn btn-ghost speak-only';
     speakBtn.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg>';
@@ -1659,8 +1803,8 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
 
     actions.appendChild(speakBtn);
     actions.appendChild(hardBtn);
-    actions.appendChild(knowBtn);
-    actions.appendChild(laterBtn);
+    actions.appendChild(goodBtn);
+    actions.appendChild(easyBtn);
     cardArea.appendChild(actions);
     cardArea.appendChild(buildMic(w));
 
@@ -1708,9 +1852,8 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     var d = ensureDaily();
     if (d.idx >= d.ids.length) return;
     var key = d.ids[d.idx];
-    if (mode === 'know' || mode === true) { state.known[key] = true; srsKnow(key); }
-    else if (mode === 'hard') { srsHard(key); }
-    else { srsLater(key); }
+    var grade = (mode === 'hard' || mode === 'easy') ? mode : 'good';
+    srsGrade(key, grade);
     bumpStreak();
     d.idx = Math.min(d.idx + 1, d.ids.length);
     d.revealed = false;
@@ -2079,9 +2222,9 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     if (!r.revealed) {
       card.innerHTML =
         (w.kind === 'expression' ? '<span class="kind-chip">مصطلح</span>' : '') +
-        '<span class="eyebrow">' + esc((catLabel(w.cat) ? catLabel(w.cat) + ' · ' : '') + 'الكلمة بالعربي') + '</span>' +
+        '<span class="eyebrow">' + esc((catLabel(w.cat) ? catLabel(w.cat) + ' · ' : '') + (wordKind(w) === 'expression' ? 'المصطلح بالعربي' : 'الكلمة بالعربي')) + '</span>' +
         '<span class="word-ar">' + esc(w.ar) + '</span>' +
-        '<span class="hint">قلها بالإنجليزي، وبعدين اضغط لعرض الإجابة</span>';
+        '<span class="hint">' + (wordKind(w) === 'expression' ? 'قولها بالإنجليزي، وبعدين اضغط لعرض الإجابة' : 'قلها بالإنجليزي، وبعدين اضغط لعرض الإجابة') + '</span>';
     } else {
       card.innerHTML =
         '<span class="eyebrow">بالإنجليزي</span>' +
@@ -2134,22 +2277,34 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     speakBtn.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg> النطق';
     speakBtn.addEventListener('click', function () { speak(w.en, 'en-US', speakBtn); });
 
-    var nextBtn = el('button', 'btn btn-primary');
-    nextBtn.type = 'button';
-    nextBtn.innerHTML = (r.idx === total - 1)
-      ? '<svg class="i"><use href="#i-check"></use></svg> خلصت'
-      : 'التالي <svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"></use></svg>';
-    nextBtn.addEventListener('click', function () {
-      if (r.revealed) { state.known[r.ids[r.idx]] = true; srsKnow(r.ids[r.idx]); } else { srsLater(r.ids[r.idx]); }
+    function gradeAndNext(grade) {
+      srsGrade(r.ids[r.idx], grade);
       bumpStreak();
       r.idx = Math.min(r.idx + 1, total);
       r.revealed = false;
       save();
       renderReview();
-    });
-
+      renderStreak();
+    }
+    speakBtn.className = 'btn btn-ghost speak-only';
+    speakBtn.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg>';
+    speakBtn.setAttribute('aria-label', 'نطق الكلمة');
+    var hb = el('button', 'btn btn-ghost grade grade-hard');
+    hb.type = 'button';
+    hb.innerHTML = '<span>صعب</span><i class="nb">' + srsHint(w.en, 'hard') + '</i>';
+    hb.addEventListener('click', function () { gradeAndNext('hard'); });
+    var gb = el('button', 'btn btn-primary grade grade-good');
+    gb.type = 'button';
+    gb.innerHTML = '<span>تمام</span><i class="nb">' + srsHint(w.en, 'good') + '</i>';
+    gb.addEventListener('click', function () { gradeAndNext('good'); });
+    var eb = el('button', 'btn btn-ghost grade grade-easy');
+    eb.type = 'button';
+    eb.innerHTML = '<span>سهل</span><i class="nb">' + srsHint(w.en, 'easy') + '</i>';
+    eb.addEventListener('click', function () { gradeAndNext('easy'); });
     actions.appendChild(speakBtn);
-    actions.appendChild(nextBtn);
+    actions.appendChild(hb);
+    actions.appendChild(gb);
+    actions.appendChild(eb);
     reviewArea.appendChild(actions);
     reviewArea.appendChild(buildMic(w));
 
@@ -2207,7 +2362,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   /* ------------------------------------------------------------------
      practice (تمارين)
   ------------------------------------------------------------------ */
-  var pr = {active: false, qs: [], i: 0, score: 0, mode: 'mix', src: 'taleek', cat: 'all', sub: ''};
+  var pr = {active: false, qs: [], i: 0, score: 0, mode: 'mix', src: 'taleek', kind: 'all', cat: 'all', sub: ''};
   var practiceDecks = document.getElementById('practiceDecks');
   var practiceSubs = document.getElementById('practiceSubs');
   var prModes = document.getElementById('prModes');
@@ -2217,11 +2372,9 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   function prPool() {
     var out = [];
     var src = pr.src || 'taleek';
-    var weak = src === 'weak' ? weakList() : null;
-    for (var i = 0; i < WORDS.length; i++) {
-      var w = WORDS[i];
-      if (weak) { if (weak.indexOf(w.en) < 0) continue; }
-      else if (wordSrc(w) !== src) continue;
+    var pool = srcWordList(src, pr.kind || 'all');
+    for (var i = 0; i < pool.length; i++) {
+      var w = pool[i];
       if (pr.cat !== 'all' && w.cat !== pr.cat) continue;
       if (pr.sub && w.sub !== pr.sub) continue;
       out.push(w);
@@ -2265,15 +2418,15 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     function prRenderDecks() {
     if (!practiceDecks) return;
     var src = pr.src || 'taleek';
+    var kind = pr.kind || 'all';
     var id = pr.cat || 'all';
-    var list = srcWordList(src);
-    var n = 0;
-    for (var k = 0; k < list.length; k++) if (id === 'all' || list[k].cat === id) n++;
+    var n = catCount(id, src, kind);
     var title = srcLabel(src) || 'المكتبة';
+    if (kind !== 'all' && src !== 'terms') title += ' · ' + kindLabel(kind);
     if (id !== 'all' && catLabel(id)) title += ' › ' + catLabel(id);
     var meta = id === 'all'
-      ? num(n) + ' كلمة · ' + num(srcSections(src).length) + ' قسم'
-      : num(n) + ' كلمة' + (pr.sub ? ' · ' + pr.sub : '');
+      ? num(n) + (kind === 'expression' ? ' مصطلح · ' : ' كلمة · ') + num(srcSections(src, kind).length) + ' قسم'
+      : num(n) + (kind === 'expression' ? ' مصطلح' : ' كلمة') + (pr.sub ? ' · ' + pr.sub : '');
     practiceDecks.innerHTML = '';
     var b = collCard(title, meta, 'prCollBtn');
     b.addEventListener('click', function () { openSheet('practice'); });
@@ -2286,7 +2439,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     practiceSubs.innerHTML = '';
     if (pr.cat === 'all') { practiceSubs.hidden = true; return; }
     var seen = {}, subs = [], i;
-    var plist = srcWordList(pr.src || 'taleek');
+    var plist = srcWordList(pr.src || 'taleek', pr.kind || 'all');
     for (i = 0; i < plist.length; i++) {
       var w = plist[i];
       if (w.cat !== pr.cat || !w.sub || seen[w.sub]) continue;
