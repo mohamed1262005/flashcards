@@ -1,1075 +1,1805 @@
 {
- "version": 5,
+ "version": 6,
  "updated": "2026-12-18",
- "count": 178,
+ "count": 252,
+ "categories": [
+  {
+   "id": "basics",
+   "ar": "أساسيات"
+  },
+  {
+   "id": "dialogue",
+   "ar": "حوار الأديان"
+  },
+  {
+   "id": "religion",
+   "ar": "الدين"
+  },
+  {
+   "id": "music",
+   "ar": "الموسيقى"
+  },
+  {
+   "id": "travel",
+   "ar": "السفر والمطار"
+  },
+  {
+   "id": "home",
+   "ar": "البيت والسكن"
+  },
+  {
+   "id": "places",
+   "ar": "الحي والخدمات"
+  },
+  {
+   "id": "shopping",
+   "ar": "التسوق أونلاين"
+  }
+ ],
  "words": [
   {
    "en": "borrow",
    "ar": "يستلف",
    "exEn": "Can I borrow your pen for a minute?",
-   "exAr": "ممكن أستلف قلمك دقيقة؟"
+   "exAr": "ممكن أستلف قلمك دقيقة؟",
+   "cat": "basics"
   },
   {
    "en": "arrive",
    "ar": "يصل",
    "exEn": "The train arrives at nine.",
-   "exAr": "يصل القطار الساعة التاسعة."
+   "exAr": "يصل القطار الساعة التاسعة.",
+   "cat": "basics"
   },
   {
    "en": "improve",
    "ar": "يحسّن",
    "exEn": "I want to improve my English.",
-   "exAr": "أريد أن أحسّن لغتي الإنجليزية."
+   "exAr": "أريد أن أحسّن لغتي الإنجليزية.",
+   "cat": "basics"
   },
   {
    "en": "avoid",
    "ar": "يتجنّب",
    "exEn": "Try to avoid the crowded road.",
-   "exAr": "حاول أن تتجنّب الطريق المزدحم."
+   "exAr": "حاول أن تتجنّب الطريق المزدحم.",
+   "cat": "basics"
   },
   {
    "en": "complain",
    "ar": "يشتكي",
    "exEn": "The client complained about the delay.",
-   "exAr": "اشتكى العميل من التأخير."
+   "exAr": "اشتكى العميل من التأخير.",
+   "cat": "basics"
   },
   {
    "en": "promise",
    "ar": "يعد",
    "exEn": "He promised to finish the work today.",
-   "exAr": "وعد بأن ينتهي من العمل اليوم."
+   "exAr": "وعد بأن ينتهي من العمل اليوم.",
+   "cat": "basics"
   },
   {
    "en": "decide",
    "ar": "يقرّر",
    "exEn": "We decided to postpone the meeting.",
-   "exAr": "قرّرنا تأجيل الاجتماع."
+   "exAr": "قرّرنا تأجيل الاجتماع.",
+   "cat": "basics"
   },
   {
    "en": "explain",
    "ar": "يشرح",
    "exEn": "Can you explain the idea again?",
-   "exAr": "هل يمكنك أن تشرح الفكرة مرة أخرى؟"
+   "exAr": "هل يمكنك أن تشرح الفكرة مرة أخرى؟",
+   "cat": "basics"
   },
   {
    "en": "accept",
    "ar": "يقبل",
    "exEn": "He accepted the offer after thinking.",
-   "exAr": "قَبِل العرض بعد تفكير."
+   "exAr": "قَبِل العرض بعد تفكير.",
+   "cat": "basics"
   },
   {
    "en": "refuse",
    "ar": "يرفض",
    "exEn": "She refused to sign the contract.",
-   "exAr": "رفضت توقيع العقد."
+   "exAr": "رفضت توقيع العقد.",
+   "cat": "basics"
   },
   {
    "en": "suggest",
    "ar": "يقترح",
    "exEn": "I suggest we start early.",
-   "exAr": "أقترح أن نبدأ مبكرًا."
+   "exAr": "أقترح أن نبدأ مبكرًا.",
+   "cat": "basics"
   },
   {
    "en": "apologize",
    "ar": "يعتذر",
    "exEn": "He apologized for being late.",
-   "exAr": "اعتذر عن التأخير."
+   "exAr": "اعتذر عن التأخير.",
+   "cat": "basics"
   },
   {
    "en": "appreciate",
    "ar": "يقدّر",
    "exEn": "I really appreciate your help.",
-   "exAr": "أقدّر مساعدتك كثيرًا."
+   "exAr": "أقدّر مساعدتك كثيرًا.",
+   "cat": "basics"
   },
   {
    "en": "attend",
    "ar": "يحضر",
    "exEn": "I will attend the meeting tomorrow.",
-   "exAr": "سأحضر الاجتماع غدًا."
+   "exAr": "سأحضر الاجتماع غدًا.",
+   "cat": "basics"
   },
   {
    "en": "apply",
    "ar": "يقدّم طلبًا",
    "exEn": "He applied for a new job last week.",
-   "exAr": "تقدّم لوظيفة جديدة الأسبوع الماضي."
+   "exAr": "تقدّم لوظيفة جديدة الأسبوع الماضي.",
+   "cat": "basics"
   },
   {
    "en": "afford",
    "ar": "يستطيع تحمّل التكلفة",
    "exEn": "I can't afford a new car now.",
-   "exAr": "لا أستطيع تحمّل تكلفة سيارة جديدة الآن."
+   "exAr": "لا أستطيع تحمّل تكلفة سيارة جديدة الآن.",
+   "cat": "basics"
   },
   {
    "en": "achieve",
    "ar": "يحقّق",
    "exEn": "She achieved her goal before the deadline.",
-   "exAr": "حقّقت هدفها قبل الموعد النهائي."
+   "exAr": "حقّقت هدفها قبل الموعد النهائي.",
+   "cat": "basics"
   },
   {
    "en": "increase",
    "ar": "يزيد",
    "exEn": "Electricity prices increased this year.",
-   "exAr": "زادت أسعار الكهرباء هذا العام."
+   "exAr": "زادت أسعار الكهرباء هذا العام.",
+   "cat": "basics"
   },
   {
    "en": "decrease",
    "ar": "يقلّل",
    "exEn": "We decreased water use at home.",
-   "exAr": "قلّلنا استهلاك الماء في المنزل."
+   "exAr": "قلّلنا استهلاك الماء في المنزل.",
+   "cat": "basics"
   },
   {
    "en": "choose",
    "ar": "يختار",
    "exEn": "Choose the color you like.",
-   "exAr": "اختر اللون الذي تحبه."
+   "exAr": "اختر اللون الذي تحبه.",
+   "cat": "basics"
   },
   {
    "en": "deliver",
    "ar": "يوصّل",
    "exEn": "The order will be delivered tomorrow.",
-   "exAr": "سيتم توصيل الطلب غدًا."
+   "exAr": "سيتم توصيل الطلب غدًا.",
+   "cat": "basics"
   },
   {
    "en": "repair",
    "ar": "يصلّح",
    "exEn": "The technician repaired the washing machine.",
-   "exAr": "أصلح الفني الغسالة."
+   "exAr": "أصلح الفني الغسالة.",
+   "cat": "basics"
   },
   {
    "en": "cancel",
    "ar": "يلغي",
    "exEn": "I cancelled the booking because I was sick.",
-   "exAr": "ألغيت الحجز لأنني كنت مريضًا."
+   "exAr": "ألغيت الحجز لأنني كنت مريضًا.",
+   "cat": "basics"
   },
   {
    "en": "remind",
    "ar": "يذكّر",
    "exEn": "Remind me to call him tonight.",
-   "exAr": "ذكّرني بالاتصال به الليلة."
+   "exAr": "ذكّرني بالاتصال به الليلة.",
+   "cat": "basics"
   },
   {
    "en": "measure",
    "ar": "يقيس",
    "exEn": "Measure the room before buying the carpet.",
-   "exAr": "قِس الغرفة قبل شراء السجادة."
+   "exAr": "قِس الغرفة قبل شراء السجادة.",
+   "cat": "basics"
   },
   {
    "en": "compare",
    "ar": "يقارن",
    "exEn": "Compare prices before you buy.",
-   "exAr": "قارن الأسعار قبل الشراء."
+   "exAr": "قارن الأسعار قبل الشراء.",
+   "cat": "basics"
   },
   {
    "en": "believe",
    "ar": "يعتقد",
    "exEn": "I believe the idea is good.",
-   "exAr": "أعتقد أن الفكرة جيدة."
+   "exAr": "أعتقد أن الفكرة جيدة.",
+   "cat": "basics"
   },
   {
    "en": "expect",
    "ar": "يتوقّع",
    "exEn": "I expect him to arrive soon.",
-   "exAr": "أتوقّع وصوله قريبًا."
+   "exAr": "أتوقّع وصوله قريبًا.",
+   "cat": "basics"
   },
   {
    "en": "mention",
    "ar": "يذكر",
    "exEn": "He mentioned your name in the meeting.",
-   "exAr": "ذكر اسمك في الاجتماع."
+   "exAr": "ذكر اسمك في الاجتماع.",
+   "cat": "basics"
   },
   {
    "en": "require",
    "ar": "يتطلّب",
    "exEn": "This job requires two years of experience.",
-   "exAr": "هذا العمل يتطلّب خبرة سنتين."
+   "exAr": "هذا العمل يتطلّب خبرة سنتين.",
+   "cat": "basics"
   },
   {
    "en": "prepare",
    "ar": "يجهّز",
    "exEn": "Prepare the slides before the meeting.",
-   "exAr": "جهّز العرض قبل الاجتماع."
+   "exAr": "جهّز العرض قبل الاجتماع.",
+   "cat": "basics"
   },
   {
    "en": "receive",
    "ar": "يستلم",
    "exEn": "I received your message this morning.",
-   "exAr": "استلمت رسالتك هذا الصباح."
+   "exAr": "استلمت رسالتك هذا الصباح.",
+   "cat": "basics"
   },
   {
    "en": "return",
    "ar": "يعيد",
    "exEn": "Return the book to the library.",
-   "exAr": "أعد الكتاب إلى المكتبة."
+   "exAr": "أعد الكتاب إلى المكتبة.",
+   "cat": "basics"
   },
   {
    "en": "spend",
    "ar": "ينفق",
    "exEn": "He spends a lot on coffee.",
-   "exAr": "ينفق كثيرًا على القهوة."
+   "exAr": "ينفق كثيرًا على القهوة.",
+   "cat": "basics"
   },
   {
    "en": "save",
    "ar": "يوفّر",
    "exEn": "Save part of your salary every month.",
-   "exAr": "وفّر جزءًا من راتبك كل شهر."
+   "exAr": "وفّر جزءًا من راتبك كل شهر.",
+   "cat": "basics"
   },
   {
    "en": "hire",
    "ar": "يوظّف",
    "exEn": "The company hired two new engineers.",
-   "exAr": "وظّفت الشركة مهندسين جديدين."
+   "exAr": "وظّفت الشركة مهندسين جديدين.",
+   "cat": "basics"
   },
   {
    "en": "quit",
    "ar": "يستقيل",
    "exEn": "He quit his job after three years.",
-   "exAr": "استقال من العمل بعد ثلاث سنوات."
+   "exAr": "استقال من العمل بعد ثلاث سنوات.",
+   "cat": "basics"
   },
   {
    "en": "available",
    "ar": "متاح",
    "exEn": "Is the room available next week?",
-   "exAr": "هل الغرفة متاحة الأسبوع القادم؟"
+   "exAr": "هل الغرفة متاحة الأسبوع القادم؟",
+   "cat": "basics"
   },
   {
    "en": "busy",
    "ar": "مشغول",
    "exEn": "I am busy until the evening.",
-   "exAr": "أنا مشغول حتى المساء."
+   "exAr": "أنا مشغول حتى المساء.",
+   "cat": "basics"
   },
   {
    "en": "enough",
    "ar": "كافٍ",
    "exEn": "We have enough time to finish.",
-   "exAr": "لدينا وقت كافٍ لإنهاء العمل."
+   "exAr": "لدينا وقت كافٍ لإنهاء العمل.",
+   "cat": "basics"
   },
   {
    "en": "cheap",
    "ar": "رخيص",
    "exEn": "This restaurant is cheap and good.",
-   "exAr": "هذا المطعم رخيص ولذيذ."
+   "exAr": "هذا المطعم رخيص ولذيذ.",
+   "cat": "basics"
   },
   {
    "en": "quiet",
    "ar": "هادئ",
    "exEn": "The street is quiet at night.",
-   "exAr": "الشارع هادئ في الليل."
+   "exAr": "الشارع هادئ في الليل.",
+   "cat": "basics"
   },
   {
    "en": "honest",
    "ar": "صادق",
    "exEn": "Be honest in your review.",
-   "exAr": "كن صادقًا في تقييمك."
+   "exAr": "كن صادقًا في تقييمك.",
+   "cat": "basics"
   },
   {
    "en": "careful",
    "ar": "حريص",
    "exEn": "Be careful with electricity.",
-   "exAr": "كن حريصًا عند التعامل مع الكهرباء."
+   "exAr": "كن حريصًا عند التعامل مع الكهرباء.",
+   "cat": "basics"
   },
   {
    "en": "deadline",
    "ar": "الموعد النهائي",
    "exEn": "The deadline is on Sunday.",
-   "exAr": "الموعد النهائي يوم الأحد."
+   "exAr": "الموعد النهائي يوم الأحد.",
+   "cat": "basics"
   },
   {
    "en": "fit right in",
    "ar": "تندمج وسط الناس فورًا وتلاقي مكانك",
    "exEn": "Don't worry, you'll fit right in.",
-   "exAr": "متقلقش، هتندمج وسطنا على طول."
+   "exAr": "متقلقش، هتندمج وسطنا على طول.",
+   "cat": "dialogue"
   },
   {
    "en": "people of faith",
    "ar": "أهل الإيمان (تعبير دافئ عن المتدينين)",
    "exEn": "We're people of faith and we respect each other.",
-   "exAr": "إحنا ناس مؤمنة وبنحترم بعض."
+   "exAr": "إحنا ناس مؤمنة وبنحترم بعض.",
+   "cat": "religion"
   },
   {
    "en": "practicing",
    "ar": "ملتزم بممارسة شعائر دينه",
    "exEn": "I'm a practicing Muslim, I pray five times a day.",
-   "exAr": "أنا مسلم ملتزم، بصلي خمس مرات في اليوم."
+   "exAr": "أنا مسلم ملتزم، بصلي خمس مرات في اليوم.",
+   "cat": "religion"
   },
   {
    "en": "head to",
    "ar": "يتّجه إلى، يروح (مكان)",
    "exEn": "I head to church every Sunday morning.",
-   "exAr": "بروح الكنيسة كل يوم أحد الصبح."
+   "exAr": "بروح الكنيسة كل يوم أحد الصبح.",
+   "cat": "dialogue"
   },
   {
    "en": "volunteer",
    "ar": "يتطوّع، يعمل عمل خيري ببلاش",
    "exEn": "He volunteers at the food bank every week.",
-   "exAr": "بيتطوّع في بنك الطعام كل أسبوع."
+   "exAr": "بيتطوّع في بنك الطعام كل أسبوع.",
+   "cat": "dialogue"
   },
   {
    "en": "food pantry",
    "ar": "بنك طعام صغير بيوزّع أكل مجاني للمحتاجين",
    "exEn": "The church pantry gives free food to families in need.",
-   "exAr": "مخزن الطعام بتاع الكنيسة بيوزّع أكل مجاني للأسر المحتاجة."
+   "exAr": "مخزن الطعام بتاع الكنيسة بيوزّع أكل مجاني للأسر المحتاجة.",
+   "cat": "dialogue"
   },
   {
    "en": "say grace",
    "ar": "يقول صلاة الشكر على الأكل قبل ما ياكل",
    "exEn": "Do you mind if I say grace?",
-   "exAr": "عندك مانع لو قلت صلاة الشكر قبل الأكل؟"
+   "exAr": "عندك مانع لو قلت صلاة الشكر قبل الأكل؟",
+   "cat": "religion"
   },
   {
    "en": "blessing",
    "ar": "نعمة، بركة من ربنا",
    "exEn": "We thank God for His blessings.",
-   "exAr": "بنشكر ربنا على نعمه."
+   "exAr": "بنشكر ربنا على نعمه.",
+   "cat": "religion"
   },
   {
    "en": "Do you mind if I…?",
    "ar": "هل يضايقك لو…؟ (أرقى طريقة تستأذن بيها)",
    "exEn": "Do you mind if I pray before we eat?",
-   "exAr": "يضايقك لو صليت قبل ما ناكل؟"
+   "exAr": "يضايقك لو صليت قبل ما ناكل؟",
+   "cat": "dialogue"
   },
   {
    "en": "beliefs",
    "ar": "المعتقدات (مفردها belief)",
    "exEn": "We respect each other's beliefs.",
-   "exAr": "بنحترم معتقدات بعض."
+   "exAr": "بنحترم معتقدات بعض.",
+   "cat": "religion"
   },
   {
    "en": "impose",
    "ar": "يفرض (رأيه أو دينه) على غيره",
    "exEn": "Nobody here is trying to impose their beliefs on me.",
-   "exAr": "مفيش حد هنا بيحاول يفرض معتقداته عليّا."
+   "exAr": "مفيش حد هنا بيحاول يفرض معتقداته عليّا.",
+   "cat": "dialogue"
   },
   {
    "en": "push",
    "ar": "يزق، يدفع حاجة بالعافية",
    "exEn": "He pushed the door open.",
-   "exAr": "زق الباب فاتحه."
+   "exAr": "زق الباب فاتحه.",
+   "cat": "dialogue"
   },
   {
    "en": "common ground",
    "ar": "أرضية مشتركة تجمع الطرفين",
    "exEn": "We just need to find common ground.",
-   "exAr": "إحنا بس محتاجين نلاقي أرضية مشتركة."
+   "exAr": "إحنا بس محتاجين نلاقي أرضية مشتركة.",
+   "cat": "dialogue"
   },
   {
    "en": "space",
    "ar": "مساحة شخصية، خصوصية (مش الفضاء الخارجي)",
    "exEn": "Give me some space, please.",
-   "exAr": "سيبلي مساحتي، لو سمحت."
+   "exAr": "سيبلي مساحتي، لو سمحت.",
+   "cat": "dialogue"
   },
   {
    "en": "hold on",
    "ar": "استنى لحظة، اتمهّل",
    "exEn": "Hold on a second, what did you just say?",
-   "exAr": "استنى ثانية، إنت قلت إيه دلوقتي؟"
+   "exAr": "استنى ثانية، إنت قلت إيه دلوقتي؟",
+   "cat": "dialogue"
   },
   {
    "en": "my bad",
    "ar": "غلطي أنا، حقك عليّا (اعتذار سريع من الشارع)",
    "exEn": "My bad, I didn't mean to be rude.",
-   "exAr": "غلطي أنا، ما كانش قصدي أكون قليل الذوق."
+   "exAr": "غلطي أنا، ما كانش قصدي أكون قليل الذوق.",
+   "cat": "dialogue"
   },
   {
    "en": "come off as",
    "ar": "يظهر للناس بشكل معين، يدي انطباع معين",
    "exEn": "I didn't mean to come off as rude.",
-   "exAr": "ما كانش قصدي أبان قليل الذوق."
+   "exAr": "ما كانش قصدي أبان قليل الذوق.",
+   "cat": "dialogue"
   },
   {
    "en": "rude",
    "ar": "فظ، قليل الذوق، وقح",
    "exEn": "It came off as rude.",
-   "exAr": "ده بان قليل الذوق."
+   "exAr": "ده بان قليل الذوق.",
+   "cat": "dialogue"
   },
   {
    "en": "extend an olive branch",
    "ar": "يمد غصن الزيتون، يبادر بالصلح",
    "exEn": "He extended an olive branch with a cheesecake.",
-   "exAr": "بادر بالصلح وجاب تشيز كيك."
+   "exAr": "بادر بالصلح وجاب تشيز كيك.",
+   "cat": "dialogue"
   },
   {
    "en": "tenant",
    "ar": "ساكن، مستأجر في العمارة",
    "exEn": "He's the new tenant on the second floor.",
-   "exAr": "ده الساكن الجديد في الدور التاني."
+   "exAr": "ده الساكن الجديد في الدور التاني.",
+   "cat": "dialogue"
   },
   {
    "en": "get caught in the rain",
    "ar": "المطر يمسكه وهو مش معاه حاجة تحميه",
    "exEn": "I got caught in the rain with no umbrella.",
-   "exAr": "المطر مسّكني ومش معايا شمسية."
+   "exAr": "المطر مسّكني ومش معايا شمسية.",
+   "cat": "dialogue"
   },
   {
    "en": "downpour",
    "ar": "مطر غزير بينزل فجأة",
    "exEn": "We ran home in the downpour.",
-   "exAr": "جريت البيت في المطر الغزير."
+   "exAr": "جريت البيت في المطر الغزير.",
+   "cat": "dialogue"
   },
   {
    "en": "break the ice",
    "ar": "يكسر الجليد، يزيل الرهبة بين الناس",
    "exEn": "I brought you some bagels to break the ice.",
-   "exAr": "جبتلك بيجل نكسر الجليد بينّا."
+   "exAr": "جبتلك بيجل نكسر الجليد بينّا.",
+   "cat": "dialogue"
   },
   {
    "en": "make it",
    "ar": "يوصل أو يلحق الميعاد بعد تعب",
    "exEn": "I couldn't have made it here on time.",
-   "exAr": "ما كنتش هقدر أوصل هنا في الميعاد."
+   "exAr": "ما كنتش هقدر أوصل هنا في الميعاد.",
+   "cat": "dialogue"
   },
   {
    "en": "pass away",
    "ar": "يتوفى (تعبير مؤدب بدل الكلمة الحادة)",
    "exEn": "Since my father passed away, I've been the man of the house.",
-   "exAr": "من ساعة ما والدي توفى وأنا راجل البيت."
+   "exAr": "من ساعة ما والدي توفى وأنا راجل البيت.",
+   "cat": "dialogue"
   },
   {
    "en": "breadwinner",
    "ar": "عائل الأسرة، اللي بيتعب ويصرف على البيت",
    "exEn": "He's the breadwinner of the family.",
-   "exAr": "هو عائل الأسرة."
+   "exAr": "هو عائل الأسرة.",
+   "cat": "dialogue"
   },
   {
    "en": "Good Samaritan",
    "ar": "شخص شهم بيساعد الغرباء من غير مقابل",
    "exEn": "A Good Samaritan helped me at the station.",
-   "exAr": "شخص شهم ساعدني في المحطة."
+   "exAr": "شخص شهم ساعدني في المحطة.",
+   "cat": "dialogue"
   },
   {
    "en": "multi-faith",
    "ar": "متعدد الأديان",
    "exEn": "Our building is a multi-faith community.",
-   "exAr": "عمارتنا مجتمع متعدد الأديان."
+   "exAr": "عمارتنا مجتمع متعدد الأديان.",
+   "cat": "religion"
   },
   {
    "en": "in the same boat",
    "ar": "في نفس المركب، نفس الظروف",
    "exEn": "We're both in the same boat.",
-   "exAr": "إحنا الاتنين في مركب واحدة."
+   "exAr": "إحنا الاتنين في مركب واحدة.",
+   "cat": "dialogue"
   },
   {
    "en": "strapped for cash",
    "ar": "مزنوق في الفلوس، على الحديدة",
    "exEn": "If you're still strapped for cash after your breakup…",
-   "exAr": "لو إنت لسه مزنوق في الفلوس بعد ما سابتك…"
+   "exAr": "لو إنت لسه مزنوق في الفلوس بعد ما سابتك…",
+   "cat": "dialogue"
   },
   {
    "en": "off the books",
    "ar": "بره الدفاتر الرسمية، مش متسجل ولا معروف مصدره",
    "exEn": "I have some off-the-books errands that pay fast.",
-   "exAr": "عندي شوية مشاوير بره الدفاتر بتجيب فلوس سريعة."
+   "exAr": "عندي شوية مشاوير بره الدفاتر بتجيب فلوس سريعة.",
+   "cat": "dialogue"
   },
   {
    "en": "walk out on someone",
    "ar": "يسيب حد ويمشي في وقت أزمة",
    "exEn": "My girlfriend walked out on me.",
-   "exAr": "خطيبتي سابتني ومشيت."
+   "exAr": "خطيبتي سابتني ومشيت.",
+   "cat": "dialogue"
   },
   {
    "en": "drowning in debt",
    "ar": "غرقان في الديون",
    "exEn": "I'm drowning in debt.",
-   "exAr": "أنا غرقان في الديون."
+   "exAr": "أنا غرقان في الديون.",
+   "cat": "dialogue"
   },
   {
    "en": "settle down",
    "ar": "يستقر، يكوّن أسرة وحياة ثابتة",
    "exEn": "All I ever wanted was to settle down and have a family.",
-   "exAr": "كل اللي كنت بتمناه إني أستقر وأكوّن أسرة."
+   "exAr": "كل اللي كنت بتمناه إني أستقر وأكوّن أسرة.",
+   "cat": "dialogue"
   },
   {
    "en": "start off on the right foot",
    "ar": "يبدأ بداية صح من أول خطوة",
    "exEn": "Let's start off on the right foot.",
-   "exAr": "تعالى نبدأ بداية صح."
+   "exAr": "تعالى نبدأ بداية صح.",
+   "cat": "dialogue"
   },
   {
    "en": "first impression",
    "ar": "الانطباع الأول",
    "exEn": "I want to leave a great first impression.",
-   "exAr": "عايز أسيب انطباع أول ممتاز."
+   "exAr": "عايز أسيب انطباع أول ممتاز.",
+   "cat": "dialogue"
   },
   {
    "en": "keep the faith",
    "ar": "تمسّك بإيمانك وأملك",
    "exEn": "Keep the faith and leave tomorrow to God.",
-   "exAr": "خلّي إيمانك كبير وسيب بكرة على ربنا."
+   "exAr": "خلّي إيمانك كبير وسيب بكرة على ربنا.",
+   "cat": "religion"
   },
   {
    "en": "by the way",
    "ar": "بالمناسبة، على فكرة",
    "exEn": "By the way, the client meeting is at 1:15.",
-   "exAr": "بالمناسبة، اجتماع العميل الساعة 1:15."
+   "exAr": "بالمناسبة، اجتماع العميل الساعة 1:15.",
+   "cat": "dialogue"
   },
   {
    "en": "mandatory",
    "ar": "إلزامي، مفيش فيه كلام",
    "exEn": "The client meeting is mandatory.",
-   "exAr": "اجتماع العميل إلزامي."
+   "exAr": "اجتماع العميل إلزامي.",
+   "cat": "dialogue"
   },
   {
    "en": "optional",
    "ar": "اختياري، عكس إلزامي",
    "exEn": "Attendance is optional.",
-   "exAr": "الحضور اختياري."
+   "exAr": "الحضور اختياري.",
+   "cat": "dialogue"
   },
   {
    "en": "pitch",
    "ar": "عرض تقديمي مقنع للعميل",
    "exEn": "Raj wants the pitch at 1:15 sharp.",
-   "exAr": "راج عايز العرض الساعة 1:15 بالظبط."
+   "exAr": "راج عايز العرض الساعة 1:15 بالظبط.",
+   "cat": "dialogue"
   },
   {
    "en": "sharp",
    "ar": "بالظبط، تمامًا (مع الوقت)",
    "exEn": "Be there at 1:15 sharp.",
-   "exAr": "خليك هناك 1:15 بالظبط."
+   "exAr": "خليك هناك 1:15 بالظبط.",
+   "cat": "dialogue"
   },
   {
    "en": "no exceptions",
    "ar": "بدون استثناءات ولا أعذار",
    "exEn": "No exceptions, no excuses.",
-   "exAr": "مفيش استثناءات ومفيش أعذار."
+   "exAr": "مفيش استثناءات ومفيش أعذار.",
+   "cat": "dialogue"
   },
   {
    "en": "whatever you do",
    "ar": "مهما تعمل، إياك أن (تحذير)",
    "exEn": "Whatever you do, don't bring up his family.",
-   "exAr": "مهما تعمل، ما تجيبش سيرة أهله."
+   "exAr": "مهما تعمل، ما تجيبش سيرة أهله.",
+   "cat": "dialogue"
   },
   {
    "en": "bring up",
    "ar": "يفتح موضوع، يجيب سيرة حد",
    "exEn": "Don't bring up Kevin in front of Raj.",
-   "exAr": "ما تجيبش سيرة كيفن قدام راج."
+   "exAr": "ما تجيبش سيرة كيفن قدام راج.",
+   "cat": "dialogue"
   },
   {
    "en": "devout",
    "ar": "متدين ومتقيّد بشعائر دينه جدًا",
    "exEn": "Raj comes from a devout family.",
-   "exAr": "راج جاي من عيلة متدينة جدًا."
+   "exAr": "راج جاي من عيلة متدينة جدًا.",
+   "cat": "religion"
   },
   {
    "en": "arranged marriage",
    "ar": "جواز الصالونات، زيجة بترتيب الأهل",
    "exEn": "Arranged marriage is still common in his family.",
-   "exAr": "جواز الصالونات لسه شائع في عيلته."
+   "exAr": "جواز الصالونات لسه شائع في عيلته.",
+   "cat": "dialogue"
   },
   {
    "en": "sermon",
    "ar": "خطبة، عظة (خطبة الجمعة أو عظة الأحد)",
    "exEn": "He won't miss the Friday sermon.",
-   "exAr": "مش هيفوّت خطبة الجمعة."
+   "exAr": "مش هيفوّت خطبة الجمعة.",
+   "cat": "religion"
   },
   {
    "en": "Sunday best",
    "ar": "أحسن هدومه، اللي بيلبسها في المناسبات",
    "exEn": "They wear their Sunday best for church.",
-   "exAr": "بيلبسوا أحسن هدومهم للكنيسة."
+   "exAr": "بيلبسوا أحسن هدومهم للكنيسة.",
+   "cat": "religion"
   },
   {
    "en": "service",
    "ar": "خدمة الصلاة، قداس الكنيسة",
    "exEn": "Sunday service starts at nine.",
-   "exAr": "خدمة الأحد بتبدأ الساعة تسعة."
+   "exAr": "خدمة الأحد بتبدأ الساعة تسعة.",
+   "cat": "religion"
   },
   {
    "en": "startle",
    "ar": "يفزّع، يخض حد فجأة",
    "exEn": "I didn't mean to startle you.",
-   "exAr": "ما كانش قصدي أفزعك."
+   "exAr": "ما كانش قصدي أفزعك.",
+   "cat": "dialogue"
   },
   {
    "en": "stake out",
    "ar": "يراقب مكان سرًا ويفضل عينه عليه",
    "exEn": "He was staking out the stray cat.",
-   "exAr": "كان بيراقب القطة الضالة."
+   "exAr": "كان بيراقب القطة الضالة.",
+   "cat": "dialogue"
   },
   {
    "en": "stray cat",
    "ar": "قطة ضالة",
    "exEn": "I'm just watching this stray cat.",
-   "exAr": "أنا بس براقب القطة الضالة دي."
+   "exAr": "أنا بس براقب القطة الضالة دي.",
+   "cat": "dialogue"
   },
   {
    "en": "observant",
    "ar": "ملتزم بشعائر دينه حرفيًا",
    "exEn": "He's a strictly observant Jew.",
-   "exAr": "هو يهودي ملتزم جدًا بشعائره."
+   "exAr": "هو يهودي ملتزم جدًا بشعائره.",
+   "cat": "religion"
   },
   {
    "en": "curiosity killed the cat",
    "ar": "الفضول الزيادة بيضر صاحبه",
    "exEn": "Careful, curiosity killed the cat.",
-   "exAr": "خد بالك، الفضول الزيادة بيدبّس."
+   "exAr": "خد بالك، الفضول الزيادة بيدبّس.",
+   "cat": "dialogue"
   },
   {
    "en": "tight corner",
    "ar": "ورطة، موقف صعب الخروج منه",
    "exEn": "Curiosity can get you into a tight corner.",
-   "exAr": "الفضول ممكن يحطك في ورطة."
+   "exAr": "الفضول ممكن يحطك في ورطة.",
+   "cat": "dialogue"
   },
   {
    "en": "clear your mind",
    "ar": "يفضّي دماغه، يريّح باله",
    "exEn": "I brought you tea to clear your mind.",
-   "exAr": "جبتلك شاي تفضّي بيه دماغك."
+   "exAr": "جبتلك شاي تفضّي بيه دماغك.",
+   "cat": "dialogue"
   },
   {
    "en": "in good conscience",
    "ar": "بضمير مرتاح، بضمير صاحي",
    "exEn": "In good conscience, I couldn't just watch.",
-   "exAr": "بضمير مرتاح، ما كنتش أقدر أسكت."
+   "exAr": "بضمير مرتاح، ما كنتش أقدر أسكت.",
+   "cat": "dialogue"
   },
   {
    "en": "mess with",
    "ar": "يتلاعب، يتعمّد يضايق حد في حاجة بتخصه",
    "exEn": "Raj was messing with your prayer time.",
-   "exAr": "راج كان بيتلاعب في وقت صلاتك."
+   "exAr": "راج كان بيتلاعب في وقت صلاتك.",
+   "cat": "dialogue"
   },
   {
    "en": "religious accommodation",
    "ar": "تسهيل أو تعديل ديني (مصطلح قانوني أمريكي)",
    "exEn": "I'd like to request a religious accommodation.",
-   "exAr": "أحب أطلب تسهيل ديني."
+   "exAr": "أحب أطلب تسهيل ديني.",
+   "cat": "religion"
   },
   {
    "en": "I'll be right back",
    "ar": "راجع حالًا، لحظة وأرجع",
    "exEn": "One minute, I'll be right back.",
-   "exAr": "دقيقة واحدة وراجع."
+   "exAr": "دقيقة واحدة وراجع.",
+   "cat": "dialogue"
   },
   {
    "en": "congregational",
    "ar": "جماعي (صلاة الجماعة)",
    "exEn": "Congregational prayer is at the mosque.",
-   "exAr": "صلاة الجماعة في المسجد."
+   "exAr": "صلاة الجماعة في المسجد.",
+   "cat": "religion"
   },
   {
    "en": "hold the fort",
    "ar": "امسك الموقف، أنا مغطّي عليك",
    "exEn": "Hold the fort, I've got this.",
-   "exAr": "امسك الموقف، أنا هتصرّف."
+   "exAr": "امسك الموقف، أنا هتصرّف.",
+   "cat": "dialogue"
   },
   {
    "en": "push back",
    "ar": "يأجّل الموعد، يرجّعه بعد",
    "exEn": "Let's push the appointment back.",
-   "exAr": "تعالى نأجّل الموعد."
+   "exAr": "تعالى نأجّل الموعد.",
+   "cat": "dialogue"
   },
   {
    "en": "for good",
    "ar": "نهائيًا، بصفة دائمة",
    "exEn": "He's off this project for good.",
-   "exAr": "خرج من المشروع نهائيًا."
+   "exAr": "خرج من المشروع نهائيًا.",
+   "cat": "dialogue"
   },
   {
    "en": "practice what you preach",
    "ar": "طبّق اللي بتقوله، متقولش حاجة وتعمل غيرها",
    "exEn": "In this company we practice what we preach.",
-   "exAr": "في الشركة دي بنطبّق اللي بنقوله."
+   "exAr": "في الشركة دي بنطبّق اللي بنقوله.",
+   "cat": "religion"
   },
   {
    "en": "behind closed doors",
    "ar": "في اجتماعات مقفولة بعيد عن العيون",
    "exEn": "We need to talk behind closed doors.",
-   "exAr": "محتاجين نتكلم بعيد عن العيون."
+   "exAr": "محتاجين نتكلم بعيد عن العيون.",
+   "cat": "dialogue"
   },
   {
    "en": "ablution",
    "ar": "الوضوء، غسل قبل الصلاة",
    "exEn": "He performed ablution before prayer.",
-   "exAr": "توضّى قبل الصلاة."
+   "exAr": "توضّى قبل الصلاة.",
+   "cat": "religion"
   },
   {
    "en": "come on in",
    "ar": "اتفضل ادخل (ترحيب ودود)",
    "exEn": "Come on in, Tarek.",
-   "exAr": "اتفضل ادخل يا طارق."
+   "exAr": "اتفضل ادخل يا طارق.",
+   "cat": "dialogue"
   },
   {
    "en": "I'd like you to meet…",
    "ar": "أحب أعرفك بـ… (تقديم رسمي مهذب)",
    "exEn": "I'd like you to meet David Goldstein.",
-   "exAr": "أحب أعرفك بديفيد جولدستين."
+   "exAr": "أحب أعرفك بديفيد جولدستين.",
+   "cat": "dialogue"
   },
   {
    "en": "caterer",
    "ar": "متعهد تموين وضيافة (بيجهّز الأكل للمناسبات)",
    "exEn": "He works as a caterer for company events.",
-   "exAr": "بيشتغل متعهد ضيافة لمناسبات الشركات."
+   "exAr": "بيشتغل متعهد ضيافة لمناسبات الشركات.",
+   "cat": "dialogue"
   },
   {
    "en": "sponsor",
    "ar": "يرعى، يمول جزء من مبادرة باسمه",
    "exEn": "David sponsors the new community center.",
-   "exAr": "ديفيد بيرعى المركز الثقافي الجديد."
+   "exAr": "ديفيد بيرعى المركز الثقافي الجديد.",
+   "cat": "dialogue"
   },
   {
    "en": "community center",
    "ar": "مركز ثقافي/مجتمعي بيجمع أهل المنطقة",
    "exEn": "The new community center opens in Queens.",
-   "exAr": "المركز الثقافي الجديد بيفتح في كوينز."
+   "exAr": "المركز الثقافي الجديد بيفتح في كوينز.",
+   "cat": "dialogue"
   },
   {
    "en": "on behalf of",
    "ar": "بالنيابة عن",
    "exEn": "I'm here on behalf of the company.",
-   "exAr": "أنا هنا بالنيابة عن الشركة."
+   "exAr": "أنا هنا بالنيابة عن الشركة.",
+   "cat": "dialogue"
   },
   {
    "en": "small world",
    "ar": "الدنيا صغيرة",
    "exEn": "Small world, Tarek.",
-   "exAr": "الدنيا صغيرة يا طارق."
+   "exAr": "الدنيا صغيرة يا طارق.",
+   "cat": "dialogue"
   },
   {
    "en": "break bread",
    "ar": "يتقاسم العيش والأكل، يفتح بيته لغيره",
    "exEn": "Nothing brings people together like breaking bread.",
-   "exAr": "مفيش حاجة بتقرّب الناس زي تقاسم الأكل."
+   "exAr": "مفيش حاجة بتقرّب الناس زي تقاسم الأكل.",
+   "cat": "dialogue"
   },
   {
    "en": "motion blur",
    "ar": "تغبيش الحركة في الصورة",
    "exEn": "Great, motion blur.",
-   "exAr": "عظيم، تغبيش حركة."
+   "exAr": "عظيم، تغبيش حركة.",
+   "cat": "dialogue"
   },
   {
    "en": "so much for",
    "ar": "سلم لي على، راحت عليك (لما أمل يطلع على الفاضي)",
    "exEn": "So much for my smoking gun.",
-   "exAr": "سلم لي على دليلي القاطع."
+   "exAr": "سلم لي على دليلي القاطع.",
+   "cat": "dialogue"
   },
   {
    "en": "smoking gun",
    "ar": "دليل قاطع لا يقبل الشك",
    "exEn": "So much for my smoking gun.",
-   "exAr": "سلم لي على دليلي القاطع."
+   "exAr": "سلم لي على دليلي القاطع.",
+   "cat": "dialogue"
   },
   {
    "en": "read between the lines",
    "ar": "يقرأ ما بين السطور، يفهم المعنى المخفي",
    "exEn": "Anyone can read between the lines.",
-   "exAr": "أي حد يعرف يقرأ ما بين السطور."
+   "exAr": "أي حد يعرف يقرأ ما بين السطور.",
+   "cat": "dialogue"
   },
   {
    "en": "barge in",
    "ar": "يدخل أو يقاطع بلا استئذان",
    "exEn": "Sorry to barge in, boys.",
-   "exAr": "معلش إني دخلت عليكم كده."
+   "exAr": "معلش إني دخلت عليكم كده.",
+   "cat": "dialogue"
   },
   {
    "en": "owe",
    "ar": "يكون مدين لحد بجميل",
    "exEn": "I still owe you one, Sarah.",
-   "exAr": "أنا لسه مدين لك بجميل يا سارة."
+   "exAr": "أنا لسه مدين لك بجميل يا سارة.",
+   "cat": "dialogue"
   },
   {
    "en": "stand up for",
    "ar": "يقف في صف حد ويدافع عنه",
    "exEn": "You stood up for me this morning.",
-   "exAr": "وقفتي في صفي الصبح."
+   "exAr": "وقفتي في صفي الصبح.",
+   "cat": "dialogue"
   },
   {
    "en": "take a stand",
    "ar": "يتخذ موقف شجاع",
    "exEn": "What made you take a stand?",
-   "exAr": "إيه اللي خلاك تاخدي موقف زي ده؟"
+   "exAr": "إيه اللي خلاك تاخدي موقف زي ده؟",
+   "cat": "dialogue"
   },
   {
    "en": "live and let live",
    "ar": "عيش ودع غيرك يعيش",
    "exEn": "I believe in live and let live.",
-   "exAr": "أنا مؤمنة بمبدأ عيش ودع غيرك يعيش."
+   "exAr": "أنا مؤمنة بمبدأ عيش ودع غيرك يعيش.",
+   "cat": "dialogue"
   },
   {
    "en": "open-minded",
    "ar": "عقل متفتح، بيتفهم الآخر",
    "exEn": "I try to stay open-minded.",
-   "exAr": "بحاول أفضل عقل متفتح."
+   "exAr": "بحاول أفضل عقل متفتح.",
+   "cat": "dialogue"
   },
   {
    "en": "false alarm",
    "ar": "إنذار كاذب",
    "exEn": "False alarm, David.",
-   "exAr": "إنذار كاذب يا ديفيد."
+   "exAr": "إنذار كاذب يا ديفيد.",
+   "cat": "dialogue"
   },
   {
    "en": "observe the Sabbath",
    "ar": "يحفظ السبت ويلتزم بشعائره",
    "exEn": "I'd love a shot of the challah before you observe the Sabbath.",
-   "exAr": "نفسي أصور الحلّة قبل ما تحفظوا السبت."
+   "exAr": "نفسي أصور الحلّة قبل ما تحفظوا السبت.",
+   "cat": "religion"
   },
   {
    "en": "unplug",
    "ar": "يفصل نفسه والأجهزة عن الشغل والدنيا",
    "exEn": "We have to unplug for our day of rest.",
-   "exAr": "لازم نفصل كل حاجة في يوم راحتنا."
+   "exAr": "لازم نفصل كل حاجة في يوم راحتنا.",
+   "cat": "dialogue"
   },
   {
    "en": "put on a front",
    "ar": "يعمل واجهة، يظهر خلاف حقيقته",
    "exEn": "His uncle may be a genuinely pious man, but David is putting on a front.",
-   "exAr": "عمه ممكن يكون راجل تقي بجد، بس ديفيد عامل واجهة مزيفة."
+   "exAr": "عمه ممكن يكون راجل تقي بجد، بس ديفيد عامل واجهة مزيفة.",
+   "cat": "dialogue"
   },
   {
    "en": "lean on your faith",
    "ar": "استند على إيمانك",
    "exEn": "Lean on your faith and take this as a loan between brothers.",
-   "exAr": "استند على إيمانك وخد ده قرض بين أخين."
+   "exAr": "استند على إيمانك وخد ده قرض بين أخين.",
+   "cat": "religion"
   },
   {
    "en": "get back on your feet",
    "ar": "يقف على رجله تاني بعد أزمة",
    "exEn": "Take this until you get back on your feet.",
-   "exAr": "خد ده لحد ما تقف على رجلك."
+   "exAr": "خد ده لحد ما تقف على رجلك.",
+   "cat": "dialogue"
   },
   {
    "en": "a blessing in disguise",
    "ar": "محنة طلعت في الآخر نعمة",
    "exEn": "It turned out to be a blessing in disguise.",
-   "exAr": "طلعت في الآخر محنة في ثوب نعمة."
+   "exAr": "طلعت في الآخر محنة في ثوب نعمة.",
+   "cat": "religion"
   },
   {
    "en": "run into",
    "ar": "يقابل حد بالصدفة",
    "exEn": "I ran into my ex-girlfriend on the way home.",
-   "exAr": "قابلت خطيبتي السابقة بالصدفة وأنا مروّح."
+   "exAr": "قابلت خطيبتي السابقة بالصدفة وأنا مروّح.",
+   "cat": "dialogue"
   },
   {
    "en": "scripture",
    "ar": "الكتب المقدسة ونصوصها",
    "exEn": "He was reading scripture all night.",
-   "exAr": "كان بيقرأ في الكتب المقدسة طول الليل."
+   "exAr": "كان بيقرأ في الكتب المقدسة طول الليل.",
+   "cat": "religion"
   },
   {
    "en": "give in to temptation",
    "ar": "يستسلم للإغراء",
    "exEn": "So I don't give in to temptation.",
-   "exAr": "علشان ما أستسلمش للإغراء."
+   "exAr": "علشان ما أستسلمش للإغراء.",
+   "cat": "religion"
   },
   {
    "en": "dirty money",
    "ar": "فلوس حرام أو مشبوهة",
    "exEn": "I won't take David's dirty money.",
-   "exAr": "مش هاخد فلوس ديفيد المشبوهة."
+   "exAr": "مش هاخد فلوس ديفيد المشبوهة.",
+   "cat": "dialogue"
   },
   {
    "en": "interest-free loan",
    "ar": "قرض بدون فوائد (قرض حسن)",
    "exEn": "Take this as an interest-free loan between brothers.",
-   "exAr": "خد ده قرض حسن بدون فوائد بين أخين."
+   "exAr": "خد ده قرض حسن بدون فوائد بين أخين.",
+   "cat": "dialogue"
   },
   {
    "en": "answer to my prayer",
    "ar": "استجابة لدعائي",
    "exEn": "You're an answer to my prayer, Tarek.",
-   "exAr": "إنت استجابة لدعائي يا طارق."
+   "exAr": "إنت استجابة لدعائي يا طارق.",
+   "cat": "religion"
   },
   {
    "en": "pastor",
    "ar": "راعي الكنيسة (في الكنيسة البروتستانتية)",
    "exEn": "My pastor always says God works in mysterious ways.",
-   "exAr": "راعي الكنيسة بتاعي دايماً بيقول إن ربنا بيدبّر بطرق غامضة."
+   "exAr": "راعي الكنيسة بتاعي دايماً بيقول إن ربنا بيدبّر بطرق غامضة.",
+   "cat": "religion"
   },
   {
    "en": "God works in mysterious ways",
    "ar": "ربنا بيدبّر بطرق غامضة علينا",
    "exEn": "My pastor always says God works in mysterious ways.",
-   "exAr": "راعي الكنيسة بتاعي دايماً بيقول إن ربنا بيدبّر بطرق غامضة."
+   "exAr": "راعي الكنيسة بتاعي دايماً بيقول إن ربنا بيدبّر بطرق غامضة.",
+   "cat": "religion"
   },
   {
    "en": "coincidence",
    "ar": "صدفة",
    "exEn": "What an odd coincidence.",
-   "exAr": "صدفة غريبة قوي."
+   "exAr": "صدفة غريبة قوي.",
+   "cat": "dialogue"
   },
   {
    "en": "cross a sacred line",
    "ar": "يتخطى خط أحمر مقدس",
    "exEn": "Let's hope your crowd doesn't cross a sacred line.",
-   "exAr": "لنتمنى إن شلتك ما تتخطاش خط مقدس."
+   "exAr": "لنتمنى إن شلتك ما تتخطاش خط مقدس.",
+   "cat": "religion"
   },
   {
    "en": "bad blood",
    "ar": "عداوة قديمة مكتومة",
    "exEn": "Don't drag old bad blood into my project.",
-   "exAr": "ما تجرّش عداوات قديمة لمشروعي."
+   "exAr": "ما تجرّش عداوات قديمة لمشروعي.",
+   "cat": "dialogue"
   },
   {
    "en": "have your hands full",
    "ar": "مشغول على الآخر، إيدك مليانة",
    "exEn": "Looks like Tarek has his hands full.",
-   "exAr": "واضح إن طارق إيده مشغولة على الآخر."
+   "exAr": "واضح إن طارق إيده مشغولة على الآخر.",
+   "cat": "dialogue"
   },
   {
    "en": "keep the peace",
    "ar": "يحافظ على السلام ويفضّ النزاع",
    "exEn": "He has his hands full keeping the peace.",
-   "exAr": "إيده مشغولة وهو بيحافظ على السلام."
+   "exAr": "إيده مشغولة وهو بيحافظ على السلام.",
+   "cat": "dialogue"
   },
   {
    "en": "keep someone's name out of your mouth",
    "ar": "ما تجيبش سيرة حد غالي على لسانك",
    "exEn": "Keep my sister's name out of your mouth.",
-   "exAr": "ما تجيبش سيرة أختي على لسانك."
+   "exAr": "ما تجيبش سيرة أختي على لسانك.",
+   "cat": "dialogue"
   },
   {
    "en": "stay off my block",
    "ar": "ابعد عن منطقتي",
    "exEn": "Stay off my block, Kevin.",
-   "exAr": "ابعد عن منطقتي يا كيفن."
+   "exAr": "ابعد عن منطقتي يا كيفن.",
+   "cat": "dialogue"
   },
   {
    "en": "cross the line",
    "ar": "يتخطى حدوده، يعدّي الخط الأحمر",
    "exEn": "You crossed the line once.",
-   "exAr": "إنت اتخطيت حدودك مرة."
+   "exAr": "إنت اتخطيت حدودك مرة.",
+   "cat": "dialogue"
   },
   {
    "en": "don't push your luck",
    "ar": "ما تجازفش، ما تزقّش حظك",
    "exEn": "Don't push your luck tonight.",
-   "exAr": "ما تجازفش بحظك الليلة دي."
+   "exAr": "ما تجازفش بحظك الليلة دي.",
+   "cat": "dialogue"
   },
   {
    "en": "I hear you",
    "ar": "أنا فاهمك وحاسس بكلامك",
    "exEn": "I hear you, Raj.",
-   "exAr": "أنا فاهمك يا راج."
+   "exAr": "أنا فاهمك يا راج.",
+   "cat": "dialogue"
   },
   {
    "en": "pick a fight",
    "ar": "يفتعل خناقة",
    "exEn": "I'm not here to pick a fight.",
-   "exAr": "أنا مش هنا جاي خناقة."
+   "exAr": "أنا مش هنا جاي خناقة.",
+   "cat": "dialogue"
   },
   {
    "en": "cross paths",
    "ar": "طرقنا تتقاطع، نتقابل بالصدفة",
    "exEn": "I'm sure we'll cross paths again.",
-   "exAr": "متأكد إن طرقنا هتتقاطع تاني."
+   "exAr": "متأكد إن طرقنا هتتقاطع تاني.",
+   "cat": "dialogue"
   },
   {
    "en": "mass",
    "ar": "قداس (صلاة الأحد في الكنيسة الكاثوليكية)",
    "exEn": "Right after Sunday mass…",
-   "exAr": "على طول بعد قداس الأحد…"
+   "exAr": "على طول بعد قداس الأحد…",
+   "cat": "religion"
   },
   {
    "en": "parish",
    "ar": "الرعية، النطاق السكني التابع للكنيسة",
    "exEn": "We open the parish hall.",
-   "exAr": "بنفتح قاعة الرعية."
+   "exAr": "بنفتح قاعة الرعية.",
+   "cat": "religion"
   },
   {
    "en": "count on",
    "ar": "يعتمد على، واثق إنه مش هيخذلك",
    "exEn": "Forty families are counting on us.",
-   "exAr": "أربعين أسرة بتعتمد علينا."
+   "exAr": "أربعين أسرة بتعتمد علينا.",
+   "cat": "dialogue"
   },
   {
    "en": "lend a helping hand",
    "ar": "يمد يد العون والمساعدة",
    "exEn": "Thank you both for lending a helping hand.",
-   "exAr": "شكرًا ليكم الاتنين إنكم مدّيتوا يد العون."
+   "exAr": "شكرًا ليكم الاتنين إنكم مدّيتوا يد العون.",
+   "cat": "dialogue"
   },
   {
    "en": "clergy",
    "ar": "رجال الدين (في أي دين)",
    "exEn": "Our clergy and congregations can stand together.",
-   "exAr": "رجال الدين والمصلين عندنا يقدروا يقفوا مع بعض."
+   "exAr": "رجال الدين والمصلين عندنا يقدروا يقفوا مع بعض.",
+   "cat": "religion"
   },
   {
    "en": "congregation",
    "ar": "جماعة المصلين في مسجد أو كنيسة أو معبد",
    "exEn": "Our clergy and congregations stand together.",
-   "exAr": "رجال الدين والمصلين عندنا بيقفوا مع بعض."
+   "exAr": "رجال الدين والمصلين عندنا بيقفوا مع بعض.",
+   "cat": "religion"
   },
   {
    "en": "synagogue",
    "ar": "معبد يهودي",
    "exEn": "Our church, mosque and synagogue stand together.",
-   "exAr": "كنيستنا ومسجدنا ومعبدنا واقفين مع بعض."
+   "exAr": "كنيستنا ومسجدنا ومعبدنا واقفين مع بعض.",
+   "cat": "religion"
   },
   {
    "en": "Abrahamic house",
    "ar": "البيت الإبراهيمي (فكرة تجمع الأديان في بيت واحد)",
    "exEn": "Maybe one day we can build one Abrahamic house.",
-   "exAr": "ممكن يوم من الأيام نبني بيت إبراهيمي واحد."
+   "exAr": "ممكن يوم من الأيام نبني بيت إبراهيمي واحد.",
+   "cat": "religion"
   },
   {
    "en": "shoulder to shoulder",
    "ar": "كتف بكتف، جنب بعض",
    "exEn": "We can stand shoulder to shoulder.",
-   "exAr": "نقدر نقف كتف بكتف."
+   "exAr": "نقدر نقف كتف بكتف.",
+   "cat": "dialogue"
   },
   {
    "en": "blur the lines",
    "ar": "يميّع الحدود الفاصلة",
    "exEn": "Let's not blur the lines.",
-   "exAr": "تعالى ما نسيبهاش تميّع الحدود."
+   "exAr": "تعالى ما نسيبهاش تميّع الحدود.",
+   "cat": "dialogue"
   },
   {
    "en": "actions speak louder than words",
    "ar": "الأفعال أبلغ من الأقوال",
    "exEn": "Actions speak louder than words, gentlemen.",
-   "exAr": "الأفعال أبلغ من الأقوال يا جماعة."
+   "exAr": "الأفعال أبلغ من الأقوال يا جماعة.",
+   "cat": "dialogue"
   },
   {
    "en": "draw the line",
    "ar": "يحط خط أحمر فاصل",
    "exEn": "Let's draw the line at letting forty families freeze outside.",
-   "exAr": "تعالى نحط الحد عند إن أربعين أسرة تتجمد بره."
+   "exAr": "تعالى نحط الحد عند إن أربعين أسرة تتجمد بره.",
+   "cat": "dialogue"
   },
   {
    "en": "debt collector",
    "ar": "محصل ديون",
    "exEn": "How's that debt collector treating you?",
-   "exAr": "محصل الديون عامل معاك إيه؟"
+   "exAr": "محصل الديون عامل معاك إيه؟",
+   "cat": "dialogue"
   },
   {
    "en": "How's … treating you?",
    "ar": "الدنيا عاملة إيه معاك في…؟",
    "exEn": "How's your new job treating you?",
-   "exAr": "وظيفتك الجديدة عاملة معاك إيه؟"
+   "exAr": "وظيفتك الجديدة عاملة معاك إيه؟",
+   "cat": "dialogue"
   },
   {
    "en": "provide",
    "ar": "يرزق، يمد بالخير",
    "exEn": "God provided, David.",
-   "exAr": "ربنا رزق يا ديفيد."
+   "exAr": "ربنا رزق يا ديفيد.",
+   "cat": "dialogue"
   },
   {
    "en": "favor",
    "ar": "جميل، معروف",
    "exEn": "I don't need any favors.",
-   "exAr": "أنا مش محتاج أي جمايل من حد."
+   "exAr": "أنا مش محتاج أي جمايل من حد.",
+   "cat": "dialogue"
   },
   {
    "en": "no way",
    "ar": "مستحيل، ما يمكنش",
    "exEn": "No way, bagels weigh this much.",
-   "exAr": "مستحيل، البيجل وزنه يكون كده."
+   "exAr": "مستحيل، البيجل وزنه يكون كده.",
+   "cat": "dialogue"
   },
   {
    "en": "weigh",
    "ar": "يزن، وزنه كذا",
    "exEn": "These bagels weigh too much.",
-   "exAr": "البيجل ده وزنه زيادة قوي."
+   "exAr": "البيجل ده وزنه زيادة قوي.",
+   "cat": "dialogue"
   },
   {
    "en": "false bottom",
    "ar": "قاع مزدوج سري في صندوق أو شنطة",
    "exEn": "A false bottom with Goldstein's stamp.",
-   "exAr": "قاع مزدوج وعليه ختم جولدستين."
+   "exAr": "قاع مزدوج وعليه ختم جولدستين.",
+   "cat": "dialogue"
   },
   {
    "en": "penthouse",
    "ar": "شقة الدور الأخير الفاخرة فوق البرج",
    "exEn": "Addressed to a Manhattan penthouse.",
-   "exAr": "العنوان شقة فاخرة في مانهاتن."
+   "exAr": "العنوان شقة فاخرة في مانهاتن.",
+   "cat": "dialogue"
+  },
+  {
+   "en": "Music",
+   "ar": "الموسيقى",
+   "exEn": "",
+   "exAr": "",
+   "cat": "music"
+  },
+  {
+   "en": "Guitar",
+   "ar": "جيتار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "music"
+  },
+  {
+   "en": "Flute",
+   "ar": "فلوت (ناي)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "music"
+  },
+  {
+   "en": "Playlist",
+   "ar": "قائمة تشغيل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "music"
+  },
+  {
+   "en": "Melody",
+   "ar": "لحن",
+   "exEn": "",
+   "exAr": "",
+   "cat": "music"
+  },
+  {
+   "en": "Lyrics",
+   "ar": "كلمات الأغنية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "music"
+  },
+  {
+   "en": "Practice",
+   "ar": "يتدرّب، تمرين",
+   "exEn": "",
+   "exAr": "",
+   "cat": "music"
+  },
+  {
+   "en": "Perform",
+   "ar": "يؤدّي، يعزف على المسرح",
+   "exEn": "",
+   "exAr": "",
+   "cat": "music"
+  },
+  {
+   "en": "Voice",
+   "ar": "صوت (صوت الغنا)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "music"
+  },
+  {
+   "en": "Festival",
+   "ar": "مهرجان",
+   "exEn": "",
+   "exAr": "",
+   "cat": "music"
+  },
+  {
+   "en": "Reporter",
+   "ar": "مراسل صحفي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "music"
+  },
+  {
+   "en": "Airport",
+   "ar": "مطار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "Check-in desk",
+   "ar": "مكتب تسجيل الوصول",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "Customs",
+   "ar": "الجمارك",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "Pilot",
+   "ar": "طيّار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "Flight attendant",
+   "ar": "مضيف أو مضيفة طيران",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "Passenger",
+   "ar": "مسافر، راكب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "Travel documents",
+   "ar": "أوراق السفر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "Visa",
+   "ar": "تأشيرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "Ticket",
+   "ar": "تذكرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "Boarding pass",
+   "ar": "بطاقة الصعود للطائرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "Bags",
+   "ar": "شنط، حقائب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "Baggage claim",
+   "ar": "استلام الأمتعة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "Baggage claim area",
+   "ar": "منطقة استلام الأمتعة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "Departure",
+   "ar": "مغادرة، سفر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "Conductor",
+   "ar": "كمساري (اللي بيحصّل التذاكر في القطر)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "Apartment",
+   "ar": "شقة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home"
+  },
+  {
+   "en": "House",
+   "ar": "بيت",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home"
+  },
+  {
+   "en": "Villa",
+   "ar": "فيلا",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home"
+  },
+  {
+   "en": "Cottage",
+   "ar": "بيت ريفي صغير",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home"
+  },
+  {
+   "en": "Balcony",
+   "ar": "بلكونة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home"
+  },
+  {
+   "en": "Garden",
+   "ar": "حديقة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home"
+  },
+  {
+   "en": "Garage",
+   "ar": "جراج",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home"
+  },
+  {
+   "en": "Gate",
+   "ar": "بوابة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home"
+  },
+  {
+   "en": "Rent",
+   "ar": "إيجار (يأجّر)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home"
+  },
+  {
+   "en": "Lease",
+   "ar": "عقد إيجار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home"
+  },
+  {
+   "en": "Landlord",
+   "ar": "صاحب العقار (المالك)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home"
+  },
+  {
+   "en": "Deposit",
+   "ar": "تأمين مسترد، مقدم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home"
+  },
+  {
+   "en": "Mortgage",
+   "ar": "قرض عقاري",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home"
+  },
+  {
+   "en": "Library",
+   "ar": "مكتبة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Supermarket",
+   "ar": "سوبر ماركت",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Bakery",
+   "ar": "مخبز",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Pharmacy",
+   "ar": "صيدلية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Post office",
+   "ar": "مكتب بريد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Cafe",
+   "ar": "كافيه",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Cinema",
+   "ar": "سينما",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Police station",
+   "ar": "قسم شرطة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Hospital",
+   "ar": "مستشفى",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Bus stop",
+   "ar": "موقف أتوبيس",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Shopkeeper",
+   "ar": "صاحب المحل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Mailman",
+   "ar": "عامل البريد، اللي بيوزّع البوستة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Police officer",
+   "ar": "ضابط شرطة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Playground",
+   "ar": "ملعب أطفال",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Crosswalk",
+   "ar": "ممر مشاة (الخطوط البيضاء)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Bench",
+   "ar": "كرسي طويل في الحديقة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places"
+  },
+  {
+   "en": "Website",
+   "ar": "موقع إلكتروني",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Account",
+   "ar": "حساب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Password",
+   "ar": "كلمة السر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Login",
+   "ar": "تسجيل الدخول",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Sign up",
+   "ar": "يعمل حساب جديد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Shopping cart",
+   "ar": "سلة المشتريات",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Wishlist",
+   "ar": "قائمة الأمنيات",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Item",
+   "ar": "قطعة، صنف",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Product",
+   "ar": "منتج",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Size",
+   "ar": "مقاس",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Color",
+   "ar": "لون",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Add to cart",
+   "ar": "أضف للسلة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Delivery",
+   "ar": "توصيل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Shipping address",
+   "ar": "عنوان الشحن",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Billing address",
+   "ar": "عنوان الفاتورة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Payment",
+   "ar": "الدفع",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Order",
+   "ar": "طلب (أوردر)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Review",
+   "ar": "تقييم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
+  },
+  {
+   "en": "Refund",
+   "ar": "استرداد الفلوس",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping"
   }
  ]
 }
