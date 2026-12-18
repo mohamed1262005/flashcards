@@ -1,5 +1,5 @@
 {
- "version": 54,
+ "version": 55,
  "updated": "2026-12-18",
  "count": 830,
  "categories": [
@@ -3974,8 +3974,8 @@
   {
    "en": "presentation",
    "ar": "عرض تقديمي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I have a presentation at ten.",
+   "exAr": "عندي عرض تقديمي الساعة عشرة.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
    "kind": "word"
@@ -3983,8 +3983,8 @@
   {
    "en": "memo",
    "ar": "مذكرة داخلية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He wrote a short memo to the team.",
+   "exAr": "كتب مذكرة قصيرة للفريق.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
    "kind": "word"
@@ -3992,8 +3992,8 @@
   {
    "en": "reception",
    "ar": "الاستقبال",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Wait for me at reception.",
+   "exAr": "استناني عند الاستقبال.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
    "kind": "word"
@@ -4001,8 +4001,8 @@
   {
    "en": "hallway",
    "ar": "ممر (أمريكي)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Her office is at the end of the hallway.",
+   "exAr": "مكتبها في آخر الممر.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
    "kind": "word"
@@ -4010,8 +4010,8 @@
   {
    "en": "corridor",
    "ar": "ممر (بريطاني وأمريكي)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The corridor is always busy at noon.",
+   "exAr": "الممر دايمًا زحمة وقت الضهر.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
    "kind": "word"
@@ -4019,8 +4019,8 @@
   {
    "en": "cubicle",
    "ar": "مكتب صغير بحواجز (كوبيكل)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He works in a small cubicle.",
+   "exAr": "بيشتغل في كوبيكل صغير.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
    "kind": "word"
@@ -4028,8 +4028,8 @@
   {
    "en": "meeting",
    "ar": "اجتماع",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The meeting starts in five minutes.",
+   "exAr": "الاجتماع يبدأ بعد خمس دقايق.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
    "kind": "word"
@@ -4037,8 +4037,8 @@
   {
    "en": "full-time",
    "ar": "دوام كامل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She works full-time now.",
+   "exAr": "هي بتشتغل دوام كامل دلوقتي.",
    "cat": "work",
    "sub": "الوظائف والمهن",
    "kind": "word"
@@ -4046,8 +4046,8 @@
   {
    "en": "part-time",
    "ar": "دوام جزئي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He studies and works part-time.",
+   "exAr": "بيذاكر وبيشتغل دوام جزئي.",
    "cat": "work",
    "sub": "الوظائف والمهن",
    "kind": "word"
@@ -4055,8 +4055,8 @@
   {
    "en": "job",
    "ar": "وظيفة، شغل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He found a job near his house.",
+   "exAr": "لقى شغل قريب من بيته.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -4064,8 +4064,8 @@
   {
    "en": "occupation",
    "ar": "مهنة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Write your occupation on the form.",
+   "exAr": "اكتب مهنتك في الاستمارة.",
    "cat": "work",
    "sub": "الوظائف والمهن",
    "kind": "word"
@@ -4073,8 +4073,8 @@
   {
    "en": "career",
    "ar": "مسار مهني، كارير",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She changed her career at thirty.",
+   "exAr": "غيّرت مسارها المهني عند التلاتين.",
    "cat": "work",
    "sub": "الوظائف والمهن",
    "kind": "word"
@@ -4082,8 +4082,8 @@
   {
    "en": "journalist",
    "ar": "صحفي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The journalist asked three questions.",
+   "exAr": "الصحفي سأل تلات أسئلة.",
    "cat": "work",
    "sub": "الوظائف والمهن",
    "kind": "word"
@@ -4091,8 +4091,8 @@
   {
    "en": "doctor",
    "ar": "دكتور",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The doctor gave me a prescription.",
+   "exAr": "الدكتور كتب لي روشتة.",
    "cat": "work",
    "sub": "الوظائف والمهن",
    "kind": "word"
@@ -4100,8 +4100,8 @@
   {
    "en": "nurse",
    "ar": "ممرض، ممرضة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The nurse checked my blood pressure.",
+   "exAr": "الممرضة قاست ضغطي.",
    "cat": "work",
    "sub": "الوظائف والمهن",
    "kind": "word"
@@ -4109,8 +4109,8 @@
   {
    "en": "engineer",
    "ar": "مهندس",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My brother is a civil engineer.",
+   "exAr": "أخويا مهندس مدني.",
    "cat": "work",
    "sub": "الوظائف والمهن",
    "kind": "word"
@@ -4118,8 +4118,8 @@
   {
    "en": "driver",
    "ar": "سواق",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The driver knows every street here.",
+   "exAr": "السواق يعرف كل شارع هنا.",
    "cat": "work",
    "sub": "الوظائف والمهن",
    "kind": "word"
@@ -4127,8 +4127,8 @@
   {
    "en": "firefighter",
    "ar": "رجل إطفاء",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The firefighter carried the child out.",
+   "exAr": "رجل الإطفاء طلّع الطفل برّه.",
    "cat": "work",
    "sub": "الوظائف والمهن",
    "kind": "word"
@@ -4136,8 +4136,8 @@
   {
    "en": "lawyer",
    "ar": "محامي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Talk to a lawyer before you sign.",
+   "exAr": "كلم محامي قبل ما توقّع.",
    "cat": "work",
    "sub": "الوظائف والمهن",
    "kind": "word"
@@ -4145,8 +4145,8 @@
   {
    "en": "architect",
    "ar": "مهندس معماري",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The architect drew the whole building.",
+   "exAr": "المهندس المعماري رسم المبنى كله.",
    "cat": "work",
    "sub": "الوظائف والمهن",
    "kind": "word"
@@ -4154,8 +4154,8 @@
   {
    "en": "construction",
    "ar": "بناء، تشييد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Construction starts next month.",
+   "exAr": "البناء يبدأ الشهر الجاي.",
    "cat": "work",
    "sub": "الوظائف والمهن",
    "kind": "word"
@@ -4163,8 +4163,8 @@
   {
    "en": "lost luggage",
    "ar": "شنط ضايعة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I reported the lost luggage at once.",
+   "exAr": "بلّغت عن الشنط الضايعة على طول.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4174,8 +4174,8 @@
   {
    "en": "missed flight",
    "ar": "طيران فاتك",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "A missed flight cost him a day.",
+   "exAr": "الطيارة اللي فاتته كلّفته يوم.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4185,8 +4185,8 @@
   {
    "en": "delay",
    "ar": "تأخير",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The delay was two hours.",
+   "exAr": "التأخير كان ساعتين.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
    "kind": "word"
@@ -4194,8 +4194,8 @@
   {
    "en": "cancellation",
    "ar": "إلغاء",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The cancellation came by message.",
+   "exAr": "الإلغاء وصل في رسالة.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
    "kind": "word"
@@ -4203,8 +4203,8 @@
   {
    "en": "overbooked",
    "ar": "حجز زيادة عن المقاعد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The flight was overbooked.",
+   "exAr": "الطيارة كانت محجوزة زيادة.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
    "kind": "word"
@@ -4212,8 +4212,8 @@
   {
    "en": "theft",
    "ar": "سرقة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He reported the theft to the police.",
+   "exAr": "بلّغ الشرطة عن السرقة.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
    "kind": "word"
@@ -4221,8 +4221,8 @@
   {
    "en": "emergency",
    "ar": "حالة طارئة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Use this door only in an emergency.",
+   "exAr": "استخدم الباب ده في الحالة الطارئة بس.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
    "kind": "word"
@@ -4230,8 +4230,8 @@
   {
    "en": "insurance",
    "ar": "تأمين",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Travel insurance saved us money.",
+   "exAr": "تأمين السفر وفّر علينا فلوس.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
    "kind": "word"
@@ -4239,8 +4239,8 @@
   {
    "en": "complaint",
    "ar": "شكوى",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She filed a complaint about the room.",
+   "exAr": "قدّمت شكوى عن الأوضة.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
    "kind": "word"
@@ -4248,8 +4248,8 @@
   {
    "en": "replacement",
    "ar": "بديل، استبدال",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They sent a replacement the next day.",
+   "exAr": "بعتوا بديل تاني يوم.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
    "kind": "word"
@@ -4257,8 +4257,8 @@
   {
    "en": "rebook",
    "ar": "يعيد الحجز",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I had to rebook for tomorrow.",
+   "exAr": "اضطريت أعيد الحجز لبكرة.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
    "kind": "word"
@@ -4266,8 +4266,8 @@
   {
    "en": "reschedule",
    "ar": "يعيد الجدولة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Can we reschedule the meeting?",
+   "exAr": "ممكن نعيد جدولة الاجتماع؟",
    "cat": "travel",
    "sub": "المشاكل والحلول",
    "kind": "word"
@@ -4275,8 +4275,8 @@
   {
    "en": "customer service",
    "ar": "خدمة العملاء",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Customer service answered in a minute.",
+   "exAr": "خدمة العملاء ردت في دقيقة.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4286,8 +4286,8 @@
   {
    "en": "first aid",
    "ar": "إسعافات أولية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "There is a first aid box at reception.",
+   "exAr": "فيه شنطة إسعافات أولية عند الاستقبال.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4297,8 +4297,8 @@
   {
    "en": "patience",
    "ar": "صبر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Traffic jams need patience.",
+   "exAr": "الزحمة محتاجة صبر.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
    "kind": "word"
@@ -4306,8 +4306,8 @@
   {
    "en": "traffic jam",
    "ar": "زحمة مرور",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We sat in a traffic jam for an hour.",
+   "exAr": "قعدنا في زحمة مرور ساعة.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4317,8 +4317,8 @@
   {
    "en": "terminal",
    "ar": "صالة المطار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The bus leaves from terminal two.",
+   "exAr": "الأتوبيس بيقوم من صالة رقم اتنين.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
    "kind": "word"
@@ -4326,8 +4326,8 @@
   {
    "en": "underground",
    "ar": "مترو الأنفاق (بريطاني)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The underground is faster than the bus.",
+   "exAr": "المترو أسرع من الأتوبيس.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -4335,8 +4335,8 @@
   {
    "en": "subway",
    "ar": "مترو (أمريكي)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Take the subway to the last stop.",
+   "exAr": "خد المترو لآخر محطة.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -4344,8 +4344,8 @@
   {
    "en": "station",
    "ar": "محطة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The station is five minutes away.",
+   "exAr": "المحطة بعيدة خمس دقايق.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -4353,8 +4353,8 @@
   {
    "en": "platform",
    "ar": "رصيف المحطة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The train leaves from platform three.",
+   "exAr": "القطر بيقوم من رصيف تلاتة.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -4362,8 +4362,8 @@
   {
    "en": "line",
    "ar": "خط (مترو أو أتوبيس)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Take the green line and change once.",
+   "exAr": "خد الخط الأخضر وغيّر مرة.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -4371,8 +4371,8 @@
   {
    "en": "ticket machine",
    "ar": "ماكينة التذاكر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The ticket machine takes cards.",
+   "exAr": "ماكينة التذاكر بتاخد كروت.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4382,8 +4382,8 @@
   {
    "en": "turnstile",
    "ar": "بوابة التذاكر الدوارة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Put your ticket in the turnstile.",
+   "exAr": "حط تذكرتك في البوابة الدوارة.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -4391,8 +4391,8 @@
   {
    "en": "carpool",
    "ar": "مشاركة العربية مع ناس تانيين",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We carpool to work every day.",
+   "exAr": "بنشارك العربية للشغل كل يوم.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -4400,8 +4400,8 @@
   {
    "en": "shuttle",
    "ar": "أتوبيس أو طيارة بتمشي بانتظام بين مكانين",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "A shuttle takes you to the hotel.",
+   "exAr": "أتوبيس بيوديك الفندق.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -4409,8 +4409,8 @@
   {
    "en": "backpacking",
    "ar": "سفر بالشنطة على الظهر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They went backpacking for a month.",
+   "exAr": "سافروا بالشنطة على الظهر شهر.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
