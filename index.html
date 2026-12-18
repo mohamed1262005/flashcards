@@ -95,7 +95,10 @@ button{font-family:inherit}
 .coll-chev{width:18px;height:18px;color:var(--muted);flex:none;transform:scaleX(-1)}
 .sheet-wrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
 .sheet-wrap[hidden]{display:none}
-.sheet-back{position:absolute;inset:0;background:rgba(9,20,16,.44)}
+.sheet-back{position:absolute;inset:0;background:rgba(9,20,16,.44);touch-action:none}
+html.sheet-open,body.sheet-open{overflow:hidden;overscroll-behavior:none}
+body.sheet-open{position:fixed;inset:0;width:100%;touch-action:none}
+body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .sheet{position:relative;width:100%;max-width:520px;max-height:84vh;overflow:auto;background:var(--surface);border-radius:26px 26px 0 0;border:1px solid var(--line);border-bottom:0;padding:16px 16px 22px;box-shadow:0 -18px 44px rgba(19,32,25,.24);animation:sheetIn .22s ease}
 @keyframes sheetIn{from{transform:translateY(20px);opacity:.55}to{transform:none;opacity:1}}
 .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:2px 2px 14px}
@@ -1210,6 +1213,48 @@ function mergeStates(local, remote) {
     }
   });
   syncOnOpen();
+
+  /* ------------------------------------------------------------------
+     a sheet or a panel sits on top of the page: the page behind must not
+     scroll under it, on the phone or in the browser
+  ------------------------------------------------------------------ */
+  function syncSheetLock() {
+    var wraps = document.querySelectorAll('.sheet-wrap');
+    var open = false;
+    for (var i = 0; i < wraps.length; i++) {
+      if (!wraps[i].hidden) { open = true; break; }
+    }
+    if (open === document.body.classList.contains('sheet-open')) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    document.documentElement.classList.toggle('sheet-open', open);
+    document.body.classList.toggle('sheet-open', open);
+    if (open) {
+      document.body.style.top = (-y) + 'px';
+      sheetLockY = y;
+    } else {
+      document.body.style.top = '';
+      window.scrollTo(0, sheetLockY);
+    }
+  }
+  var sheetLockY = 0;
+
+  (function () {
+    try {
+      new MutationObserver(function () { syncSheetLock(); }).observe(document.body, {
+        attributes: true, subtree: true, attributeFilter: ['hidden']
+      });
+    } catch (e) {}
+    document.addEventListener('DOMContentLoaded', syncSheetLock);
+    window.addEventListener('load', syncSheetLock);
+    syncSheetLock();
+  })();
+
+  document.addEventListener('touchmove', function (ev) {
+    if (!document.body.classList.contains('sheet-open')) return;
+    var t = ev.target;
+    if (t && t.closest && t.closest('.sheet')) return;
+    ev.preventDefault();
+  }, {passive: false});
 
 
   /* ------------------------------------------------------------------
