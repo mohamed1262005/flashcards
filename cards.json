@@ -1,5 +1,5 @@
 {
- "version": 62,
+ "version": 63,
  "updated": "2026-12-18",
  "count": 830,
  "categories": [
@@ -76,7 +76,8 @@
    "exAr": "ممكن أستلف قلمك دقيقة؟",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "arrive",
@@ -85,7 +86,8 @@
    "exAr": "يصل القطار الساعة التاسعة.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "improve",
@@ -94,7 +96,8 @@
    "exAr": "أريد أن أحسّن لغتي الإنجليزية.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "avoid",
@@ -103,7 +106,8 @@
    "exAr": "حاول أن تتجنّب الطريق المزدحم.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "complain",
@@ -112,7 +116,8 @@
    "exAr": "اشتكى العميل من التأخير.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "promise",
@@ -121,7 +126,8 @@
    "exAr": "وعد بأن ينتهي من العمل اليوم.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "decide",
@@ -130,7 +136,8 @@
    "exAr": "قرّرنا تأجيل الاجتماع.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "explain",
@@ -139,7 +146,8 @@
    "exAr": "هل يمكنك أن تشرح الفكرة مرة أخرى؟",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "accept",
@@ -148,7 +156,8 @@
    "exAr": "قَبِل العرض بعد تفكير.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "refuse",
@@ -157,7 +166,8 @@
    "exAr": "رفضت توقيع العقد.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "suggest",
@@ -166,7 +176,8 @@
    "exAr": "أقترح أن نبدأ مبكرًا.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "apologize",
@@ -175,7 +186,8 @@
    "exAr": "اعتذر عن التأخير.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "appreciate",
@@ -184,7 +196,8 @@
    "exAr": "أقدّر مساعدتك كثيرًا.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "attend",
@@ -193,7 +206,8 @@
    "exAr": "سأحضر الاجتماع غدًا.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "apply",
@@ -202,7 +216,8 @@
    "exAr": "تقدّم لوظيفة جديدة الأسبوع الماضي.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "afford",
@@ -211,7 +226,8 @@
    "exAr": "لا أستطيع تحمّل تكلفة سيارة جديدة الآن.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "achieve",
@@ -220,7 +236,8 @@
    "exAr": "حقّقت هدفها قبل الموعد النهائي.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "increase",
@@ -229,7 +246,8 @@
    "exAr": "زادت أسعار الكهرباء هذا العام.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "decrease",
@@ -238,7 +256,8 @@
    "exAr": "قلّلنا استهلاك الماء في المنزل.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "choose",
@@ -247,7 +266,8 @@
    "exAr": "اختر اللون الذي تحبه.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "deliver",
@@ -256,7 +276,8 @@
    "exAr": "سيتم توصيل الطلب غدًا.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "repair",
@@ -265,7 +286,8 @@
    "exAr": "أصلح الفني الغسالة.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cancel",
@@ -274,7 +296,8 @@
    "exAr": "ألغيت الحجز لأنني كنت مريضًا.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "remind",
@@ -283,7 +306,8 @@
    "exAr": "ذكّرني بالاتصال به الليلة.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "measure",
@@ -292,7 +316,8 @@
    "exAr": "قِس الغرفة قبل شراء السجادة.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "compare",
@@ -301,7 +326,8 @@
    "exAr": "قارن الأسعار قبل الشراء.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "believe",
@@ -310,7 +336,8 @@
    "exAr": "أعتقد أن الفكرة جيدة.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "expect",
@@ -319,7 +346,8 @@
    "exAr": "أتوقّع وصوله قريبًا.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "mention",
@@ -328,7 +356,8 @@
    "exAr": "ذكر اسمك في الاجتماع.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "require",
@@ -337,7 +366,8 @@
    "exAr": "هذا العمل يتطلّب خبرة سنتين.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "prepare",
@@ -346,7 +376,8 @@
    "exAr": "جهّز العرض قبل الاجتماع.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "receive",
@@ -355,7 +386,8 @@
    "exAr": "استلمت رسالتك هذا الصباح.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "return",
@@ -364,7 +396,8 @@
    "exAr": "أعد الكتاب إلى المكتبة.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "spend",
@@ -373,7 +406,8 @@
    "exAr": "ينفق كثيرًا على القهوة.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "save",
@@ -382,7 +416,8 @@
    "exAr": "وفّر جزءًا من راتبك كل شهر.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "hire",
@@ -391,7 +426,8 @@
    "exAr": "وظّفت الشركة مهندسين جديدين.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "quit",
@@ -400,7 +436,8 @@
    "exAr": "استقال من العمل بعد ثلاث سنوات.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "available",
@@ -409,7 +446,8 @@
    "exAr": "هل الغرفة متاحة الأسبوع القادم؟",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "busy",
@@ -418,7 +456,8 @@
    "exAr": "أنا مشغول حتى المساء.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "enough",
@@ -427,7 +466,8 @@
    "exAr": "لدينا وقت كافٍ لإنهاء العمل.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cheap",
@@ -436,7 +476,8 @@
    "exAr": "هذا المطعم رخيص ولذيذ.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "quiet",
@@ -445,7 +486,8 @@
    "exAr": "الشارع هادئ في الليل.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "honest",
@@ -454,7 +496,8 @@
    "exAr": "كن صادقًا في تقييمك.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "careful",
@@ -463,7 +506,8 @@
    "exAr": "كن حريصًا عند التعامل مع الكهرباء.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "deadline",
@@ -472,7 +516,8 @@
    "exAr": "الموعد النهائي يوم الأحد.",
    "cat": "basics",
    "sub": "كلمات أساسية",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "fit right in",
@@ -483,7 +528,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "people of faith",
@@ -494,7 +540,8 @@
    "sub": "الدين",
    "kind": "expression",
    "origCat": "religion",
-   "origSub": "الدين"
+   "origSub": "الدين",
+   "src": "taleek"
   },
   {
    "en": "practicing",
@@ -503,7 +550,8 @@
    "exAr": "أنا مسلم ملتزم، بصلي خمس مرات في اليوم.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "head to",
@@ -514,7 +562,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "volunteer",
@@ -523,7 +572,8 @@
    "exAr": "بيتطوّع في بنك الطعام كل أسبوع.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "food pantry",
@@ -534,7 +584,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "say grace",
@@ -545,7 +596,8 @@
    "sub": "الدين",
    "kind": "expression",
    "origCat": "religion",
-   "origSub": "الدين"
+   "origSub": "الدين",
+   "src": "taleek"
   },
   {
    "en": "blessing",
@@ -554,7 +606,8 @@
    "exAr": "بنشكر ربنا على نعمه.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Do you mind if I…?",
@@ -565,7 +618,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "beliefs",
@@ -574,7 +628,8 @@
    "exAr": "بنحترم معتقدات بعض.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "impose",
@@ -583,7 +638,8 @@
    "exAr": "مفيش حد هنا بيحاول يفرض معتقداته عليّا.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "push",
@@ -592,7 +648,8 @@
    "exAr": "زق الباب فاتحه.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "common ground",
@@ -603,7 +660,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "space",
@@ -612,7 +670,8 @@
    "exAr": "سيبلي مساحتي، لو سمحت.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "hold on",
@@ -623,7 +682,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "my bad",
@@ -634,7 +694,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "come off as",
@@ -645,7 +706,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "rude",
@@ -654,7 +716,8 @@
    "exAr": "ده بان قليل الذوق.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "extend an olive branch",
@@ -665,7 +728,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "tenant",
@@ -674,7 +738,8 @@
    "exAr": "ده الساكن الجديد في الدور التاني.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "get caught in the rain",
@@ -685,7 +750,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "downpour",
@@ -694,7 +760,8 @@
    "exAr": "جريت البيت في المطر الغزير.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "break the ice",
@@ -705,7 +772,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "make it",
@@ -716,7 +784,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "pass away",
@@ -727,7 +796,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "breadwinner",
@@ -736,7 +806,8 @@
    "exAr": "هو عائل الأسرة.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Good Samaritan",
@@ -747,7 +818,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "multi-faith",
@@ -756,7 +828,8 @@
    "exAr": "عمارتنا مجتمع متعدد الأديان.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "in the same boat",
@@ -767,7 +840,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "strapped for cash",
@@ -778,7 +852,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "off the books",
@@ -789,7 +864,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "walk out on someone",
@@ -800,7 +876,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "drowning in debt",
@@ -811,7 +888,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "settle down",
@@ -822,7 +900,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "start off on the right foot",
@@ -833,7 +912,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "first impression",
@@ -844,7 +924,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "keep the faith",
@@ -855,7 +936,8 @@
    "sub": "الدين",
    "kind": "expression",
    "origCat": "religion",
-   "origSub": "الدين"
+   "origSub": "الدين",
+   "src": "taleek"
   },
   {
    "en": "by the way",
@@ -866,7 +948,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "mandatory",
@@ -875,7 +958,8 @@
    "exAr": "اجتماع العميل إلزامي.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "optional",
@@ -884,7 +968,8 @@
    "exAr": "الحضور اختياري.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "pitch",
@@ -893,7 +978,8 @@
    "exAr": "راج عايز العرض الساعة 1:15 بالظبط.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "sharp",
@@ -902,7 +988,8 @@
    "exAr": "خليك هناك 1:15 بالظبط.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "no exceptions",
@@ -913,7 +1000,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "whatever you do",
@@ -924,7 +1012,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "bring up",
@@ -935,7 +1024,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "devout",
@@ -944,7 +1034,8 @@
    "exAr": "راج جاي من عيلة متدينة جدًا.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "arranged marriage",
@@ -955,7 +1046,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "sermon",
@@ -964,7 +1056,8 @@
    "exAr": "مش هيفوّت خطبة الجمعة.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Sunday best",
@@ -975,7 +1068,8 @@
    "sub": "الدين",
    "kind": "expression",
    "origCat": "religion",
-   "origSub": "الدين"
+   "origSub": "الدين",
+   "src": "taleek"
   },
   {
    "en": "service",
@@ -984,7 +1078,8 @@
    "exAr": "خدمة الأحد بتبدأ الساعة تسعة.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "startle",
@@ -993,7 +1088,8 @@
    "exAr": "ما كانش قصدي أفزعك.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "stake out",
@@ -1004,7 +1100,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "stray cat",
@@ -1015,7 +1112,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "observant",
@@ -1024,7 +1122,8 @@
    "exAr": "هو يهودي ملتزم جدًا بشعائره.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "curiosity killed the cat",
@@ -1035,7 +1134,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "tight corner",
@@ -1046,7 +1146,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "clear your mind",
@@ -1057,7 +1158,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "in good conscience",
@@ -1068,7 +1170,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "mess with",
@@ -1079,7 +1182,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "religious accommodation",
@@ -1090,7 +1194,8 @@
    "sub": "الدين",
    "kind": "expression",
    "origCat": "religion",
-   "origSub": "الدين"
+   "origSub": "الدين",
+   "src": "taleek"
   },
   {
    "en": "I'll be right back",
@@ -1101,7 +1206,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "congregational",
@@ -1110,7 +1216,8 @@
    "exAr": "صلاة الجماعة في المسجد.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "hold the fort",
@@ -1121,7 +1228,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "push back",
@@ -1132,7 +1240,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "for good",
@@ -1143,7 +1252,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "practice what you preach",
@@ -1154,7 +1264,8 @@
    "sub": "الدين",
    "kind": "expression",
    "origCat": "religion",
-   "origSub": "الدين"
+   "origSub": "الدين",
+   "src": "taleek"
   },
   {
    "en": "behind closed doors",
@@ -1165,7 +1276,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "ablution",
@@ -1174,7 +1286,8 @@
    "exAr": "توضّى قبل الصلاة.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "come on in",
@@ -1185,7 +1298,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "I'd like you to meet…",
@@ -1196,7 +1310,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "caterer",
@@ -1205,7 +1320,8 @@
    "exAr": "بيشتغل متعهد ضيافة لمناسبات الشركات.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "sponsor",
@@ -1214,7 +1330,8 @@
    "exAr": "ديفيد بيرعى المركز الثقافي الجديد.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "community center",
@@ -1225,7 +1342,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "on behalf of",
@@ -1236,7 +1354,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "small world",
@@ -1247,7 +1366,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "break bread",
@@ -1258,7 +1378,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "motion blur",
@@ -1269,7 +1390,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "so much for",
@@ -1280,7 +1402,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "smoking gun",
@@ -1291,7 +1414,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "read between the lines",
@@ -1302,7 +1426,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "barge in",
@@ -1313,7 +1438,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "owe",
@@ -1322,7 +1448,8 @@
    "exAr": "أنا لسه مدين لك بجميل يا سارة.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "stand up for",
@@ -1333,7 +1460,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "take a stand",
@@ -1344,7 +1472,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "live and let live",
@@ -1355,7 +1484,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "open-minded",
@@ -1364,7 +1494,8 @@
    "exAr": "بحاول أفضل عقل متفتح.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "false alarm",
@@ -1375,7 +1506,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "observe the Sabbath",
@@ -1386,7 +1518,8 @@
    "sub": "الدين",
    "kind": "expression",
    "origCat": "religion",
-   "origSub": "الدين"
+   "origSub": "الدين",
+   "src": "taleek"
   },
   {
    "en": "unplug",
@@ -1395,7 +1528,8 @@
    "exAr": "لازم نفصل كل حاجة في يوم راحتنا.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "put on a front",
@@ -1406,7 +1540,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "lean on your faith",
@@ -1417,7 +1552,8 @@
    "sub": "الدين",
    "kind": "expression",
    "origCat": "religion",
-   "origSub": "الدين"
+   "origSub": "الدين",
+   "src": "taleek"
   },
   {
    "en": "get back on your feet",
@@ -1428,7 +1564,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "a blessing in disguise",
@@ -1439,7 +1576,8 @@
    "sub": "الدين",
    "kind": "expression",
    "origCat": "religion",
-   "origSub": "الدين"
+   "origSub": "الدين",
+   "src": "taleek"
   },
   {
    "en": "run into",
@@ -1450,7 +1588,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "scripture",
@@ -1459,7 +1598,8 @@
    "exAr": "كان بيقرأ في الكتب المقدسة طول الليل.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "give in to temptation",
@@ -1470,7 +1610,8 @@
    "sub": "الدين",
    "kind": "expression",
    "origCat": "religion",
-   "origSub": "الدين"
+   "origSub": "الدين",
+   "src": "taleek"
   },
   {
    "en": "dirty money",
@@ -1481,7 +1622,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "interest-free loan",
@@ -1492,7 +1634,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "answer to my prayer",
@@ -1503,7 +1646,8 @@
    "sub": "الدين",
    "kind": "expression",
    "origCat": "religion",
-   "origSub": "الدين"
+   "origSub": "الدين",
+   "src": "taleek"
   },
   {
    "en": "pastor",
@@ -1512,7 +1656,8 @@
    "exAr": "راعي الكنيسة بتاعي دايماً بيقول إن ربنا بيدبّر بطرق غامضة.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "God works in mysterious ways",
@@ -1523,7 +1668,8 @@
    "sub": "الدين",
    "kind": "expression",
    "origCat": "religion",
-   "origSub": "الدين"
+   "origSub": "الدين",
+   "src": "taleek"
   },
   {
    "en": "coincidence",
@@ -1532,7 +1678,8 @@
    "exAr": "صدفة غريبة قوي.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cross a sacred line",
@@ -1543,7 +1690,8 @@
    "sub": "الدين",
    "kind": "expression",
    "origCat": "religion",
-   "origSub": "الدين"
+   "origSub": "الدين",
+   "src": "taleek"
   },
   {
    "en": "bad blood",
@@ -1554,7 +1702,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "have your hands full",
@@ -1565,7 +1714,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "keep the peace",
@@ -1576,7 +1726,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "keep someone's name out of your mouth",
@@ -1587,7 +1738,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "stay off my block",
@@ -1598,7 +1750,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "cross the line",
@@ -1609,7 +1762,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "don't push your luck",
@@ -1620,7 +1774,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "I hear you",
@@ -1631,7 +1786,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "pick a fight",
@@ -1642,7 +1798,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "cross paths",
@@ -1653,7 +1810,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "mass",
@@ -1662,7 +1820,8 @@
    "exAr": "على طول بعد قداس الأحد…",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "parish",
@@ -1671,7 +1830,8 @@
    "exAr": "بنفتح قاعة الرعية.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "count on",
@@ -1682,7 +1842,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "lend a helping hand",
@@ -1693,7 +1854,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "clergy",
@@ -1702,7 +1864,8 @@
    "exAr": "رجال الدين والمصلين عندنا يقدروا يقفوا مع بعض.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "congregation",
@@ -1711,7 +1874,8 @@
    "exAr": "رجال الدين والمصلين عندنا بيقفوا مع بعض.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "synagogue",
@@ -1720,7 +1884,8 @@
    "exAr": "كنيستنا ومسجدنا ومعبدنا واقفين مع بعض.",
    "cat": "religion",
    "sub": "الدين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Abrahamic house",
@@ -1731,7 +1896,8 @@
    "sub": "الدين",
    "kind": "expression",
    "origCat": "religion",
-   "origSub": "الدين"
+   "origSub": "الدين",
+   "src": "taleek"
   },
   {
    "en": "shoulder to shoulder",
@@ -1742,7 +1908,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "blur the lines",
@@ -1753,7 +1920,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "actions speak louder than words",
@@ -1764,7 +1932,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "draw the line",
@@ -1775,7 +1944,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "debt collector",
@@ -1786,7 +1956,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "How's … treating you?",
@@ -1797,7 +1968,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "provide",
@@ -1806,7 +1978,8 @@
    "exAr": "ربنا رزق يا ديفيد.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "favor",
@@ -1815,7 +1988,8 @@
    "exAr": "أنا مش محتاج أي جمايل من حد.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "no way",
@@ -1826,7 +2000,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "weigh",
@@ -1835,7 +2010,8 @@
    "exAr": "البيجل ده وزنه زيادة قوي.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "false bottom",
@@ -1846,7 +2022,8 @@
    "sub": "حوار ومحادثة",
    "kind": "expression",
    "origCat": "dialogue",
-   "origSub": "حوار الأديان"
+   "origSub": "حوار الأديان",
+   "src": "taleek"
   },
   {
    "en": "penthouse",
@@ -1855,7 +2032,8 @@
    "exAr": "العنوان شقة فاخرة في مانهاتن.",
    "cat": "dialogue",
    "sub": "حوار الأديان",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Music",
@@ -1864,7 +2042,8 @@
    "exAr": "المزيكا بتخلي المشوار الطويل يعدي بسرعة.",
    "cat": "music",
    "sub": "الموسيقى",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Guitar",
@@ -1873,7 +2052,8 @@
    "exAr": "بيعزف جيتار كل جمعة بالليل.",
    "cat": "music",
    "sub": "الموسيقى",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Flute",
@@ -1882,7 +2062,8 @@
    "exAr": "اتعلمت الفلوت في المدرسة.",
    "cat": "music",
    "sub": "الموسيقى",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Playlist",
@@ -1891,7 +2072,8 @@
    "exAr": "عملت قائمة تشغيل للسفرية.",
    "cat": "music",
    "sub": "الموسيقى",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Melody",
@@ -1900,7 +2082,8 @@
    "exAr": "اللحن ده بيفضل في دماغي اليوم كله.",
    "cat": "music",
    "sub": "الموسيقى",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Lyrics",
@@ -1909,7 +2092,8 @@
    "exAr": "حافظ كلمات الأغنية.",
    "cat": "music",
    "sub": "الموسيقى",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Practice",
@@ -1918,7 +2102,8 @@
    "exAr": "محتاج تتدرّب على الكلام كل يوم.",
    "cat": "music",
    "sub": "الموسيقى",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Perform",
@@ -1927,7 +2112,8 @@
    "exAr": "هيعزفوا على المسرح النهاردة.",
    "cat": "music",
    "sub": "الموسيقى",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Voice",
@@ -1936,7 +2122,8 @@
    "exAr": "صوتها هادي وواضح.",
    "cat": "music",
    "sub": "الموسيقى",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Festival",
@@ -1945,7 +2132,8 @@
    "exAr": "المهرجان الموسيقي بيستمر تلات أيام.",
    "cat": "music",
    "sub": "الموسيقى",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Reporter",
@@ -1954,7 +2142,8 @@
    "exAr": "مراسل سأله سؤالين.",
    "cat": "music",
    "sub": "الموسيقى",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Airport",
@@ -1963,7 +2152,8 @@
    "exAr": "وصلنا المطار بدري ساعتين.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Check-in desk",
@@ -1974,7 +2164,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "السفر العام"
+   "origSub": "السفر العام",
+   "src": "taleek"
   },
   {
    "en": "Customs",
@@ -1983,7 +2174,8 @@
    "exAr": "الجمارك خدت خمس دقايق بس.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Pilot",
@@ -1992,7 +2184,8 @@
    "exAr": "الطيّار كلمنا قبل الإقلاع.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Flight attendant",
@@ -2003,7 +2196,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "السفر العام"
+   "origSub": "السفر العام",
+   "src": "taleek"
   },
   {
    "en": "Passenger",
@@ -2012,7 +2206,8 @@
    "exAr": "كل مسافر لازم يربط الحزام.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Travel documents",
@@ -2023,7 +2218,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "السفر العام"
+   "origSub": "السفر العام",
+   "src": "taleek"
   },
   {
    "en": "Visa",
@@ -2032,7 +2228,8 @@
    "exAr": "تأشيرته سارية ست شهور.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Ticket",
@@ -2041,7 +2238,8 @@
    "exAr": "اشتريت تذكرة ذهاب وعودة.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Boarding pass",
@@ -2052,7 +2250,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "السفر العام"
+   "origSub": "السفر العام",
+   "src": "taleek"
   },
   {
    "en": "Bags",
@@ -2061,7 +2260,8 @@
    "exAr": "شنطنا كانت آخر اللي طلعت.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Baggage claim",
@@ -2072,7 +2272,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "السفر العام"
+   "origSub": "السفر العام",
+   "src": "taleek"
   },
   {
    "en": "Baggage claim area",
@@ -2083,7 +2284,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "السفر العام"
+   "origSub": "السفر العام",
+   "src": "taleek"
   },
   {
    "en": "Departure",
@@ -2092,7 +2294,8 @@
    "exAr": "المغادرة الساعة ستة الصبح.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Conductor",
@@ -2101,7 +2304,8 @@
    "exAr": "الكمساري راجع تذاكرنا.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Apartment",
@@ -2110,7 +2314,8 @@
    "exAr": "شقتهم في الدور التالت.",
    "cat": "home",
    "sub": "أنواع السكن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "House",
@@ -2119,7 +2324,8 @@
    "exAr": "البيت فيه جنينة صغيرة.",
    "cat": "home",
    "sub": "أنواع السكن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Villa",
@@ -2128,7 +2334,8 @@
    "exAr": "أجروا فيلا على البحر.",
    "cat": "home",
    "sub": "أنواع السكن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Cottage",
@@ -2137,7 +2344,8 @@
    "exAr": "قعدنا في بيت ريفي في الريف.",
    "cat": "home",
    "sub": "أنواع السكن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Balcony",
@@ -2146,7 +2354,8 @@
    "exAr": "بشرب قهوتي على البلكونة.",
    "cat": "home",
    "sub": "أجزاء البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Garden",
@@ -2155,7 +2364,8 @@
    "exAr": "الجنينة محتاجة ميه كل صباح.",
    "cat": "home",
    "sub": "أجزاء البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Garage",
@@ -2164,7 +2374,8 @@
    "exAr": "العربية في الجراج.",
    "cat": "home",
    "sub": "أجزاء البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Gate",
@@ -2173,7 +2384,8 @@
    "exAr": "اقفل البوابة وانت خارج.",
    "cat": "home",
    "sub": "أجزاء البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Rent",
@@ -2182,7 +2394,8 @@
    "exAr": "بيأجروا شقة قريبة من المترو.",
    "cat": "home",
    "sub": "الإيجار والعقار",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Lease",
@@ -2191,7 +2404,8 @@
    "exAr": "وقّعنا عقد إيجار لسنة.",
    "cat": "home",
    "sub": "الإيجار والعقار",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Landlord",
@@ -2200,7 +2414,8 @@
    "exAr": "صاحب العقار صلّح السخان.",
    "cat": "home",
    "sub": "الإيجار والعقار",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Deposit",
@@ -2209,7 +2424,8 @@
    "exAr": "دفع شهر تأمين.",
    "cat": "home",
    "sub": "الإيجار والعقار",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Mortgage",
@@ -2218,7 +2434,8 @@
    "exAr": "خدوا قرض عقاري عشان يشتروا الشقة.",
    "cat": "home",
    "sub": "الإيجار والعقار",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Library",
@@ -2227,7 +2444,8 @@
    "exAr": "بذاكر في المكتبة أيام الحد.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Supermarket",
@@ -2236,7 +2454,8 @@
    "exAr": "السوبر ماركت بيقفل نص الليل.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Bakery",
@@ -2245,7 +2464,8 @@
    "exAr": "المخبز بيبيع عيش طازة كل صباح.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Pharmacy",
@@ -2254,7 +2474,8 @@
    "exAr": "الصيدلية جنب المخبز.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Post office",
@@ -2265,7 +2486,8 @@
    "sub": "الأماكن",
    "kind": "expression",
    "origCat": "places",
-   "origSub": "الحي والخدمات"
+   "origSub": "الحي والخدمات",
+   "src": "taleek"
   },
   {
    "en": "Cafe",
@@ -2274,7 +2496,8 @@
    "exAr": "اتقابلنا في كافيه صغير.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Cinema",
@@ -2283,7 +2506,8 @@
    "exAr": "اتفرجنا على الفيلم الجديد في السينما.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Police station",
@@ -2294,7 +2518,8 @@
    "sub": "الأماكن",
    "kind": "expression",
    "origCat": "places",
-   "origSub": "الحي والخدمات"
+   "origSub": "الحي والخدمات",
+   "src": "taleek"
   },
   {
    "en": "Hospital",
@@ -2303,7 +2528,8 @@
    "exAr": "المستشفى عشر دقايق من هنا.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Bus stop",
@@ -2314,7 +2540,8 @@
    "sub": "الأماكن",
    "kind": "expression",
    "origCat": "places",
-   "origSub": "الحي والخدمات"
+   "origSub": "الحي والخدمات",
+   "src": "taleek"
   },
   {
    "en": "Shopkeeper",
@@ -2323,7 +2550,8 @@
    "exAr": "صاحب المحل يعرف كل الناس في الشارع.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Mailman",
@@ -2332,7 +2560,8 @@
    "exAr": "عامل البريد بيجي قبل الضهر.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Police officer",
@@ -2343,7 +2572,8 @@
    "sub": "الأماكن",
    "kind": "expression",
    "origCat": "places",
-   "origSub": "الحي والخدمات"
+   "origSub": "الحي والخدمات",
+   "src": "taleek"
   },
   {
    "en": "Playground",
@@ -2352,7 +2582,8 @@
    "exAr": "الأطفال بيلعبوا في ملعب الأطفال.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Crosswalk",
@@ -2361,7 +2592,8 @@
    "exAr": "استخدم ممر المشاة مش وسط الطريق.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Bench",
@@ -2370,7 +2602,8 @@
    "exAr": "قعدنا على كرسي في الحديقة.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Website",
@@ -2379,7 +2612,8 @@
    "exAr": "الموقع شغال على أي موبايل.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Account",
@@ -2388,7 +2622,8 @@
    "exAr": "عملت حساب بإيميلي.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Password",
@@ -2397,7 +2632,8 @@
    "exAr": "غيّر كلمة السر كل كام شهر.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Login",
@@ -2406,7 +2642,8 @@
    "exAr": "صفحة تسجيل الدخول بتطلب كود.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Sign up",
@@ -2417,7 +2654,8 @@
    "sub": "التسوق",
    "kind": "expression",
    "origCat": "shopping",
-   "origSub": "التسوق أونلاين"
+   "origSub": "التسوق أونلاين",
+   "src": "taleek"
   },
   {
    "en": "Shopping cart",
@@ -2428,7 +2666,8 @@
    "sub": "التسوق",
    "kind": "expression",
    "origCat": "shopping",
-   "origSub": "التسوق أونلاين"
+   "origSub": "التسوق أونلاين",
+   "src": "taleek"
   },
   {
    "en": "Wishlist",
@@ -2437,7 +2676,8 @@
    "exAr": "حطيت الجاكيت في قائمة الأمنيات.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Item",
@@ -2446,7 +2686,8 @@
    "exAr": "الصنف ده خلص من المخزن.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Product",
@@ -2455,7 +2696,8 @@
    "exAr": "المنتج وصل في يومين.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Size",
@@ -2464,7 +2706,8 @@
    "exAr": "محتاج مقاس أكبر.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Color",
@@ -2473,7 +2716,8 @@
    "exAr": "اللون مختلف عن الصورة.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Add to cart",
@@ -2484,7 +2728,8 @@
    "sub": "التسوق",
    "kind": "expression",
    "origCat": "shopping",
-   "origSub": "التسوق أونلاين"
+   "origSub": "التسوق أونلاين",
+   "src": "taleek"
   },
   {
    "en": "Delivery",
@@ -2493,7 +2738,8 @@
    "exAr": "التوصيل بياخد تلات أيام.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Shipping address",
@@ -2504,7 +2750,8 @@
    "sub": "التسوق",
    "kind": "expression",
    "origCat": "shopping",
-   "origSub": "التسوق أونلاين"
+   "origSub": "التسوق أونلاين",
+   "src": "taleek"
   },
   {
    "en": "Billing address",
@@ -2515,7 +2762,8 @@
    "sub": "التسوق",
    "kind": "expression",
    "origCat": "shopping",
-   "origSub": "التسوق أونلاين"
+   "origSub": "التسوق أونلاين",
+   "src": "taleek"
   },
   {
    "en": "Payment",
@@ -2524,7 +2772,8 @@
    "exAr": "الدفع فشل أول مرة.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Order",
@@ -2533,7 +2782,8 @@
    "exAr": "طلبي لسه في الطريق.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Review",
@@ -2542,7 +2792,8 @@
    "exAr": "كتبت تقييم بعد ما وصل.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "Refund",
@@ -2551,7 +2802,8 @@
    "exAr": "رجّعوا لي الفلوس كلها.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "desk",
@@ -2560,7 +2812,8 @@
    "exAr": "كتبي على المكتب.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "chair",
@@ -2569,7 +2822,8 @@
    "exAr": "قرّب كرسيك.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "chalk",
@@ -2578,7 +2832,8 @@
    "exAr": "المدرس محتاج طباشير أكتر.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "chalkboard",
@@ -2587,7 +2842,8 @@
    "exAr": "كتب التاريخ على السبورة.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cupboard",
@@ -2596,7 +2852,8 @@
    "exAr": "الخرايط في الدولاب.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "pen",
@@ -2605,7 +2862,8 @@
    "exAr": "ممكن أستلف قلمك؟",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "pencil",
@@ -2614,7 +2872,8 @@
    "exAr": "ارسمها بقلم رصاص الأول.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "eraser",
@@ -2623,7 +2882,8 @@
    "exAr": "استخدم الأستيكة واكتبها تاني.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "rubber",
@@ -2632,7 +2892,8 @@
    "exAr": "الأستيكة تحت الترابيزة.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "ruler",
@@ -2641,7 +2902,8 @@
    "exAr": "قيس الخط بالمسطرة.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "notebook",
@@ -2650,7 +2912,8 @@
    "exAr": "اكتب الكلمات الجديدة في الكراسة.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "book",
@@ -2659,7 +2922,8 @@
    "exAr": "افتح كتابك صفحة عشرة.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "sharpener",
@@ -2668,7 +2932,8 @@
    "exAr": "البراية في شنطتي.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "marker",
@@ -2677,7 +2942,8 @@
    "exAr": "اكتب العنوان بقلم ماركر.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "computer",
@@ -2686,7 +2952,8 @@
    "exAr": "الكمبيوتر في المعمل جديد.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "tablet",
@@ -2695,7 +2962,8 @@
    "exAr": "بيقرا على تابلت.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "projector",
@@ -2704,7 +2972,8 @@
    "exAr": "البروجيكتور مش شغال النهاردة.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "screen",
@@ -2713,7 +2982,8 @@
    "exAr": "الكلمات على الشاشة.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "speaker",
@@ -2722,7 +2992,8 @@
    "exAr": "السماعة عالية أوي.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "map",
@@ -2731,7 +3002,8 @@
    "exAr": "افتح الخريطة صفحة اتناشر.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "globe",
@@ -2740,7 +3012,8 @@
    "exAr": "مجسم الكرة الأرضية جنب الشباك.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "clock",
@@ -2749,7 +3022,8 @@
    "exAr": "ساعة الحائط في الفصل متأخرة.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "watch",
@@ -2758,7 +3032,8 @@
    "exAr": "بص على ساعته مرتين.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "poster",
@@ -2767,7 +3042,8 @@
    "exAr": "عملنا ملصق عن الميه.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "dictionary",
@@ -2776,7 +3052,8 @@
    "exAr": "استخدم قاموس للكلمات الجديدة.",
    "cat": "school",
    "sub": "الصف والأدوات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "revise",
@@ -2785,7 +3062,8 @@
    "exAr": "براجع ملاحظاتي قبل الامتحان.",
    "cat": "school",
    "sub": "عادات المذاكرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "concentrate on",
@@ -2796,7 +3074,8 @@
    "sub": "المدرسة",
    "kind": "expression",
    "origCat": "school",
-   "origSub": "الصف والأدوات"
+   "origSub": "الصف والأدوات",
+   "src": "taleek"
   },
   {
    "en": "organize",
@@ -2805,7 +3084,8 @@
    "exAr": "نظّم ملفاتك حسب المادة.",
    "cat": "school",
    "sub": "عادات المذاكرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "schedule",
@@ -2814,7 +3094,8 @@
    "exAr": "جدول مواعيدي مليان يوم الحد.",
    "cat": "school",
    "sub": "عادات المذاكرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "memorize",
@@ -2823,7 +3104,8 @@
    "exAr": "متحفظش من غير ما تفهم.",
    "cat": "school",
    "sub": "عادات المذاكرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "take notes",
@@ -2834,7 +3116,8 @@
    "sub": "المدرسة",
    "kind": "expression",
    "origCat": "school",
-   "origSub": "الصف والأدوات"
+   "origSub": "الصف والأدوات",
+   "src": "taleek"
   },
   {
    "en": "procrastinate",
@@ -2843,7 +3126,8 @@
    "exAr": "بيأجّل الشغل قبل الامتحانات.",
    "cat": "school",
    "sub": "عادات المذاكرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "forget",
@@ -2852,7 +3136,8 @@
    "exAr": "دايمًا بنسى مقلمة الأقلام.",
    "cat": "school",
    "sub": "عادات المذاكرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "distract",
@@ -2861,7 +3146,8 @@
    "exAr": "الموبايلات بتشتّت انتباه الطلبة في الفصل.",
    "cat": "school",
    "sub": "عادات المذاكرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "bookstore",
@@ -2870,7 +3156,8 @@
    "exAr": "المكتبة بتبيع كتب قديمة برخص.",
    "cat": "school",
    "sub": "عادات المذاكرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "pupil",
@@ -2879,7 +3166,8 @@
    "exAr": "كل تلميذ عنده كراسة.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "classmate",
@@ -2888,7 +3176,8 @@
    "exAr": "زميلي في الفصل ساعدني في الرياضيات.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "principal",
@@ -2897,7 +3186,8 @@
    "exAr": "مدير المدرسة كلم المدرسة.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "headmaster",
@@ -2906,7 +3196,8 @@
    "exAr": "مدير المدرسة افتتح المعمل الجديد.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "teacher",
@@ -2915,7 +3206,8 @@
    "exAr": "مدرسنا بيشرح على مهله.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "mentor",
@@ -2924,7 +3216,8 @@
    "exAr": "القدوة الطيبة بتوفر عليك سنين.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "ask",
@@ -2933,7 +3226,8 @@
    "exAr": "اسأل لو مش فاهم.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "answer",
@@ -2942,7 +3236,8 @@
    "exAr": "محدش عرف يجاوب آخر سؤال.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "teach",
@@ -2951,7 +3246,8 @@
    "exAr": "بتعلّم إنجليزي أيام السبت.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "give homework",
@@ -2962,7 +3258,8 @@
    "sub": "المدرسة",
    "kind": "expression",
    "origCat": "school",
-   "origSub": "الصف والأدوات"
+   "origSub": "الصف والأدوات",
+   "src": "taleek"
   },
   {
    "en": "grade",
@@ -2971,7 +3268,8 @@
    "exAr": "جاب درجة كويسة في العلوم.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "mark",
@@ -2980,7 +3278,8 @@
    "exAr": "درجتي في التاريخ كانت واطية.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "year",
@@ -2989,7 +3288,8 @@
    "exAr": "السنة الدراسية تبدأ في سبتمبر.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "discipline",
@@ -2998,7 +3298,8 @@
    "exAr": "الانضباط بيساعدك تخلص في الوقت.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "listen to",
@@ -3009,7 +3310,8 @@
    "sub": "المدرسة",
    "kind": "expression",
    "origCat": "school",
-   "origSub": "الصف والأدوات"
+   "origSub": "الصف والأدوات",
+   "src": "taleek"
   },
   {
    "en": "study",
@@ -3018,7 +3320,8 @@
    "exAr": "بذاكر أحسن في الصبح.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "participate in",
@@ -3029,7 +3332,8 @@
    "sub": "المدرسة",
    "kind": "expression",
    "origCat": "school",
-   "origSub": "الصف والأدوات"
+   "origSub": "الصف والأدوات",
+   "src": "taleek"
   },
   {
    "en": "raise a hand",
@@ -3040,7 +3344,8 @@
    "sub": "المدرسة",
    "kind": "expression",
    "origCat": "school",
-   "origSub": "الصف والأدوات"
+   "origSub": "الصف والأدوات",
+   "src": "taleek"
   },
   {
    "en": "cheat",
@@ -3049,7 +3354,8 @@
    "exAr": "متعشش في الامتحان.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "respect",
@@ -3058,7 +3364,8 @@
    "exAr": "احترم مدرسك وزمايلك.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "strict",
@@ -3067,7 +3374,8 @@
    "exAr": "مدرسنا صارم بس عادل.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "patient",
@@ -3076,7 +3384,8 @@
    "exAr": "خليك صبور مع اللي بيتعلم ببطء.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "helpful",
@@ -3085,7 +3394,8 @@
    "exAr": "ملاحظاته ساعدت جدًا.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "funny",
@@ -3094,7 +3404,8 @@
    "exAr": "الحصة كانت مضحكة وقصيرة.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "serious",
@@ -3103,7 +3414,8 @@
    "exAr": "دي غلطة جادة.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "subject",
@@ -3112,7 +3424,8 @@
    "exAr": "مادتي المفضلة الأحياء.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "maths",
@@ -3121,7 +3434,8 @@
    "exAr": "الرياضيات محتاجة تمرين يومي.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "math",
@@ -3130,7 +3444,8 @@
    "exAr": "الرياضيات أسهل بالأمثلة.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "history",
@@ -3139,7 +3454,8 @@
    "exAr": "التاريخ بيكرر نفسه.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "ancient civilizations",
@@ -3150,7 +3466,8 @@
    "sub": "المدرسة",
    "kind": "expression",
    "origCat": "school",
-   "origSub": "الصف والأدوات"
+   "origSub": "الصف والأدوات",
+   "src": "taleek"
   },
   {
    "en": "geography",
@@ -3159,7 +3476,8 @@
    "exAr": "الجغرافيا علّمتنا عن الأنهار.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "literature",
@@ -3168,7 +3486,8 @@
    "exAr": "بتقرا أدب كتير.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "biology",
@@ -3177,7 +3496,8 @@
    "exAr": "الأحياء بتشرح الجسم بيشتغل إزاي.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "chemistry",
@@ -3186,7 +3506,8 @@
    "exAr": "معمل الكيمياء يوم التلات.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "physics",
@@ -3195,7 +3516,8 @@
    "exAr": "الفيزياء بتشرح الحاجات بتتحرك إزاي.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "science",
@@ -3204,7 +3526,8 @@
    "exAr": "العلوم حصتي المفضلة.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "compulsory",
@@ -3213,7 +3536,8 @@
    "exAr": "الرياضيات مادة إجبارية.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "exam",
@@ -3222,7 +3546,8 @@
    "exAr": "الامتحان النهائي في يونيو.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "test",
@@ -3231,7 +3556,8 @@
    "exAr": "عندنا اختبار كل خميس.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "quiz",
@@ -3240,7 +3566,8 @@
    "exAr": "الاختبار القصير كان عشر أسئلة بس.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "score",
@@ -3249,7 +3576,8 @@
    "exAr": "مجموع نقاطها كان الأعلى في الفصل.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "living things",
@@ -3260,7 +3588,8 @@
    "sub": "المدرسة",
    "kind": "expression",
    "origCat": "school",
-   "origSub": "الصف والأدوات"
+   "origSub": "الصف والأدوات",
+   "src": "taleek"
   },
   {
    "en": "matter",
@@ -3269,7 +3598,8 @@
    "exAr": "كل حاجة حوالينا مادة.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "energy",
@@ -3278,7 +3608,8 @@
    "exAr": "الشمس بتدينا طاقة.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "motion",
@@ -3287,7 +3618,8 @@
    "exAr": "حركة العربية كانت هادية.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "force",
@@ -3296,7 +3628,8 @@
    "exAr": "دفع الباب بقوة.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "substance",
@@ -3305,7 +3638,8 @@
    "exAr": "المادة دي بتدوب في الميه.",
    "cat": "school",
    "sub": "المواد والامتحانات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "stress",
@@ -3314,7 +3648,8 @@
    "exAr": "الضغط الزيادة بيمرّض الناس.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "conflict",
@@ -3323,7 +3658,8 @@
    "exAr": "حلّوا الخلاف في اجتماع واحد.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "argument",
@@ -3332,7 +3668,8 @@
    "exAr": "اتخانقت مع زميلي.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "mistake",
@@ -3341,7 +3678,8 @@
    "exAr": "كل واحد بيغلط أحيانًا.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "failure",
@@ -3350,7 +3688,8 @@
    "exAr": "الفشل علّمه أكتر من النجاح.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "unemployment",
@@ -3359,7 +3698,8 @@
    "exAr": "البطالة عالية بين الخريجين الجدد.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "resignation",
@@ -3368,7 +3708,8 @@
    "exAr": "بعث استقالته يوم الحد.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "advice",
@@ -3377,7 +3718,8 @@
    "exAr": "نصيحتها وفّرت عليّ وقت كبير.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "guidance",
@@ -3386,7 +3728,8 @@
    "exAr": "الموظفين الجدد محتاجين توجيه واضح.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "solution",
@@ -3395,7 +3738,8 @@
    "exAr": "لقينا حل بسيط.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "senior",
@@ -3404,7 +3748,8 @@
    "exAr": "هي أقدم مهندسة هنا.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "support",
@@ -3413,7 +3758,8 @@
    "exAr": "الفريق دعمّني بجد.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "management",
@@ -3422,7 +3768,8 @@
    "exAr": "الإدارة وافقت على الخطة.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "HR",
@@ -3431,7 +3778,8 @@
    "exAr": "الموارد البشرية بعتت العقد بالإيميل.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "difficult",
@@ -3440,7 +3788,8 @@
    "exAr": "الأسبوع الأول كان صعب.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "negative",
@@ -3449,7 +3798,8 @@
    "exAr": "التقييم السلبي لازم يكون واضح.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "constructive",
@@ -3458,7 +3808,8 @@
    "exAr": "ده كان نقد بنّاء.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "confidence",
@@ -3467,7 +3818,8 @@
    "exAr": "التمرين بيديك ثقة.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "encouragement",
@@ -3476,7 +3828,8 @@
    "exAr": "كلمة تشجيع بتفرق كتير.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "productivity",
@@ -3485,7 +3838,8 @@
    "exAr": "الفواصل القصيرة بتزود الإنتاجية.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "training",
@@ -3494,7 +3848,8 @@
    "exAr": "التدريب يبدأ الاثنين الجاي.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "colleague",
@@ -3503,7 +3858,8 @@
    "exAr": "زميل في الشغل وصّلني البيت.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "salary",
@@ -3512,7 +3868,8 @@
    "exAr": "راتبه زاد السنة دي.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "income",
@@ -3521,7 +3878,8 @@
    "exAr": "بيعيشوا على دخل واحد.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "paycheck",
@@ -3530,7 +3888,8 @@
    "exAr": "قسيمة المرتب بتوصل يوم ٢٨.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "pay slip",
@@ -3541,7 +3900,8 @@
    "sub": "العمل",
    "kind": "expression",
    "origCat": "work",
-   "origSub": "مهارات العمل"
+   "origSub": "مهارات العمل",
+   "src": "taleek"
   },
   {
    "en": "holiday",
@@ -3550,7 +3910,8 @@
    "exAr": "الاثنين إجازة رسمية.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "vacation",
@@ -3559,7 +3920,8 @@
    "exAr": "بناخد إجازة كل صيف.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "sick leave",
@@ -3570,7 +3932,8 @@
    "sub": "العمل",
    "kind": "expression",
    "origCat": "work",
-   "origSub": "مهارات العمل"
+   "origSub": "مهارات العمل",
+   "src": "taleek"
   },
   {
    "en": "leave",
@@ -3579,7 +3942,8 @@
    "exAr": "طلبت تصريح غياب تلات أيام.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "maternity leave",
@@ -3590,7 +3954,8 @@
    "sub": "العمل",
    "kind": "expression",
    "origCat": "work",
-   "origSub": "مهارات العمل"
+   "origSub": "مهارات العمل",
+   "src": "taleek"
   },
   {
    "en": "tax",
@@ -3599,7 +3964,8 @@
    "exAr": "الضريبة بتتضاف وقت الدفع.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "bonus",
@@ -3608,7 +3974,8 @@
    "exAr": "الفريق خد مكافأة في ديسمبر.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "benefits",
@@ -3617,7 +3984,8 @@
    "exAr": "مزايا الوظيفة فيها تأمين صحي.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "skills",
@@ -3626,7 +3994,8 @@
    "exAr": "عنده مهارات تقنية قوية.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "communication",
@@ -3635,7 +4004,8 @@
    "exAr": "التواصل الحسن بيوفر ساعات.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "teamwork",
@@ -3644,7 +4014,8 @@
    "exAr": "المشروع ده محتاج عمل جماعي.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "leadership",
@@ -3653,7 +4024,8 @@
    "exAr": "هي أظهرت قيادة حقيقية.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "problem solving",
@@ -3664,7 +4036,8 @@
    "sub": "العمل",
    "kind": "expression",
    "origCat": "work",
-   "origSub": "مهارات العمل"
+   "origSub": "مهارات العمل",
+   "src": "taleek"
   },
   {
    "en": "creativity",
@@ -3673,7 +4046,8 @@
    "exAr": "التصميم فيه إبداع.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "responsibility",
@@ -3682,7 +4056,8 @@
    "exAr": "الأمان مسؤولية كل واحد.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "decision-making",
@@ -3691,7 +4066,8 @@
    "exAr": "اتخاذ القرار الصح محتاج حقائق.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "reliable",
@@ -3700,7 +4076,8 @@
    "exAr": "يعتمد عليه تحت الضغط.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "flexible",
@@ -3709,7 +4086,8 @@
    "exAr": "مواعيدنا مرنة.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "hard-working",
@@ -3718,7 +4096,8 @@
    "exAr": "هي طالبة مجتهدة.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "task",
@@ -3727,7 +4106,8 @@
    "exAr": "خلّص المهمة دي قبل الضهر.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "duty",
@@ -3736,7 +4116,8 @@
    "exAr": "الرد على المكالمات جزء من واجبي.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "obligation",
@@ -3745,7 +4126,8 @@
    "exAr": "حسّ إنه ملزم يساعد.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "job description",
@@ -3756,7 +4138,8 @@
    "sub": "العمل",
    "kind": "expression",
    "origCat": "work",
-   "origSub": "مهارات العمل"
+   "origSub": "مهارات العمل",
+   "src": "taleek"
   },
   {
    "en": "supervise",
@@ -3765,7 +4148,8 @@
    "exAr": "هتشرف على الفريق الجديد.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "efficient",
@@ -3774,7 +4158,8 @@
    "exAr": "الطريقة دي أسرع وأكتر فعّالية.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "interview",
@@ -3783,7 +4168,8 @@
    "exAr": "مقابلتي يوم الحد الصبح.",
    "cat": "work",
    "sub": "مقابلة العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "employer",
@@ -3792,7 +4178,8 @@
    "exAr": "صاحب العمل بيدفع في الوقت.",
    "cat": "work",
    "sub": "مقابلة العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "employee",
@@ -3801,7 +4188,8 @@
    "exAr": "كل موظف بياخد كارنيه.",
    "cat": "work",
    "sub": "مقابلة العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "candidate",
@@ -3810,7 +4198,8 @@
    "exAr": "تلات مرشحين عدّوا الجولة الأولى.",
    "cat": "work",
    "sub": "مقابلة العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "applicant",
@@ -3819,7 +4208,8 @@
    "exAr": "المتقدم بعت سيرته الذاتية امبارح.",
    "cat": "work",
    "sub": "مقابلة العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "CV",
@@ -3828,7 +4218,8 @@
    "exAr": "ابعت سيرتك الذاتية في صفحة واحدة.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "curriculum vitae",
@@ -3839,7 +4230,8 @@
    "sub": "العمل",
    "kind": "expression",
    "origCat": "work",
-   "origSub": "مهارات العمل"
+   "origSub": "مهارات العمل",
+   "src": "taleek"
   },
   {
    "en": "resume",
@@ -3848,7 +4240,8 @@
    "exAr": "حدّث سيرتك الذاتية قبل ما تتقدم.",
    "cat": "work",
    "sub": "مقابلة العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cover letter",
@@ -3859,7 +4252,8 @@
    "sub": "العمل",
    "kind": "expression",
    "origCat": "work",
-   "origSub": "مهارات العمل"
+   "origSub": "مهارات العمل",
+   "src": "taleek"
   },
   {
    "en": "position",
@@ -3868,7 +4262,8 @@
    "exAr": "تقدّم لوظيفة جديدة.",
    "cat": "work",
    "sub": "مقابلة العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "qualified",
@@ -3877,7 +4272,8 @@
    "exAr": "هي مؤهلة للشغل ده.",
    "cat": "work",
    "sub": "مقابلة العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "prepared",
@@ -3886,7 +4282,8 @@
    "exAr": "جه مستعد للأسئلة.",
    "cat": "work",
    "sub": "مقابلة العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "professional",
@@ -3895,7 +4292,8 @@
    "exAr": "خلي الإيميل مهني.",
    "cat": "work",
    "sub": "مقابلة العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "successful",
@@ -3904,7 +4302,8 @@
    "exAr": "المشروع كان ناجح.",
    "cat": "work",
    "sub": "مقابلة العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "unsuccessful",
@@ -3913,7 +4312,8 @@
    "exAr": "المحاولة ما نجحتش.",
    "cat": "work",
    "sub": "مقابلة العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "laptop",
@@ -3922,7 +4322,8 @@
    "exAr": "بطارية اللابتوب بتخلص بسرعة.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "printer",
@@ -3931,7 +4332,8 @@
    "exAr": "الطابعة ورقها خلص.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "phone",
@@ -3940,7 +4342,8 @@
    "exAr": "رد على التليفون بأدب.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "document",
@@ -3949,7 +4352,8 @@
    "exAr": "احفظ المستند قبل ما تقفله.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "administrative assistant",
@@ -3960,7 +4364,8 @@
    "sub": "العمل",
    "kind": "expression",
    "origCat": "work",
-   "origSub": "مهارات العمل"
+   "origSub": "مهارات العمل",
+   "src": "taleek"
   },
   {
    "en": "audience",
@@ -3969,7 +4374,8 @@
    "exAr": "الجمهور سأل أسئلة كويسة.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "presentation",
@@ -3978,7 +4384,8 @@
    "exAr": "عندي عرض تقديمي الساعة عشرة.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "memo",
@@ -3987,7 +4394,8 @@
    "exAr": "كتب مذكرة قصيرة للفريق.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "reception",
@@ -3996,7 +4404,8 @@
    "exAr": "استناني عند الاستقبال.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "hallway",
@@ -4005,7 +4414,8 @@
    "exAr": "مكتبها في آخر الممر.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "corridor",
@@ -4014,7 +4424,8 @@
    "exAr": "الممر دايمًا زحمة وقت الضهر.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cubicle",
@@ -4023,7 +4434,8 @@
    "exAr": "بيشتغل في كوبيكل صغير.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "meeting",
@@ -4032,7 +4444,8 @@
    "exAr": "الاجتماع يبدأ بعد خمس دقايق.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "full-time",
@@ -4041,7 +4454,8 @@
    "exAr": "هي بتشتغل دوام كامل دلوقتي.",
    "cat": "work",
    "sub": "الوظائف والمهن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "part-time",
@@ -4050,7 +4464,8 @@
    "exAr": "بيذاكر وبيشتغل دوام جزئي.",
    "cat": "work",
    "sub": "الوظائف والمهن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "job",
@@ -4059,7 +4474,8 @@
    "exAr": "لقى شغل قريب من بيته.",
    "cat": "work",
    "sub": "مهارات العمل",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "occupation",
@@ -4068,7 +4484,8 @@
    "exAr": "اكتب مهنتك في الاستمارة.",
    "cat": "work",
    "sub": "الوظائف والمهن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "career",
@@ -4077,7 +4494,8 @@
    "exAr": "غيّرت مسارها المهني عند التلاتين.",
    "cat": "work",
    "sub": "الوظائف والمهن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "journalist",
@@ -4086,7 +4504,8 @@
    "exAr": "الصحفي سأل تلات أسئلة.",
    "cat": "work",
    "sub": "الوظائف والمهن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "doctor",
@@ -4095,7 +4514,8 @@
    "exAr": "الدكتور كتب لي روشتة.",
    "cat": "work",
    "sub": "الوظائف والمهن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "nurse",
@@ -4104,7 +4524,8 @@
    "exAr": "الممرضة قاست ضغطي.",
    "cat": "work",
    "sub": "الوظائف والمهن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "engineer",
@@ -4113,7 +4534,8 @@
    "exAr": "أخويا مهندس مدني.",
    "cat": "work",
    "sub": "الوظائف والمهن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "driver",
@@ -4122,7 +4544,8 @@
    "exAr": "السواق يعرف كل شارع هنا.",
    "cat": "work",
    "sub": "الوظائف والمهن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "firefighter",
@@ -4131,7 +4554,8 @@
    "exAr": "رجل الإطفاء طلّع الطفل برّه.",
    "cat": "work",
    "sub": "الوظائف والمهن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "lawyer",
@@ -4140,7 +4564,8 @@
    "exAr": "كلم محامي قبل ما توقّع.",
    "cat": "work",
    "sub": "الوظائف والمهن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "architect",
@@ -4149,7 +4574,8 @@
    "exAr": "المهندس المعماري رسم المبنى كله.",
    "cat": "work",
    "sub": "الوظائف والمهن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "construction",
@@ -4158,7 +4584,8 @@
    "exAr": "البناء يبدأ الشهر الجاي.",
    "cat": "work",
    "sub": "الوظائف والمهن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "lost luggage",
@@ -4169,7 +4596,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "المشاكل والحلول"
+   "origSub": "المشاكل والحلول",
+   "src": "taleek"
   },
   {
    "en": "missed flight",
@@ -4180,7 +4608,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "المشاكل والحلول"
+   "origSub": "المشاكل والحلول",
+   "src": "taleek"
   },
   {
    "en": "delay",
@@ -4189,7 +4618,8 @@
    "exAr": "التأخير كان ساعتين.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cancellation",
@@ -4198,7 +4628,8 @@
    "exAr": "الإلغاء وصل في رسالة.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "overbooked",
@@ -4207,7 +4638,8 @@
    "exAr": "الطيارة كانت محجوزة زيادة.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "theft",
@@ -4216,7 +4648,8 @@
    "exAr": "بلّغ الشرطة عن السرقة.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "emergency",
@@ -4225,7 +4658,8 @@
    "exAr": "استخدم الباب ده في الحالة الطارئة بس.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "insurance",
@@ -4234,7 +4668,8 @@
    "exAr": "تأمين السفر وفّر علينا فلوس.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "complaint",
@@ -4243,7 +4678,8 @@
    "exAr": "قدّمت شكوى عن الأوضة.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "replacement",
@@ -4252,7 +4688,8 @@
    "exAr": "بعتوا بديل تاني يوم.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "rebook",
@@ -4261,7 +4698,8 @@
    "exAr": "اضطريت أعيد الحجز لبكرة.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "reschedule",
@@ -4270,7 +4708,8 @@
    "exAr": "ممكن نعيد جدولة الاجتماع؟",
    "cat": "travel",
    "sub": "المشاكل والحلول",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "customer service",
@@ -4281,7 +4720,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "المشاكل والحلول"
+   "origSub": "المشاكل والحلول",
+   "src": "taleek"
   },
   {
    "en": "first aid",
@@ -4292,7 +4732,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "المشاكل والحلول"
+   "origSub": "المشاكل والحلول",
+   "src": "taleek"
   },
   {
    "en": "patience",
@@ -4301,7 +4742,8 @@
    "exAr": "الزحمة محتاجة صبر.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "traffic jam",
@@ -4312,7 +4754,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "المشاكل والحلول"
+   "origSub": "المشاكل والحلول",
+   "src": "taleek"
   },
   {
    "en": "terminal",
@@ -4321,7 +4764,8 @@
    "exAr": "الأتوبيس بيقوم من صالة رقم اتنين.",
    "cat": "travel",
    "sub": "المشاكل والحلول",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "underground",
@@ -4330,7 +4774,8 @@
    "exAr": "المترو أسرع من الأتوبيس.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "subway",
@@ -4339,7 +4784,8 @@
    "exAr": "خد المترو لآخر محطة.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "station",
@@ -4348,7 +4794,8 @@
    "exAr": "المحطة بعيدة خمس دقايق.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "platform",
@@ -4357,7 +4804,8 @@
    "exAr": "القطر بيقوم من رصيف تلاتة.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "line",
@@ -4366,7 +4814,8 @@
    "exAr": "خد الخط الأخضر وغيّر مرة.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "ticket machine",
@@ -4377,7 +4826,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "السفر العام"
+   "origSub": "السفر العام",
+   "src": "taleek"
   },
   {
    "en": "turnstile",
@@ -4386,7 +4836,8 @@
    "exAr": "حط تذكرتك في البوابة الدوارة.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "carpool",
@@ -4395,7 +4846,8 @@
    "exAr": "بنشارك العربية للشغل كل يوم.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "shuttle",
@@ -4404,7 +4856,8 @@
    "exAr": "أتوبيس بيوديك الفندق.",
    "cat": "travel",
    "sub": "السفر العام",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "backpacking",
@@ -4413,7 +4866,8 @@
    "exAr": "سافروا بالشنطة على الظهر شهر.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "hiking",
@@ -4422,7 +4876,8 @@
    "exAr": "طلعنا مشي طويل في الجبال.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "swimming",
@@ -4431,7 +4886,8 @@
    "exAr": "العوم رياضتي المفضلة.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "sunbathing",
@@ -4440,7 +4896,8 @@
    "exAr": "قضّوا الصبح بيتشمسوا.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "surfing",
@@ -4449,7 +4906,8 @@
    "exAr": "ركوب الأمواج محتاج موج قوي.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "diving",
@@ -4458,7 +4916,8 @@
    "exAr": "الغطس هنا آمن مع مرشد.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "exploring",
@@ -4467,7 +4926,8 @@
    "exAr": "قضينا اليوم بنستكشف البلد القديمة.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "tourist",
@@ -4476,7 +4936,8 @@
    "exAr": "كل سائح بيسأل عن الشارع ده.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "traveler",
@@ -4485,7 +4946,8 @@
    "exAr": "المسافر كان شايل شنطة صغيرة.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "journey",
@@ -4494,7 +4956,8 @@
    "exAr": "الرحلة خدت تسع ساعات.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "trip",
@@ -4503,7 +4966,8 @@
    "exAr": "عملنا رحلة قصيرة للساحل.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "tour",
@@ -4512,7 +4976,8 @@
    "exAr": "الجولة بتاخد ساعتين.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "guide",
@@ -4521,7 +4986,8 @@
    "exAr": "مرشدنا كان بيتكلم تلات لغات.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "itinerary",
@@ -4530,7 +4996,8 @@
    "exAr": "خطة الرحلة فيها أربع محطات.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "exciting",
@@ -4539,7 +5006,8 @@
    "exAr": "أول يوم كان مشوّق.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "relaxing",
@@ -4548,7 +5016,8 @@
    "exAr": "الشط كان هادي ومريح.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "adventurous",
@@ -4557,7 +5026,8 @@
    "exAr": "هي مسافرة بتحب المغامرة.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "unforgettable",
@@ -4566,7 +5036,8 @@
    "exAr": "الغروب ده مش هيتنسى.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "resort",
@@ -4575,7 +5046,8 @@
    "exAr": "المنتجع فيه حمامي سباحة.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "unpack",
@@ -4584,7 +5056,8 @@
    "exAr": "بفرّغ الشنطة أول ما أوصل.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "sunglasses",
@@ -4593,7 +5066,8 @@
    "exAr": "متنساش نضارة الشمس.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "attraction",
@@ -4602,7 +5076,8 @@
    "exAr": "القلعة دي أهم مكان جذب سياحي.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "aquarium",
@@ -4611,7 +5086,8 @@
    "exAr": "الأطفال حبوا الأكواريوم.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "theme park",
@@ -4622,7 +5098,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "المعالم والأنشطة"
+   "origSub": "المعالم والأنشطة",
+   "src": "taleek"
   },
   {
    "en": "sightseeing",
@@ -4631,7 +5108,8 @@
    "exAr": "عملنا مشاهدة معالم الصبح كله.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "guided tour",
@@ -4642,7 +5120,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "المعالم والأنشطة"
+   "origSub": "المعالم والأنشطة",
+   "src": "taleek"
   },
   {
    "en": "entry fee",
@@ -4653,7 +5132,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "المعالم والأنشطة"
+   "origSub": "المعالم والأنشطة",
+   "src": "taleek"
   },
   {
    "en": "souvenir",
@@ -4662,7 +5142,8 @@
    "exAr": "اشتريت تذكار صغير لأمي.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "discount",
@@ -4671,7 +5152,8 @@
    "exAr": "الطلبة بياخدوا خصم هنا.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "excursion",
@@ -4680,7 +5162,8 @@
    "exAr": "الفندق بيعمل رحلة قصيرة ليوم.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "museum",
@@ -4689,7 +5172,8 @@
    "exAr": "المتحف بيقفل أيام الاتنين.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "monument",
@@ -4698,7 +5182,8 @@
    "exAr": "النصب ده عمره تلات مية سنة.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "hotel",
@@ -4707,7 +5192,8 @@
    "exAr": "فندقنا قريب من المحطة.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "hostel",
@@ -4716,7 +5202,8 @@
    "exAr": "الهوستل كان رخيص ونضيف.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "guest house",
@@ -4727,7 +5214,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "الفندق والإقامة"
+   "origSub": "الفندق والإقامة",
+   "src": "taleek"
   },
   {
    "en": "motel",
@@ -4736,7 +5224,8 @@
    "exAr": "الموتيل على الطريق السريع على طول.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "single room",
@@ -4747,7 +5236,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "الفندق والإقامة"
+   "origSub": "الفندق والإقامة",
+   "src": "taleek"
   },
   {
    "en": "double room",
@@ -4758,7 +5248,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "الفندق والإقامة"
+   "origSub": "الفندق والإقامة",
+   "src": "taleek"
   },
   {
    "en": "suite",
@@ -4767,7 +5258,8 @@
    "exAr": "السويت فيه مطبخ صغير.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "lobby",
@@ -4776,7 +5268,8 @@
    "exAr": "استنى في اللوبي عشر دقايق.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "key card",
@@ -4787,7 +5280,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "الفندق والإقامة"
+   "origSub": "الفندق والإقامة",
+   "src": "taleek"
   },
   {
    "en": "spa",
@@ -4796,7 +5290,8 @@
    "exAr": "السبا في الدور الأخير.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "check in",
@@ -4807,7 +5302,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "الفندق والإقامة"
+   "origSub": "الفندق والإقامة",
+   "src": "taleek"
   },
   {
    "en": "check out",
@@ -4818,7 +5314,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "الفندق والإقامة"
+   "origSub": "الفندق والإقامة",
+   "src": "taleek"
   },
   {
    "en": "laundry service",
@@ -4829,7 +5326,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "الفندق والإقامة"
+   "origSub": "الفندق والإقامة",
+   "src": "taleek"
   },
   {
    "en": "concierge",
@@ -4838,7 +5336,8 @@
    "exAr": "موظف الاستقبال حجزلنا تاكسي.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "reservation",
@@ -4847,7 +5346,8 @@
    "exAr": "عندي حجز باسمي.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "carriage",
@@ -4856,7 +5356,8 @@
    "exAr": "عربيتنا هي التالتة.",
    "cat": "travel",
    "sub": "القطر والأتوبيس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "passenger car",
@@ -4867,7 +5368,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "القطر والأتوبيس"
+   "origSub": "القطر والأتوبيس",
+   "src": "taleek"
   },
   {
    "en": "ticket office",
@@ -4878,7 +5380,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "القطر والأتوبيس"
+   "origSub": "القطر والأتوبيس",
+   "src": "taleek"
   },
   {
    "en": "timetable",
@@ -4887,7 +5390,8 @@
    "exAr": "بص على جدول مواعيد القطر قبل ما تمشي.",
    "cat": "travel",
    "sub": "القطر والأتوبيس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "railway",
@@ -4896,7 +5400,8 @@
    "exAr": "سكة حديد مقفولة النهاردة.",
    "cat": "travel",
    "sub": "القطر والأتوبيس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "railroad",
@@ -4905,7 +5410,8 @@
    "exAr": "سكة حديد ماشية جنب النهر.",
    "cat": "travel",
    "sub": "القطر والأتوبيس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "track",
@@ -4914,7 +5420,8 @@
    "exAr": "ابعد عن القضبان.",
    "cat": "travel",
    "sub": "القطر والأتوبيس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "express train",
@@ -4925,7 +5432,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "القطر والأتوبيس"
+   "origSub": "القطر والأتوبيس",
+   "src": "taleek"
   },
   {
    "en": "sleeper train",
@@ -4936,7 +5444,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "القطر والأتوبيس"
+   "origSub": "القطر والأتوبيس",
+   "src": "taleek"
   },
   {
    "en": "bus station",
@@ -4947,7 +5456,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "القطر والأتوبيس"
+   "origSub": "القطر والأتوبيس",
+   "src": "taleek"
   },
   {
    "en": "route",
@@ -4956,7 +5466,8 @@
    "exAr": "خط السير ده بياخد ساعة.",
    "cat": "travel",
    "sub": "القطر والأتوبيس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "luggage",
@@ -4965,7 +5476,8 @@
    "exAr": "شنط السفر بتاعتي تقيلة.",
    "cat": "travel",
    "sub": "المطار والطيران",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "carry-on",
@@ -4974,7 +5486,8 @@
    "exAr": "أنا معايا شنطة صغيرة في الطيارة بس.",
    "cat": "travel",
    "sub": "المطار والطيران",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "runway",
@@ -4983,7 +5496,8 @@
    "exAr": "الطيارة واقفة على مدرج الطيارة.",
    "cat": "travel",
    "sub": "المطار والطيران",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "aisle seat",
@@ -4994,7 +5508,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "المطار والطيران"
+   "origSub": "المطار والطيران",
+   "src": "taleek"
   },
   {
    "en": "window seat",
@@ -5005,7 +5520,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "المطار والطيران"
+   "origSub": "المطار والطيران",
+   "src": "taleek"
   },
   {
    "en": "turbulence",
@@ -5014,7 +5530,8 @@
    "exAr": "كان فيه اضطراب جوي كتير.",
    "cat": "travel",
    "sub": "المطار والطيران",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "jet lag",
@@ -5025,7 +5542,8 @@
    "sub": "السفر",
    "kind": "expression",
    "origCat": "travel",
-   "origSub": "المطار والطيران"
+   "origSub": "المطار والطيران",
+   "src": "taleek"
   },
   {
    "en": "hose",
@@ -5034,7 +5552,8 @@
    "exAr": "هات خرطوم المية للزرع.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "gloves",
@@ -5043,7 +5562,8 @@
    "exAr": "البس جوانتي لما تحفر.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "pot",
@@ -5052,7 +5572,8 @@
    "exAr": "حط النبتة في أصيص أكبر.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "dig",
@@ -5061,7 +5582,8 @@
    "exAr": "لازم نحفر هنا.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "water",
@@ -5070,7 +5592,8 @@
    "exAr": "اسقي الزرع كل صبح.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "grow",
@@ -5079,7 +5602,8 @@
    "exAr": "الطماطم بينمو بسرعة هنا.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cut",
@@ -5088,7 +5612,8 @@
    "exAr": "ماتقطعش الفرع ده.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "prune",
@@ -5097,7 +5622,8 @@
    "exAr": "لازم تقلم الشجرة في الشتا.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "vegetable garden",
@@ -5108,7 +5634,8 @@
    "sub": "الطبيعة",
    "kind": "expression",
    "origCat": "nature",
-   "origSub": "الحديقة والزرع"
+   "origSub": "الحديقة والزرع",
+   "src": "taleek"
   },
   {
    "en": "flower bed",
@@ -5119,7 +5646,8 @@
    "sub": "الطبيعة",
    "kind": "expression",
    "origCat": "nature",
-   "origSub": "الحديقة والزرع"
+   "origSub": "الحديقة والزرع",
+   "src": "taleek"
   },
   {
    "en": "orchard",
@@ -5128,7 +5656,8 @@
    "exAr": "عمي عنده بستان فاكهة.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "compost",
@@ -5137,7 +5666,8 @@
    "exAr": "حط سماد عضوي على التربة.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "fertilizer",
@@ -5146,7 +5676,8 @@
    "exAr": "السماد ده قوي.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "soil",
@@ -5155,7 +5686,8 @@
    "exAr": "التربة ناشفة خالص.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "sunlight",
@@ -5164,7 +5696,8 @@
    "exAr": "النبتة دي محتاجة ضوء الشمس.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "shade",
@@ -5173,7 +5706,8 @@
    "exAr": "اقعد في الظل.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "greenhouse",
@@ -5182,7 +5716,8 @@
    "exAr": "بيزرعوا خيار في صوبة زراعية.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "rake",
@@ -5191,7 +5726,8 @@
    "exAr": "ناولني المدمة.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "plant",
@@ -5200,7 +5736,8 @@
    "exAr": "هزرع نعناع هنا.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "tree",
@@ -5209,7 +5746,8 @@
    "exAr": "الشجرة دي قديمة جدا.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "overgrown",
@@ -5218,7 +5756,8 @@
    "exAr": "الجنينة نامية بشكل عشوائي.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "morning routine",
@@ -5229,7 +5768,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "wake up",
@@ -5240,7 +5780,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "brush teeth",
@@ -5251,7 +5792,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "wash your face",
@@ -5262,7 +5804,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "shower",
@@ -5271,7 +5814,8 @@
    "exAr": "الدش سخن.",
    "cat": "daily",
    "sub": "الروتين اليومي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "take a shower",
@@ -5282,7 +5826,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "have a shower",
@@ -5293,7 +5838,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "afternoon routine",
@@ -5304,7 +5850,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "night routine",
@@ -5315,7 +5862,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "wash the dishes",
@@ -5326,7 +5874,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "do the dishes",
@@ -5337,7 +5886,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "do the washing up",
@@ -5348,7 +5898,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "prepare clothes",
@@ -5359,7 +5910,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "family meeting",
@@ -5370,7 +5922,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "movie night",
@@ -5381,7 +5934,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "film night",
@@ -5392,7 +5946,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "visiting relatives",
@@ -5403,7 +5958,8 @@
    "sub": "الحياة اليومية",
    "kind": "expression",
    "origCat": "daily",
-   "origSub": "الروتين اليومي"
+   "origSub": "الروتين اليومي",
+   "src": "taleek"
   },
   {
    "en": "mass incarceration",
@@ -5414,7 +5970,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "private prison",
@@ -5425,7 +5982,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "for-profit prison",
@@ -5436,7 +5994,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "locked up",
@@ -5447,7 +6006,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "doing time",
@@ -5458,7 +6018,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "behind bars",
@@ -5469,7 +6030,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "cash cow",
@@ -5480,7 +6042,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "stock ticker",
@@ -5491,7 +6054,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "investor",
@@ -5500,7 +6064,8 @@
    "exAr": "مستثمر اشترى الأسهم.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
-   "kind": "word"
+   "kind": "word",
+   "src": "shifra"
   },
   {
    "en": "prison industrial complex",
@@ -5511,7 +6076,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "occupancy quota",
@@ -5522,7 +6088,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "taxpayer money",
@@ -5533,7 +6100,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "petty crime",
@@ -5544,7 +6112,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "misdemeanor",
@@ -5553,7 +6122,8 @@
    "exAr": "كانت جنحة بس.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
-   "kind": "word"
+   "kind": "word",
+   "src": "shifra"
   },
   {
    "en": "felony",
@@ -5562,7 +6132,8 @@
    "exAr": "سرقة عربية جناية.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
-   "kind": "word"
+   "kind": "word",
+   "src": "shifra"
   },
   {
    "en": "fine",
@@ -5571,7 +6142,8 @@
    "exAr": "كان لازم يدفع غرامة.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
-   "kind": "word"
+   "kind": "word",
+   "src": "shifra"
   },
   {
    "en": "conflict of interest",
@@ -5582,7 +6154,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "bail",
@@ -5591,7 +6164,8 @@
    "exAr": "أهله دفعوا الكفالة.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
-   "kind": "word"
+   "kind": "word",
+   "src": "shifra"
   },
   {
    "en": "post bail",
@@ -5602,7 +6176,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "public defender",
@@ -5613,7 +6188,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "plea bargain",
@@ -5624,7 +6200,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "plead guilty",
@@ -5635,7 +6212,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "felony record",
@@ -5646,7 +6224,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "inmate",
@@ -5655,7 +6234,8 @@
    "exAr": "النزيل بيشتغل في المطبخ.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
-   "kind": "word"
+   "kind": "word",
+   "src": "shifra"
   },
   {
    "en": "prison labor",
@@ -5666,7 +6246,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "minimum wage",
@@ -5677,7 +6258,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "loophole",
@@ -5686,7 +6268,8 @@
    "exAr": "الشركات بتستغل ثغرة قانونية في الضرايب.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
-   "kind": "word"
+   "kind": "word",
+   "src": "shifra"
   },
   {
    "en": "second-class citizen",
@@ -5697,7 +6280,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "criminal record",
@@ -5708,7 +6292,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "revolving door",
@@ -5719,7 +6304,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "Wall Street",
@@ -5730,7 +6316,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "Congress",
@@ -5739,7 +6326,8 @@
    "exAr": "الكونجرس وافق على القانون.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
-   "kind": "word"
+   "kind": "word",
+   "src": "shifra"
   },
   {
    "en": "Democrats",
@@ -5748,7 +6336,8 @@
    "exAr": "الديمقراطيين كسبوا الولاية.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
-   "kind": "word"
+   "kind": "word",
+   "src": "shifra"
   },
   {
    "en": "Republicans",
@@ -5757,7 +6346,8 @@
    "exAr": "الجمهوريين عايزين ضرايب أقل.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
-   "kind": "word"
+   "kind": "word",
+   "src": "shifra"
   },
   {
    "en": "lobbyist",
@@ -5766,7 +6356,8 @@
    "exAr": "لوبي دفع حساب العشا.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
-   "kind": "word"
+   "kind": "word",
+   "src": "shifra"
   },
   {
    "en": "debate",
@@ -5775,7 +6366,8 @@
    "exAr": "المناظرة بتبدأ الساعة تسعة.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
-   "kind": "word"
+   "kind": "word",
+   "src": "shifra"
   },
   {
    "en": "election",
@@ -5784,7 +6376,8 @@
    "exAr": "الانتخابات الشهر الجاي.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
-   "kind": "word"
+   "kind": "word",
+   "src": "shifra"
   },
   {
    "en": "paycheck to paycheck",
@@ -5795,7 +6388,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "flat broke",
@@ -5806,7 +6400,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "rat race",
@@ -5817,7 +6412,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "the American dream",
@@ -5828,7 +6424,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "carrot and stick",
@@ -5839,7 +6436,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "dangling a carrot",
@@ -5850,7 +6448,8 @@
    "sub": "شفرة أمريكا",
    "kind": "expression",
    "origCat": "shifra",
-   "origSub": "السياسة والاقتصاد"
+   "origSub": "السياسة والاقتصاد",
+   "src": "shifra"
   },
   {
    "en": "flat",
@@ -5859,7 +6458,8 @@
    "exAr": "بنأجر شقة صغيرة.",
    "cat": "home",
    "sub": "أنواع السكن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "dorm",
@@ -5868,7 +6468,8 @@
    "exAr": "ساكن في سكن الطلبة.",
    "cat": "home",
    "sub": "أنواع السكن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "studio",
@@ -5877,7 +6478,8 @@
    "exAr": "شقة غرفة واحدة أرخص.",
    "cat": "home",
    "sub": "أنواع السكن",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "roof",
@@ -5886,7 +6488,8 @@
    "exAr": "سطح البيت محتاج تصليح.",
    "cat": "home",
    "sub": "أجزاء البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "key",
@@ -5895,7 +6498,8 @@
    "exAr": "ضيعت المفتاح بتاعي.",
    "cat": "home",
    "sub": "أجزاء البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "contract",
@@ -5904,7 +6508,8 @@
    "exAr": "اقرا العقد الأول.",
    "cat": "home",
    "sub": "الإيجار والعقار",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "real estate agent",
@@ -5913,7 +6518,8 @@
    "exAr": "الوسيط العقاري ورّانا شقتين.",
    "cat": "home",
    "sub": "الإيجار والعقار",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "furnished",
@@ -5922,7 +6528,8 @@
    "exAr": "الشقة مفروشة.",
    "cat": "home",
    "sub": "الإيجار والعقار",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "unfurnished",
@@ -5931,7 +6538,8 @@
    "exAr": "اخترنا شقة غير مفروشة.",
    "cat": "home",
    "sub": "الإيجار والعقار",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "appliance",
@@ -5940,7 +6548,8 @@
    "exAr": "الجهاز المنزلي ده جديد.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "oven",
@@ -5949,7 +6558,8 @@
    "exAr": "حط الكيكة في الفرن.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "microwave",
@@ -5958,7 +6568,8 @@
    "exAr": "سخّنه في الميكروويف.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "blender",
@@ -5967,7 +6578,8 @@
    "exAr": "الخلاط صوته عالي.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "kettle",
@@ -5976,7 +6588,8 @@
    "exAr": "اغلي مية في الغلاية.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "toaster",
@@ -5985,7 +6598,8 @@
    "exAr": "محمصة التوست باظت.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "fridge",
@@ -5994,7 +6608,8 @@
    "exAr": "التلاجة فاضية.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "dishwasher",
@@ -6003,7 +6618,8 @@
    "exAr": "ماعندناش غسالة أطباق.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "heater",
@@ -6012,7 +6628,8 @@
    "exAr": "شغّل الدفاية.",
    "cat": "tech",
    "sub": "البيت الذكي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "smart home",
@@ -6021,7 +6638,8 @@
    "exAr": "البيت الذكي بتاعهم بيوفر كهربا.",
    "cat": "tech",
    "sub": "البيت الذكي",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "smart fridge",
@@ -6030,7 +6648,8 @@
    "exAr": "التلاجة الذكية بتقولك الناقص إيه.",
    "cat": "tech",
    "sub": "البيت الذكي",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "sweep",
@@ -6039,7 +6658,8 @@
    "exAr": "امسح المطبخ بالمقشة بعد الطبخ.",
    "cat": "daily",
    "sub": "أعمال البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "mop",
@@ -6048,7 +6668,8 @@
    "exAr": "لازم أمسح الأرض بالمياه.",
    "cat": "daily",
    "sub": "أعمال البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "dust",
@@ -6057,7 +6678,8 @@
    "exAr": "شيل الغبار من الرفوف كل أسبوع.",
    "cat": "daily",
    "sub": "أعمال البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "scrub",
@@ -6066,7 +6688,8 @@
    "exAr": "افرك الحلة كويس.",
    "cat": "daily",
    "sub": "أعمال البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "iron",
@@ -6075,7 +6698,8 @@
    "exAr": "لازم أكوي القميص بتاعي.",
    "cat": "daily",
    "sub": "أعمال البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "fold",
@@ -6084,7 +6708,8 @@
    "exAr": "اطوي الفوط لو سمحت.",
    "cat": "daily",
    "sub": "أعمال البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "hang",
@@ -6093,7 +6718,8 @@
    "exAr": "علّق الهدوم برة.",
    "cat": "daily",
    "sub": "أعمال البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "hook",
@@ -6102,7 +6728,8 @@
    "exAr": "حط الشنطة على الخطاف.",
    "cat": "daily",
    "sub": "أعمال البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "detergent",
@@ -6111,7 +6738,8 @@
    "exAr": "خلص مسحوق الغسيل عندنا.",
    "cat": "daily",
    "sub": "أعمال البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "make the bed",
@@ -6120,7 +6748,8 @@
    "exAr": "برتب السرير كل صبح.",
    "cat": "daily",
    "sub": "أعمال البيت",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "duster",
@@ -6129,7 +6758,8 @@
    "exAr": "استخدم منفضة الغبار على التلفزيون.",
    "cat": "daily",
    "sub": "أعمال البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "sponge",
@@ -6138,7 +6768,8 @@
    "exAr": "الاسفنجة ريحتها وحشة.",
    "cat": "daily",
    "sub": "أعمال البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "laundry basket",
@@ -6147,7 +6778,8 @@
    "exAr": "حط القميص في سلة الغسيل.",
    "cat": "daily",
    "sub": "أعمال البيت",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "set the table",
@@ -6156,7 +6788,8 @@
    "exAr": "جهّز السفرة لو سمحت.",
    "cat": "daily",
    "sub": "أعمال البيت",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "street food",
@@ -6165,7 +6798,8 @@
    "exAr": "أكل الشارع هنا رخيص وطازة.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "stall",
@@ -6174,7 +6808,8 @@
    "exAr": "اشترينا مانجا من كشك.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cart",
@@ -6183,7 +6818,8 @@
    "exAr": "العربة بتبيع ذرة كل مسا.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "vendor",
@@ -6192,7 +6828,8 @@
    "exAr": "البائع إدّانا صوص زيادة.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "burger",
@@ -6201,7 +6838,8 @@
    "exAr": "طلبت برغر بالجبنة.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "sandwich",
@@ -6210,7 +6848,8 @@
    "exAr": "عمل ساندوتش جبنة.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "fries",
@@ -6219,7 +6858,8 @@
    "exAr": "البطاطس كانت مالح زيادة.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "pizza",
@@ -6228,7 +6868,8 @@
    "exAr": "قسّمنا بيتزا كبيرة.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "slice",
@@ -6237,7 +6878,8 @@
    "exAr": "خد شريحة كيكة واحدة.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "popcorn",
@@ -6246,7 +6888,8 @@
    "exAr": "اشترينا فشار قبل الفيلم.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "corn",
@@ -6255,7 +6898,8 @@
    "exAr": "بيشووا الذرة في الشارع.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "crepe",
@@ -6264,7 +6908,8 @@
    "exAr": "بتحب الكريب بالشوكولاتة.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "candy",
@@ -6273,7 +6918,8 @@
    "exAr": "الأطفال طلبوا حلوى.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "shawarma",
@@ -6282,7 +6928,8 @@
    "exAr": "شاورما واحدة كفاية عليّا.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "ice cream",
@@ -6291,7 +6938,8 @@
    "exAr": "أكلنا آيس كريم بعد العشا.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "chocolate",
@@ -6300,7 +6948,8 @@
    "exAr": "بيخلي شوكولاتة في شنطته.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "melt",
@@ -6309,7 +6958,8 @@
    "exAr": "الجبنة بتذوب بسرعة في الطاسة.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "grab",
@@ -6318,7 +6968,8 @@
    "exAr": "خد كرسي بسرعة قبل ما يمتلي.",
    "cat": "food",
    "sub": "أكل الشارع",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "juice",
@@ -6327,7 +6978,8 @@
    "exAr": "بشرب عصير برتقان كل صباح.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "soda",
@@ -6336,7 +6988,8 @@
    "exAr": "بطّل يشرب مياه غازية السنة دي.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "bottle",
@@ -6345,7 +6998,8 @@
    "exAr": "هات زجاجة ميه من فضلك.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "straw",
@@ -6354,7 +7008,8 @@
    "exAr": "الجرسون نسي الشفاطة.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "living room",
@@ -6363,7 +7018,8 @@
    "exAr": "بنتفرج على التلفزيون في غرفة المعيشة.",
    "cat": "home",
    "sub": "غرف البيت",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "dining room",
@@ -6372,7 +7028,8 @@
    "exAr": "غرفة الطعام صغيرة.",
    "cat": "home",
    "sub": "غرف البيت",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "bedroom",
@@ -6381,7 +7038,8 @@
    "exAr": "غرفة النوم بتاعتي فوق.",
    "cat": "home",
    "sub": "غرف البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "bathroom",
@@ -6390,7 +7048,8 @@
    "exAr": "الحمام جنب المطبخ.",
    "cat": "home",
    "sub": "غرف البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "ground floor",
@@ -6399,7 +7058,8 @@
    "exAr": "مكتبي في الدور الأرضي.",
    "cat": "home",
    "sub": "غرف البيت",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "floor",
@@ -6408,7 +7068,8 @@
    "exAr": "ساكنة في الدور التالت.",
    "cat": "home",
    "sub": "غرف البيت",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "furniture",
@@ -6417,7 +7078,8 @@
    "exAr": "اشترينا أثاث جديد.",
    "cat": "home",
    "sub": "الأثاث",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "couch",
@@ -6426,7 +7088,8 @@
    "exAr": "القطة بتنام على الكنبة.",
    "cat": "home",
    "sub": "الأثاث",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "armchair",
@@ -6435,7 +7098,8 @@
    "exAr": "فوتيه بابا جنب الشباك.",
    "cat": "home",
    "sub": "الأثاث",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "coffee table",
@@ -6444,7 +7108,8 @@
    "exAr": "حط الكوبايات على ترابيزة القهوة الصغيرة.",
    "cat": "home",
    "sub": "الأثاث",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "TV stand",
@@ -6453,7 +7118,8 @@
    "exAr": "حامل التلفزيون جديد.",
    "cat": "home",
    "sub": "الأثاث",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "bookshelf",
@@ -6462,7 +7128,8 @@
    "exAr": "محتاجين رف كتب تاني.",
    "cat": "home",
    "sub": "الأثاث",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "carpet",
@@ -6471,7 +7138,8 @@
    "exAr": "السجادة وسخة.",
    "cat": "home",
    "sub": "الأثاث",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "wardrobe",
@@ -6480,7 +7148,8 @@
    "exAr": "هدومي في الدولاب.",
    "cat": "home",
    "sub": "الأثاث",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "dresser",
@@ -6489,7 +7158,8 @@
    "exAr": "حط ساعتك على التسريحة.",
    "cat": "home",
    "sub": "الأثاث",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "pillow",
@@ -6498,7 +7168,8 @@
    "exAr": "الوسادة دي ناعمة زيادة.",
    "cat": "home",
    "sub": "الأثاث",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "blanket",
@@ -6507,7 +7178,8 @@
    "exAr": "محتاج بطانية تانية النهاردة بالليل.",
    "cat": "home",
    "sub": "الأثاث",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "lamp",
@@ -6516,7 +7188,8 @@
    "exAr": "شغّل الأباجورة لو سمحت.",
    "cat": "home",
    "sub": "الأثاث",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "nightstand",
@@ -6525,7 +7198,8 @@
    "exAr": "تليفوني على الكومودينو.",
    "cat": "home",
    "sub": "الأثاث",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "closet",
@@ -6534,7 +7208,8 @@
    "exAr": "الخزانة مليانة جزمة.",
    "cat": "home",
    "sub": "الأثاث",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "counter",
@@ -6543,7 +7218,8 @@
    "exAr": "امسح سطح المطبخ بعد الطبخ.",
    "cat": "home",
    "sub": "الأثاث",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "dumplings",
@@ -6552,7 +7228,8 @@
    "exAr": "الزلابية جت مع صوص حار.",
    "cat": "food",
    "sub": "المطبخ العالمي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "soy sauce",
@@ -6561,7 +7238,8 @@
    "exAr": "حط شوية صوص صويا على الرز.",
    "cat": "food",
    "sub": "المطبخ العالمي",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "pork",
@@ -6570,7 +7248,8 @@
    "exAr": "الطبق ده معمول بلحم الخنزير.",
    "cat": "food",
    "sub": "المطبخ العالمي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "salty",
@@ -6579,7 +7258,8 @@
    "exAr": "الشوربة مالح زيادة النهاردة.",
    "cat": "food",
    "sub": "المطبخ العالمي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "fried",
@@ -6588,7 +7268,8 @@
    "exAr": "بفضّل السمك المقلي مع الرز.",
    "cat": "food",
    "sub": "المطبخ العالمي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "steamed",
@@ -6597,7 +7278,8 @@
    "exAr": "الخضار المطهو على البخار بيحفظ طعمه.",
    "cat": "food",
    "sub": "المطبخ العالمي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cuisine",
@@ -6606,7 +7288,8 @@
    "exAr": "بحب المطبخ الهندي.",
    "cat": "food",
    "sub": "المطبخ العالمي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "baguette",
@@ -6615,7 +7298,8 @@
    "exAr": "اشترت خبز فرنسي طازة.",
    "cat": "food",
    "sub": "المطبخ العالمي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "paella",
@@ -6624,7 +7308,8 @@
    "exAr": "البايا طبق إسباني.",
    "cat": "food",
    "sub": "المطبخ العالمي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "shrimp",
@@ -6633,7 +7318,8 @@
    "exAr": "الجمبري اتطبخ بالتوم.",
    "cat": "food",
    "sub": "المطبخ العالمي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "quantity",
@@ -6642,7 +7328,8 @@
    "exAr": "محتاجين كمية كبيرة من الرز.",
    "cat": "food",
    "sub": "المطبخ العالمي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "buffet",
@@ -6651,7 +7338,8 @@
    "exAr": "الفندق فيه بوفيه فطار.",
    "cat": "food",
    "sub": "المطعم",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "waiter",
@@ -6660,7 +7348,8 @@
    "exAr": "الجرسون جاب المنيو.",
    "cat": "food",
    "sub": "المطعم",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "waitress",
@@ -6669,7 +7358,8 @@
    "exAr": "الجرسونة عارفة أطباق النهار.",
    "cat": "food",
    "sub": "المطعم",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "chef",
@@ -6678,7 +7368,8 @@
    "exAr": "الشيف جه على ترابيزتنا.",
    "cat": "food",
    "sub": "المطعم",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "menu",
@@ -6687,7 +7378,8 @@
    "exAr": "المنيو بالإنجليزي بس.",
    "cat": "food",
    "sub": "المطعم",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "bill",
@@ -6696,7 +7388,8 @@
    "exAr": "ممكن الفاتورة من فضلك؟",
    "cat": "food",
    "sub": "المطعم",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "check",
@@ -6705,7 +7398,8 @@
    "exAr": "دفع الفاتورة ومشي.",
    "cat": "food",
    "sub": "المطعم",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "booking",
@@ -6714,7 +7408,8 @@
    "exAr": "عملت حجز للساعة تمانية.",
    "cat": "food",
    "sub": "المطعم",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "service charge",
@@ -6723,7 +7418,8 @@
    "exAr": "رسوم الخدمة متحسبة بالفعل.",
    "cat": "food",
    "sub": "المطعم",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "tip",
@@ -6732,7 +7428,8 @@
    "exAr": "سيبنا بقشيش صغير.",
    "cat": "food",
    "sub": "المطعم",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "special",
@@ -6741,7 +7438,8 @@
    "exAr": "طبق النهار المميز فراخ مشوية.",
    "cat": "food",
    "sub": "المطعم",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "today's special",
@@ -6750,7 +7448,8 @@
    "exAr": "هجرب طبق النهار المميز.",
    "cat": "food",
    "sub": "المطعم",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "coffee",
@@ -6759,7 +7458,8 @@
    "exAr": "بشرب قهوتي من غير سكر.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cappuccino",
@@ -6768,7 +7468,8 @@
    "exAr": "طلبت كابتشينو.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "hot chocolate",
@@ -6777,7 +7478,8 @@
    "exAr": "عايز شوكولاتة ساخنة.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "milkshake",
@@ -6786,7 +7488,8 @@
    "exAr": "طلبت ميلك شيك.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "smoothie",
@@ -6795,7 +7498,8 @@
    "exAr": "بشرب سموذي كل صبح.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "wine",
@@ -6804,7 +7508,8 @@
    "exAr": "جابوا إزازة نبيت.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "beer",
@@ -6813,7 +7518,8 @@
    "exAr": "هو مش بيشرب بيرة.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cocktail",
@@ -6822,7 +7528,8 @@
    "exAr": "الكوكتيل فيه تلج كتير.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cup",
@@ -6831,7 +7538,8 @@
    "exAr": "ممكن فنجان شاي؟",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "glass",
@@ -6840,7 +7548,8 @@
    "exAr": "هاتلي كوباية مية زجاج.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "mug",
@@ -6849,7 +7558,8 @@
    "exAr": "الكوباية بيد بتاعتي على المكتب.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "can",
@@ -6858,7 +7568,8 @@
    "exAr": "افتح علبة كانز سودا.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "jug",
@@ -6867,7 +7578,8 @@
    "exAr": "املا الإبريق عصير.",
    "cat": "food",
    "sub": "المشروبات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "roast",
@@ -6876,7 +7588,8 @@
    "exAr": "اشوي الفراخ في الفرن ساعة.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "bake",
@@ -6885,7 +7598,8 @@
    "exAr": "بخبز عيش يوم الجمعة.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "steam",
@@ -6894,7 +7608,8 @@
    "exAr": "اطهو الخضار على البخار خمس دقايق.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "stir",
@@ -6903,7 +7618,8 @@
    "exAr": "قلّب الشوربة على راحتك.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "mix",
@@ -6912,7 +7628,8 @@
    "exAr": "اخلط البيض مع الدقيق.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "pan",
@@ -6921,7 +7638,8 @@
    "exAr": "سخّن الزيت في طاسة.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "stove",
@@ -6930,7 +7648,8 @@
    "exAr": "البوتاجاز لسه سخن.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "knife",
@@ -6939,7 +7658,8 @@
    "exAr": "السكينة دي حادة.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cutting board",
@@ -6948,7 +7668,8 @@
    "exAr": "اغسل لوح التقطيع بعد اللحمة.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "bowl",
@@ -6957,7 +7678,8 @@
    "exAr": "حط السلطة في سلطانية.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cooking method",
@@ -6966,7 +7688,8 @@
    "exAr": "كل أكلة ليها طريقة الطهي بتاعتها.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "ingredients",
@@ -6975,7 +7698,8 @@
    "exAr": "عندي كل المكونات.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "flour",
@@ -6984,7 +7708,8 @@
    "exAr": "محتاجين دقيق أكتر.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "recipe",
@@ -6993,7 +7718,8 @@
    "exAr": "ابعتلي الوصفة.",
    "cat": "food",
    "sub": "الطبخ والوصفات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cucumber",
@@ -7002,7 +7728,8 @@
    "exAr": "قطّع الخيار للسلطة.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "carrot",
@@ -7011,7 +7738,8 @@
    "exAr": "الجزر حلو جدا.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "onion",
@@ -7020,7 +7748,8 @@
    "exAr": "قطّع بصلة لو سمحت.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "garlic",
@@ -7029,7 +7758,8 @@
    "exAr": "ضيف توم للصوص.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "lettuce",
@@ -7038,7 +7768,8 @@
    "exAr": "اغسل الخس كويس.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "spinach",
@@ -7047,7 +7778,8 @@
    "exAr": "اشتريت سبانخ طازة.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cabbage",
@@ -7056,7 +7788,8 @@
    "exAr": "الكرنب رخيص النهاردة.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "broccoli",
@@ -7065,7 +7798,8 @@
    "exAr": "ابني بيكره البروكلي.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cauliflower",
@@ -7074,7 +7808,8 @@
    "exAr": "قلى القرنبيط في الزيت.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "peas",
@@ -7083,7 +7818,8 @@
    "exAr": "ضيف بسلة على الرز.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "eggplant",
@@ -7092,7 +7828,8 @@
    "exAr": "الباذنجان طازة النهاردة.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "watermelon",
@@ -7101,7 +7838,8 @@
    "exAr": "البطيخ ده حلو.",
    "cat": "shopping",
    "sub": "سوق المزارعين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "exchange",
@@ -7110,7 +7848,8 @@
    "exAr": "طلبت استبدال.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "fix",
@@ -7119,7 +7858,8 @@
    "exAr": "تقدر تصلح الساعة دي؟",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "broken",
@@ -7128,7 +7868,8 @@
    "exAr": "الشاشة مكسورة.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "damaged",
@@ -7137,7 +7878,8 @@
    "exAr": "الكرتونة وصلت تالفة.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "faulty",
@@ -7146,7 +7888,8 @@
    "exAr": "الشاحن معيب.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "replace",
@@ -7155,7 +7898,8 @@
    "exAr": "تقدر تستبدل الشنطة دي؟",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "policy",
@@ -7164,7 +7908,8 @@
    "exAr": "سياسة الاسترجاع عندكم إيه؟",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "manager",
@@ -7173,7 +7918,8 @@
    "exAr": "عايز أتكلم مع المدير.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "assistant",
@@ -7182,7 +7928,8 @@
    "exAr": "مساعد المحل كان بيساعد.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "service desk",
@@ -7191,7 +7938,8 @@
    "exAr": "روح مكتب خدمة العملاء اللي فوق.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "hotline",
@@ -7200,7 +7948,8 @@
    "exAr": "اتصل بالخط الساخن للمساعدة.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "feedback",
@@ -7209,7 +7958,8 @@
    "exAr": "سيب تقييم حلو.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "customer satisfaction",
@@ -7218,7 +7968,8 @@
    "exAr": "رضا العملاء هو هدفهم.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "error",
@@ -7227,7 +7978,8 @@
    "exAr": "فيه خطأ في الفاتورة.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "response",
@@ -7236,7 +7988,8 @@
    "exAr": "مجانيش رد لحد دلوقتي.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "call center",
@@ -7245,7 +7998,8 @@
    "exAr": "مركز الاتصال مقفول دلوقتي.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "sale",
@@ -7254,7 +8008,8 @@
    "exAr": "التخفيضات بتبدأ نص الليل.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "on sale",
@@ -7263,7 +8018,8 @@
    "exAr": "الجاكيت ده عليه تخفيض.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "for sale",
@@ -7272,7 +8028,8 @@
    "exAr": "الترابيزة دي معروضة للبيع؟",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "bargain",
@@ -7281,7 +8038,8 @@
    "exAr": "كانت صفقة رابحة بجد.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "special offer",
@@ -7290,7 +8048,8 @@
    "exAr": "عندهم عرض خاص النهاردة.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "clearance",
@@ -7299,7 +8058,8 @@
    "exAr": "اشتريته في تصفية المخزن.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "coupon",
@@ -7308,7 +8068,8 @@
    "exAr": "استخدمت كوبون خصم.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "half price",
@@ -7317,7 +8078,8 @@
    "exAr": "الجزمة نص السعر النهاردة.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "reduced",
@@ -7326,7 +8088,8 @@
    "exAr": "كل الشنط مخفّضة.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "percentage",
@@ -7335,7 +8098,8 @@
    "exAr": "الخصم نسبة مئوية كام؟",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "saving",
@@ -7344,7 +8108,8 @@
    "exAr": "التوفير 200 جنيه.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "buy one get one free",
@@ -7353,7 +8118,8 @@
    "exAr": "القمصان اشتري واحدة وخد التانية ببلاش.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "limited time",
@@ -7362,7 +8128,8 @@
    "exAr": "السعر ده لوقت محدود.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "seasonal sale",
@@ -7371,7 +8138,8 @@
    "exAr": "عندهم تخفيضات موسمية في يوليو.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "Black Friday",
@@ -7380,7 +8148,8 @@
    "exAr": "الجمعة السودا الأسبوع الجاي.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "end of season",
@@ -7389,7 +8158,8 @@
    "exAr": "الأسعار بتقل في آخر الموسم.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "outlet",
@@ -7398,7 +8168,8 @@
    "exAr": "لقيناه في منفذ بيع.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "bulk",
@@ -7407,7 +8178,8 @@
    "exAr": "أرخص تشتري كمية كبيرة.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "luxurious",
@@ -7416,7 +8188,8 @@
    "exAr": "أوضة الفندق فخمة.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "brand",
@@ -7425,7 +8198,8 @@
    "exAr": "بتفضل ماركة إيه؟",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "designer",
@@ -7434,7 +8208,8 @@
    "exAr": "بتشتري شنط مصممين بس.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "designer clothes",
@@ -7443,7 +8218,8 @@
    "exAr": "هدوم ماركات المصممين غالية.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "boutique",
@@ -7452,7 +8228,8 @@
    "exAr": "فيه بوتيك صغير قريب.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "limited edition",
@@ -7461,7 +8238,8 @@
    "exAr": "الساعة دي إصدار محدود.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "elegant",
@@ -7470,7 +8248,8 @@
    "exAr": "الفستان ده أنيق.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "stylish",
@@ -7479,7 +8258,8 @@
    "exAr": "جزمته شيك جدا.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "fashionable",
@@ -7488,7 +8268,8 @@
    "exAr": "اللون ده موضة دلوقتي.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "high-quality",
@@ -7497,7 +8278,8 @@
    "exAr": "الجلد ده جودة عالية.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "low quality",
@@ -7506,7 +8288,8 @@
    "exAr": "القماش جودة ضعيفة.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "leather",
@@ -7515,7 +8298,8 @@
    "exAr": "عايز محفظة جلد طبيعي.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "jewelry",
@@ -7524,7 +8308,8 @@
    "exAr": "بتحط مجوهراتها في علبة.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "bracelet",
@@ -7533,7 +8318,8 @@
    "exAr": "اشترالها إسورة دهب.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "perfume",
@@ -7542,7 +8328,8 @@
    "exAr": "بتحط برفان خفيف.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cosmetics",
@@ -7551,7 +8338,8 @@
    "exAr": "مستحضرات التجميل أرخص أونلاين.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "grind",
@@ -7560,7 +8348,8 @@
    "exAr": "اطحن القهوة ناعم.",
    "cat": "food",
    "sub": "الشوي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "ground",
@@ -7569,7 +8358,8 @@
    "exAr": "اشتريت لحمة مفرومة.",
    "cat": "food",
    "sub": "الشوي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "fish",
@@ -7578,7 +8368,8 @@
    "exAr": "بناكل سمك يوم الجمعة.",
    "cat": "food",
    "sub": "الشوي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "salmon",
@@ -7587,7 +8378,8 @@
    "exAr": "اشوي السلمون عشر دقايق.",
    "cat": "food",
    "sub": "الشوي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "tuna",
@@ -7596,7 +8388,8 @@
    "exAr": "عملت ساندوتش تونة.",
    "cat": "food",
    "sub": "الشوي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "crab",
@@ -7605,7 +8398,8 @@
    "exAr": "الكابوريا طازة جدا.",
    "cat": "food",
    "sub": "الشوي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "seafood",
@@ -7614,7 +8408,8 @@
    "exAr": "المطعم ده مشهور بالمأكولات البحرية.",
    "cat": "food",
    "sub": "الشوي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "butter",
@@ -7623,7 +8418,8 @@
    "exAr": "حط زبدة على العيش.",
    "cat": "food",
    "sub": "الشوي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "cream",
@@ -7632,7 +8428,8 @@
    "exAr": "ضيف كريمة على الشوربة.",
    "cat": "food",
    "sub": "الشوي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "yogurt",
@@ -7641,7 +8438,8 @@
    "exAr": "باكل زبادي بعسل.",
    "cat": "food",
    "sub": "الشوي",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "sour cream",
@@ -7650,7 +8448,8 @@
    "exAr": "البطاطس بتيجي مع كريمة حامضة.",
    "cat": "food",
    "sub": "الشوي",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "park",
@@ -7659,7 +8458,8 @@
    "exAr": "بنتمشى في المنتزه كل عصر.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "school",
@@ -7668,7 +8468,8 @@
    "exAr": "المدرسة قريبة من بيتي.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "haggle",
@@ -7677,7 +8478,8 @@
    "exAr": "تقدر تفاصل في السوق.",
    "cat": "shopping",
    "sub": "سوق المدينة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "negotiate",
@@ -7686,7 +8488,8 @@
    "exAr": "حاول يتفاوض على السعر.",
    "cat": "shopping",
    "sub": "سوق المدينة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "sample",
@@ -7695,7 +8498,8 @@
    "exAr": "ممكن أجرب عينة؟",
    "cat": "shopping",
    "sub": "سوق المدينة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "secondhand",
@@ -7704,7 +8508,8 @@
    "exAr": "بشتري كتب مستعملة.",
    "cat": "shopping",
    "sub": "سوق المدينة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "handmade",
@@ -7713,7 +8518,8 @@
    "exAr": "الجزم دي مصنوعة يدوي.",
    "cat": "shopping",
    "sub": "سوق المدينة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "local products",
@@ -7722,7 +8528,8 @@
    "exAr": "المحل بيبيع منتجات محلية.",
    "cat": "shopping",
    "sub": "سوق المدينة",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "wholesale",
@@ -7731,7 +8538,8 @@
    "exAr": "بيبيعوا بالجملة بس.",
    "cat": "shopping",
    "sub": "سوق المدينة",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "coat",
@@ -7740,7 +8548,8 @@
    "exAr": "البس بالطو، الجو برد.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "sweater",
@@ -7749,7 +8558,8 @@
    "exAr": "البلوفر ده دافي.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "t-shirt",
@@ -7758,7 +8568,8 @@
    "exAr": "محتاج تي شيرت أبيض.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "boots",
@@ -7767,7 +8578,8 @@
    "exAr": "البوت بتاعي مليان طين.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "sandals",
@@ -7776,7 +8588,8 @@
    "exAr": "بيلبس صندل في الصيف.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "socks",
@@ -7785,7 +8598,8 @@
    "exAr": "مش لاقي شراباتي.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "hat",
@@ -7794,7 +8608,8 @@
    "exAr": "القبعة دي بتليق عليك.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "scarf",
@@ -7803,7 +8618,8 @@
    "exAr": "اشترت سكارف صوف.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "belt",
@@ -7812,7 +8628,8 @@
    "exAr": "الحزام ده ضيق زيادة.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "tie",
@@ -7821,7 +8638,8 @@
    "exAr": "لبس كرافة زرقا.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "earrings",
@@ -7830,7 +8648,8 @@
    "exAr": "الحلق ده فضة.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "necklace",
@@ -7839,7 +8658,8 @@
    "exAr": "ضيعت العقد بتاعها.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "ring",
@@ -7848,7 +8668,8 @@
    "exAr": "الخاتم بتاعي كبير.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "handbag",
@@ -7857,7 +8678,8 @@
    "exAr": "شنطة اليد بتاعتها على الكرسي.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "backpack",
@@ -7866,7 +8688,8 @@
    "exAr": "شنطة الظهر بتاعتي تقيلة النهاردة.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "wallet",
@@ -7875,7 +8698,8 @@
    "exAr": "نسيت المحفظة بتاعتي في البيت.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "shop assistant",
@@ -7884,7 +8708,8 @@
    "exAr": "البائع في المحل ساعدني.",
    "cat": "shopping",
    "sub": "محل الملابس",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "neighborhood",
@@ -7893,7 +8718,8 @@
    "exAr": "الحي بتاعنا هادي.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "street",
@@ -7902,7 +8728,8 @@
    "exAr": "الشارع مقفول النهاردة.",
    "cat": "places",
    "sub": "الحي والخدمات",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "shipping",
@@ -7911,7 +8738,8 @@
    "exAr": "الشحن بياخد تلات أيام.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "word"
+   "kind": "word",
+   "src": "taleek"
   },
   {
    "en": "credit card",
@@ -7920,7 +8748,8 @@
    "exAr": "دفعت ببطاقة ائتمان.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
   },
   {
    "en": "cash on delivery",
@@ -7929,7 +8758,20 @@
    "exAr": "بفضل الدفع عند الاستلام.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
-   "kind": "expression"
+   "kind": "expression",
+   "src": "taleek"
+  }
+ ],
+ "sources": [
+  {
+   "id": "taleek",
+   "ar": "أهم 5000 كلمة",
+   "note": "كورس طليق — إبراهيم عادل"
+  },
+  {
+   "id": "shifra",
+   "ar": "شفرة أمريكا",
+   "note": "كلمات ومصطلحات من الفيديو"
   }
  ]
 }
