@@ -1,6 +1,6 @@
 /* keeps the app usable offline; always tries the network first so updates land */
 var CACHE = 'flashcards-v1';
-var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+var ASSETS = ['./', './index.html', './cards.json', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
