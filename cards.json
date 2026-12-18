@@ -1,7 +1,7 @@
 {
- "version": 11,
+ "version": 12,
  "updated": "2026-12-18",
- "count": 368,
+ "count": 385,
  "categories": [
   {
    "id": "basics",
@@ -2617,6 +2617,125 @@
   {
    "en": "benefits",
    "ar": "مزايا الوظيفة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "skills",
+   "ar": "مهارات",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "communication",
+   "ar": "تواصل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "teamwork",
+   "ar": "عمل جماعي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "leadership",
+   "ar": "قيادة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "problem solving",
+   "ar": "حل المشكلات",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "creativity",
+   "ar": "إبداع",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "responsibility",
+   "ar": "مسؤولية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "decision-making",
+   "ar": "اتخاذ القرار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "reliable",
+   "ar": "موثوق، يعتمد عليه",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "flexible",
+   "ar": "مرن",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "hard-working",
+   "ar": "مجتهد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "task",
+   "ar": "مهمة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "duty",
+   "ar": "واجب وظيفي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "obligation",
+   "ar": "التزام",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "job description",
+   "ar": "الوصف الوظيفي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "supervise",
+   "ar": "يشرف على",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "efficient",
+   "ar": "فعّال، من غير هدر",
    "exEn": "",
    "exAr": "",
    "cat": "work"
