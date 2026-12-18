@@ -1,7 +1,7 @@
 {
- "version": 7,
+ "version": 10,
  "updated": "2026-12-18",
- "count": 287,
+ "count": 356,
  "categories": [
   {
    "id": "basics",
@@ -38,6 +38,10 @@
   {
    "id": "school",
    "ar": "الدراسة والمدرسة"
+  },
+  {
+   "id": "work",
+   "ar": "الشغل والوظيفة"
   }
  ],
  "words": [
@@ -2049,6 +2053,489 @@
    "exEn": "",
    "exAr": "",
    "cat": "school"
+  },
+  {
+   "en": "pupil",
+   "ar": "تلميذ",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "classmate",
+   "ar": "زميل في الفصل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "principal",
+   "ar": "مدير المدرسة (أمريكي)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "headmaster",
+   "ar": "مدير المدرسة (بريطاني)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "teacher",
+   "ar": "مدرس",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "mentor",
+   "ar": "مدرّب، موجّه، قدوة بيرشدك",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "ask",
+   "ar": "يسأل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "answer",
+   "ar": "يجيب، يرد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "teach",
+   "ar": "يعلّم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "give homework",
+   "ar": "يعطي واجب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "grade",
+   "ar": "درجة (أمريكي) أو صف دراسي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "mark",
+   "ar": "درجة الامتحان (بريطاني)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "year",
+   "ar": "السنة الدراسية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "discipline",
+   "ar": "الانضباط، يلتزم بالقواعد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "listen to",
+   "ar": "يستمع إلى",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "study",
+   "ar": "يذاكر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "participate in",
+   "ar": "يشارك في",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "raise a hand",
+   "ar": "يرفع إيده",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "cheat",
+   "ar": "يغش",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "respect",
+   "ar": "يحترم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "strict",
+   "ar": "صارم، مشدّد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "patient",
+   "ar": "صبور، طويل البال",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "helpful",
+   "ar": "مساعد، بيفيد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "funny",
+   "ar": "مضحك",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "serious",
+   "ar": "جاد، جدي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "subject",
+   "ar": "مادة دراسية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "maths",
+   "ar": "رياضيات (بريطاني)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "math",
+   "ar": "رياضيات (أمريكي)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "history",
+   "ar": "تاريخ",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "ancient civilizations",
+   "ar": "الحضارات القديمة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "geography",
+   "ar": "جغرافيا",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "literature",
+   "ar": "الأدب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "biology",
+   "ar": "أحياء",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "chemistry",
+   "ar": "كيمياء",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "physics",
+   "ar": "فيزياء",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "science",
+   "ar": "علوم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "compulsory",
+   "ar": "إجباري",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "exam",
+   "ar": "امتحان",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "test",
+   "ar": "اختبار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "quiz",
+   "ar": "اختبار قصير سريع",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "score",
+   "ar": "مجموع النقاط",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "living things",
+   "ar": "كائنات حية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "matter",
+   "ar": "مادة (في الفيزياء)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "energy",
+   "ar": "طاقة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "motion",
+   "ar": "حركة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "force",
+   "ar": "قوة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "substance",
+   "ar": "مادة، عنصر كيميائي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "stress",
+   "ar": "ضغط، توتر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "conflict",
+   "ar": "صراع، خلاف",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "argument",
+   "ar": "جدال، خناقة كلام",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "mistake",
+   "ar": "غلطة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "failure",
+   "ar": "فشل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "unemployment",
+   "ar": "بطالة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "resignation",
+   "ar": "استقالة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "advice",
+   "ar": "نصيحة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "guidance",
+   "ar": "إرشاد، توجيه",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "solution",
+   "ar": "حل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "senior",
+   "ar": "أقدم، كبير في الوظيفة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "support",
+   "ar": "دعم، مساندة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "management",
+   "ar": "الإدارة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "HR",
+   "ar": "الموارد البشرية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "difficult",
+   "ar": "صعب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "negative",
+   "ar": "سلبي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "constructive",
+   "ar": "بنّاء",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "confidence",
+   "ar": "ثقة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "encouragement",
+   "ar": "تشجيع",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "productivity",
+   "ar": "إنتاجية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "training",
+   "ar": "تدريب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "colleague",
+   "ar": "زميل شغل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
   }
  ]
 }
