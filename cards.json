@@ -1,7 +1,7 @@
 {
- "version": 46,
+ "version": 47,
  "updated": "2026-12-18",
- "count": 825,
+ "count": 827,
  "categories": [
   {
    "id": "basics",
@@ -7885,6 +7885,24 @@
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "expression"
+  },
+  {
+   "en": "neighborhood",
+   "ar": "الحي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places",
+   "sub": "الحي والخدمات",
+   "kind": "word"
+  },
+  {
+   "en": "street",
+   "ar": "شارع",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places",
+   "sub": "الحي والخدمات",
+   "kind": "word"
   }
  ]
 }
