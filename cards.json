@@ -1,7 +1,7 @@
 {
- "version": 33,
+ "version": 35,
  "updated": "2026-12-18",
- "count": 676,
+ "count": 699,
  "categories": [
   {
    "id": "basics",
@@ -6544,6 +6544,213 @@
    "cat": "home",
    "sub": "الأثاث",
    "kind": "word"
+  },
+  {
+   "en": "dumplings",
+   "ar": "زلابية محشوة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطبخ العالمي",
+   "kind": "word"
+  },
+  {
+   "en": "soy sauce",
+   "ar": "صوص الصويا",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطبخ العالمي",
+   "kind": "expression"
+  },
+  {
+   "en": "pork",
+   "ar": "لحم الخنزير",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطبخ العالمي",
+   "kind": "word"
+  },
+  {
+   "en": "salty",
+   "ar": "مالح",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطبخ العالمي",
+   "kind": "word"
+  },
+  {
+   "en": "fried",
+   "ar": "مقلي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطبخ العالمي",
+   "kind": "word"
+  },
+  {
+   "en": "steamed",
+   "ar": "مطهو على البخار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطبخ العالمي",
+   "kind": "word"
+  },
+  {
+   "en": "cuisine",
+   "ar": "مطبخ بلد، أكل بلد معينة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطبخ العالمي",
+   "kind": "word"
+  },
+  {
+   "en": "baguette",
+   "ar": "خبز فرنسي طويل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطبخ العالمي",
+   "kind": "word"
+  },
+  {
+   "en": "paella",
+   "ar": "بايا، أرز إسباني بالمأكولات البحرية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطبخ العالمي",
+   "kind": "word"
+  },
+  {
+   "en": "shrimp",
+   "ar": "جمبري",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطبخ العالمي",
+   "kind": "word"
+  },
+  {
+   "en": "quantity",
+   "ar": "كمية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطبخ العالمي",
+   "kind": "word"
+  },
+  {
+   "en": "buffet",
+   "ar": "بوفيه مفتوح",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطعم",
+   "kind": "word"
+  },
+  {
+   "en": "waiter",
+   "ar": "جرسون",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطعم",
+   "kind": "word"
+  },
+  {
+   "en": "waitress",
+   "ar": "جرسونة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطعم",
+   "kind": "word"
+  },
+  {
+   "en": "chef",
+   "ar": "شيف، طباخ",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطعم",
+   "kind": "word"
+  },
+  {
+   "en": "menu",
+   "ar": "قائمة الطعام (المنيو)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطعم",
+   "kind": "word"
+  },
+  {
+   "en": "bill",
+   "ar": "الفاتورة (بالإنجليزي البريطاني)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطعم",
+   "kind": "word"
+  },
+  {
+   "en": "check",
+   "ar": "الفاتورة (بالإنجليزي الأمريكي)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطعم",
+   "kind": "word"
+  },
+  {
+   "en": "booking",
+   "ar": "حجز",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطعم",
+   "kind": "word"
+  },
+  {
+   "en": "service charge",
+   "ar": "رسوم خدمة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطعم",
+   "kind": "expression"
+  },
+  {
+   "en": "tip",
+   "ar": "بقشيش",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطعم",
+   "kind": "word"
+  },
+  {
+   "en": "special",
+   "ar": "طبق اليوم المميز",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطعم",
+   "kind": "word"
+  },
+  {
+   "en": "today's special",
+   "ar": "طبق النهار المميز",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المطعم",
+   "kind": "expression"
   }
  ]
 }
