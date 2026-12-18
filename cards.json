@@ -1,5 +1,5 @@
 {
- "version": 52,
+ "version": 53,
  "updated": "2026-12-18",
  "count": 830,
  "categories": [
@@ -2700,8 +2700,8 @@
   {
    "en": "projector",
    "ar": "جهاز عرض (بروجيكتور)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The projector is not working today.",
+   "exAr": "البروجيكتور مش شغال النهاردة.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2709,8 +2709,8 @@
   {
    "en": "screen",
    "ar": "شاشة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The words are on the screen.",
+   "exAr": "الكلمات على الشاشة.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2718,8 +2718,8 @@
   {
    "en": "speaker",
    "ar": "سماعة، مكبر صوت",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The speaker is too loud.",
+   "exAr": "السماعة عالية أوي.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2727,8 +2727,8 @@
   {
    "en": "map",
    "ar": "خريطة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Open the map on page twelve.",
+   "exAr": "افتح الخريطة صفحة اتناشر.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2736,8 +2736,8 @@
   {
    "en": "globe",
    "ar": "مجسم الكرة الأرضية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The globe is next to the window.",
+   "exAr": "مجسم الكرة الأرضية جنب الشباك.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2745,8 +2745,8 @@
   {
    "en": "clock",
    "ar": "ساعة حائط",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The clock in the class is slow.",
+   "exAr": "ساعة الحائط في الفصل متأخرة.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2754,8 +2754,8 @@
   {
    "en": "watch",
    "ar": "ساعة يد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He checked his watch twice.",
+   "exAr": "بص على ساعته مرتين.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2763,8 +2763,8 @@
   {
    "en": "poster",
    "ar": "ملصق",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We made a poster about water.",
+   "exAr": "عملنا ملصق عن الميه.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2772,8 +2772,8 @@
   {
    "en": "dictionary",
    "ar": "قاموس",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Use a dictionary for new words.",
+   "exAr": "استخدم قاموس للكلمات الجديدة.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2781,8 +2781,8 @@
   {
    "en": "revise",
    "ar": "يراجع (بريطاني)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I revise my notes before the exam.",
+   "exAr": "براجع ملاحظاتي قبل الامتحان.",
    "cat": "school",
    "sub": "عادات المذاكرة",
    "kind": "word"
@@ -2801,8 +2801,8 @@
   {
    "en": "organize",
    "ar": "ينظّم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Organize your files by subject.",
+   "exAr": "نظّم ملفاتك حسب المادة.",
    "cat": "school",
    "sub": "عادات المذاكرة",
    "kind": "word"
@@ -2810,8 +2810,8 @@
   {
    "en": "schedule",
    "ar": "جدول مواعيد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My schedule is full on Sunday.",
+   "exAr": "جدول مواعيدي مليان يوم الحد.",
    "cat": "school",
    "sub": "عادات المذاكرة",
    "kind": "word"
@@ -2819,8 +2819,8 @@
   {
    "en": "memorize",
    "ar": "يحفظ عن ظهر قلب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Do not memorize without understanding.",
+   "exAr": "متحفظش من غير ما تفهم.",
    "cat": "school",
    "sub": "عادات المذاكرة",
    "kind": "word"
@@ -2839,8 +2839,8 @@
   {
    "en": "procrastinate",
    "ar": "يأجّل ويأجّل الشغل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He tends to procrastinate before exams.",
+   "exAr": "بيأجّل الشغل قبل الامتحانات.",
    "cat": "school",
    "sub": "عادات المذاكرة",
    "kind": "word"
@@ -2848,8 +2848,8 @@
   {
    "en": "forget",
    "ar": "ينسى",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I always forget my pencil case.",
+   "exAr": "دايمًا بنسى مقلمة الأقلام.",
    "cat": "school",
    "sub": "عادات المذاكرة",
    "kind": "word"
@@ -2857,8 +2857,8 @@
   {
    "en": "distract",
    "ar": "يشتّت الانتباه",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Phones distract students in class.",
+   "exAr": "الموبايلات بتشتّت انتباه الطلبة في الفصل.",
    "cat": "school",
    "sub": "عادات المذاكرة",
    "kind": "word"
@@ -2866,8 +2866,8 @@
   {
    "en": "bookstore",
    "ar": "مكتبة بتبيع كتب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The bookstore sells old books cheaply.",
+   "exAr": "المكتبة بتبيع كتب قديمة برخص.",
    "cat": "school",
    "sub": "عادات المذاكرة",
    "kind": "word"
@@ -2875,8 +2875,8 @@
   {
    "en": "pupil",
    "ar": "تلميذ",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Every pupil has a notebook.",
+   "exAr": "كل تلميذ عنده كراسة.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -2884,8 +2884,8 @@
   {
    "en": "classmate",
    "ar": "زميل في الفصل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My classmate helped me with maths.",
+   "exAr": "زميلي في الفصل ساعدني في الرياضيات.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -2893,8 +2893,8 @@
   {
    "en": "principal",
    "ar": "مدير المدرسة (أمريكي)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The principal spoke to the school.",
+   "exAr": "مدير المدرسة كلم المدرسة.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -2902,8 +2902,8 @@
   {
    "en": "headmaster",
    "ar": "مدير المدرسة (بريطاني)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The headmaster opened the new lab.",
+   "exAr": "مدير المدرسة افتتح المعمل الجديد.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -2911,8 +2911,8 @@
   {
    "en": "teacher",
    "ar": "مدرس",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Our teacher explains things slowly.",
+   "exAr": "مدرسنا بيشرح على مهله.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -2920,8 +2920,8 @@
   {
    "en": "mentor",
    "ar": "مدرّب، موجّه، قدوة بيرشدك",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "A good mentor saves you years.",
+   "exAr": "القدوة الطيبة بتوفر عليك سنين.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -2929,8 +2929,8 @@
   {
    "en": "ask",
    "ar": "يسأل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Ask if you do not understand.",
+   "exAr": "اسأل لو مش فاهم.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -2938,8 +2938,8 @@
   {
    "en": "answer",
    "ar": "يجيب، يرد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Nobody could answer the last question.",
+   "exAr": "محدش عرف يجاوب آخر سؤال.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -2947,8 +2947,8 @@
   {
    "en": "teach",
    "ar": "يعلّم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She teaches English on Saturdays.",
+   "exAr": "بتعلّم إنجليزي أيام السبت.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -2967,8 +2967,8 @@
   {
    "en": "grade",
    "ar": "درجة (أمريكي) أو صف دراسي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He got a good grade in science.",
+   "exAr": "جاب درجة كويسة في العلوم.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -2976,8 +2976,8 @@
   {
    "en": "mark",
    "ar": "درجة الامتحان (بريطاني)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My mark in history was low.",
+   "exAr": "درجتي في التاريخ كانت واطية.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -2985,8 +2985,8 @@
   {
    "en": "year",
    "ar": "السنة الدراسية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The school year starts in September.",
+   "exAr": "السنة الدراسية تبدأ في سبتمبر.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -2994,8 +2994,8 @@
   {
    "en": "discipline",
    "ar": "الانضباط، يلتزم بالقواعد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Discipline helps you finish on time.",
+   "exAr": "الانضباط بيساعدك تخلص في الوقت.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -3014,8 +3014,8 @@
   {
    "en": "study",
    "ar": "يذاكر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I study best in the morning.",
+   "exAr": "بذاكر أحسن في الصبح.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -3045,8 +3045,8 @@
   {
    "en": "cheat",
    "ar": "يغش",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Do not cheat in the exam.",
+   "exAr": "متعشش في الامتحان.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -3054,8 +3054,8 @@
   {
    "en": "respect",
    "ar": "يحترم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Respect your teacher and your classmates.",
+   "exAr": "احترم مدرسك وزمايلك.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -3063,8 +3063,8 @@
   {
    "en": "strict",
    "ar": "صارم، مشدّد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Our teacher is strict but fair.",
+   "exAr": "مدرسنا صارم بس عادل.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -3072,8 +3072,8 @@
   {
    "en": "patient",
    "ar": "صبور، طويل البال",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Be patient with slow learners.",
+   "exAr": "خليك صبور مع اللي بيتعلم ببطء.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -3081,8 +3081,8 @@
   {
    "en": "helpful",
    "ar": "مساعد، بيفيد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "His notes were very helpful.",
+   "exAr": "ملاحظاته ساعدت جدًا.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -3090,8 +3090,8 @@
   {
    "en": "funny",
    "ar": "مضحك",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The lesson was funny and short.",
+   "exAr": "الحصة كانت مضحكة وقصيرة.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -3099,8 +3099,8 @@
   {
    "en": "serious",
    "ar": "جاد، جدي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This is a serious mistake.",
+   "exAr": "دي غلطة جادة.",
    "cat": "school",
    "sub": "المدرسون والطلاب",
    "kind": "word"
@@ -3108,8 +3108,8 @@
   {
    "en": "subject",
    "ar": "مادة دراسية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My favourite subject is biology.",
+   "exAr": "مادتي المفضلة الأحياء.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3117,8 +3117,8 @@
   {
    "en": "maths",
    "ar": "رياضيات (بريطاني)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Maths needs daily practice.",
+   "exAr": "الرياضيات محتاجة تمرين يومي.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3126,8 +3126,8 @@
   {
    "en": "math",
    "ar": "رياضيات (أمريكي)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Math is easier with examples.",
+   "exAr": "الرياضيات أسهل بالأمثلة.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3135,8 +3135,8 @@
   {
    "en": "history",
    "ar": "تاريخ",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "History repeats itself.",
+   "exAr": "التاريخ بيكرر نفسه.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3155,8 +3155,8 @@
   {
    "en": "geography",
    "ar": "جغرافيا",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Geography taught us about rivers.",
+   "exAr": "الجغرافيا علّمتنا عن الأنهار.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3164,8 +3164,8 @@
   {
    "en": "literature",
    "ar": "الأدب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She reads a lot of literature.",
+   "exAr": "بتقرا أدب كتير.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3173,8 +3173,8 @@
   {
    "en": "biology",
    "ar": "أحياء",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Biology explains how the body works.",
+   "exAr": "الأحياء بتشرح الجسم بيشتغل إزاي.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3182,8 +3182,8 @@
   {
    "en": "chemistry",
    "ar": "كيمياء",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Chemistry lab is on Tuesday.",
+   "exAr": "معمل الكيمياء يوم التلات.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
