@@ -1,5 +1,5 @@
 {
- "version": 50,
+ "version": 51,
  "updated": "2026-12-18",
  "count": 830,
  "categories": [
@@ -3310,8 +3310,8 @@
   {
    "en": "stress",
    "ar": "ضغط، توتر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Too much stress makes people sick.",
+   "exAr": "الضغط الزيادة بيمرّض الناس.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3319,8 +3319,8 @@
   {
    "en": "conflict",
    "ar": "صراع، خلاف",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They solved the conflict in one meeting.",
+   "exAr": "حلّوا الخلاف في اجتماع واحد.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3328,8 +3328,8 @@
   {
    "en": "argument",
    "ar": "جدال، خناقة كلام",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I had an argument with my colleague.",
+   "exAr": "اتخانقت مع زميلي.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3337,8 +3337,8 @@
   {
    "en": "mistake",
    "ar": "غلطة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Everyone makes a mistake sometimes.",
+   "exAr": "كل واحد بيغلط أحيانًا.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3346,8 +3346,8 @@
   {
    "en": "failure",
    "ar": "فشل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Failure taught him more than success.",
+   "exAr": "الفشل علّمه أكتر من النجاح.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3355,8 +3355,8 @@
   {
    "en": "unemployment",
    "ar": "بطالة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Unemployment is high among new graduates.",
+   "exAr": "البطالة عالية بين الخريجين الجدد.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3364,8 +3364,8 @@
   {
    "en": "resignation",
    "ar": "استقالة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He sent his resignation on Sunday.",
+   "exAr": "بعث استقالته يوم الحد.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3373,8 +3373,8 @@
   {
    "en": "advice",
    "ar": "نصيحة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Her advice saved me a lot of time.",
+   "exAr": "نصيحتها وفّرت عليّ وقت كبير.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3382,8 +3382,8 @@
   {
    "en": "guidance",
    "ar": "إرشاد، توجيه",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "New staff need clear guidance.",
+   "exAr": "الموظفين الجدد محتاجين توجيه واضح.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3391,8 +3391,8 @@
   {
    "en": "solution",
    "ar": "حل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We found a simple solution.",
+   "exAr": "لقينا حل بسيط.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3400,8 +3400,8 @@
   {
    "en": "senior",
    "ar": "أقدم، كبير في الوظيفة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She is the most senior engineer here.",
+   "exAr": "هي أقدم مهندسة هنا.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3409,8 +3409,8 @@
   {
    "en": "support",
    "ar": "دعم، مساندة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The team gave me real support.",
+   "exAr": "الفريق دعمّني بجد.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3418,8 +3418,8 @@
   {
    "en": "management",
    "ar": "الإدارة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Management agreed to the plan.",
+   "exAr": "الإدارة وافقت على الخطة.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3427,8 +3427,8 @@
   {
    "en": "HR",
    "ar": "الموارد البشرية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "HR sent the contract by email.",
+   "exAr": "الموارد البشرية بعتت العقد بالإيميل.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3436,8 +3436,8 @@
   {
    "en": "difficult",
    "ar": "صعب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The first week was difficult.",
+   "exAr": "الأسبوع الأول كان صعب.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3445,8 +3445,8 @@
   {
    "en": "negative",
    "ar": "سلبي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Negative feedback must be clear.",
+   "exAr": "التقييم السلبي لازم يكون واضح.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3454,8 +3454,8 @@
   {
    "en": "constructive",
    "ar": "بنّاء",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "That was constructive criticism.",
+   "exAr": "ده كان نقد بنّاء.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3463,8 +3463,8 @@
   {
    "en": "confidence",
    "ar": "ثقة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Practice gives you confidence.",
+   "exAr": "التمرين بيديك ثقة.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3472,8 +3472,8 @@
   {
    "en": "encouragement",
    "ar": "تشجيع",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "A word of encouragement helps a lot.",
+   "exAr": "كلمة تشجيع بتفرق كتير.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3481,8 +3481,8 @@
   {
    "en": "productivity",
    "ar": "إنتاجية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Short breaks raise productivity.",
+   "exAr": "الفواصل القصيرة بتزود الإنتاجية.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3490,8 +3490,8 @@
   {
    "en": "training",
    "ar": "تدريب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Training starts next Monday.",
+   "exAr": "التدريب يبدأ الاثنين الجاي.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3499,8 +3499,8 @@
   {
    "en": "colleague",
    "ar": "زميل شغل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "A colleague drove me home.",
+   "exAr": "زميل في الشغل وصّلني البيت.",
    "cat": "work",
    "sub": "الثقافة والصراعات",
    "kind": "word"
@@ -3508,8 +3508,8 @@
   {
    "en": "salary",
    "ar": "راتب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "His salary went up this year.",
+   "exAr": "راتبه زاد السنة دي.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
    "kind": "word"
@@ -3517,8 +3517,8 @@
   {
    "en": "income",
    "ar": "دخل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They live on one income.",
+   "exAr": "بيعيشوا على دخل واحد.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
    "kind": "word"
@@ -3526,8 +3526,8 @@
   {
    "en": "paycheck",
    "ar": "قسيمة المرتب، شيك الراتب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My paycheck arrives on the 28th.",
+   "exAr": "قسيمة المرتب بتوصل يوم ٢٨.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
    "kind": "word"
@@ -3546,8 +3546,8 @@
   {
    "en": "holiday",
    "ar": "إجازة رسمية (بريطاني)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Monday is a public holiday.",
+   "exAr": "الاثنين إجازة رسمية.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
    "kind": "word"
@@ -3555,8 +3555,8 @@
   {
    "en": "vacation",
    "ar": "إجازة (أمريكي)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We take a vacation every summer.",
+   "exAr": "بناخد إجازة كل صيف.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
    "kind": "word"
@@ -3575,8 +3575,8 @@
   {
    "en": "leave",
    "ar": "تصريح غياب رسمي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She asked for three days of leave.",
+   "exAr": "طلبت تصريح غياب تلات أيام.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
    "kind": "word"
@@ -3595,8 +3595,8 @@
   {
    "en": "tax",
    "ar": "ضريبة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The tax is added at checkout.",
+   "exAr": "الضريبة بتتضاف وقت الدفع.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
    "kind": "word"
@@ -3604,8 +3604,8 @@
   {
    "en": "bonus",
    "ar": "مكافأة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The team got a bonus in December.",
+   "exAr": "الفريق خد مكافأة في ديسمبر.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
    "kind": "word"
@@ -3613,8 +3613,8 @@
   {
    "en": "benefits",
    "ar": "مزايا الوظيفة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The job benefits include health insurance.",
+   "exAr": "مزايا الوظيفة فيها تأمين صحي.",
    "cat": "work",
    "sub": "الرواتب والمزايا",
    "kind": "word"
@@ -3622,8 +3622,8 @@
   {
    "en": "skills",
    "ar": "مهارات",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He has strong technical skills.",
+   "exAr": "عنده مهارات تقنية قوية.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3631,8 +3631,8 @@
   {
    "en": "communication",
    "ar": "تواصل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Good communication saves hours.",
+   "exAr": "التواصل الحسن بيوفر ساعات.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3640,8 +3640,8 @@
   {
    "en": "teamwork",
    "ar": "عمل جماعي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This project needs teamwork.",
+   "exAr": "المشروع ده محتاج عمل جماعي.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3649,8 +3649,8 @@
   {
    "en": "leadership",
    "ar": "قيادة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She showed real leadership.",
+   "exAr": "هي أظهرت قيادة حقيقية.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3669,8 +3669,8 @@
   {
    "en": "creativity",
    "ar": "إبداع",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The design shows creativity.",
+   "exAr": "التصميم فيه إبداع.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3678,8 +3678,8 @@
   {
    "en": "responsibility",
    "ar": "مسؤولية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Safety is everyone's responsibility.",
+   "exAr": "الأمان مسؤولية كل واحد.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3687,8 +3687,8 @@
   {
    "en": "decision-making",
    "ar": "اتخاذ القرار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Good decision-making needs facts.",
+   "exAr": "اتخاذ القرار الصح محتاج حقائق.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3696,8 +3696,8 @@
   {
    "en": "reliable",
    "ar": "موثوق، يعتمد عليه",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He is reliable under pressure.",
+   "exAr": "يعتمد عليه تحت الضغط.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3705,8 +3705,8 @@
   {
    "en": "flexible",
    "ar": "مرن",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Our hours are flexible.",
+   "exAr": "مواعيدنا مرنة.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3714,8 +3714,8 @@
   {
    "en": "hard-working",
    "ar": "مجتهد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She is a hard-working student.",
+   "exAr": "هي طالبة مجتهدة.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3723,8 +3723,8 @@
   {
    "en": "task",
    "ar": "مهمة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Finish this task before noon.",
+   "exAr": "خلّص المهمة دي قبل الضهر.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3732,8 +3732,8 @@
   {
    "en": "duty",
    "ar": "واجب وظيفي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Answering calls is part of my duty.",
+   "exAr": "الرد على المكالمات جزء من واجبي.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3741,8 +3741,8 @@
   {
    "en": "obligation",
    "ar": "التزام",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He felt an obligation to help.",
+   "exAr": "حسّ إنه ملزم يساعد.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3761,8 +3761,8 @@
   {
    "en": "supervise",
    "ar": "يشرف على",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She will supervise the new team.",
+   "exAr": "هتشرف على الفريق الجديد.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
