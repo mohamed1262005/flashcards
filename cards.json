@@ -1,7 +1,7 @@
 {
- "version": 24,
+ "version": 25,
  "updated": "2026-12-18",
- "count": 518,
+ "count": 539,
  "categories": [
   {
    "id": "basics",
@@ -42,6 +42,10 @@
   {
    "id": "work",
    "ar": "الشغل والوظيفة"
+  },
+  {
+   "id": "nature",
+   "ar": "الطبيعة والحدائق"
   }
  ],
  "words": [
@@ -3776,6 +3780,174 @@
    "exAr": "",
    "cat": "travel",
    "sub": "المطار والطيران"
+  },
+  {
+   "en": "hose",
+   "ar": "خرطوم المية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "gloves",
+   "ar": "جوانتي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "pot",
+   "ar": "أصيص",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "dig",
+   "ar": "يحفر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "water",
+   "ar": "يسقي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "grow",
+   "ar": "ينمو، يزرع",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "cut",
+   "ar": "يقطع",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "prune",
+   "ar": "يقلم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "vegetable garden",
+   "ar": "حديقة خضار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "flower bed",
+   "ar": "حوض زهور",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "orchard",
+   "ar": "بستان فاكهة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "compost",
+   "ar": "سماد عضوي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "fertilizer",
+   "ar": "سماد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "soil",
+   "ar": "تربة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "sunlight",
+   "ar": "ضوء الشمس",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "shade",
+   "ar": "ظل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "greenhouse",
+   "ar": "صوبة زراعية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "rake",
+   "ar": "مدمة، شوكة الحديقة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "plant",
+   "ar": "يزرع، نبتة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "tree",
+   "ar": "شجرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "overgrown",
+   "ar": "نامي بشكل عشوائي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "nature",
+   "sub": "الحديقة والزرع"
   }
  ]
 }
