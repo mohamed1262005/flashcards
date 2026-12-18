@@ -226,6 +226,9 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .btn-soft{background:var(--accent-soft);color:var(--accent)}
 .btn-sm{min-height:46px;font-size:14px;border-radius:13px}
 .actions{display:flex;gap:8px;margin-bottom:12px}
+.actions.wide{display:block}
+.actions.wide .btn{width:100%;justify-content:center}
+.done .actions .btn{flex:1;white-space:nowrap}
 .actions .btn{font-size:14px;padding:15px 8px}
 .actions .btn.speak-only{flex:0 0 52px;padding:0}
 .actions .btn .nb{display:block;font-size:10.5px;font-weight:500;opacity:.72;margin-top:2px}
@@ -3144,20 +3147,69 @@ function mergeStates(local, remote) {
     renderCards();
     renderStreak();
     if (finished) {
+      var near = more ? null : nearestSection();
       toast(more ? 'اللي خلصته بقى في المراجعة، وجبنالك دفعة جديدة'
+                 : near ? 'خلصت كروت القسم ده، وفيه قسم قريب فيه ' + num(near.fresh) + ' كارت جديد'
                  : 'خلصت كل الكروت المتاحة، راجعهم من قسم المراجعة');
     }
   }
 
+  /* a small section runs out fast: point him at the nearest section of the
+     same deck that still has new cards instead of stopping him there */
+  function nearestSection() {
+    var src = state.src || 'taleek';
+    if (src === 'mine' || src === 'terms' || src === 'weak') return null;
+    var kind = state.kind || 'all';
+    var curCat = state.cat || 'all';
+    var pool = srcWordList(src, kind);
+    var byCat = {}, i, w;
+    for (i = 0; i < pool.length; i++) {
+      w = pool[i];
+      if (!w.cat || w.cat === curCat) continue;
+      if (!byCat[w.cat]) byCat[w.cat] = {cat: w.cat, fresh: 0, total: 0};
+      byCat[w.cat].total++;
+      if (!state.known[w.en] && !state.known[w.id]) byCat[w.cat].fresh++;
+    }
+    var best = null;
+    for (var k in byCat) {
+      if (!byCat.hasOwnProperty(k)) continue;
+      var c = byCat[k];
+      if (c.fresh <= 0) continue;
+      if (!best || c.fresh > best.fresh || (c.fresh === best.fresh && c.total > best.total)) best = c;
+    }
+    if (best) return {cat: best.cat, label: catLabel(best.cat) || best.cat, fresh: best.fresh};
+    if (curCat !== 'all') {
+      var fresh = 0;
+      for (i = 0; i < pool.length; i++) if (!state.known[pool[i].en] && !state.known[pool[i].id]) fresh++;
+      if (fresh) return {cat: 'all', label: 'كل كلمات القسم', fresh: fresh};
+    }
+    return null;
+  }
+
   function donePanel(knownCount, total) {
+    var near = nearestSection();
     var box = el('div', 'done');
     box.innerHTML =
       '<div class="done-ic"><svg class="i"><use href="#i-check"></use></svg></div>' +
-      '<h3>خلصت كل الكروت المتاحة</h3>' +
-      '<p>حفظت ' + num(knownCount) + ' من ' + num(total) + ' في الدفعة دي. كل اللي حفظته موجود في قسم المراجعة.</p>';
+      '<h3>' + (near ? 'خلصت كروت القسم ده' : 'خلصت كل الكروت المتاحة') + '</h3>' +
+      '<p>حفظت ' + num(knownCount) + ' من ' + num(total) + ' في الدفعة دي. كل اللي حفظته موجود في قسم المراجعة.'
+      + (near ? ' والقسم ده صغير، بس فيه قسم تاني فيه ' + num(near.fresh) + ' كارت جديد.' : '') + '</p>';
 
     var acts = el('div', 'actions');
-    var toReview = el('button', 'btn btn-primary');
+
+    if (near) {
+      var goNear = el('button', 'btn btn-primary');
+      goNear.type = 'button';
+      goNear.innerHTML = 'كمّل من قسم قريب: ' + esc(near.label) + ' <svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"></use></svg>';
+      goNear.addEventListener('click', function () {
+        pickSection(state.src || 'taleek', state.kind || 'all', near.cat);
+        toast('بقيت في قسم ' + near.label);
+      });
+      var nearRow = el('div', 'actions wide');
+      nearRow.appendChild(goNear);
+      box.appendChild(nearRow);
+    }
+    var toReview = el('button', near ? 'btn btn-ghost' : 'btn btn-primary');
     toReview.type = 'button';
     toReview.innerHTML = '<svg class="i"><use href="#i-refresh"></use></svg> ابدأ مراجعة';
     toReview.addEventListener('click', function () {
