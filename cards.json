@@ -1,5 +1,5 @@
 {
- "version": 51,
+ "version": 52,
  "updated": "2026-12-18",
  "count": 830,
  "categories": [
@@ -6161,8 +6161,8 @@
   {
    "en": "street food",
    "ar": "أكل الشارع",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Street food here is cheap and fresh.",
+   "exAr": "أكل الشارع هنا رخيص وطازة.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "expression"
@@ -6170,8 +6170,8 @@
   {
    "en": "stall",
    "ar": "كشك، بسطة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We bought mangoes from a stall.",
+   "exAr": "اشترينا مانجا من كشك.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6179,8 +6179,8 @@
   {
    "en": "cart",
    "ar": "عربة أكل متحركة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The cart sells corn every evening.",
+   "exAr": "العربة بتبيع ذرة كل مسا.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6188,8 +6188,8 @@
   {
    "en": "vendor",
    "ar": "بائع متجول",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The vendor gave us extra sauce.",
+   "exAr": "البائع إدّانا صوص زيادة.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6197,8 +6197,8 @@
   {
    "en": "burger",
    "ar": "برغر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I ordered a burger with cheese.",
+   "exAr": "طلبت برغر بالجبنة.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6206,8 +6206,8 @@
   {
    "en": "sandwich",
    "ar": "ساندوتش",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He made a cheese sandwich.",
+   "exAr": "عمل ساندوتش جبنة.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6215,8 +6215,8 @@
   {
    "en": "fries",
    "ar": "بطاطس مقلية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The fries were too salty.",
+   "exAr": "البطاطس كانت مالح زيادة.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6224,8 +6224,8 @@
   {
    "en": "pizza",
    "ar": "بيتزا",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We shared a large pizza.",
+   "exAr": "قسّمنا بيتزا كبيرة.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6233,8 +6233,8 @@
   {
    "en": "slice",
    "ar": "شريحة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Take one slice of cake.",
+   "exAr": "خد شريحة كيكة واحدة.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6242,8 +6242,8 @@
   {
    "en": "popcorn",
    "ar": "فشار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We bought popcorn before the film.",
+   "exAr": "اشترينا فشار قبل الفيلم.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6251,8 +6251,8 @@
   {
    "en": "corn",
    "ar": "ذرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They grill corn on the street.",
+   "exAr": "بيشووا الذرة في الشارع.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6260,8 +6260,8 @@
   {
    "en": "crepe",
    "ar": "كريب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She likes a crepe with chocolate.",
+   "exAr": "بتحب الكريب بالشوكولاتة.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6269,8 +6269,8 @@
   {
    "en": "candy",
    "ar": "حلوى، كاندي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The children asked for candy.",
+   "exAr": "الأطفال طلبوا حلوى.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6278,8 +6278,8 @@
   {
    "en": "shawarma",
    "ar": "شاورما",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "One shawarma is enough for me.",
+   "exAr": "شاورما واحدة كفاية عليّا.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6287,8 +6287,8 @@
   {
    "en": "ice cream",
    "ar": "آيس كريم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We had ice cream after dinner.",
+   "exAr": "أكلنا آيس كريم بعد العشا.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "expression"
@@ -6296,8 +6296,8 @@
   {
    "en": "chocolate",
    "ar": "شوكولاتة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He keeps chocolate in his bag.",
+   "exAr": "بيخلي شوكولاتة في شنطته.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6305,8 +6305,8 @@
   {
    "en": "melt",
    "ar": "يذوب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The cheese melts fast in the pan.",
+   "exAr": "الجبنة بتذوب بسرعة في الطاسة.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6314,8 +6314,8 @@
   {
    "en": "grab",
    "ar": "يخطف، ياخد بسرعة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Grab a seat before it gets full.",
+   "exAr": "خد كرسي بسرعة قبل ما يمتلي.",
    "cat": "food",
    "sub": "أكل الشارع",
    "kind": "word"
@@ -6323,8 +6323,8 @@
   {
    "en": "juice",
    "ar": "عصير",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I drink orange juice every morning.",
+   "exAr": "بشرب عصير برتقان كل صباح.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
@@ -6332,8 +6332,8 @@
   {
    "en": "soda",
    "ar": "مياه غازية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He stopped drinking soda this year.",
+   "exAr": "بطّل يشرب مياه غازية السنة دي.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
@@ -6341,8 +6341,8 @@
   {
    "en": "bottle",
    "ar": "زجاجة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Please bring a bottle of water.",
+   "exAr": "هات زجاجة ميه من فضلك.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
@@ -6350,8 +6350,8 @@
   {
    "en": "straw",
    "ar": "شفاطة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The waiter forgot the straw.",
+   "exAr": "الجرسون نسي الشفاطة.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
@@ -6548,8 +6548,8 @@
   {
    "en": "dumplings",
    "ar": "زلابية محشوة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The dumplings came with hot sauce.",
+   "exAr": "الزلابية جت مع صوص حار.",
    "cat": "food",
    "sub": "المطبخ العالمي",
    "kind": "word"
@@ -6557,8 +6557,8 @@
   {
    "en": "soy sauce",
    "ar": "صوص الصويا",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Add a little soy sauce to the rice.",
+   "exAr": "حط شوية صوص صويا على الرز.",
    "cat": "food",
    "sub": "المطبخ العالمي",
    "kind": "expression"
@@ -6566,8 +6566,8 @@
   {
    "en": "pork",
    "ar": "لحم الخنزير",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This dish is made with pork.",
+   "exAr": "الطبق ده معمول بلحم الخنزير.",
    "cat": "food",
    "sub": "المطبخ العالمي",
    "kind": "word"
@@ -6575,8 +6575,8 @@
   {
    "en": "salty",
    "ar": "مالح",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The soup is too salty today.",
+   "exAr": "الشوربة مالح زيادة النهاردة.",
    "cat": "food",
    "sub": "المطبخ العالمي",
    "kind": "word"
@@ -6584,8 +6584,8 @@
   {
    "en": "fried",
    "ar": "مقلي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I prefer fried fish with rice.",
+   "exAr": "بفضّل السمك المقلي مع الرز.",
    "cat": "food",
    "sub": "المطبخ العالمي",
    "kind": "word"
@@ -6593,8 +6593,8 @@
   {
    "en": "steamed",
    "ar": "مطهو على البخار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Steamed vegetables keep their taste.",
+   "exAr": "الخضار المطهو على البخار بيحفظ طعمه.",
    "cat": "food",
    "sub": "المطبخ العالمي",
    "kind": "word"
@@ -6602,8 +6602,8 @@
   {
    "en": "cuisine",
    "ar": "مطبخ بلد، أكل بلد معينة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I love Indian cuisine.",
+   "exAr": "بحب المطبخ الهندي.",
    "cat": "food",
    "sub": "المطبخ العالمي",
    "kind": "word"
@@ -6611,8 +6611,8 @@
   {
    "en": "baguette",
    "ar": "خبز فرنسي طويل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She bought a fresh baguette.",
+   "exAr": "اشترت خبز فرنسي طازة.",
    "cat": "food",
    "sub": "المطبخ العالمي",
    "kind": "word"
@@ -6620,8 +6620,8 @@
   {
    "en": "paella",
    "ar": "بايا، أرز إسباني بالمأكولات البحرية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Paella is a Spanish dish.",
+   "exAr": "البايا طبق إسباني.",
    "cat": "food",
    "sub": "المطبخ العالمي",
    "kind": "word"
@@ -6629,8 +6629,8 @@
   {
    "en": "shrimp",
    "ar": "جمبري",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The shrimp was cooked with garlic.",
+   "exAr": "الجمبري اتطبخ بالتوم.",
    "cat": "food",
    "sub": "المطبخ العالمي",
    "kind": "word"
@@ -6638,8 +6638,8 @@
   {
    "en": "quantity",
    "ar": "كمية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We need a large quantity of rice.",
+   "exAr": "محتاجين كمية كبيرة من الرز.",
    "cat": "food",
    "sub": "المطبخ العالمي",
    "kind": "word"
@@ -6647,8 +6647,8 @@
   {
    "en": "buffet",
    "ar": "بوفيه مفتوح",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The hotel has a breakfast buffet.",
+   "exAr": "الفندق فيه بوفيه فطار.",
    "cat": "food",
    "sub": "المطعم",
    "kind": "word"
@@ -6656,8 +6656,8 @@
   {
    "en": "waiter",
    "ar": "جرسون",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The waiter brought the menu.",
+   "exAr": "الجرسون جاب المنيو.",
    "cat": "food",
    "sub": "المطعم",
    "kind": "word"
@@ -6665,8 +6665,8 @@
   {
    "en": "waitress",
    "ar": "جرسونة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The waitress knows the specials.",
+   "exAr": "الجرسونة عارفة أطباق النهار.",
    "cat": "food",
    "sub": "المطعم",
    "kind": "word"
@@ -6674,8 +6674,8 @@
   {
    "en": "chef",
    "ar": "شيف، طباخ",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The chef came to our table.",
+   "exAr": "الشيف جه على ترابيزتنا.",
    "cat": "food",
    "sub": "المطعم",
    "kind": "word"
@@ -6683,8 +6683,8 @@
   {
    "en": "menu",
    "ar": "قائمة الطعام (المنيو)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The menu is only in English.",
+   "exAr": "المنيو بالإنجليزي بس.",
    "cat": "food",
    "sub": "المطعم",
    "kind": "word"
@@ -6692,8 +6692,8 @@
   {
    "en": "bill",
    "ar": "الفاتورة (بالإنجليزي البريطاني)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Can we have the bill, please?",
+   "exAr": "ممكن الفاتورة من فضلك؟",
    "cat": "food",
    "sub": "المطعم",
    "kind": "word"
@@ -6701,8 +6701,8 @@
   {
    "en": "check",
    "ar": "الفاتورة (بالإنجليزي الأمريكي)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He paid the check and left.",
+   "exAr": "دفع الفاتورة ومشي.",
    "cat": "food",
    "sub": "المطعم",
    "kind": "word"
@@ -6710,8 +6710,8 @@
   {
    "en": "booking",
    "ar": "حجز",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I made a booking for eight o'clock.",
+   "exAr": "عملت حجز للساعة تمانية.",
    "cat": "food",
    "sub": "المطعم",
    "kind": "word"
@@ -6719,8 +6719,8 @@
   {
    "en": "service charge",
    "ar": "رسوم خدمة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The service charge is already included.",
+   "exAr": "رسوم الخدمة متحسبة بالفعل.",
    "cat": "food",
    "sub": "المطعم",
    "kind": "expression"
@@ -6728,8 +6728,8 @@
   {
    "en": "tip",
    "ar": "بقشيش",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We left a small tip.",
+   "exAr": "سيبنا بقشيش صغير.",
    "cat": "food",
    "sub": "المطعم",
    "kind": "word"
@@ -6737,8 +6737,8 @@
   {
    "en": "special",
    "ar": "طبق اليوم المميز",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Today's special is grilled chicken.",
+   "exAr": "طبق النهار المميز فراخ مشوية.",
    "cat": "food",
    "sub": "المطعم",
    "kind": "word"
@@ -6746,8 +6746,8 @@
   {
    "en": "today's special",
    "ar": "طبق النهار المميز",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I will try today's special.",
+   "exAr": "هجرب طبق النهار المميز.",
    "cat": "food",
    "sub": "المطعم",
    "kind": "expression"
@@ -6755,8 +6755,8 @@
   {
    "en": "coffee",
    "ar": "قهوة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I take my coffee without sugar.",
+   "exAr": "بشرب قهوتي من غير سكر.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
@@ -6764,8 +6764,8 @@
   {
    "en": "cappuccino",
    "ar": "كابتشينو",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She ordered a cappuccino.",
+   "exAr": "طلبت كابتشينو.",
    "cat": "food",
    "sub": "المشروبات",
    "kind": "word"
