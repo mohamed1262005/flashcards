@@ -1,5 +1,5 @@
 {
- "version": 56,
+ "version": 57,
  "updated": "2026-12-18",
  "count": 830,
  "categories": [
@@ -4872,8 +4872,8 @@
   {
    "en": "ticket office",
    "ar": "شباك التذاكر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Where is the ticket office?",
+   "exAr": "فين شباك التذاكر؟",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4883,8 +4883,8 @@
   {
    "en": "timetable",
    "ar": "جدول مواعيد القطر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Check the timetable before you go.",
+   "exAr": "بص على جدول مواعيد القطر قبل ما تمشي.",
    "cat": "travel",
    "sub": "القطر والأتوبيس",
    "kind": "word"
@@ -4892,8 +4892,8 @@
   {
    "en": "railway",
    "ar": "سكة حديد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The railway is closed today.",
+   "exAr": "سكة حديد مقفولة النهاردة.",
    "cat": "travel",
    "sub": "القطر والأتوبيس",
    "kind": "word"
@@ -4901,8 +4901,8 @@
   {
    "en": "railroad",
    "ar": "سكة حديد (أمريكي)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The railroad runs along the river.",
+   "exAr": "سكة حديد ماشية جنب النهر.",
    "cat": "travel",
    "sub": "القطر والأتوبيس",
    "kind": "word"
@@ -4910,8 +4910,8 @@
   {
    "en": "track",
    "ar": "القضبان",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Stay away from the track.",
+   "exAr": "ابعد عن القضبان.",
    "cat": "travel",
    "sub": "القطر والأتوبيس",
    "kind": "word"
@@ -4919,8 +4919,8 @@
   {
    "en": "express train",
    "ar": "قطر سريع",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The express train is faster.",
+   "exAr": "القطر السريع أسرع.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4930,8 +4930,8 @@
   {
    "en": "sleeper train",
    "ar": "قطر بيه أوض نوم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We took the sleeper train to Aswan.",
+   "exAr": "ركبنا القطر اللي بيه أوض نوم لأسوان.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4941,8 +4941,8 @@
   {
    "en": "bus station",
    "ar": "موقف أتوبيسات كبير",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The bus station is near the market.",
+   "exAr": "موقف الأتوبيسات الكبير جنب السوق.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4952,8 +4952,8 @@
   {
    "en": "route",
    "ar": "خط السير",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This route takes an hour.",
+   "exAr": "خط السير ده بياخد ساعة.",
    "cat": "travel",
    "sub": "القطر والأتوبيس",
    "kind": "word"
@@ -4961,8 +4961,8 @@
   {
    "en": "luggage",
    "ar": "شنط السفر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My luggage is heavy.",
+   "exAr": "شنط السفر بتاعتي تقيلة.",
    "cat": "travel",
    "sub": "المطار والطيران",
    "kind": "word"
@@ -4970,8 +4970,8 @@
   {
    "en": "carry-on",
    "ar": "شنطة صغيرة معاك في الطيارة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I only have a carry-on.",
+   "exAr": "أنا معايا شنطة صغيرة في الطيارة بس.",
    "cat": "travel",
    "sub": "المطار والطيران",
    "kind": "word"
@@ -4979,8 +4979,8 @@
   {
    "en": "runway",
    "ar": "مدرج الطيارة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The plane is on the runway.",
+   "exAr": "الطيارة واقفة على مدرج الطيارة.",
    "cat": "travel",
    "sub": "المطار والطيران",
    "kind": "word"
@@ -4988,8 +4988,8 @@
   {
    "en": "aisle seat",
    "ar": "كرسي على الممر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I want an aisle seat.",
+   "exAr": "عايز كرسي على الممر.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4999,8 +4999,8 @@
   {
    "en": "window seat",
    "ar": "كرسي جنب الشباك",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I prefer a window seat.",
+   "exAr": "بفضل كرسي جنب الشباك.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -5010,8 +5010,8 @@
   {
    "en": "turbulence",
    "ar": "اضطراب جوي، مطبات الهوا",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "There was a lot of turbulence.",
+   "exAr": "كان فيه اضطراب جوي كتير.",
    "cat": "travel",
    "sub": "المطار والطيران",
    "kind": "word"
@@ -5019,8 +5019,8 @@
   {
    "en": "jet lag",
    "ar": "إرهاق تغيير التوقيت",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I still have jet lag.",
+   "exAr": "لسه عندي إرهاق تغيير التوقيت.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -5030,8 +5030,8 @@
   {
    "en": "hose",
    "ar": "خرطوم المية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Bring the hose for the plants.",
+   "exAr": "هات خرطوم المية للزرع.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5039,8 +5039,8 @@
   {
    "en": "gloves",
    "ar": "جوانتي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Wear gloves when you dig.",
+   "exAr": "البس جوانتي لما تحفر.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5048,8 +5048,8 @@
   {
    "en": "pot",
    "ar": "أصيص",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Put the plant in a bigger pot.",
+   "exAr": "حط النبتة في أصيص أكبر.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5057,8 +5057,8 @@
   {
    "en": "dig",
    "ar": "يحفر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We need to dig here.",
+   "exAr": "لازم نحفر هنا.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5066,8 +5066,8 @@
   {
    "en": "water",
    "ar": "يسقي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Water the plants every morning.",
+   "exAr": "اسقي الزرع كل صبح.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5075,8 +5075,8 @@
   {
    "en": "grow",
    "ar": "ينمو، يزرع",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Tomatoes grow fast here.",
+   "exAr": "الطماطم بينمو بسرعة هنا.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5084,8 +5084,8 @@
   {
    "en": "cut",
    "ar": "يقطع",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Don't cut that branch.",
+   "exAr": "ماتقطعش الفرع ده.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5093,8 +5093,8 @@
   {
    "en": "prune",
    "ar": "يقلم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "You should prune the tree in winter.",
+   "exAr": "لازم تقلم الشجرة في الشتا.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5102,8 +5102,8 @@
   {
    "en": "vegetable garden",
    "ar": "حديقة خضار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He has a small vegetable garden.",
+   "exAr": "عنده حديقة خضار صغيرة.",
    "cat": "expressions",
    "sub": "الطبيعة",
    "kind": "expression",
@@ -5113,8 +5113,8 @@
   {
    "en": "flower bed",
    "ar": "حوض زهور",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The flower bed looks nice.",
+   "exAr": "حوض الزهور شكله حلو.",
    "cat": "expressions",
    "sub": "الطبيعة",
    "kind": "expression",
@@ -5124,8 +5124,8 @@
   {
    "en": "orchard",
    "ar": "بستان فاكهة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My uncle has an orchard.",
+   "exAr": "عمي عنده بستان فاكهة.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5133,8 +5133,8 @@
   {
    "en": "compost",
    "ar": "سماد عضوي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Add compost to the soil.",
+   "exAr": "حط سماد عضوي على التربة.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5142,8 +5142,8 @@
   {
    "en": "fertilizer",
    "ar": "سماد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This fertilizer is strong.",
+   "exAr": "السماد ده قوي.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5151,8 +5151,8 @@
   {
    "en": "soil",
    "ar": "تربة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The soil is very dry.",
+   "exAr": "التربة ناشفة خالص.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5160,8 +5160,8 @@
   {
    "en": "sunlight",
    "ar": "ضوء الشمس",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This plant needs sunlight.",
+   "exAr": "النبتة دي محتاجة ضوء الشمس.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5169,8 +5169,8 @@
   {
    "en": "shade",
    "ar": "ظل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Sit in the shade.",
+   "exAr": "اقعد في الظل.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5178,8 +5178,8 @@
   {
    "en": "greenhouse",
    "ar": "صوبة زراعية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They grow cucumbers in a greenhouse.",
+   "exAr": "بيزرعوا خيار في صوبة زراعية.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5187,8 +5187,8 @@
   {
    "en": "rake",
    "ar": "مدمة، شوكة الحديقة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Pass me the rake.",
+   "exAr": "ناولني المدمة.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5196,8 +5196,8 @@
   {
    "en": "plant",
    "ar": "يزرع، نبتة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I will plant mint here.",
+   "exAr": "هزرع نعناع هنا.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5205,8 +5205,8 @@
   {
    "en": "tree",
    "ar": "شجرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "That tree is very old.",
+   "exAr": "الشجرة دي قديمة جدا.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5214,8 +5214,8 @@
   {
    "en": "overgrown",
    "ar": "نامي بشكل عشوائي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The garden is overgrown.",
+   "exAr": "الجنينة نامية بشكل عشوائي.",
    "cat": "nature",
    "sub": "الحديقة والزرع",
    "kind": "word"
@@ -5223,8 +5223,8 @@
   {
    "en": "morning routine",
    "ar": "روتين الصبح",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My morning routine is short.",
+   "exAr": "روتين الصبح بتاعي قصير.",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
@@ -5234,8 +5234,8 @@
   {
    "en": "wake up",
    "ar": "يصحى من النوم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I wake up at six.",
+   "exAr": "بصحى من النوم الساعة ستة.",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
@@ -5245,8 +5245,8 @@
   {
    "en": "brush teeth",
    "ar": "يغسل سنانه",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Brush teeth twice a day.",
+   "exAr": "اغسل سنانك مرتين في اليوم.",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
@@ -5256,8 +5256,8 @@
   {
    "en": "wash your face",
    "ar": "يغسل وشه",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Wash your face with cold water.",
+   "exAr": "اغسل وشك بمية باردة.",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
@@ -5267,8 +5267,8 @@
   {
    "en": "shower",
    "ar": "دش، يستحمى",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The shower is hot.",
+   "exAr": "الدش سخن.",
    "cat": "daily",
    "sub": "الروتين اليومي",
    "kind": "word"
@@ -5276,8 +5276,8 @@
   {
    "en": "take a shower",
    "ar": "يستحمى (أمريكي)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I take a shower after work.",
+   "exAr": "بستحمى بعد الشغل.",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
@@ -5287,8 +5287,8 @@
   {
    "en": "have a shower",
    "ar": "يستحمى (بريطاني)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I have a shower every morning.",
+   "exAr": "بستحمى كل صبح.",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
@@ -5298,8 +5298,8 @@
   {
    "en": "afternoon routine",
    "ar": "روتين بعد الضهر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My afternoon routine starts at two.",
+   "exAr": "روتين بعد الضهر بتاعي بيبدأ الساعة اتنين.",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
@@ -5309,8 +5309,8 @@
   {
    "en": "night routine",
    "ar": "روتين بالليل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My night routine is simple.",
+   "exAr": "روتين بالليل بتاعي بسيط.",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
@@ -5320,8 +5320,8 @@
   {
    "en": "wash the dishes",
    "ar": "يغسل المواعين",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I wash the dishes after dinner.",
+   "exAr": "بغسل المواعين بعد العشا.",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
@@ -5331,8 +5331,8 @@
   {
    "en": "do the dishes",
    "ar": "يغسل المواعين (أمريكي)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Can you do the dishes tonight?",
+   "exAr": "تقدر تغسل المواعين النهاردة بالليل؟",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
