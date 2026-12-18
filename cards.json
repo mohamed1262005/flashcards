@@ -1,7 +1,7 @@
 {
- "version": 39,
+ "version": 41,
  "updated": "2026-12-18",
- "count": 754,
+ "count": 788,
  "categories": [
   {
    "id": "basics",
@@ -7246,6 +7246,312 @@
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "expression"
+  },
+  {
+   "en": "sale",
+   "ar": "تخفيض، عروض",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "word"
+  },
+  {
+   "en": "on sale",
+   "ar": "عليه تخفيض",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "expression"
+  },
+  {
+   "en": "for sale",
+   "ar": "معروض للبيع",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "expression"
+  },
+  {
+   "en": "bargain",
+   "ar": "صفقة رابحة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "word"
+  },
+  {
+   "en": "special offer",
+   "ar": "عرض خاص",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "expression"
+  },
+  {
+   "en": "clearance",
+   "ar": "تصفية المخزن",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "word"
+  },
+  {
+   "en": "coupon",
+   "ar": "كوبون خصم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "word"
+  },
+  {
+   "en": "half price",
+   "ar": "نص السعر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "expression"
+  },
+  {
+   "en": "reduced",
+   "ar": "مخفّض",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "word"
+  },
+  {
+   "en": "percentage",
+   "ar": "نسبة مئوية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "word"
+  },
+  {
+   "en": "saving",
+   "ar": "توفير",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "word"
+  },
+  {
+   "en": "buy one get one free",
+   "ar": "اشتري واحدة وخد التانية ببلاش",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "expression"
+  },
+  {
+   "en": "limited time",
+   "ar": "وقت محدود",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "expression"
+  },
+  {
+   "en": "seasonal sale",
+   "ar": "تخفيضات موسمية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "expression"
+  },
+  {
+   "en": "Black Friday",
+   "ar": "الجمعة السودا",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "expression"
+  },
+  {
+   "en": "end of season",
+   "ar": "آخر الموسم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "expression"
+  },
+  {
+   "en": "outlet",
+   "ar": "منفذ بيع",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "word"
+  },
+  {
+   "en": "bulk",
+   "ar": "كمية كبيرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "الجمعة السوداء",
+   "kind": "word"
+  },
+  {
+   "en": "luxurious",
+   "ar": "فخم، مترف",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "word"
+  },
+  {
+   "en": "brand",
+   "ar": "ماركة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "word"
+  },
+  {
+   "en": "designer",
+   "ar": "مصمم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "word"
+  },
+  {
+   "en": "designer clothes",
+   "ar": "هدوم ماركات مصممين",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "expression"
+  },
+  {
+   "en": "boutique",
+   "ar": "بوتيك، محل صغير فخم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "word"
+  },
+  {
+   "en": "limited edition",
+   "ar": "إصدار محدود",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "expression"
+  },
+  {
+   "en": "elegant",
+   "ar": "أنيق، راقي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "word"
+  },
+  {
+   "en": "stylish",
+   "ar": "شيك، مودرن",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "word"
+  },
+  {
+   "en": "fashionable",
+   "ar": "موضة، على الموضة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "word"
+  },
+  {
+   "en": "high-quality",
+   "ar": "جودة عالية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "word"
+  },
+  {
+   "en": "low quality",
+   "ar": "جودة ضعيفة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "expression"
+  },
+  {
+   "en": "leather",
+   "ar": "جلد طبيعي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "word"
+  },
+  {
+   "en": "jewelry",
+   "ar": "مجوهرات",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "word"
+  },
+  {
+   "en": "bracelet",
+   "ar": "إسورة، غويشة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "word"
+  },
+  {
+   "en": "perfume",
+   "ar": "برفان، عطر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "word"
+  },
+  {
+   "en": "cosmetics",
+   "ar": "مستحضرات تجميل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "السلع الفاخرة",
+   "kind": "word"
   }
  ]
 }
