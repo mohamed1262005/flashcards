@@ -1,5 +1,5 @@
 {
- "version": 57,
+ "version": 58,
  "updated": "2026-12-18",
  "count": 830,
  "categories": [
@@ -5342,8 +5342,8 @@
   {
    "en": "do the washing up",
    "ar": "يغسل المواعين (بريطاني)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I'll do the washing up tonight.",
+   "exAr": "هغسل المواعين النهاردة بالليل.",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
@@ -5353,8 +5353,8 @@
   {
    "en": "prepare clothes",
    "ar": "يجهّز هدوم اليوم اللي بعده",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I prepare clothes before bed.",
+   "exAr": "بجهّز هدوم اليوم اللي بعده قبل ما أنام.",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
@@ -5364,8 +5364,8 @@
   {
    "en": "family meeting",
    "ar": "لمة العيلة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We have a family meeting on Friday.",
+   "exAr": "عندنا لمة العيلة يوم الجمعة.",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
@@ -5375,8 +5375,8 @@
   {
    "en": "movie night",
    "ar": "ليلة فيلم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Sunday is movie night.",
+   "exAr": "الحد ليلة فيلم.",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
@@ -5386,8 +5386,8 @@
   {
    "en": "film night",
    "ar": "ليلة فيلم (بريطاني)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Let's have a film night.",
+   "exAr": "تعالى نعمل ليلة فيلم.",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
@@ -5397,8 +5397,8 @@
   {
    "en": "visiting relatives",
    "ar": "زيارة الأقارب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Visiting relatives takes all day.",
+   "exAr": "زيارة الأقارب بتاخد اليوم كله.",
    "cat": "expressions",
    "sub": "الحياة اليومية",
    "kind": "expression",
@@ -5408,8 +5408,8 @@
   {
    "en": "mass incarceration",
    "ar": "الحبس الجماعي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The film is about mass incarceration.",
+   "exAr": "الفيلم بيتكلم عن الحبس الجماعي.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5419,8 +5419,8 @@
   {
    "en": "private prison",
    "ar": "سجن خاص",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They built a private prison there.",
+   "exAr": "بنوا سجن خاص هناك.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5430,8 +5430,8 @@
   {
    "en": "for-profit prison",
    "ar": "سجن بيكسب فلوس",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "A for-profit prison needs inmates.",
+   "exAr": "سجن بيكسب فلوس محتاج نزلاء.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5441,8 +5441,8 @@
   {
    "en": "locked up",
    "ar": "محبوس",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He was locked up for two years.",
+   "exAr": "كان محبوس سنتين.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5452,8 +5452,8 @@
   {
    "en": "doing time",
    "ar": "بيقضي مدة العقوبة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He is doing time for theft.",
+   "exAr": "هو بيقضي مدة العقوبة بتاعة السرقة.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5463,8 +5463,8 @@
   {
    "en": "behind bars",
    "ar": "ورا القضبان",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Many young men end up behind bars.",
+   "exAr": "شباب كتير بيخلصوا ورا القضبان.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5474,8 +5474,8 @@
   {
    "en": "cash cow",
    "ar": "مصدر فلوس سهل وضخم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Prisons became a cash cow.",
+   "exAr": "السجون بقت مصدر فلوس سهل وضخم.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5485,8 +5485,8 @@
   {
    "en": "stock ticker",
    "ar": "شريط أسعار الأسهم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The stock ticker shows the price.",
+   "exAr": "شريط أسعار الأسهم بيوضح السعر.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5496,8 +5496,8 @@
   {
    "en": "investor",
    "ar": "مستثمر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "An investor bought the shares.",
+   "exAr": "مستثمر اشترى الأسهم.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
    "kind": "word"
@@ -5505,8 +5505,8 @@
   {
    "en": "prison industrial complex",
    "ar": "مجمع السجون الصناعي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The book talks about the prison industrial complex.",
+   "exAr": "الكتاب بيتكلم عن مجمع السجون الصناعي.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5516,8 +5516,8 @@
   {
    "en": "occupancy quota",
    "ar": "نسبة إشغال مضمونة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The company wants an occupancy quota.",
+   "exAr": "الشركة عايزة نسبة إشغال مضمونة.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5527,8 +5527,8 @@
   {
    "en": "taxpayer money",
    "ar": "فلوس دافعي الضرايب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "That project wastes taxpayer money.",
+   "exAr": "المشروع ده بيضيع فلوس دافعي الضرايب.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5538,8 +5538,8 @@
   {
    "en": "petty crime",
    "ar": "جريمة صغيرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He went to jail for a petty crime.",
+   "exAr": "دخل السجن عشان جريمة صغيرة.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5549,8 +5549,8 @@
   {
    "en": "misdemeanor",
    "ar": "جنحة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "It was only a misdemeanor.",
+   "exAr": "كانت جنحة بس.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
    "kind": "word"
@@ -5558,8 +5558,8 @@
   {
    "en": "felony",
    "ar": "جناية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Stealing a car is a felony.",
+   "exAr": "سرقة عربية جناية.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
    "kind": "word"
@@ -5567,8 +5567,8 @@
   {
    "en": "fine",
    "ar": "غرامة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He had to pay a fine.",
+   "exAr": "كان لازم يدفع غرامة.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
    "kind": "word"
@@ -5576,8 +5576,8 @@
   {
    "en": "conflict of interest",
    "ar": "تضارب مصالح",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "That deal is a conflict of interest.",
+   "exAr": "الصفقة دي تضارب مصالح.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5587,8 +5587,8 @@
   {
    "en": "bail",
    "ar": "كفالة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "His family paid the bail.",
+   "exAr": "أهله دفعوا الكفالة.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
    "kind": "word"
@@ -5596,8 +5596,8 @@
   {
    "en": "post bail",
    "ar": "يدفع الكفالة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I can't post bail tonight.",
+   "exAr": "مش قادر أدفع الكفالة النهاردة بالليل.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5607,8 +5607,8 @@
   {
    "en": "public defender",
    "ar": "محامي المعونة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Ask for a public defender.",
+   "exAr": "اطلب محامي المعونة.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5618,8 +5618,8 @@
   {
    "en": "plea bargain",
    "ar": "اتفاق اعتراف مقابل تخفيف",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He took a plea bargain.",
+   "exAr": "وافق على اتفاق اعتراف مقابل تخفيف.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5629,8 +5629,8 @@
   {
    "en": "plead guilty",
    "ar": "يعترف بالذنب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He decided to plead guilty.",
+   "exAr": "قرر يعترف بالذنب.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5640,8 +5640,8 @@
   {
    "en": "felony record",
    "ar": "سابقة جناية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He has a felony record.",
+   "exAr": "عنده سابقة جناية.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5651,8 +5651,8 @@
   {
    "en": "inmate",
    "ar": "نزيل، سجين",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The inmate works in the kitchen.",
+   "exAr": "النزيل بيشتغل في المطبخ.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
    "kind": "word"
@@ -5660,8 +5660,8 @@
   {
    "en": "prison labor",
    "ar": "عمل السجناء",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Prison labor is very cheap.",
+   "exAr": "عمل السجناء رخيص جدا.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5671,8 +5671,8 @@
   {
    "en": "minimum wage",
    "ar": "الحد الأدنى للأجور",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They pay below minimum wage.",
+   "exAr": "بيدفعوا أقل من الحد الأدنى للأجور.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5682,8 +5682,8 @@
   {
    "en": "loophole",
    "ar": "ثغرة قانونية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Companies use a tax loophole.",
+   "exAr": "الشركات بتستغل ثغرة قانونية في الضرايب.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
    "kind": "word"
@@ -5691,8 +5691,8 @@
   {
    "en": "second-class citizen",
    "ar": "مواطن من الدرجة التانية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He feels like a second-class citizen.",
+   "exAr": "حاسس إنه مواطن من الدرجة التانية.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5702,8 +5702,8 @@
   {
    "en": "criminal record",
    "ar": "سجل جنائي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "A criminal record makes work hard.",
+   "exAr": "السجل الجنائي بيصعّب الشغل.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5713,8 +5713,8 @@
   {
    "en": "revolving door",
    "ar": "باب دوار (يرجع للسجن)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "For many, prison is a revolving door.",
+   "exAr": "بالنسبة لناس كتير السجن باب دوار.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5724,8 +5724,8 @@
   {
    "en": "Wall Street",
    "ar": "وول ستريت",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Wall Street loves cheap labor.",
+   "exAr": "وول ستريت بيحب العمالة الرخيصة.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5735,8 +5735,8 @@
   {
    "en": "Congress",
    "ar": "الكونجرس",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Congress passed the law.",
+   "exAr": "الكونجرس وافق على القانون.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
    "kind": "word"
@@ -5744,8 +5744,8 @@
   {
    "en": "Democrats",
    "ar": "الديمقراطيين",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The Democrats won the state.",
+   "exAr": "الديمقراطيين كسبوا الولاية.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
    "kind": "word"
@@ -5753,8 +5753,8 @@
   {
    "en": "Republicans",
    "ar": "الجمهوريين",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The Republicans want lower taxes.",
+   "exAr": "الجمهوريين عايزين ضرايب أقل.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
    "kind": "word"
@@ -5762,8 +5762,8 @@
   {
    "en": "lobbyist",
    "ar": "لوبي، مجموعة ضغط",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "A lobbyist paid for the dinner.",
+   "exAr": "لوبي دفع حساب العشا.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
    "kind": "word"
@@ -5771,8 +5771,8 @@
   {
    "en": "debate",
    "ar": "مناظرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The debate starts at nine.",
+   "exAr": "المناظرة بتبدأ الساعة تسعة.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
    "kind": "word"
@@ -5780,8 +5780,8 @@
   {
    "en": "election",
    "ar": "انتخابات",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The election is next month.",
+   "exAr": "الانتخابات الشهر الجاي.",
    "cat": "shifra",
    "sub": "السياسة والاقتصاد",
    "kind": "word"
@@ -5789,8 +5789,8 @@
   {
    "en": "paycheck to paycheck",
    "ar": "من الراتب للراتب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Most families live paycheck to paycheck.",
+   "exAr": "معظم العيل بيعيش من الراتب للراتب.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5800,8 +5800,8 @@
   {
    "en": "flat broke",
    "ar": "مفلس تماماً",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I'm flat broke this week.",
+   "exAr": "أنا مفلس تماماً الأسبوع ده.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5811,8 +5811,8 @@
   {
    "en": "rat race",
    "ar": "سباق الفئران، لفة الشغل اللي مش بتخلص",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He left the rat race.",
+   "exAr": "ساب سباق الفئران.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5822,8 +5822,8 @@
   {
    "en": "the American dream",
    "ar": "الحلم الأمريكي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He still believes in the American dream.",
+   "exAr": "لسه مؤمن بالحلم الأمريكي.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5833,8 +5833,8 @@
   {
    "en": "carrot and stick",
    "ar": "العصاية والجزرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They use carrot and stick.",
+   "exAr": "بيستخدموا العصاية والجزرة.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
