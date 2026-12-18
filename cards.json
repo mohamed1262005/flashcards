@@ -1,5 +1,5 @@
 {
- "version": 53,
+ "version": 54,
  "updated": "2026-12-18",
  "count": 830,
  "categories": [
@@ -2790,8 +2790,8 @@
   {
    "en": "concentrate on",
    "ar": "يركّز على",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I cannot concentrate on my work with this noise.",
+   "exAr": "مش قادر أركّز على شغلي بالدوشة دي.",
    "cat": "expressions",
    "sub": "المدرسة",
    "kind": "expression",
@@ -2828,8 +2828,8 @@
   {
    "en": "take notes",
    "ar": "يدوّن ملاحظات",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Take notes during the meeting.",
+   "exAr": "دوّن ملاحظات وقت الاجتماع.",
    "cat": "expressions",
    "sub": "المدرسة",
    "kind": "expression",
@@ -2956,8 +2956,8 @@
   {
    "en": "give homework",
    "ar": "يعطي واجب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Teachers give homework every day.",
+   "exAr": "المدرسين بيدوا واجب كل يوم.",
    "cat": "expressions",
    "sub": "المدرسة",
    "kind": "expression",
@@ -3003,8 +3003,8 @@
   {
    "en": "listen to",
    "ar": "يستمع إلى",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Listen to the audio twice.",
+   "exAr": "استمع للتسجيل مرتين.",
    "cat": "expressions",
    "sub": "المدرسة",
    "kind": "expression",
@@ -3023,8 +3023,8 @@
   {
    "en": "participate in",
    "ar": "يشارك في",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She likes to participate in class.",
+   "exAr": "بتحب تشارك في الفصل.",
    "cat": "expressions",
    "sub": "المدرسة",
    "kind": "expression",
@@ -3034,8 +3034,8 @@
   {
    "en": "raise a hand",
    "ar": "يرفع إيده",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Raise a hand if you have a question.",
+   "exAr": "ارفع إيدك لو عندك سؤال.",
    "cat": "expressions",
    "sub": "المدرسة",
    "kind": "expression",
@@ -3144,8 +3144,8 @@
   {
    "en": "ancient civilizations",
    "ar": "الحضارات القديمة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We studied ancient civilizations last term.",
+   "exAr": "درسنا الحضارات القديمة الترم اللي فات.",
    "cat": "expressions",
    "sub": "المدرسة",
    "kind": "expression",
@@ -3191,8 +3191,8 @@
   {
    "en": "physics",
    "ar": "فيزياء",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Physics explains how things move.",
+   "exAr": "الفيزياء بتشرح الحاجات بتتحرك إزاي.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3200,8 +3200,8 @@
   {
    "en": "science",
    "ar": "علوم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Science is my favourite lesson.",
+   "exAr": "العلوم حصتي المفضلة.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3209,8 +3209,8 @@
   {
    "en": "compulsory",
    "ar": "إجباري",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Maths is a compulsory subject.",
+   "exAr": "الرياضيات مادة إجبارية.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3218,8 +3218,8 @@
   {
    "en": "exam",
    "ar": "امتحان",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The final exam is in June.",
+   "exAr": "الامتحان النهائي في يونيو.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3227,8 +3227,8 @@
   {
    "en": "test",
    "ar": "اختبار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We have a test every Thursday.",
+   "exAr": "عندنا اختبار كل خميس.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3236,8 +3236,8 @@
   {
    "en": "quiz",
    "ar": "اختبار قصير سريع",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The quiz was only ten questions.",
+   "exAr": "الاختبار القصير كان عشر أسئلة بس.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3245,8 +3245,8 @@
   {
    "en": "score",
    "ar": "مجموع النقاط",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Her score was the highest in class.",
+   "exAr": "مجموع نقاطها كان الأعلى في الفصل.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3254,8 +3254,8 @@
   {
    "en": "living things",
    "ar": "كائنات حية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Living things need water and air.",
+   "exAr": "الكائنات الحية محتاجة ميه وهوا.",
    "cat": "expressions",
    "sub": "المدرسة",
    "kind": "expression",
@@ -3265,8 +3265,8 @@
   {
    "en": "matter",
    "ar": "مادة (في الفيزياء)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Everything around us is matter.",
+   "exAr": "كل حاجة حوالينا مادة.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3274,8 +3274,8 @@
   {
    "en": "energy",
    "ar": "طاقة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The sun gives us energy.",
+   "exAr": "الشمس بتدينا طاقة.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3283,8 +3283,8 @@
   {
    "en": "motion",
    "ar": "حركة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The motion of the car was smooth.",
+   "exAr": "حركة العربية كانت هادية.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3292,8 +3292,8 @@
   {
    "en": "force",
    "ar": "قوة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He pushed the door with force.",
+   "exAr": "دفع الباب بقوة.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3301,8 +3301,8 @@
   {
    "en": "substance",
    "ar": "مادة، عنصر كيميائي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This substance dissolves in water.",
+   "exAr": "المادة دي بتدوب في الميه.",
    "cat": "school",
    "sub": "المواد والامتحانات",
    "kind": "word"
@@ -3535,8 +3535,8 @@
   {
    "en": "pay slip",
    "ar": "قسيمة المرتب (بريطاني)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Check your pay slip every month.",
+   "exAr": "راجع قسيمة المرتب كل شهر.",
    "cat": "expressions",
    "sub": "العمل",
    "kind": "expression",
@@ -3564,8 +3564,8 @@
   {
    "en": "sick leave",
    "ar": "إجازة مرضية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He took three days of sick leave.",
+   "exAr": "خد تلات أيام إجازة مرضية.",
    "cat": "expressions",
    "sub": "العمل",
    "kind": "expression",
@@ -3584,8 +3584,8 @@
   {
    "en": "maternity leave",
    "ar": "إجازة وضع للأم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She is on maternity leave.",
+   "exAr": "هي في إجازة وضع.",
    "cat": "expressions",
    "sub": "العمل",
    "kind": "expression",
@@ -3658,8 +3658,8 @@
   {
    "en": "problem solving",
    "ar": "حل المشكلات",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The job needs good problem solving.",
+   "exAr": "الشغل محتاج قدرة كويسة على حل المشكلات.",
    "cat": "expressions",
    "sub": "العمل",
    "kind": "expression",
@@ -3750,8 +3750,8 @@
   {
    "en": "job description",
    "ar": "الوصف الوظيفي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Read the job description carefully.",
+   "exAr": "اقرا الوصف الوظيفي بعناية.",
    "cat": "expressions",
    "sub": "العمل",
    "kind": "expression",
@@ -3770,8 +3770,8 @@
   {
    "en": "efficient",
    "ar": "فعّال، من غير هدر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This method is faster and more efficient.",
+   "exAr": "الطريقة دي أسرع وأكتر فعّالية.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3779,8 +3779,8 @@
   {
    "en": "interview",
    "ar": "مقابلة عمل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My interview is on Sunday morning.",
+   "exAr": "مقابلتي يوم الحد الصبح.",
    "cat": "work",
    "sub": "مقابلة العمل",
    "kind": "word"
@@ -3788,8 +3788,8 @@
   {
    "en": "employer",
    "ar": "صاحب العمل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My employer pays on time.",
+   "exAr": "صاحب العمل بيدفع في الوقت.",
    "cat": "work",
    "sub": "مقابلة العمل",
    "kind": "word"
@@ -3797,8 +3797,8 @@
   {
    "en": "employee",
    "ar": "موظف",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Every employee gets a badge.",
+   "exAr": "كل موظف بياخد كارنيه.",
    "cat": "work",
    "sub": "مقابلة العمل",
    "kind": "word"
@@ -3806,8 +3806,8 @@
   {
    "en": "candidate",
    "ar": "مرشح للوظيفة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Three candidates passed the first round.",
+   "exAr": "تلات مرشحين عدّوا الجولة الأولى.",
    "cat": "work",
    "sub": "مقابلة العمل",
    "kind": "word"
@@ -3815,8 +3815,8 @@
   {
    "en": "applicant",
    "ar": "متقدم للوظيفة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The applicant sent his CV yesterday.",
+   "exAr": "المتقدم بعت سيرته الذاتية امبارح.",
    "cat": "work",
    "sub": "مقابلة العمل",
    "kind": "word"
@@ -3824,8 +3824,8 @@
   {
    "en": "CV",
    "ar": "السيرة الذاتية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Send your CV in one page.",
+   "exAr": "ابعت سيرتك الذاتية في صفحة واحدة.",
    "cat": "work",
    "sub": "مهارات العمل",
    "kind": "word"
@@ -3833,8 +3833,8 @@
   {
    "en": "curriculum vitae",
    "ar": "السيرة الذاتية (الاسم الكامل)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "A curriculum vitae lists your experience.",
+   "exAr": "السيرة الذاتية بتوضح خبرتك.",
    "cat": "expressions",
    "sub": "العمل",
    "kind": "expression",
@@ -3844,8 +3844,8 @@
   {
    "en": "resume",
    "ar": "السيرة الذاتية (أمريكي)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Update your resume before applying.",
+   "exAr": "حدّث سيرتك الذاتية قبل ما تتقدم.",
    "cat": "work",
    "sub": "مقابلة العمل",
    "kind": "word"
@@ -3853,8 +3853,8 @@
   {
    "en": "cover letter",
    "ar": "خطاب التقديم مع السيرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Write a short cover letter.",
+   "exAr": "اكتب خطاب تقديم قصير.",
    "cat": "expressions",
    "sub": "العمل",
    "kind": "expression",
@@ -3864,8 +3864,8 @@
   {
    "en": "position",
    "ar": "وظيفة، منصب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He applied for a new position.",
+   "exAr": "تقدّم لوظيفة جديدة.",
    "cat": "work",
    "sub": "مقابلة العمل",
    "kind": "word"
@@ -3873,8 +3873,8 @@
   {
    "en": "qualified",
    "ar": "مؤهل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She is qualified for this job.",
+   "exAr": "هي مؤهلة للشغل ده.",
    "cat": "work",
    "sub": "مقابلة العمل",
    "kind": "word"
@@ -3882,8 +3882,8 @@
   {
    "en": "prepared",
    "ar": "مستعد، مجهّز نفسه",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He came prepared for the questions.",
+   "exAr": "جه مستعد للأسئلة.",
    "cat": "work",
    "sub": "مقابلة العمل",
    "kind": "word"
@@ -3891,8 +3891,8 @@
   {
    "en": "professional",
    "ar": "محترف، مهني",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Keep the email professional.",
+   "exAr": "خلي الإيميل مهني.",
    "cat": "work",
    "sub": "مقابلة العمل",
    "kind": "word"
@@ -3900,8 +3900,8 @@
   {
    "en": "successful",
    "ar": "ناجح",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The project was successful.",
+   "exAr": "المشروع كان ناجح.",
    "cat": "work",
    "sub": "مقابلة العمل",
    "kind": "word"
@@ -3909,8 +3909,8 @@
   {
    "en": "unsuccessful",
    "ar": "غير ناجح",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The attempt was unsuccessful.",
+   "exAr": "المحاولة ما نجحتش.",
    "cat": "work",
    "sub": "مقابلة العمل",
    "kind": "word"
@@ -3918,8 +3918,8 @@
   {
    "en": "laptop",
    "ar": "لابتوب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My laptop battery dies fast.",
+   "exAr": "بطارية اللابتوب بتخلص بسرعة.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
    "kind": "word"
@@ -3927,8 +3927,8 @@
   {
    "en": "printer",
    "ar": "طابعة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The printer is out of paper.",
+   "exAr": "الطابعة ورقها خلص.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
    "kind": "word"
@@ -3936,8 +3936,8 @@
   {
    "en": "phone",
    "ar": "تليفون",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Answer the phone politely.",
+   "exAr": "رد على التليفون بأدب.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
    "kind": "word"
@@ -3945,8 +3945,8 @@
   {
    "en": "document",
    "ar": "مستند",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Save the document before you close it.",
+   "exAr": "احفظ المستند قبل ما تقفله.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
    "kind": "word"
@@ -3954,8 +3954,8 @@
   {
    "en": "administrative assistant",
    "ar": "مساعد إداري",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The administrative assistant booked the room.",
+   "exAr": "المساعد الإداري حجز القاعة.",
    "cat": "expressions",
    "sub": "العمل",
    "kind": "expression",
@@ -3965,8 +3965,8 @@
   {
    "en": "audience",
    "ar": "جمهور، حضور",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The audience asked good questions.",
+   "exAr": "الجمهور سأل أسئلة كويسة.",
    "cat": "work",
    "sub": "الأدوات والمكتب",
    "kind": "word"
