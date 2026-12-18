@@ -458,15 +458,18 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       </button>
     </div>
 
-    <div class="backup-row" id="backupRow" hidden>
+    <div class="backup-row" id="backupRow">
       <button class="btn btn-ghost btn-sm" id="exportBtn" type="button">
-        <svg class="i"><use href="#i-down"></use></svg> نسخة احتياطية
+        <svg class="i"><use href="#i-down"></use></svg> نسخة JSON
+      </button>
+      <button class="btn btn-ghost btn-sm" id="exportCsvBtn" type="button">
+        <svg class="i"><use href="#i-down"></use></svg> ملف CSV
       </button>
       <button class="btn btn-ghost btn-sm" id="importBtn" type="button">
         <svg class="i"><use href="#i-up"></use></svg> استيراد
       </button>
     </div>
-    <p class="backup-note">الملف بيحفظ كلماتك اللي ضفتها وتقدمك في الحفظ. احفظه في Drive أو أي مكان، ولو مسحت التطبيق أو غيّرت الموبايل ارجع استورده.</p>
+    <p class="backup-note">نسخة JSON بترجّع كل حاجة زي ما هي (كلماتك وتقدمك وجدول المراجعة). ملف CSV بيفتح في Excel أو Google Sheets، وفيه كل الكلمات مع تقدمك. الاستيراد بيقبل الاتنين: نسخة JSON بترجّع كل حاجة، أو ملف CSV فيه كلمات جديدة بتتضاف لقسم «كلماتي».</p>
 
     <form class="add-panel" id="addPanel" autocomplete="off">
       <div class="field">
@@ -881,24 +884,61 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     return 'flashcards-backup-' + d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + '.json';
   }
 
-  function doExport() {
-    var json = backupPayload();
+  function saveFile(text, name, mime) {
     var host = window.AndroidHost;
     if (host && typeof host.exportData === 'function') {
-      try { host.exportData(json, backupName()); return; } catch (e) {}
+      try { host.exportData(text, name); return true; } catch (e) {}
     }
     try {
-      var blob = new Blob([json], {type: 'application/json'});
+      var blob = new Blob([text], {type: mime || 'text/plain'});
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = backupName();
+      a.download = name;
       document.body.appendChild(a);
       a.click();
       setTimeout(function () { try { URL.revokeObjectURL(a.href); a.remove(); } catch (e) {} }, 1500);
-      toast('اتحفظ ملف النسخة الاحتياطية');
+      return true;
     } catch (e) {
-      toast('مش عرفت أعمل النسخة الاحتياطية');
+      return false;
     }
+  }
+
+  function doExport() {
+    var ok = saveFile(backupPayload(), backupName(), 'application/json');
+    if (!window.AndroidHost) toast(ok ? 'اتحفظت نسخة JSON' : 'مش عرفت أعمل النسخة الاحتياطية');
+  }
+
+  function csvEscape(v) {
+    var s = (v == null) ? '' : String(v);
+    if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function csvName() {
+    var d = new Date();
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    return 'flashcards-words-' + d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + '.csv';
+  }
+
+  function doExportCsv() {
+    var head = ['en', 'ar', 'example_en', 'example_ar', 'source', 'category', 'subcategory', 'kind', 'known', 'interval_days', 'ease', 'due', 'reps', 'lapses'];
+    var rows = [], i, w, s;
+    for (i = 0; i < WORDS.length; i++) {
+      w = WORDS[i];
+      s = state.srs[w.en] || {};
+      rows.push([w.en, w.ar, w.exEn || '', w.exAr || '', wordSrc(w), catLabel(w.cat), w.sub || '', wordKind(w),
+        state.known[w.en] ? '1' : '0', s.iv || '', s.ef || '', s.due || '', s.reps || '', s.lapses || '']);
+    }
+    for (i = 0; i < state.words.length; i++) {
+      w = state.words[i];
+      s = state.srs[w.id] || {};
+      rows.push([w.en, w.ar, w.exEn || '', w.exAr || '', 'mine', '', '', wordKind(w),
+        state.known[w.id] ? '1' : '0', s.iv || '', s.ef || '', s.due || '', s.reps || '', s.lapses || '']);
+    }
+    var lines = [head.join(',')];
+    for (i = 0; i < rows.length; i++) lines.push(rows[i].map(csvEscape).join(','));
+    var ok = saveFile('\ufeff' + lines.join('\r\n'), csvName(), 'text/csv');
+    if (!window.AndroidHost) toast(ok ? 'اتحفظ ملف CSV فيه ' + num(rows.length) + ' كلمة' : 'مش عرفت أحفظ الملف');
   }
 
   function doImport() {
@@ -908,15 +948,89 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     }
     var inp = document.createElement('input');
     inp.type = 'file';
-    inp.accept = '.json,application/json';
+    inp.accept = '.json,.csv,application/json,text/csv,text/plain';
     inp.onchange = function () {
       var f = inp.files && inp.files[0];
       if (!f) return;
       var r = new FileReader();
-      r.onload = function () { applyImport(String(r.result)); };
+      r.onload = function () { applyImportFile(String(r.result)); };
       r.readAsText(f);
     };
     inp.click();
+  }
+
+  function applyImportFile(text) {
+    var t = String(text || '').replace(/^\ufeff/, '').trim();
+    if (!t) { toast('الملف فاضي'); return; }
+    if (t.charAt(0) === '{' || t.charAt(0) === '[') { applyImport(t); return; }
+    importCSV(t);
+  }
+
+  function parseCSV(text) {
+    var rows = [], row = [], cur = '', q = false, i, c;
+    text = String(text).replace(/^\ufeff/, '');
+    for (i = 0; i < text.length; i++) {
+      c = text.charAt(i);
+      if (q) {
+        if (c === '"') {
+          if (text.charAt(i + 1) === '"') { cur += '"'; i++; } else { q = false; }
+        } else { cur += c; }
+      } else if (c === '"') { q = true; }
+      else if (c === ',' || c === ';') { row.push(cur); cur = ''; }
+      else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+      else if (c === '\r') { }
+      else { cur += c; }
+    }
+    if (cur.length || row.length) { row.push(cur); rows.push(row); }
+    return rows;
+  }
+
+  function importCSV(text) {
+    var rows = parseCSV(text);
+    if (!rows.length) { toast('مفيش صفوف في الملف'); return; }
+    var head = rows[0].map(function (x) { return String(x).trim().toLowerCase(); });
+    function col(names) {
+      for (var n = 0; n < names.length; n++) { var j = head.indexOf(names[n]); if (j >= 0) return j; }
+      return -1;
+    }
+    var iEn = col(['en', 'english', 'word', 'الكلمة']);
+    var iAr = col(['ar', 'arabic', 'meaning', 'المعنى']);
+    var hasHeader = iEn >= 0 && iAr >= 0;
+    if (!hasHeader) { iEn = 0; iAr = 1; }
+    var iExEn = col(['example_en', 'example', 'exen', 'example english']);
+    var iExAr = col(['example_ar', 'exar', 'example arabic']);
+    var added = 0, skipped = 0, seen = {}, i, k, en, ar, exists;
+    for (i = hasHeader ? 1 : 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (!r || !r.length) continue;
+      en = String(r[iEn] || '').trim();
+      ar = String(r[iAr] || '').trim();
+      if (!en || !ar) { skipped++; continue; }
+      var low = en.toLowerCase();
+      if (seen[low]) { skipped++; continue; }
+      seen[low] = 1;
+      exists = false;
+      for (k = 0; k < WORDS.length; k++) if (WORDS[k].en.toLowerCase() === low) { exists = true; break; }
+      for (k = 0; k < state.words.length && !exists; k++) if (String(state.words[k].en).toLowerCase() === low) exists = true;
+      if (exists) { skipped++; continue; }
+      state.words.push({
+        id: 'w-' + slug(en) + '-' + Date.now().toString(36) + i,
+        en: en,
+        ar: ar,
+        exEn: iExEn >= 0 ? String(r[iExEn] || '').trim() : '',
+        exAr: iExAr >= 0 ? String(r[iExAr] || '').trim() : ''
+      });
+      added++;
+    }
+    if (!added) {
+      toast(skipped ? 'مفيش كلمات جديدة، ' + num(skipped) + ' كلمة موجودة بالفعل' : 'مفيش كلمات في الملف');
+      return;
+    }
+    state.src = 'mine'; state.kind = 'all'; state.cat = 'all'; state.sub = '';
+    state.daily = null;
+    save();
+    renderDecks(); renderSubdecks(); renderCards(); renderStreak(); renderTerms();
+    toast('ضفت ' + num(added) + ' كلمة في «كلماتي»' + (skipped ? ' و' + num(skipped) + ' موجودة قبل كده' : ''));
   }
 
   function applyImport(text) {
@@ -946,7 +1060,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     }
     if (kind === 'imported') {
       if (!payload) { toast('مقدرتش أقرا الملف'); return; }
-      applyImport(payload);
+      applyImportFile(payload);
     }
   };
 
@@ -1068,13 +1182,10 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     }
   }
 
-  var backupRow = document.getElementById('backupRow');
-  if (backupRow) {
-    var canBackup = !!(window.AndroidHost && typeof window.AndroidHost.exportData === 'function');
-    if (canBackup) backupRow.hidden = false;
-  }
   var exportBtn = document.getElementById('exportBtn');
   if (exportBtn) exportBtn.addEventListener('click', function (ev) { ev.preventDefault(); doExport(); });
+  var exportCsvBtn = document.getElementById('exportCsvBtn');
+  if (exportCsvBtn) exportCsvBtn.addEventListener('click', function (ev) { ev.preventDefault(); doExportCsv(); });
   var importBtn = document.getElementById('importBtn');
   if (importBtn) importBtn.addEventListener('click', function (ev) { ev.preventDefault(); doImport(); });
 
