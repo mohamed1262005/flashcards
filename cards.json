@@ -1,5 +1,5 @@
 {
- "version": 49,
+ "version": 50,
  "updated": "2026-12-18",
  "count": 830,
  "categories": [
@@ -2279,8 +2279,8 @@
   {
    "en": "Cinema",
    "ar": "سينما",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We watched the new film at the cinema.",
+   "exAr": "اتفرجنا على الفيلم الجديد في السينما.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
@@ -2288,8 +2288,8 @@
   {
    "en": "Police station",
    "ar": "قسم شرطة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The police station is open all night.",
+   "exAr": "قسم الشرطة فاتح طول الليل.",
    "cat": "expressions",
    "sub": "الأماكن",
    "kind": "expression",
@@ -2299,8 +2299,8 @@
   {
    "en": "Hospital",
    "ar": "مستشفى",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The hospital is ten minutes from here.",
+   "exAr": "المستشفى عشر دقايق من هنا.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
@@ -2308,8 +2308,8 @@
   {
    "en": "Bus stop",
    "ar": "موقف أتوبيس",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I wait for the bus at the bus stop.",
+   "exAr": "بستنى الأتوبيس في الموقف.",
    "cat": "expressions",
    "sub": "الأماكن",
    "kind": "expression",
@@ -2319,8 +2319,8 @@
   {
    "en": "Shopkeeper",
    "ar": "صاحب المحل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The shopkeeper knows everyone in the street.",
+   "exAr": "صاحب المحل يعرف كل الناس في الشارع.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
@@ -2328,8 +2328,8 @@
   {
    "en": "Mailman",
    "ar": "عامل البريد، اللي بيوزّع البوستة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The mailman comes before noon.",
+   "exAr": "عامل البريد بيجي قبل الضهر.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
@@ -2337,8 +2337,8 @@
   {
    "en": "Police officer",
    "ar": "ضابط شرطة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "A police officer helped us cross.",
+   "exAr": "ضابط شرطة ساعدنا نعدي.",
    "cat": "expressions",
    "sub": "الأماكن",
    "kind": "expression",
@@ -2348,8 +2348,8 @@
   {
    "en": "Playground",
    "ar": "ملعب أطفال",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The children play in the playground.",
+   "exAr": "الأطفال بيلعبوا في ملعب الأطفال.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
@@ -2357,8 +2357,8 @@
   {
    "en": "Crosswalk",
    "ar": "ممر مشاة (الخطوط البيضاء)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Use the crosswalk, not the middle of the road.",
+   "exAr": "استخدم ممر المشاة مش وسط الطريق.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
@@ -2366,8 +2366,8 @@
   {
    "en": "Bench",
    "ar": "كرسي طويل في الحديقة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We sat on a bench in the park.",
+   "exAr": "قعدنا على كرسي في الحديقة.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
@@ -2375,8 +2375,8 @@
   {
    "en": "Website",
    "ar": "موقع إلكتروني",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The website works on any phone.",
+   "exAr": "الموقع شغال على أي موبايل.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "word"
@@ -2384,8 +2384,8 @@
   {
    "en": "Account",
    "ar": "حساب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I made an account with my email.",
+   "exAr": "عملت حساب بإيميلي.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "word"
@@ -2393,8 +2393,8 @@
   {
    "en": "Password",
    "ar": "كلمة السر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Change your password every few months.",
+   "exAr": "غيّر كلمة السر كل كام شهر.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "word"
@@ -2402,8 +2402,8 @@
   {
    "en": "Login",
    "ar": "تسجيل الدخول",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The login page asks for a code.",
+   "exAr": "صفحة تسجيل الدخول بتطلب كود.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "word"
@@ -2411,8 +2411,8 @@
   {
    "en": "Sign up",
    "ar": "يعمل حساب جديد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Sign up first, then add your address.",
+   "exAr": "اعمل حساب الأول، وبعدين ضيف عنوانك.",
    "cat": "expressions",
    "sub": "التسوق",
    "kind": "expression",
@@ -2422,8 +2422,8 @@
   {
    "en": "Shopping cart",
    "ar": "سلة المشتريات",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My shopping cart has two items.",
+   "exAr": "سلة المشتريات فيها حاجتين.",
    "cat": "expressions",
    "sub": "التسوق",
    "kind": "expression",
@@ -2433,8 +2433,8 @@
   {
    "en": "Wishlist",
    "ar": "قائمة الأمنيات",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I put the jacket on my wishlist.",
+   "exAr": "حطيت الجاكيت في قائمة الأمنيات.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "word"
@@ -2442,8 +2442,8 @@
   {
    "en": "Item",
    "ar": "قطعة، صنف",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This item is out of stock.",
+   "exAr": "الصنف ده خلص من المخزن.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "word"
@@ -2451,8 +2451,8 @@
   {
    "en": "Product",
    "ar": "منتج",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The product arrived in two days.",
+   "exAr": "المنتج وصل في يومين.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "word"
@@ -2460,8 +2460,8 @@
   {
    "en": "Size",
    "ar": "مقاس",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I need a bigger size.",
+   "exAr": "محتاج مقاس أكبر.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "word"
@@ -2469,8 +2469,8 @@
   {
    "en": "Color",
    "ar": "لون",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The color is different from the photo.",
+   "exAr": "اللون مختلف عن الصورة.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "word"
@@ -2478,8 +2478,8 @@
   {
    "en": "Add to cart",
    "ar": "أضف للسلة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Click add to cart and pay later.",
+   "exAr": "دوس أضف للسلة وادفع بعدين.",
    "cat": "expressions",
    "sub": "التسوق",
    "kind": "expression",
@@ -2489,8 +2489,8 @@
   {
    "en": "Delivery",
    "ar": "توصيل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Delivery takes three days.",
+   "exAr": "التوصيل بياخد تلات أيام.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "word"
@@ -2498,8 +2498,8 @@
   {
    "en": "Shipping address",
    "ar": "عنوان الشحن",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Check the shipping address before you pay.",
+   "exAr": "راجع عنوان الشحن قبل ما تدفع.",
    "cat": "expressions",
    "sub": "التسوق",
    "kind": "expression",
@@ -2509,8 +2509,8 @@
   {
    "en": "Billing address",
    "ar": "عنوان الفاتورة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The billing address must match the card.",
+   "exAr": "عنوان الفاتورة لازم يطابق الكارت.",
    "cat": "expressions",
    "sub": "التسوق",
    "kind": "expression",
@@ -2520,8 +2520,8 @@
   {
    "en": "Payment",
    "ar": "الدفع",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Payment failed the first time.",
+   "exAr": "الدفع فشل أول مرة.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "word"
@@ -2529,8 +2529,8 @@
   {
    "en": "Order",
    "ar": "طلب (أوردر)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My order is still on the way.",
+   "exAr": "طلبي لسه في الطريق.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "word"
@@ -2538,8 +2538,8 @@
   {
    "en": "Review",
    "ar": "تقييم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I wrote a review after it arrived.",
+   "exAr": "كتبت تقييم بعد ما وصل.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "word"
@@ -2547,8 +2547,8 @@
   {
    "en": "Refund",
    "ar": "استرداد الفلوس",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They gave me a full refund.",
+   "exAr": "رجّعوا لي الفلوس كلها.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "word"
@@ -2556,8 +2556,8 @@
   {
    "en": "desk",
    "ar": "مكتب (ترابيزة الدراسة)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My books are on the desk.",
+   "exAr": "كتبي على المكتب.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2565,8 +2565,8 @@
   {
    "en": "chair",
    "ar": "كرسي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Pull your chair closer.",
+   "exAr": "قرّب كرسيك.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2574,8 +2574,8 @@
   {
    "en": "chalk",
    "ar": "طباشير",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The teacher needs more chalk.",
+   "exAr": "المدرس محتاج طباشير أكتر.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2583,8 +2583,8 @@
   {
    "en": "chalkboard",
    "ar": "سبورة طباشير",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He wrote the date on the chalkboard.",
+   "exAr": "كتب التاريخ على السبورة.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2592,8 +2592,8 @@
   {
    "en": "cupboard",
    "ar": "دولاب، خزانة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The maps are in the cupboard.",
+   "exAr": "الخرايط في الدولاب.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2601,8 +2601,8 @@
   {
    "en": "pen",
    "ar": "قلم جاف",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Can I borrow your pen?",
+   "exAr": "ممكن أستلف قلمك؟",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2610,8 +2610,8 @@
   {
    "en": "pencil",
    "ar": "قلم رصاص",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Draw it with a pencil first.",
+   "exAr": "ارسمها بقلم رصاص الأول.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2619,8 +2619,8 @@
   {
    "en": "eraser",
    "ar": "أستيكة، ممحاة (أمريكي)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Use the eraser and write it again.",
+   "exAr": "استخدم الأستيكة واكتبها تاني.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2628,8 +2628,8 @@
   {
    "en": "rubber",
    "ar": "أستيكة (بريطاني)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My rubber is under the table.",
+   "exAr": "الأستيكة تحت الترابيزة.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2637,8 +2637,8 @@
   {
    "en": "ruler",
    "ar": "مسطرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Measure the line with a ruler.",
+   "exAr": "قيس الخط بالمسطرة.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2646,8 +2646,8 @@
   {
    "en": "notebook",
    "ar": "كراسة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Write the new words in your notebook.",
+   "exAr": "اكتب الكلمات الجديدة في الكراسة.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2655,8 +2655,8 @@
   {
    "en": "book",
    "ar": "كتاب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Open your book at page ten.",
+   "exAr": "افتح كتابك صفحة عشرة.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2664,8 +2664,8 @@
   {
    "en": "sharpener",
    "ar": "براية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The sharpener is in my bag.",
+   "exAr": "البراية في شنطتي.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2673,8 +2673,8 @@
   {
    "en": "marker",
    "ar": "قلم ماركر للسبورة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Write the title with a marker.",
+   "exAr": "اكتب العنوان بقلم ماركر.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2682,8 +2682,8 @@
   {
    "en": "computer",
    "ar": "كمبيوتر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The computer in the lab is new.",
+   "exAr": "الكمبيوتر في المعمل جديد.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
@@ -2691,8 +2691,8 @@
   {
    "en": "tablet",
    "ar": "تابلت",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He reads on a tablet.",
+   "exAr": "بيقرا على تابلت.",
    "cat": "school",
    "sub": "الصف والأدوات",
    "kind": "word"
