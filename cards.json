@@ -1,7 +1,7 @@
 {
- "version": 25,
+ "version": 28,
  "updated": "2026-12-18",
- "count": 539,
+ "count": 599,
  "categories": [
   {
    "id": "basics",
@@ -46,6 +46,14 @@
   {
    "id": "nature",
    "ar": "الطبيعة والحدائق"
+  },
+  {
+   "id": "daily",
+   "ar": "الحياة اليومية"
+  },
+  {
+   "id": "shifra",
+   "ar": "شفرة أمريكا"
   }
  ],
  "words": [
@@ -54,1323 +62,1512 @@
    "ar": "يستلف",
    "exEn": "Can I borrow your pen for a minute?",
    "exAr": "ممكن أستلف قلمك دقيقة؟",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "arrive",
    "ar": "يصل",
    "exEn": "The train arrives at nine.",
    "exAr": "يصل القطار الساعة التاسعة.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "improve",
    "ar": "يحسّن",
    "exEn": "I want to improve my English.",
    "exAr": "أريد أن أحسّن لغتي الإنجليزية.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "avoid",
    "ar": "يتجنّب",
    "exEn": "Try to avoid the crowded road.",
    "exAr": "حاول أن تتجنّب الطريق المزدحم.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "complain",
    "ar": "يشتكي",
    "exEn": "The client complained about the delay.",
    "exAr": "اشتكى العميل من التأخير.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "promise",
    "ar": "يعد",
    "exEn": "He promised to finish the work today.",
    "exAr": "وعد بأن ينتهي من العمل اليوم.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "decide",
    "ar": "يقرّر",
    "exEn": "We decided to postpone the meeting.",
    "exAr": "قرّرنا تأجيل الاجتماع.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "explain",
    "ar": "يشرح",
    "exEn": "Can you explain the idea again?",
    "exAr": "هل يمكنك أن تشرح الفكرة مرة أخرى؟",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "accept",
    "ar": "يقبل",
    "exEn": "He accepted the offer after thinking.",
    "exAr": "قَبِل العرض بعد تفكير.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "refuse",
    "ar": "يرفض",
    "exEn": "She refused to sign the contract.",
    "exAr": "رفضت توقيع العقد.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "suggest",
    "ar": "يقترح",
    "exEn": "I suggest we start early.",
    "exAr": "أقترح أن نبدأ مبكرًا.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "apologize",
    "ar": "يعتذر",
    "exEn": "He apologized for being late.",
    "exAr": "اعتذر عن التأخير.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "appreciate",
    "ar": "يقدّر",
    "exEn": "I really appreciate your help.",
    "exAr": "أقدّر مساعدتك كثيرًا.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "attend",
    "ar": "يحضر",
    "exEn": "I will attend the meeting tomorrow.",
    "exAr": "سأحضر الاجتماع غدًا.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "apply",
    "ar": "يقدّم طلبًا",
    "exEn": "He applied for a new job last week.",
    "exAr": "تقدّم لوظيفة جديدة الأسبوع الماضي.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "afford",
    "ar": "يستطيع تحمّل التكلفة",
    "exEn": "I can't afford a new car now.",
    "exAr": "لا أستطيع تحمّل تكلفة سيارة جديدة الآن.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "achieve",
    "ar": "يحقّق",
    "exEn": "She achieved her goal before the deadline.",
    "exAr": "حقّقت هدفها قبل الموعد النهائي.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "increase",
    "ar": "يزيد",
    "exEn": "Electricity prices increased this year.",
    "exAr": "زادت أسعار الكهرباء هذا العام.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "decrease",
    "ar": "يقلّل",
    "exEn": "We decreased water use at home.",
    "exAr": "قلّلنا استهلاك الماء في المنزل.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "choose",
    "ar": "يختار",
    "exEn": "Choose the color you like.",
    "exAr": "اختر اللون الذي تحبه.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "deliver",
    "ar": "يوصّل",
    "exEn": "The order will be delivered tomorrow.",
    "exAr": "سيتم توصيل الطلب غدًا.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "repair",
    "ar": "يصلّح",
    "exEn": "The technician repaired the washing machine.",
    "exAr": "أصلح الفني الغسالة.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "cancel",
    "ar": "يلغي",
    "exEn": "I cancelled the booking because I was sick.",
    "exAr": "ألغيت الحجز لأنني كنت مريضًا.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "remind",
    "ar": "يذكّر",
    "exEn": "Remind me to call him tonight.",
    "exAr": "ذكّرني بالاتصال به الليلة.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "measure",
    "ar": "يقيس",
    "exEn": "Measure the room before buying the carpet.",
    "exAr": "قِس الغرفة قبل شراء السجادة.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "compare",
    "ar": "يقارن",
    "exEn": "Compare prices before you buy.",
    "exAr": "قارن الأسعار قبل الشراء.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "believe",
    "ar": "يعتقد",
    "exEn": "I believe the idea is good.",
    "exAr": "أعتقد أن الفكرة جيدة.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "expect",
    "ar": "يتوقّع",
    "exEn": "I expect him to arrive soon.",
    "exAr": "أتوقّع وصوله قريبًا.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "mention",
    "ar": "يذكر",
    "exEn": "He mentioned your name in the meeting.",
    "exAr": "ذكر اسمك في الاجتماع.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "require",
    "ar": "يتطلّب",
    "exEn": "This job requires two years of experience.",
    "exAr": "هذا العمل يتطلّب خبرة سنتين.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "prepare",
    "ar": "يجهّز",
    "exEn": "Prepare the slides before the meeting.",
    "exAr": "جهّز العرض قبل الاجتماع.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "receive",
    "ar": "يستلم",
    "exEn": "I received your message this morning.",
    "exAr": "استلمت رسالتك هذا الصباح.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "return",
    "ar": "يعيد",
    "exEn": "Return the book to the library.",
    "exAr": "أعد الكتاب إلى المكتبة.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "spend",
    "ar": "ينفق",
    "exEn": "He spends a lot on coffee.",
    "exAr": "ينفق كثيرًا على القهوة.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "save",
    "ar": "يوفّر",
    "exEn": "Save part of your salary every month.",
    "exAr": "وفّر جزءًا من راتبك كل شهر.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "hire",
    "ar": "يوظّف",
    "exEn": "The company hired two new engineers.",
    "exAr": "وظّفت الشركة مهندسين جديدين.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "quit",
    "ar": "يستقيل",
    "exEn": "He quit his job after three years.",
    "exAr": "استقال من العمل بعد ثلاث سنوات.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "available",
    "ar": "متاح",
    "exEn": "Is the room available next week?",
    "exAr": "هل الغرفة متاحة الأسبوع القادم؟",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "busy",
    "ar": "مشغول",
    "exEn": "I am busy until the evening.",
    "exAr": "أنا مشغول حتى المساء.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "enough",
    "ar": "كافٍ",
    "exEn": "We have enough time to finish.",
    "exAr": "لدينا وقت كافٍ لإنهاء العمل.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "cheap",
    "ar": "رخيص",
    "exEn": "This restaurant is cheap and good.",
    "exAr": "هذا المطعم رخيص ولذيذ.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "quiet",
    "ar": "هادئ",
    "exEn": "The street is quiet at night.",
    "exAr": "الشارع هادئ في الليل.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "honest",
    "ar": "صادق",
    "exEn": "Be honest in your review.",
    "exAr": "كن صادقًا في تقييمك.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "careful",
    "ar": "حريص",
    "exEn": "Be careful with electricity.",
    "exAr": "كن حريصًا عند التعامل مع الكهرباء.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "deadline",
    "ar": "الموعد النهائي",
    "exEn": "The deadline is on Sunday.",
    "exAr": "الموعد النهائي يوم الأحد.",
-   "cat": "basics"
+   "cat": "basics",
+   "sub": "كلمات أساسية"
   },
   {
    "en": "fit right in",
    "ar": "تندمج وسط الناس فورًا وتلاقي مكانك",
    "exEn": "Don't worry, you'll fit right in.",
    "exAr": "متقلقش، هتندمج وسطنا على طول.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "people of faith",
    "ar": "أهل الإيمان (تعبير دافئ عن المتدينين)",
    "exEn": "We're people of faith and we respect each other.",
    "exAr": "إحنا ناس مؤمنة وبنحترم بعض.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "practicing",
    "ar": "ملتزم بممارسة شعائر دينه",
    "exEn": "I'm a practicing Muslim, I pray five times a day.",
    "exAr": "أنا مسلم ملتزم، بصلي خمس مرات في اليوم.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "head to",
    "ar": "يتّجه إلى، يروح (مكان)",
    "exEn": "I head to church every Sunday morning.",
    "exAr": "بروح الكنيسة كل يوم أحد الصبح.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "volunteer",
    "ar": "يتطوّع، يعمل عمل خيري ببلاش",
    "exEn": "He volunteers at the food bank every week.",
    "exAr": "بيتطوّع في بنك الطعام كل أسبوع.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "food pantry",
    "ar": "بنك طعام صغير بيوزّع أكل مجاني للمحتاجين",
    "exEn": "The church pantry gives free food to families in need.",
    "exAr": "مخزن الطعام بتاع الكنيسة بيوزّع أكل مجاني للأسر المحتاجة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "say grace",
    "ar": "يقول صلاة الشكر على الأكل قبل ما ياكل",
    "exEn": "Do you mind if I say grace?",
    "exAr": "عندك مانع لو قلت صلاة الشكر قبل الأكل؟",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "blessing",
    "ar": "نعمة، بركة من ربنا",
    "exEn": "We thank God for His blessings.",
    "exAr": "بنشكر ربنا على نعمه.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "Do you mind if I…?",
    "ar": "هل يضايقك لو…؟ (أرقى طريقة تستأذن بيها)",
    "exEn": "Do you mind if I pray before we eat?",
    "exAr": "يضايقك لو صليت قبل ما ناكل؟",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "beliefs",
    "ar": "المعتقدات (مفردها belief)",
    "exEn": "We respect each other's beliefs.",
    "exAr": "بنحترم معتقدات بعض.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "impose",
    "ar": "يفرض (رأيه أو دينه) على غيره",
    "exEn": "Nobody here is trying to impose their beliefs on me.",
    "exAr": "مفيش حد هنا بيحاول يفرض معتقداته عليّا.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "push",
    "ar": "يزق، يدفع حاجة بالعافية",
    "exEn": "He pushed the door open.",
    "exAr": "زق الباب فاتحه.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "common ground",
    "ar": "أرضية مشتركة تجمع الطرفين",
    "exEn": "We just need to find common ground.",
    "exAr": "إحنا بس محتاجين نلاقي أرضية مشتركة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "space",
    "ar": "مساحة شخصية، خصوصية (مش الفضاء الخارجي)",
    "exEn": "Give me some space, please.",
    "exAr": "سيبلي مساحتي، لو سمحت.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "hold on",
    "ar": "استنى لحظة، اتمهّل",
    "exEn": "Hold on a second, what did you just say?",
    "exAr": "استنى ثانية، إنت قلت إيه دلوقتي؟",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "my bad",
    "ar": "غلطي أنا، حقك عليّا (اعتذار سريع من الشارع)",
    "exEn": "My bad, I didn't mean to be rude.",
    "exAr": "غلطي أنا، ما كانش قصدي أكون قليل الذوق.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "come off as",
    "ar": "يظهر للناس بشكل معين، يدي انطباع معين",
    "exEn": "I didn't mean to come off as rude.",
    "exAr": "ما كانش قصدي أبان قليل الذوق.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "rude",
    "ar": "فظ، قليل الذوق، وقح",
    "exEn": "It came off as rude.",
    "exAr": "ده بان قليل الذوق.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "extend an olive branch",
    "ar": "يمد غصن الزيتون، يبادر بالصلح",
    "exEn": "He extended an olive branch with a cheesecake.",
    "exAr": "بادر بالصلح وجاب تشيز كيك.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "tenant",
    "ar": "ساكن، مستأجر في العمارة",
    "exEn": "He's the new tenant on the second floor.",
    "exAr": "ده الساكن الجديد في الدور التاني.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "get caught in the rain",
    "ar": "المطر يمسكه وهو مش معاه حاجة تحميه",
    "exEn": "I got caught in the rain with no umbrella.",
    "exAr": "المطر مسّكني ومش معايا شمسية.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "downpour",
    "ar": "مطر غزير بينزل فجأة",
    "exEn": "We ran home in the downpour.",
    "exAr": "جريت البيت في المطر الغزير.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "break the ice",
    "ar": "يكسر الجليد، يزيل الرهبة بين الناس",
    "exEn": "I brought you some bagels to break the ice.",
    "exAr": "جبتلك بيجل نكسر الجليد بينّا.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "make it",
    "ar": "يوصل أو يلحق الميعاد بعد تعب",
    "exEn": "I couldn't have made it here on time.",
    "exAr": "ما كنتش هقدر أوصل هنا في الميعاد.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "pass away",
    "ar": "يتوفى (تعبير مؤدب بدل الكلمة الحادة)",
    "exEn": "Since my father passed away, I've been the man of the house.",
    "exAr": "من ساعة ما والدي توفى وأنا راجل البيت.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "breadwinner",
    "ar": "عائل الأسرة، اللي بيتعب ويصرف على البيت",
    "exEn": "He's the breadwinner of the family.",
    "exAr": "هو عائل الأسرة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "Good Samaritan",
    "ar": "شخص شهم بيساعد الغرباء من غير مقابل",
    "exEn": "A Good Samaritan helped me at the station.",
    "exAr": "شخص شهم ساعدني في المحطة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "multi-faith",
    "ar": "متعدد الأديان",
    "exEn": "Our building is a multi-faith community.",
    "exAr": "عمارتنا مجتمع متعدد الأديان.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "in the same boat",
    "ar": "في نفس المركب، نفس الظروف",
    "exEn": "We're both in the same boat.",
    "exAr": "إحنا الاتنين في مركب واحدة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "strapped for cash",
    "ar": "مزنوق في الفلوس، على الحديدة",
    "exEn": "If you're still strapped for cash after your breakup…",
    "exAr": "لو إنت لسه مزنوق في الفلوس بعد ما سابتك…",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "off the books",
    "ar": "بره الدفاتر الرسمية، مش متسجل ولا معروف مصدره",
    "exEn": "I have some off-the-books errands that pay fast.",
    "exAr": "عندي شوية مشاوير بره الدفاتر بتجيب فلوس سريعة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "walk out on someone",
    "ar": "يسيب حد ويمشي في وقت أزمة",
    "exEn": "My girlfriend walked out on me.",
    "exAr": "خطيبتي سابتني ومشيت.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "drowning in debt",
    "ar": "غرقان في الديون",
    "exEn": "I'm drowning in debt.",
    "exAr": "أنا غرقان في الديون.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "settle down",
    "ar": "يستقر، يكوّن أسرة وحياة ثابتة",
    "exEn": "All I ever wanted was to settle down and have a family.",
    "exAr": "كل اللي كنت بتمناه إني أستقر وأكوّن أسرة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "start off on the right foot",
    "ar": "يبدأ بداية صح من أول خطوة",
    "exEn": "Let's start off on the right foot.",
    "exAr": "تعالى نبدأ بداية صح.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "first impression",
    "ar": "الانطباع الأول",
    "exEn": "I want to leave a great first impression.",
    "exAr": "عايز أسيب انطباع أول ممتاز.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "keep the faith",
    "ar": "تمسّك بإيمانك وأملك",
    "exEn": "Keep the faith and leave tomorrow to God.",
    "exAr": "خلّي إيمانك كبير وسيب بكرة على ربنا.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "by the way",
    "ar": "بالمناسبة، على فكرة",
    "exEn": "By the way, the client meeting is at 1:15.",
    "exAr": "بالمناسبة، اجتماع العميل الساعة 1:15.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "mandatory",
    "ar": "إلزامي، مفيش فيه كلام",
    "exEn": "The client meeting is mandatory.",
    "exAr": "اجتماع العميل إلزامي.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "optional",
    "ar": "اختياري، عكس إلزامي",
    "exEn": "Attendance is optional.",
    "exAr": "الحضور اختياري.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "pitch",
    "ar": "عرض تقديمي مقنع للعميل",
    "exEn": "Raj wants the pitch at 1:15 sharp.",
    "exAr": "راج عايز العرض الساعة 1:15 بالظبط.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "sharp",
    "ar": "بالظبط، تمامًا (مع الوقت)",
    "exEn": "Be there at 1:15 sharp.",
    "exAr": "خليك هناك 1:15 بالظبط.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "no exceptions",
    "ar": "بدون استثناءات ولا أعذار",
    "exEn": "No exceptions, no excuses.",
    "exAr": "مفيش استثناءات ومفيش أعذار.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "whatever you do",
    "ar": "مهما تعمل، إياك أن (تحذير)",
    "exEn": "Whatever you do, don't bring up his family.",
    "exAr": "مهما تعمل، ما تجيبش سيرة أهله.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "bring up",
    "ar": "يفتح موضوع، يجيب سيرة حد",
    "exEn": "Don't bring up Kevin in front of Raj.",
    "exAr": "ما تجيبش سيرة كيفن قدام راج.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "devout",
    "ar": "متدين ومتقيّد بشعائر دينه جدًا",
    "exEn": "Raj comes from a devout family.",
    "exAr": "راج جاي من عيلة متدينة جدًا.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "arranged marriage",
    "ar": "جواز الصالونات، زيجة بترتيب الأهل",
    "exEn": "Arranged marriage is still common in his family.",
    "exAr": "جواز الصالونات لسه شائع في عيلته.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "sermon",
    "ar": "خطبة، عظة (خطبة الجمعة أو عظة الأحد)",
    "exEn": "He won't miss the Friday sermon.",
    "exAr": "مش هيفوّت خطبة الجمعة.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "Sunday best",
    "ar": "أحسن هدومه، اللي بيلبسها في المناسبات",
    "exEn": "They wear their Sunday best for church.",
    "exAr": "بيلبسوا أحسن هدومهم للكنيسة.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "service",
    "ar": "خدمة الصلاة، قداس الكنيسة",
    "exEn": "Sunday service starts at nine.",
    "exAr": "خدمة الأحد بتبدأ الساعة تسعة.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "startle",
    "ar": "يفزّع، يخض حد فجأة",
    "exEn": "I didn't mean to startle you.",
    "exAr": "ما كانش قصدي أفزعك.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "stake out",
    "ar": "يراقب مكان سرًا ويفضل عينه عليه",
    "exEn": "He was staking out the stray cat.",
    "exAr": "كان بيراقب القطة الضالة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "stray cat",
    "ar": "قطة ضالة",
    "exEn": "I'm just watching this stray cat.",
    "exAr": "أنا بس براقب القطة الضالة دي.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "observant",
    "ar": "ملتزم بشعائر دينه حرفيًا",
    "exEn": "He's a strictly observant Jew.",
    "exAr": "هو يهودي ملتزم جدًا بشعائره.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "curiosity killed the cat",
    "ar": "الفضول الزيادة بيضر صاحبه",
    "exEn": "Careful, curiosity killed the cat.",
    "exAr": "خد بالك، الفضول الزيادة بيدبّس.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "tight corner",
    "ar": "ورطة، موقف صعب الخروج منه",
    "exEn": "Curiosity can get you into a tight corner.",
    "exAr": "الفضول ممكن يحطك في ورطة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "clear your mind",
    "ar": "يفضّي دماغه، يريّح باله",
    "exEn": "I brought you tea to clear your mind.",
    "exAr": "جبتلك شاي تفضّي بيه دماغك.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "in good conscience",
    "ar": "بضمير مرتاح، بضمير صاحي",
    "exEn": "In good conscience, I couldn't just watch.",
    "exAr": "بضمير مرتاح، ما كنتش أقدر أسكت.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "mess with",
    "ar": "يتلاعب، يتعمّد يضايق حد في حاجة بتخصه",
    "exEn": "Raj was messing with your prayer time.",
    "exAr": "راج كان بيتلاعب في وقت صلاتك.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "religious accommodation",
    "ar": "تسهيل أو تعديل ديني (مصطلح قانوني أمريكي)",
    "exEn": "I'd like to request a religious accommodation.",
    "exAr": "أحب أطلب تسهيل ديني.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "I'll be right back",
    "ar": "راجع حالًا، لحظة وأرجع",
    "exEn": "One minute, I'll be right back.",
    "exAr": "دقيقة واحدة وراجع.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "congregational",
    "ar": "جماعي (صلاة الجماعة)",
    "exEn": "Congregational prayer is at the mosque.",
    "exAr": "صلاة الجماعة في المسجد.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "hold the fort",
    "ar": "امسك الموقف، أنا مغطّي عليك",
    "exEn": "Hold the fort, I've got this.",
    "exAr": "امسك الموقف، أنا هتصرّف.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "push back",
    "ar": "يأجّل الموعد، يرجّعه بعد",
    "exEn": "Let's push the appointment back.",
    "exAr": "تعالى نأجّل الموعد.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "for good",
    "ar": "نهائيًا، بصفة دائمة",
    "exEn": "He's off this project for good.",
    "exAr": "خرج من المشروع نهائيًا.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "practice what you preach",
    "ar": "طبّق اللي بتقوله، متقولش حاجة وتعمل غيرها",
    "exEn": "In this company we practice what we preach.",
    "exAr": "في الشركة دي بنطبّق اللي بنقوله.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "behind closed doors",
    "ar": "في اجتماعات مقفولة بعيد عن العيون",
    "exEn": "We need to talk behind closed doors.",
    "exAr": "محتاجين نتكلم بعيد عن العيون.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "ablution",
    "ar": "الوضوء، غسل قبل الصلاة",
    "exEn": "He performed ablution before prayer.",
    "exAr": "توضّى قبل الصلاة.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "come on in",
    "ar": "اتفضل ادخل (ترحيب ودود)",
    "exEn": "Come on in, Tarek.",
    "exAr": "اتفضل ادخل يا طارق.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "I'd like you to meet…",
    "ar": "أحب أعرفك بـ… (تقديم رسمي مهذب)",
    "exEn": "I'd like you to meet David Goldstein.",
    "exAr": "أحب أعرفك بديفيد جولدستين.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "caterer",
    "ar": "متعهد تموين وضيافة (بيجهّز الأكل للمناسبات)",
    "exEn": "He works as a caterer for company events.",
    "exAr": "بيشتغل متعهد ضيافة لمناسبات الشركات.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "sponsor",
    "ar": "يرعى، يمول جزء من مبادرة باسمه",
    "exEn": "David sponsors the new community center.",
    "exAr": "ديفيد بيرعى المركز الثقافي الجديد.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "community center",
    "ar": "مركز ثقافي/مجتمعي بيجمع أهل المنطقة",
    "exEn": "The new community center opens in Queens.",
    "exAr": "المركز الثقافي الجديد بيفتح في كوينز.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "on behalf of",
    "ar": "بالنيابة عن",
    "exEn": "I'm here on behalf of the company.",
    "exAr": "أنا هنا بالنيابة عن الشركة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "small world",
    "ar": "الدنيا صغيرة",
    "exEn": "Small world, Tarek.",
    "exAr": "الدنيا صغيرة يا طارق.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "break bread",
    "ar": "يتقاسم العيش والأكل، يفتح بيته لغيره",
    "exEn": "Nothing brings people together like breaking bread.",
    "exAr": "مفيش حاجة بتقرّب الناس زي تقاسم الأكل.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "motion blur",
    "ar": "تغبيش الحركة في الصورة",
    "exEn": "Great, motion blur.",
    "exAr": "عظيم، تغبيش حركة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "so much for",
    "ar": "سلم لي على، راحت عليك (لما أمل يطلع على الفاضي)",
    "exEn": "So much for my smoking gun.",
    "exAr": "سلم لي على دليلي القاطع.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "smoking gun",
    "ar": "دليل قاطع لا يقبل الشك",
    "exEn": "So much for my smoking gun.",
    "exAr": "سلم لي على دليلي القاطع.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "read between the lines",
    "ar": "يقرأ ما بين السطور، يفهم المعنى المخفي",
    "exEn": "Anyone can read between the lines.",
    "exAr": "أي حد يعرف يقرأ ما بين السطور.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "barge in",
    "ar": "يدخل أو يقاطع بلا استئذان",
    "exEn": "Sorry to barge in, boys.",
    "exAr": "معلش إني دخلت عليكم كده.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "owe",
    "ar": "يكون مدين لحد بجميل",
    "exEn": "I still owe you one, Sarah.",
    "exAr": "أنا لسه مدين لك بجميل يا سارة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "stand up for",
    "ar": "يقف في صف حد ويدافع عنه",
    "exEn": "You stood up for me this morning.",
    "exAr": "وقفتي في صفي الصبح.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "take a stand",
    "ar": "يتخذ موقف شجاع",
    "exEn": "What made you take a stand?",
    "exAr": "إيه اللي خلاك تاخدي موقف زي ده؟",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "live and let live",
    "ar": "عيش ودع غيرك يعيش",
    "exEn": "I believe in live and let live.",
    "exAr": "أنا مؤمنة بمبدأ عيش ودع غيرك يعيش.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "open-minded",
    "ar": "عقل متفتح، بيتفهم الآخر",
    "exEn": "I try to stay open-minded.",
    "exAr": "بحاول أفضل عقل متفتح.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "false alarm",
    "ar": "إنذار كاذب",
    "exEn": "False alarm, David.",
    "exAr": "إنذار كاذب يا ديفيد.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "observe the Sabbath",
    "ar": "يحفظ السبت ويلتزم بشعائره",
    "exEn": "I'd love a shot of the challah before you observe the Sabbath.",
    "exAr": "نفسي أصور الحلّة قبل ما تحفظوا السبت.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "unplug",
    "ar": "يفصل نفسه والأجهزة عن الشغل والدنيا",
    "exEn": "We have to unplug for our day of rest.",
    "exAr": "لازم نفصل كل حاجة في يوم راحتنا.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "put on a front",
    "ar": "يعمل واجهة، يظهر خلاف حقيقته",
    "exEn": "His uncle may be a genuinely pious man, but David is putting on a front.",
    "exAr": "عمه ممكن يكون راجل تقي بجد، بس ديفيد عامل واجهة مزيفة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "lean on your faith",
    "ar": "استند على إيمانك",
    "exEn": "Lean on your faith and take this as a loan between brothers.",
    "exAr": "استند على إيمانك وخد ده قرض بين أخين.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "get back on your feet",
    "ar": "يقف على رجله تاني بعد أزمة",
    "exEn": "Take this until you get back on your feet.",
    "exAr": "خد ده لحد ما تقف على رجلك.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "a blessing in disguise",
    "ar": "محنة طلعت في الآخر نعمة",
    "exEn": "It turned out to be a blessing in disguise.",
    "exAr": "طلعت في الآخر محنة في ثوب نعمة.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "run into",
    "ar": "يقابل حد بالصدفة",
    "exEn": "I ran into my ex-girlfriend on the way home.",
    "exAr": "قابلت خطيبتي السابقة بالصدفة وأنا مروّح.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "scripture",
    "ar": "الكتب المقدسة ونصوصها",
    "exEn": "He was reading scripture all night.",
    "exAr": "كان بيقرأ في الكتب المقدسة طول الليل.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "give in to temptation",
    "ar": "يستسلم للإغراء",
    "exEn": "So I don't give in to temptation.",
    "exAr": "علشان ما أستسلمش للإغراء.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "dirty money",
    "ar": "فلوس حرام أو مشبوهة",
    "exEn": "I won't take David's dirty money.",
    "exAr": "مش هاخد فلوس ديفيد المشبوهة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "interest-free loan",
    "ar": "قرض بدون فوائد (قرض حسن)",
    "exEn": "Take this as an interest-free loan between brothers.",
    "exAr": "خد ده قرض حسن بدون فوائد بين أخين.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "answer to my prayer",
    "ar": "استجابة لدعائي",
    "exEn": "You're an answer to my prayer, Tarek.",
    "exAr": "إنت استجابة لدعائي يا طارق.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "pastor",
    "ar": "راعي الكنيسة (في الكنيسة البروتستانتية)",
    "exEn": "My pastor always says God works in mysterious ways.",
    "exAr": "راعي الكنيسة بتاعي دايماً بيقول إن ربنا بيدبّر بطرق غامضة.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "God works in mysterious ways",
    "ar": "ربنا بيدبّر بطرق غامضة علينا",
    "exEn": "My pastor always says God works in mysterious ways.",
    "exAr": "راعي الكنيسة بتاعي دايماً بيقول إن ربنا بيدبّر بطرق غامضة.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "coincidence",
    "ar": "صدفة",
    "exEn": "What an odd coincidence.",
    "exAr": "صدفة غريبة قوي.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "cross a sacred line",
    "ar": "يتخطى خط أحمر مقدس",
    "exEn": "Let's hope your crowd doesn't cross a sacred line.",
    "exAr": "لنتمنى إن شلتك ما تتخطاش خط مقدس.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "bad blood",
    "ar": "عداوة قديمة مكتومة",
    "exEn": "Don't drag old bad blood into my project.",
    "exAr": "ما تجرّش عداوات قديمة لمشروعي.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "have your hands full",
    "ar": "مشغول على الآخر، إيدك مليانة",
    "exEn": "Looks like Tarek has his hands full.",
    "exAr": "واضح إن طارق إيده مشغولة على الآخر.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "keep the peace",
    "ar": "يحافظ على السلام ويفضّ النزاع",
    "exEn": "He has his hands full keeping the peace.",
    "exAr": "إيده مشغولة وهو بيحافظ على السلام.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "keep someone's name out of your mouth",
    "ar": "ما تجيبش سيرة حد غالي على لسانك",
    "exEn": "Keep my sister's name out of your mouth.",
    "exAr": "ما تجيبش سيرة أختي على لسانك.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "stay off my block",
    "ar": "ابعد عن منطقتي",
    "exEn": "Stay off my block, Kevin.",
    "exAr": "ابعد عن منطقتي يا كيفن.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "cross the line",
    "ar": "يتخطى حدوده، يعدّي الخط الأحمر",
    "exEn": "You crossed the line once.",
    "exAr": "إنت اتخطيت حدودك مرة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "don't push your luck",
    "ar": "ما تجازفش، ما تزقّش حظك",
    "exEn": "Don't push your luck tonight.",
    "exAr": "ما تجازفش بحظك الليلة دي.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "I hear you",
    "ar": "أنا فاهمك وحاسس بكلامك",
    "exEn": "I hear you, Raj.",
    "exAr": "أنا فاهمك يا راج.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "pick a fight",
    "ar": "يفتعل خناقة",
    "exEn": "I'm not here to pick a fight.",
    "exAr": "أنا مش هنا جاي خناقة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "cross paths",
    "ar": "طرقنا تتقاطع، نتقابل بالصدفة",
    "exEn": "I'm sure we'll cross paths again.",
    "exAr": "متأكد إن طرقنا هتتقاطع تاني.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "mass",
    "ar": "قداس (صلاة الأحد في الكنيسة الكاثوليكية)",
    "exEn": "Right after Sunday mass…",
    "exAr": "على طول بعد قداس الأحد…",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "parish",
    "ar": "الرعية، النطاق السكني التابع للكنيسة",
    "exEn": "We open the parish hall.",
    "exAr": "بنفتح قاعة الرعية.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "count on",
    "ar": "يعتمد على، واثق إنه مش هيخذلك",
    "exEn": "Forty families are counting on us.",
    "exAr": "أربعين أسرة بتعتمد علينا.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "lend a helping hand",
    "ar": "يمد يد العون والمساعدة",
    "exEn": "Thank you both for lending a helping hand.",
    "exAr": "شكرًا ليكم الاتنين إنكم مدّيتوا يد العون.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "clergy",
    "ar": "رجال الدين (في أي دين)",
    "exEn": "Our clergy and congregations can stand together.",
    "exAr": "رجال الدين والمصلين عندنا يقدروا يقفوا مع بعض.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "congregation",
    "ar": "جماعة المصلين في مسجد أو كنيسة أو معبد",
    "exEn": "Our clergy and congregations stand together.",
    "exAr": "رجال الدين والمصلين عندنا بيقفوا مع بعض.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "synagogue",
    "ar": "معبد يهودي",
    "exEn": "Our church, mosque and synagogue stand together.",
    "exAr": "كنيستنا ومسجدنا ومعبدنا واقفين مع بعض.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "Abrahamic house",
    "ar": "البيت الإبراهيمي (فكرة تجمع الأديان في بيت واحد)",
    "exEn": "Maybe one day we can build one Abrahamic house.",
    "exAr": "ممكن يوم من الأيام نبني بيت إبراهيمي واحد.",
-   "cat": "religion"
+   "cat": "religion",
+   "sub": "الدين"
   },
   {
    "en": "shoulder to shoulder",
    "ar": "كتف بكتف، جنب بعض",
    "exEn": "We can stand shoulder to shoulder.",
    "exAr": "نقدر نقف كتف بكتف.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "blur the lines",
    "ar": "يميّع الحدود الفاصلة",
    "exEn": "Let's not blur the lines.",
    "exAr": "تعالى ما نسيبهاش تميّع الحدود.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "actions speak louder than words",
    "ar": "الأفعال أبلغ من الأقوال",
    "exEn": "Actions speak louder than words, gentlemen.",
    "exAr": "الأفعال أبلغ من الأقوال يا جماعة.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "draw the line",
    "ar": "يحط خط أحمر فاصل",
    "exEn": "Let's draw the line at letting forty families freeze outside.",
    "exAr": "تعالى نحط الحد عند إن أربعين أسرة تتجمد بره.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "debt collector",
    "ar": "محصل ديون",
    "exEn": "How's that debt collector treating you?",
    "exAr": "محصل الديون عامل معاك إيه؟",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "How's … treating you?",
    "ar": "الدنيا عاملة إيه معاك في…؟",
    "exEn": "How's your new job treating you?",
    "exAr": "وظيفتك الجديدة عاملة معاك إيه؟",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "provide",
    "ar": "يرزق، يمد بالخير",
    "exEn": "God provided, David.",
    "exAr": "ربنا رزق يا ديفيد.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "favor",
    "ar": "جميل، معروف",
    "exEn": "I don't need any favors.",
    "exAr": "أنا مش محتاج أي جمايل من حد.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "no way",
    "ar": "مستحيل، ما يمكنش",
    "exEn": "No way, bagels weigh this much.",
    "exAr": "مستحيل، البيجل وزنه يكون كده.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "weigh",
    "ar": "يزن، وزنه كذا",
    "exEn": "These bagels weigh too much.",
    "exAr": "البيجل ده وزنه زيادة قوي.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "false bottom",
    "ar": "قاع مزدوج سري في صندوق أو شنطة",
    "exEn": "A false bottom with Goldstein's stamp.",
    "exAr": "قاع مزدوج وعليه ختم جولدستين.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "penthouse",
    "ar": "شقة الدور الأخير الفاخرة فوق البرج",
    "exEn": "Addressed to a Manhattan penthouse.",
    "exAr": "العنوان شقة فاخرة في مانهاتن.",
-   "cat": "dialogue"
+   "cat": "dialogue",
+   "sub": "حوار الأديان"
   },
   {
    "en": "Music",
    "ar": "الموسيقى",
    "exEn": "",
    "exAr": "",
-   "cat": "music"
+   "cat": "music",
+   "sub": "الموسيقى"
   },
   {
    "en": "Guitar",
    "ar": "جيتار",
    "exEn": "",
    "exAr": "",
-   "cat": "music"
+   "cat": "music",
+   "sub": "الموسيقى"
   },
   {
    "en": "Flute",
    "ar": "فلوت (ناي)",
    "exEn": "",
    "exAr": "",
-   "cat": "music"
+   "cat": "music",
+   "sub": "الموسيقى"
   },
   {
    "en": "Playlist",
    "ar": "قائمة تشغيل",
    "exEn": "",
    "exAr": "",
-   "cat": "music"
+   "cat": "music",
+   "sub": "الموسيقى"
   },
   {
    "en": "Melody",
    "ar": "لحن",
    "exEn": "",
    "exAr": "",
-   "cat": "music"
+   "cat": "music",
+   "sub": "الموسيقى"
   },
   {
    "en": "Lyrics",
    "ar": "كلمات الأغنية",
    "exEn": "",
    "exAr": "",
-   "cat": "music"
+   "cat": "music",
+   "sub": "الموسيقى"
   },
   {
    "en": "Practice",
    "ar": "يتدرّب، تمرين",
    "exEn": "",
    "exAr": "",
-   "cat": "music"
+   "cat": "music",
+   "sub": "الموسيقى"
   },
   {
    "en": "Perform",
    "ar": "يؤدّي، يعزف على المسرح",
    "exEn": "",
    "exAr": "",
-   "cat": "music"
+   "cat": "music",
+   "sub": "الموسيقى"
   },
   {
    "en": "Voice",
    "ar": "صوت (صوت الغنا)",
    "exEn": "",
    "exAr": "",
-   "cat": "music"
+   "cat": "music",
+   "sub": "الموسيقى"
   },
   {
    "en": "Festival",
    "ar": "مهرجان",
    "exEn": "",
    "exAr": "",
-   "cat": "music"
+   "cat": "music",
+   "sub": "الموسيقى"
   },
   {
    "en": "Reporter",
    "ar": "مراسل صحفي",
    "exEn": "",
    "exAr": "",
-   "cat": "music"
+   "cat": "music",
+   "sub": "الموسيقى"
   },
   {
    "en": "Airport",
@@ -1497,1561 +1694,1784 @@
    "ar": "شقة",
    "exEn": "",
    "exAr": "",
-   "cat": "home"
+   "cat": "home",
+   "sub": "البيت والسكن"
   },
   {
    "en": "House",
    "ar": "بيت",
    "exEn": "",
    "exAr": "",
-   "cat": "home"
+   "cat": "home",
+   "sub": "البيت والسكن"
   },
   {
    "en": "Villa",
    "ar": "فيلا",
    "exEn": "",
    "exAr": "",
-   "cat": "home"
+   "cat": "home",
+   "sub": "البيت والسكن"
   },
   {
    "en": "Cottage",
    "ar": "بيت ريفي صغير",
    "exEn": "",
    "exAr": "",
-   "cat": "home"
+   "cat": "home",
+   "sub": "البيت والسكن"
   },
   {
    "en": "Balcony",
    "ar": "بلكونة",
    "exEn": "",
    "exAr": "",
-   "cat": "home"
+   "cat": "home",
+   "sub": "البيت والسكن"
   },
   {
    "en": "Garden",
    "ar": "حديقة",
    "exEn": "",
    "exAr": "",
-   "cat": "home"
+   "cat": "home",
+   "sub": "البيت والسكن"
   },
   {
    "en": "Garage",
    "ar": "جراج",
    "exEn": "",
    "exAr": "",
-   "cat": "home"
+   "cat": "home",
+   "sub": "البيت والسكن"
   },
   {
    "en": "Gate",
    "ar": "بوابة",
    "exEn": "",
    "exAr": "",
-   "cat": "home"
+   "cat": "home",
+   "sub": "البيت والسكن"
   },
   {
    "en": "Rent",
    "ar": "إيجار (يأجّر)",
    "exEn": "",
    "exAr": "",
-   "cat": "home"
+   "cat": "home",
+   "sub": "البيت والسكن"
   },
   {
    "en": "Lease",
    "ar": "عقد إيجار",
    "exEn": "",
    "exAr": "",
-   "cat": "home"
+   "cat": "home",
+   "sub": "البيت والسكن"
   },
   {
    "en": "Landlord",
    "ar": "صاحب العقار (المالك)",
    "exEn": "",
    "exAr": "",
-   "cat": "home"
+   "cat": "home",
+   "sub": "البيت والسكن"
   },
   {
    "en": "Deposit",
    "ar": "تأمين مسترد، مقدم",
    "exEn": "",
    "exAr": "",
-   "cat": "home"
+   "cat": "home",
+   "sub": "البيت والسكن"
   },
   {
    "en": "Mortgage",
    "ar": "قرض عقاري",
    "exEn": "",
    "exAr": "",
-   "cat": "home"
+   "cat": "home",
+   "sub": "البيت والسكن"
   },
   {
    "en": "Library",
    "ar": "مكتبة",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Supermarket",
    "ar": "سوبر ماركت",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Bakery",
    "ar": "مخبز",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Pharmacy",
    "ar": "صيدلية",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Post office",
    "ar": "مكتب بريد",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Cafe",
    "ar": "كافيه",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Cinema",
    "ar": "سينما",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Police station",
    "ar": "قسم شرطة",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Hospital",
    "ar": "مستشفى",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Bus stop",
    "ar": "موقف أتوبيس",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Shopkeeper",
    "ar": "صاحب المحل",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Mailman",
    "ar": "عامل البريد، اللي بيوزّع البوستة",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Police officer",
    "ar": "ضابط شرطة",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Playground",
    "ar": "ملعب أطفال",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Crosswalk",
    "ar": "ممر مشاة (الخطوط البيضاء)",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Bench",
    "ar": "كرسي طويل في الحديقة",
    "exEn": "",
    "exAr": "",
-   "cat": "places"
+   "cat": "places",
+   "sub": "الحي والخدمات"
   },
   {
    "en": "Website",
    "ar": "موقع إلكتروني",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Account",
    "ar": "حساب",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Password",
    "ar": "كلمة السر",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Login",
    "ar": "تسجيل الدخول",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Sign up",
    "ar": "يعمل حساب جديد",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Shopping cart",
    "ar": "سلة المشتريات",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Wishlist",
    "ar": "قائمة الأمنيات",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Item",
    "ar": "قطعة، صنف",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Product",
    "ar": "منتج",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Size",
    "ar": "مقاس",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Color",
    "ar": "لون",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Add to cart",
    "ar": "أضف للسلة",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Delivery",
    "ar": "توصيل",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Shipping address",
    "ar": "عنوان الشحن",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Billing address",
    "ar": "عنوان الفاتورة",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Payment",
    "ar": "الدفع",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Order",
    "ar": "طلب (أوردر)",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Review",
    "ar": "تقييم",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "Refund",
    "ar": "استرداد الفلوس",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping"
+   "cat": "shopping",
+   "sub": "التسوق أونلاين"
   },
   {
    "en": "desk",
    "ar": "مكتب (ترابيزة الدراسة)",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "chair",
    "ar": "كرسي",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "chalk",
    "ar": "طباشير",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "chalkboard",
    "ar": "سبورة طباشير",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "cupboard",
    "ar": "دولاب، خزانة",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "pen",
    "ar": "قلم جاف",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "pencil",
    "ar": "قلم رصاص",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "eraser",
    "ar": "أستيكة، ممحاة (أمريكي)",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "rubber",
    "ar": "أستيكة (بريطاني)",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "ruler",
    "ar": "مسطرة",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "notebook",
    "ar": "كراسة",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "book",
    "ar": "كتاب",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "sharpener",
    "ar": "براية",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "marker",
    "ar": "قلم ماركر للسبورة",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "computer",
    "ar": "كمبيوتر",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "tablet",
    "ar": "تابلت",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "projector",
    "ar": "جهاز عرض (بروجيكتور)",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "screen",
    "ar": "شاشة",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "speaker",
    "ar": "سماعة، مكبر صوت",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "map",
    "ar": "خريطة",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "globe",
    "ar": "مجسم الكرة الأرضية",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "clock",
    "ar": "ساعة حائط",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "watch",
    "ar": "ساعة يد",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "poster",
    "ar": "ملصق",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "dictionary",
    "ar": "قاموس",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "revise",
    "ar": "يراجع (بريطاني)",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "عادات المذاكرة"
   },
   {
    "en": "concentrate on",
    "ar": "يركّز على",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "organize",
    "ar": "ينظّم",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "عادات المذاكرة"
   },
   {
    "en": "schedule",
    "ar": "جدول مواعيد",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "عادات المذاكرة"
   },
   {
    "en": "memorize",
    "ar": "يحفظ عن ظهر قلب",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "عادات المذاكرة"
   },
   {
    "en": "take notes",
    "ar": "يدوّن ملاحظات",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "procrastinate",
    "ar": "يأجّل ويأجّل الشغل",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "عادات المذاكرة"
   },
   {
    "en": "forget",
    "ar": "ينسى",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "عادات المذاكرة"
   },
   {
    "en": "distract",
    "ar": "يشتّت الانتباه",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "عادات المذاكرة"
   },
   {
    "en": "bookstore",
    "ar": "مكتبة بتبيع كتب",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "عادات المذاكرة"
   },
   {
    "en": "pupil",
    "ar": "تلميذ",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "classmate",
    "ar": "زميل في الفصل",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "principal",
    "ar": "مدير المدرسة (أمريكي)",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "headmaster",
    "ar": "مدير المدرسة (بريطاني)",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "teacher",
    "ar": "مدرس",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "mentor",
    "ar": "مدرّب، موجّه، قدوة بيرشدك",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "ask",
    "ar": "يسأل",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "answer",
    "ar": "يجيب، يرد",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "teach",
    "ar": "يعلّم",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "give homework",
    "ar": "يعطي واجب",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "grade",
    "ar": "درجة (أمريكي) أو صف دراسي",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "mark",
    "ar": "درجة الامتحان (بريطاني)",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "year",
    "ar": "السنة الدراسية",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "discipline",
    "ar": "الانضباط، يلتزم بالقواعد",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "listen to",
    "ar": "يستمع إلى",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "study",
    "ar": "يذاكر",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "participate in",
    "ar": "يشارك في",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "raise a hand",
    "ar": "يرفع إيده",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "cheat",
    "ar": "يغش",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "respect",
    "ar": "يحترم",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "strict",
    "ar": "صارم، مشدّد",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "patient",
    "ar": "صبور، طويل البال",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "helpful",
    "ar": "مساعد، بيفيد",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "funny",
    "ar": "مضحك",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "serious",
    "ar": "جاد، جدي",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المدرسون والطلاب"
   },
   {
    "en": "subject",
    "ar": "مادة دراسية",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "maths",
    "ar": "رياضيات (بريطاني)",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "math",
    "ar": "رياضيات (أمريكي)",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "history",
    "ar": "تاريخ",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "ancient civilizations",
    "ar": "الحضارات القديمة",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "geography",
    "ar": "جغرافيا",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "literature",
    "ar": "الأدب",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "biology",
    "ar": "أحياء",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "chemistry",
    "ar": "كيمياء",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "physics",
    "ar": "فيزياء",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "science",
    "ar": "علوم",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "compulsory",
    "ar": "إجباري",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "exam",
    "ar": "امتحان",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "test",
    "ar": "اختبار",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "quiz",
    "ar": "اختبار قصير سريع",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "score",
    "ar": "مجموع النقاط",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "living things",
    "ar": "كائنات حية",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "الصف والأدوات"
   },
   {
    "en": "matter",
    "ar": "مادة (في الفيزياء)",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "energy",
    "ar": "طاقة",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "motion",
    "ar": "حركة",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "force",
    "ar": "قوة",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "substance",
    "ar": "مادة، عنصر كيميائي",
    "exEn": "",
    "exAr": "",
-   "cat": "school"
+   "cat": "school",
+   "sub": "المواد والامتحانات"
   },
   {
    "en": "stress",
    "ar": "ضغط، توتر",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "conflict",
    "ar": "صراع، خلاف",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "argument",
    "ar": "جدال، خناقة كلام",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "mistake",
    "ar": "غلطة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "failure",
    "ar": "فشل",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "unemployment",
    "ar": "بطالة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "resignation",
    "ar": "استقالة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "advice",
    "ar": "نصيحة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "guidance",
    "ar": "إرشاد، توجيه",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "solution",
    "ar": "حل",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "senior",
    "ar": "أقدم، كبير في الوظيفة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "support",
    "ar": "دعم، مساندة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "management",
    "ar": "الإدارة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "HR",
    "ar": "الموارد البشرية",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "difficult",
    "ar": "صعب",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "negative",
    "ar": "سلبي",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "constructive",
    "ar": "بنّاء",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "confidence",
    "ar": "ثقة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "encouragement",
    "ar": "تشجيع",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "productivity",
    "ar": "إنتاجية",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "training",
    "ar": "تدريب",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "colleague",
    "ar": "زميل شغل",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الثقافة والصراعات"
   },
   {
    "en": "salary",
    "ar": "راتب",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الرواتب والمزايا"
   },
   {
    "en": "income",
    "ar": "دخل",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الرواتب والمزايا"
   },
   {
    "en": "paycheck",
    "ar": "قسيمة المرتب، شيك الراتب",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الرواتب والمزايا"
   },
   {
    "en": "pay slip",
    "ar": "قسيمة المرتب (بريطاني)",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "holiday",
    "ar": "إجازة رسمية (بريطاني)",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الرواتب والمزايا"
   },
   {
    "en": "vacation",
    "ar": "إجازة (أمريكي)",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الرواتب والمزايا"
   },
   {
    "en": "sick leave",
    "ar": "إجازة مرضية",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "leave",
    "ar": "تصريح غياب رسمي",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الرواتب والمزايا"
   },
   {
    "en": "maternity leave",
    "ar": "إجازة وضع للأم",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "tax",
    "ar": "ضريبة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الرواتب والمزايا"
   },
   {
    "en": "bonus",
    "ar": "مكافأة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الرواتب والمزايا"
   },
   {
    "en": "benefits",
    "ar": "مزايا الوظيفة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الرواتب والمزايا"
   },
   {
    "en": "skills",
    "ar": "مهارات",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "communication",
    "ar": "تواصل",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "teamwork",
    "ar": "عمل جماعي",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "leadership",
    "ar": "قيادة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "problem solving",
    "ar": "حل المشكلات",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "creativity",
    "ar": "إبداع",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "responsibility",
    "ar": "مسؤولية",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "decision-making",
    "ar": "اتخاذ القرار",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "reliable",
    "ar": "موثوق، يعتمد عليه",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "flexible",
    "ar": "مرن",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "hard-working",
    "ar": "مجتهد",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "task",
    "ar": "مهمة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "duty",
    "ar": "واجب وظيفي",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "obligation",
    "ar": "التزام",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "job description",
    "ar": "الوصف الوظيفي",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "supervise",
    "ar": "يشرف على",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "efficient",
    "ar": "فعّال، من غير هدر",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "interview",
    "ar": "مقابلة عمل",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مقابلة العمل"
   },
   {
    "en": "employer",
    "ar": "صاحب العمل",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مقابلة العمل"
   },
   {
    "en": "employee",
    "ar": "موظف",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مقابلة العمل"
   },
   {
    "en": "candidate",
    "ar": "مرشح للوظيفة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مقابلة العمل"
   },
   {
    "en": "applicant",
    "ar": "متقدم للوظيفة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مقابلة العمل"
   },
   {
    "en": "CV",
    "ar": "السيرة الذاتية",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "curriculum vitae",
    "ar": "السيرة الذاتية (الاسم الكامل)",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "resume",
    "ar": "السيرة الذاتية (أمريكي)",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مقابلة العمل"
   },
   {
    "en": "cover letter",
    "ar": "خطاب التقديم مع السيرة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "position",
    "ar": "وظيفة، منصب",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مقابلة العمل"
   },
   {
    "en": "qualified",
    "ar": "مؤهل",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مقابلة العمل"
   },
   {
    "en": "prepared",
    "ar": "مستعد، مجهّز نفسه",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مقابلة العمل"
   },
   {
    "en": "professional",
    "ar": "محترف، مهني",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مقابلة العمل"
   },
   {
    "en": "successful",
    "ar": "ناجح",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مقابلة العمل"
   },
   {
    "en": "unsuccessful",
    "ar": "غير ناجح",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مقابلة العمل"
   },
   {
    "en": "laptop",
    "ar": "لابتوب",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الأدوات والمكتب"
   },
   {
    "en": "printer",
    "ar": "طابعة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الأدوات والمكتب"
   },
   {
    "en": "phone",
    "ar": "تليفون",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الأدوات والمكتب"
   },
   {
    "en": "document",
    "ar": "مستند",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الأدوات والمكتب"
   },
   {
    "en": "administrative assistant",
    "ar": "مساعد إداري",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "audience",
    "ar": "جمهور، حضور",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الأدوات والمكتب"
   },
   {
    "en": "presentation",
    "ar": "عرض تقديمي",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الأدوات والمكتب"
   },
   {
    "en": "memo",
    "ar": "مذكرة داخلية",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الأدوات والمكتب"
   },
   {
    "en": "reception",
    "ar": "الاستقبال",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الأدوات والمكتب"
   },
   {
    "en": "hallway",
    "ar": "ممر (أمريكي)",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الأدوات والمكتب"
   },
   {
    "en": "corridor",
    "ar": "ممر (بريطاني وأمريكي)",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الأدوات والمكتب"
   },
   {
    "en": "cubicle",
    "ar": "مكتب صغير بحواجز (كوبيكل)",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الأدوات والمكتب"
   },
   {
    "en": "meeting",
    "ar": "اجتماع",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الأدوات والمكتب"
   },
   {
    "en": "full-time",
    "ar": "دوام كامل",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الوظائف والمهن"
   },
   {
    "en": "part-time",
    "ar": "دوام جزئي",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الوظائف والمهن"
   },
   {
    "en": "job",
    "ar": "وظيفة، شغل",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "مهارات العمل"
   },
   {
    "en": "occupation",
    "ar": "مهنة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الوظائف والمهن"
   },
   {
    "en": "career",
    "ar": "مسار مهني، كارير",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الوظائف والمهن"
   },
   {
    "en": "journalist",
    "ar": "صحفي",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الوظائف والمهن"
   },
   {
    "en": "doctor",
    "ar": "دكتور",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الوظائف والمهن"
   },
   {
    "en": "nurse",
    "ar": "ممرض، ممرضة",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الوظائف والمهن"
   },
   {
    "en": "engineer",
    "ar": "مهندس",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الوظائف والمهن"
   },
   {
    "en": "driver",
    "ar": "سواق",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الوظائف والمهن"
   },
   {
    "en": "firefighter",
    "ar": "رجل إطفاء",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الوظائف والمهن"
   },
   {
    "en": "lawyer",
    "ar": "محامي",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الوظائف والمهن"
   },
   {
    "en": "architect",
    "ar": "مهندس معماري",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الوظائف والمهن"
   },
   {
    "en": "construction",
    "ar": "بناء، تشييد",
    "exEn": "",
    "exAr": "",
-   "cat": "work"
+   "cat": "work",
+   "sub": "الوظائف والمهن"
   },
   {
    "en": "lost luggage",
@@ -3948,6 +4368,486 @@
    "exAr": "",
    "cat": "nature",
    "sub": "الحديقة والزرع"
+  },
+  {
+   "en": "morning routine",
+   "ar": "روتين الصبح",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "wake up",
+   "ar": "يصحى من النوم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "brush teeth",
+   "ar": "يغسل سنانه",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "wash your face",
+   "ar": "يغسل وشه",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "shower",
+   "ar": "دش، يستحمى",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "take a shower",
+   "ar": "يستحمى (أمريكي)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "have a shower",
+   "ar": "يستحمى (بريطاني)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "afternoon routine",
+   "ar": "روتين بعد الضهر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "night routine",
+   "ar": "روتين بالليل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "wash the dishes",
+   "ar": "يغسل المواعين",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "do the dishes",
+   "ar": "يغسل المواعين (أمريكي)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "do the washing up",
+   "ar": "يغسل المواعين (بريطاني)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "prepare clothes",
+   "ar": "يجهّز هدوم اليوم اللي بعده",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "family meeting",
+   "ar": "لمة العيلة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "movie night",
+   "ar": "ليلة فيلم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "film night",
+   "ar": "ليلة فيلم (بريطاني)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "visiting relatives",
+   "ar": "زيارة الأقارب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "الروتين اليومي"
+  },
+  {
+   "en": "mass incarceration",
+   "ar": "الحبس الجماعي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "private prison",
+   "ar": "سجن خاص",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "for-profit prison",
+   "ar": "سجن بيكسب فلوس",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "locked up",
+   "ar": "محبوس",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "doing time",
+   "ar": "بيقضي مدة العقوبة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "behind bars",
+   "ar": "ورا القضبان",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "cash cow",
+   "ar": "مصدر فلوس سهل وضخم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "stock ticker",
+   "ar": "شريط أسعار الأسهم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "investor",
+   "ar": "مستثمر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "prison industrial complex",
+   "ar": "مجمع السجون الصناعي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "occupancy quota",
+   "ar": "نسبة إشغال مضمونة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "taxpayer money",
+   "ar": "فلوس دافعي الضرايب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "petty crime",
+   "ar": "جريمة صغيرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "misdemeanor",
+   "ar": "جنحة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "felony",
+   "ar": "جناية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "fine",
+   "ar": "غرامة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "conflict of interest",
+   "ar": "تضارب مصالح",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "bail",
+   "ar": "كفالة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "post bail",
+   "ar": "يدفع الكفالة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "public defender",
+   "ar": "محامي المعونة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "plea bargain",
+   "ar": "اتفاق اعتراف مقابل تخفيف",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "plead guilty",
+   "ar": "يعترف بالذنب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "felony record",
+   "ar": "سابقة جناية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "inmate",
+   "ar": "نزيل، سجين",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "prison labor",
+   "ar": "عمل السجناء",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "minimum wage",
+   "ar": "الحد الأدنى للأجور",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "loophole",
+   "ar": "ثغرة قانونية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "second-class citizen",
+   "ar": "مواطن من الدرجة التانية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "criminal record",
+   "ar": "سجل جنائي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "revolving door",
+   "ar": "باب دوار (يرجع للسجن)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "Wall Street",
+   "ar": "وول ستريت",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "Congress",
+   "ar": "الكونجرس",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "Democrats",
+   "ar": "الديمقراطيين",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "Republicans",
+   "ar": "الجمهوريين",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "lobbyist",
+   "ar": "لوبي، مجموعة ضغط",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "debate",
+   "ar": "مناظرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "election",
+   "ar": "انتخابات",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "paycheck to paycheck",
+   "ar": "من الراتب للراتب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "flat broke",
+   "ar": "مفلس تماماً",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "rat race",
+   "ar": "سباق الفئران، لفة الشغل اللي مش بتخلص",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "the American dream",
+   "ar": "الحلم الأمريكي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "carrot and stick",
+   "ar": "العصاية والجزرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "dangling a carrot",
+   "ar": "بيعلّق الجزرة قدامك",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shifra",
+   "sub": "السياسة والاقتصاد"
   }
  ]
 }
