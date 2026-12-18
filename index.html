@@ -2012,6 +2012,18 @@ function mergeStates(local, remote) {
     } catch (e) {}
   }
 
+  /* tapping a button while he is typing must not pull the keyboard down:
+     the field keeps the focus and the keyboard stays up for the replay */
+  document.addEventListener('mousedown', function (ev) {
+    var a = document.activeElement;
+    if (!a) return;
+    var tag = (a.tagName || '').toLowerCase();
+    if (tag !== 'input' && tag !== 'textarea') return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('button')) ev.preventDefault();
+  }, true);
+
   function typingInField() {
     var a = document.activeElement;
     if (!a) return false;
@@ -3591,7 +3603,7 @@ function mergeStates(local, remote) {
   /* ------------------------------------------------------------------
      practice (تمارين)
   ------------------------------------------------------------------ */
-  var pr = {active: false, qs: [], i: 0, score: 0, mode: 'mix', dir: 'ar2en', src: 'taleek', kind: 'all', cat: 'all', sub: ''};
+  var pr = {active: false, qs: [], i: 0, score: 0, mode: 'mix', dir: 'ar2en', src: 'taleek', kind: 'all', cat: 'all', sub: '', typing: false};
 
   function normAr(s) {
     return String(s == null ? '' : s)
@@ -3736,7 +3748,7 @@ function mergeStates(local, remote) {
     var pool = prPool();
     if (pool.length < 4) { toast('محتاج ٤ كروت على الأقل في القسم ده'); return; }
     pr.qs = prBuild(Math.min(10, pool.length));
-    pr.i = 0; pr.score = 0; pr.active = true;
+    pr.i = 0; pr.score = 0; pr.active = true; pr.typing = false;
     renderPractice();
     if (prArea) prArea.scrollIntoView({block: 'start', behavior: 'smooth'});
   }
@@ -3795,7 +3807,11 @@ function mergeStates(local, remote) {
       box.appendChild(el('div', 'pr-hint', 'اضغط تسمع الكلمة، وبعدين اكتبها بالإنجليزي'));
       var listenBtn = el('button', 'btn btn-soft btn-sm', 'اسمع الكلمة');
       listenBtn.type = 'button';
-      listenBtn.addEventListener('click', function () { speak(w.en, 'en-US', listenBtn); });
+      listenBtn.addEventListener('click', function () {
+        speak(w.en, 'en-US', listenBtn);
+        var inp = box.querySelector('.pr-input');
+        if (inp) { try { inp.focus(); } catch (e) {} }
+      });
       box.appendChild(listenBtn);
       setTimeout(function () { try { speak(w.en, 'en-US'); } catch (e) {} }, 220);
     } else if (dir === 'en2ar') {
@@ -3865,7 +3881,11 @@ function mergeStates(local, remote) {
     input.autocomplete = 'off';
     input.spellcheck = false;
     input.placeholder = dir === 'en2ar' ? 'اكتب المعنى…' : 'اكتب هنا…';
-    if (q.type !== 'choice') box.appendChild(input);
+    if (q.type !== 'choice') {
+      box.appendChild(input);
+      input.addEventListener('focus', function () { pr.typing = true; });
+      if (pr.typing) setTimeout(function () { try { input.focus(); } catch (e) {} }, 40);
+    }
     box.appendChild(fb);
 
     var row = el('div', 'pr-actions');
