@@ -1,7 +1,7 @@
 {
- "version": 29,
+ "version": 31,
  "updated": "2026-12-18",
- "count": 599,
+ "count": 633,
  "categories": [
   {
    "id": "basics",
@@ -58,6 +58,10 @@
   {
    "id": "expressions",
    "ar": "مصطلحات"
+  },
+  {
+   "id": "tech",
+   "ar": "التكنولوجيا"
   }
  ],
  "words": [
@@ -2101,7 +2105,7 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن",
+   "sub": "أنواع السكن",
    "kind": "word"
   },
   {
@@ -2110,7 +2114,7 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن",
+   "sub": "أنواع السكن",
    "kind": "word"
   },
   {
@@ -2119,7 +2123,7 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن",
+   "sub": "أنواع السكن",
    "kind": "word"
   },
   {
@@ -2128,7 +2132,7 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن",
+   "sub": "أنواع السكن",
    "kind": "word"
   },
   {
@@ -2137,7 +2141,7 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن",
+   "sub": "أجزاء البيت",
    "kind": "word"
   },
   {
@@ -2146,7 +2150,7 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن",
+   "sub": "أجزاء البيت",
    "kind": "word"
   },
   {
@@ -2155,7 +2159,7 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن",
+   "sub": "أجزاء البيت",
    "kind": "word"
   },
   {
@@ -2164,7 +2168,7 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن",
+   "sub": "أجزاء البيت",
    "kind": "word"
   },
   {
@@ -2173,7 +2177,7 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن",
+   "sub": "الإيجار والعقار",
    "kind": "word"
   },
   {
@@ -2182,7 +2186,7 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن",
+   "sub": "الإيجار والعقار",
    "kind": "word"
   },
   {
@@ -2191,7 +2195,7 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن",
+   "sub": "الإيجار والعقار",
    "kind": "word"
   },
   {
@@ -2200,7 +2204,7 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن",
+   "sub": "الإيجار والعقار",
    "kind": "word"
   },
   {
@@ -2209,7 +2213,7 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن",
+   "sub": "الإيجار والعقار",
    "kind": "word"
   },
   {
@@ -5843,6 +5847,312 @@
    "kind": "expression",
    "origCat": "shifra",
    "origSub": "السياسة والاقتصاد"
+  },
+  {
+   "en": "flat",
+   "ar": "شقة (بالإنجليزي البريطاني)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "أنواع السكن",
+   "kind": "word"
+  },
+  {
+   "en": "dorm",
+   "ar": "سكن الطلبة (مدينة جامعية)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "أنواع السكن",
+   "kind": "word"
+  },
+  {
+   "en": "studio",
+   "ar": "شقة غرفة واحدة (استوديو)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "أنواع السكن",
+   "kind": "word"
+  },
+  {
+   "en": "roof",
+   "ar": "سطح البيت",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "أجزاء البيت",
+   "kind": "word"
+  },
+  {
+   "en": "key",
+   "ar": "مفتاح",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "أجزاء البيت",
+   "kind": "word"
+  },
+  {
+   "en": "contract",
+   "ar": "عقد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الإيجار والعقار",
+   "kind": "word"
+  },
+  {
+   "en": "real estate agent",
+   "ar": "وسيط عقاري، السمسار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الإيجار والعقار",
+   "kind": "expression"
+  },
+  {
+   "en": "furnished",
+   "ar": "مفروش",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الإيجار والعقار",
+   "kind": "word"
+  },
+  {
+   "en": "unfurnished",
+   "ar": "غير مفروش",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الإيجار والعقار",
+   "kind": "word"
+  },
+  {
+   "en": "appliance",
+   "ar": "جهاز منزلي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "tech",
+   "sub": "أجهزة المطبخ",
+   "kind": "word"
+  },
+  {
+   "en": "oven",
+   "ar": "فرن",
+   "exEn": "",
+   "exAr": "",
+   "cat": "tech",
+   "sub": "أجهزة المطبخ",
+   "kind": "word"
+  },
+  {
+   "en": "microwave",
+   "ar": "ميكروويف",
+   "exEn": "",
+   "exAr": "",
+   "cat": "tech",
+   "sub": "أجهزة المطبخ",
+   "kind": "word"
+  },
+  {
+   "en": "blender",
+   "ar": "خلاط",
+   "exEn": "",
+   "exAr": "",
+   "cat": "tech",
+   "sub": "أجهزة المطبخ",
+   "kind": "word"
+  },
+  {
+   "en": "kettle",
+   "ar": "غلاية مياه",
+   "exEn": "",
+   "exAr": "",
+   "cat": "tech",
+   "sub": "أجهزة المطبخ",
+   "kind": "word"
+  },
+  {
+   "en": "toaster",
+   "ar": "محمصة توست",
+   "exEn": "",
+   "exAr": "",
+   "cat": "tech",
+   "sub": "أجهزة المطبخ",
+   "kind": "word"
+  },
+  {
+   "en": "fridge",
+   "ar": "تلاجة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "tech",
+   "sub": "أجهزة المطبخ",
+   "kind": "word"
+  },
+  {
+   "en": "dishwasher",
+   "ar": "غسالة أطباق",
+   "exEn": "",
+   "exAr": "",
+   "cat": "tech",
+   "sub": "أجهزة المطبخ",
+   "kind": "word"
+  },
+  {
+   "en": "heater",
+   "ar": "دفاية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "tech",
+   "sub": "البيت الذكي",
+   "kind": "word"
+  },
+  {
+   "en": "smart home",
+   "ar": "بيت ذكي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "tech",
+   "sub": "البيت الذكي",
+   "kind": "expression"
+  },
+  {
+   "en": "smart fridge",
+   "ar": "تلاجة ذكية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "tech",
+   "sub": "البيت الذكي",
+   "kind": "expression"
+  },
+  {
+   "en": "sweep",
+   "ar": "يمسح الأرض بالمقشة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "أعمال البيت",
+   "kind": "word"
+  },
+  {
+   "en": "mop",
+   "ar": "يمسح الأرض بالمياه",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "أعمال البيت",
+   "kind": "word"
+  },
+  {
+   "en": "dust",
+   "ar": "يزيل الغبار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "أعمال البيت",
+   "kind": "word"
+  },
+  {
+   "en": "scrub",
+   "ar": "يفرك، يدعك بجهد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "أعمال البيت",
+   "kind": "word"
+  },
+  {
+   "en": "iron",
+   "ar": "يكوي (ومعناها كمان: مكواة)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "أعمال البيت",
+   "kind": "word"
+  },
+  {
+   "en": "fold",
+   "ar": "يطوي، يطبق",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "أعمال البيت",
+   "kind": "word"
+  },
+  {
+   "en": "hang",
+   "ar": "يعلّق",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "أعمال البيت",
+   "kind": "word"
+  },
+  {
+   "en": "hook",
+   "ar": "خطاف، علاقة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "أعمال البيت",
+   "kind": "word"
+  },
+  {
+   "en": "detergent",
+   "ar": "مسحوق غسيل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "أعمال البيت",
+   "kind": "word"
+  },
+  {
+   "en": "make the bed",
+   "ar": "يرتب السرير",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "أعمال البيت",
+   "kind": "expression"
+  },
+  {
+   "en": "duster",
+   "ar": "منفضة الغبار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "أعمال البيت",
+   "kind": "word"
+  },
+  {
+   "en": "sponge",
+   "ar": "اسفنجة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "أعمال البيت",
+   "kind": "word"
+  },
+  {
+   "en": "laundry basket",
+   "ar": "سلة الغسيل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "أعمال البيت",
+   "kind": "expression"
+  },
+  {
+   "en": "set the table",
+   "ar": "يجهّز السفرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "daily",
+   "sub": "أعمال البيت",
+   "kind": "expression"
   }
  ]
 }
