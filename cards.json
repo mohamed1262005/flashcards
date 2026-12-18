@@ -1,5 +1,5 @@
 {
- "version": 55,
+ "version": 56,
  "updated": "2026-12-18",
  "count": 830,
  "categories": [
@@ -4418,8 +4418,8 @@
   {
    "en": "hiking",
    "ar": "مشي طويل في الطبيعة والجبال",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We went hiking in the mountains.",
+   "exAr": "طلعنا مشي طويل في الجبال.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4427,8 +4427,8 @@
   {
    "en": "swimming",
    "ar": "عوم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Swimming is my favourite sport.",
+   "exAr": "العوم رياضتي المفضلة.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4436,8 +4436,8 @@
   {
    "en": "sunbathing",
    "ar": "يتشمس",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They spent the morning sunbathing.",
+   "exAr": "قضّوا الصبح بيتشمسوا.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4445,8 +4445,8 @@
   {
    "en": "surfing",
    "ar": "ركوب الأمواج",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Surfing needs strong waves.",
+   "exAr": "ركوب الأمواج محتاج موج قوي.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4454,8 +4454,8 @@
   {
    "en": "diving",
    "ar": "غطس",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Diving here is safe with a guide.",
+   "exAr": "الغطس هنا آمن مع مرشد.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4463,8 +4463,8 @@
   {
    "en": "exploring",
    "ar": "استكشاف",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We spent the day exploring the old town.",
+   "exAr": "قضينا اليوم بنستكشف البلد القديمة.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4472,8 +4472,8 @@
   {
    "en": "tourist",
    "ar": "سائح",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Every tourist asks about this street.",
+   "exAr": "كل سائح بيسأل عن الشارع ده.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4481,8 +4481,8 @@
   {
    "en": "traveler",
    "ar": "مسافر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The traveler carried one small bag.",
+   "exAr": "المسافر كان شايل شنطة صغيرة.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4490,8 +4490,8 @@
   {
    "en": "journey",
    "ar": "رحلة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The journey took nine hours.",
+   "exAr": "الرحلة خدت تسع ساعات.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4499,8 +4499,8 @@
   {
    "en": "trip",
    "ar": "رحلة قصيرة وترجع",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We took a short trip to the coast.",
+   "exAr": "عملنا رحلة قصيرة للساحل.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4508,8 +4508,8 @@
   {
    "en": "tour",
    "ar": "جولة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The tour lasts two hours.",
+   "exAr": "الجولة بتاخد ساعتين.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4517,8 +4517,8 @@
   {
    "en": "guide",
    "ar": "مرشد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Our guide spoke three languages.",
+   "exAr": "مرشدنا كان بيتكلم تلات لغات.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4526,8 +4526,8 @@
   {
    "en": "itinerary",
    "ar": "خطة الرحلة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The itinerary has four stops.",
+   "exAr": "خطة الرحلة فيها أربع محطات.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4535,8 +4535,8 @@
   {
    "en": "exciting",
    "ar": "مشوّق",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The first day was exciting.",
+   "exAr": "أول يوم كان مشوّق.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4544,8 +4544,8 @@
   {
    "en": "relaxing",
    "ar": "مريح، بيريّح",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The beach was calm and relaxing.",
+   "exAr": "الشط كان هادي ومريح.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4553,8 +4553,8 @@
   {
    "en": "adventurous",
    "ar": "محب للمغامرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She is an adventurous traveler.",
+   "exAr": "هي مسافرة بتحب المغامرة.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4562,8 +4562,8 @@
   {
    "en": "unforgettable",
    "ar": "مش هتنساه",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "That sunset was unforgettable.",
+   "exAr": "الغروب ده مش هيتنسى.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4571,8 +4571,8 @@
   {
    "en": "resort",
    "ar": "منتجع",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The resort has two pools.",
+   "exAr": "المنتجع فيه حمامي سباحة.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4580,8 +4580,8 @@
   {
    "en": "unpack",
    "ar": "يفرّغ الشنطة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I unpack as soon as I arrive.",
+   "exAr": "بفرّغ الشنطة أول ما أوصل.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4589,8 +4589,8 @@
   {
    "en": "sunglasses",
    "ar": "نضارة شمس",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Do not forget your sunglasses.",
+   "exAr": "متنساش نضارة الشمس.",
    "cat": "travel",
    "sub": "العطلات والأنشطة",
    "kind": "word"
@@ -4598,8 +4598,8 @@
   {
    "en": "attraction",
    "ar": "مكان جذب سياحي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This castle is the main attraction.",
+   "exAr": "القلعة دي أهم مكان جذب سياحي.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
    "kind": "word"
@@ -4607,8 +4607,8 @@
   {
    "en": "aquarium",
    "ar": "أكواريوم (بيت الأسماك)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The children loved the aquarium.",
+   "exAr": "الأطفال حبوا الأكواريوم.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
    "kind": "word"
@@ -4616,8 +4616,8 @@
   {
    "en": "theme park",
    "ar": "مدينة ملاهي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The theme park opens at nine.",
+   "exAr": "مدينة الملاهي بتفتح الساعة تسعة.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4627,8 +4627,8 @@
   {
    "en": "sightseeing",
    "ar": "مشاهدة المعالم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We did sightseeing all morning.",
+   "exAr": "عملنا مشاهدة معالم الصبح كله.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
    "kind": "word"
@@ -4636,8 +4636,8 @@
   {
    "en": "guided tour",
    "ar": "جولة مع مرشد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "A guided tour explains the history.",
+   "exAr": "الجولة مع مرشد بتشرح التاريخ.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4647,8 +4647,8 @@
   {
    "en": "entry fee",
    "ar": "رسوم الدخول",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The entry fee is ten pounds.",
+   "exAr": "رسوم الدخول عشرة جنيه.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4658,8 +4658,8 @@
   {
    "en": "souvenir",
    "ar": "تذكار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I bought a small souvenir for my mother.",
+   "exAr": "اشتريت تذكار صغير لأمي.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
    "kind": "word"
@@ -4667,8 +4667,8 @@
   {
    "en": "discount",
    "ar": "خصم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Students get a discount here.",
+   "exAr": "الطلبة بياخدوا خصم هنا.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
    "kind": "word"
@@ -4676,8 +4676,8 @@
   {
    "en": "excursion",
    "ar": "رحلة قصيرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The hotel offers a day excursion.",
+   "exAr": "الفندق بيعمل رحلة قصيرة ليوم.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
    "kind": "word"
@@ -4685,8 +4685,8 @@
   {
    "en": "museum",
    "ar": "متحف",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The museum closes on Mondays.",
+   "exAr": "المتحف بيقفل أيام الاتنين.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
    "kind": "word"
@@ -4694,8 +4694,8 @@
   {
    "en": "monument",
    "ar": "نصب تذكاري، أثر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This monument is three hundred years old.",
+   "exAr": "النصب ده عمره تلات مية سنة.",
    "cat": "travel",
    "sub": "المعالم والأنشطة",
    "kind": "word"
@@ -4703,8 +4703,8 @@
   {
    "en": "hotel",
    "ar": "فندق",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Our hotel is near the station.",
+   "exAr": "فندقنا قريب من المحطة.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
    "kind": "word"
@@ -4712,8 +4712,8 @@
   {
    "en": "hostel",
    "ar": "هوستل، بيت شباب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The hostel was cheap and clean.",
+   "exAr": "الهوستل كان رخيص ونضيف.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
    "kind": "word"
@@ -4721,8 +4721,8 @@
   {
    "en": "guest house",
    "ar": "بيت ضيافة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We stayed in a small guest house.",
+   "exAr": "قعدنا في بيت ضيافة صغير.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4732,8 +4732,8 @@
   {
    "en": "motel",
    "ar": "موتيل (على الطريق السريع)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The motel is right off the highway.",
+   "exAr": "الموتيل على الطريق السريع على طول.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
    "kind": "word"
@@ -4741,8 +4741,8 @@
   {
    "en": "single room",
    "ar": "أوضة فردية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I booked a single room.",
+   "exAr": "حجزت أوضة فردية.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4752,8 +4752,8 @@
   {
    "en": "double room",
    "ar": "أوضة مزدوجة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We need a double room for two nights.",
+   "exAr": "محتاجين أوضة مزدوجة لليلتين.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4763,8 +4763,8 @@
   {
    "en": "suite",
    "ar": "سويت، أوضتين متصلين",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The suite has a small kitchen.",
+   "exAr": "السويت فيه مطبخ صغير.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
    "kind": "word"
@@ -4772,8 +4772,8 @@
   {
    "en": "lobby",
    "ar": "لوبي، صالة الاستقبال",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Wait in the lobby for ten minutes.",
+   "exAr": "استنى في اللوبي عشر دقايق.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
    "kind": "word"
@@ -4781,8 +4781,8 @@
   {
    "en": "key card",
    "ar": "كارت مفتاح الأوضة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The key card stopped working.",
+   "exAr": "كارت المفتاح بطّل يشتغل.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4792,8 +4792,8 @@
   {
    "en": "spa",
    "ar": "سبا (حمام بخار ومساج)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The spa is on the top floor.",
+   "exAr": "السبا في الدور الأخير.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
    "kind": "word"
@@ -4801,8 +4801,8 @@
   {
    "en": "check in",
    "ar": "تسجيل الوصول",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We check in after two o'clock.",
+   "exAr": "بنسجل الوصول بعد الساعة اتنين.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4812,8 +4812,8 @@
   {
    "en": "check out",
    "ar": "تسجيل المغادرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Check out is before noon.",
+   "exAr": "تسجيل المغادرة قبل الضهر.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4823,8 +4823,8 @@
   {
    "en": "laundry service",
    "ar": "خدمة غسيل الهدوم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Laundry service takes one day.",
+   "exAr": "خدمة الغسيل بتاخد يوم.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -4834,8 +4834,8 @@
   {
    "en": "concierge",
    "ar": "موظف استقبال بيخدم النزلاء",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The concierge booked us a taxi.",
+   "exAr": "موظف الاستقبال حجزلنا تاكسي.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
    "kind": "word"
@@ -4843,8 +4843,8 @@
   {
    "en": "reservation",
    "ar": "حجز",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I have a reservation under my name.",
+   "exAr": "عندي حجز باسمي.",
    "cat": "travel",
    "sub": "الفندق والإقامة",
    "kind": "word"
@@ -4852,8 +4852,8 @@
   {
    "en": "carriage",
    "ar": "عربية قطر (بريطاني)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Our carriage is the third one.",
+   "exAr": "عربيتنا هي التالتة.",
    "cat": "travel",
    "sub": "القطر والأتوبيس",
    "kind": "word"
@@ -4861,8 +4861,8 @@
   {
    "en": "passenger car",
    "ar": "عربية ركاب (أمريكي)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The passenger car was almost empty.",
+   "exAr": "عربية الركاب كانت فاضية تقريبًا.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
