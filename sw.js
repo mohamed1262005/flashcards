@@ -1,9 +1,24 @@
-/* keeps the app usable offline; always tries the network first so updates land */
-var CACHE = 'flashcards-v1';
-var ASSETS = ['./', './index.html', './cards.json', './manifest.webmanifest', './icon.svg'];
+/* flashcards: the app shell and the word list stay available with no internet.
+   The shell is served from the cache first and refreshed in the background;
+   the word list tries the network first so a new version lands, and falls
+   back to the cached copy when there is none. */
+var CACHE = 'flashcards-v3';
+var SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
+var DATA = ['./cards.json'];
+
+function put(req, res) {
+  if (!res || !res.ok) return;
+  caches.open(CACHE).then(function (c) { c.put(req, res); }).catch(function () {});
+}
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(
+    caches.open(CACHE).then(function (c) {
+      return c.addAll(SHELL).then(function () {
+        return c.addAll(DATA).catch(function () {});
+      });
+    }).then(function () { return self.skipWaiting(); })
+  );
 });
 
 self.addEventListener('activate', function (e) {
@@ -21,15 +36,31 @@ self.addEventListener('fetch', function (e) {
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== location.origin) return;
 
+  var isDoc = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') >= 0;
+  if (isDoc) {
+    e.respondWith(
+      fetch(req).then(function (res) { put(req, res.clone()); return res; })
+        .catch(function () {
+          return caches.match('./index.html').then(function (hit) {
+            return hit || caches.match('./');
+          });
+        })
+    );
+    return;
+  }
+
+  if (url.pathname.slice(-10) === 'cards.json') {
+    e.respondWith(
+      fetch(req).then(function (res) { put(req, res.clone()); return res; })
+        .catch(function () { return caches.match(req); })
+    );
+    return;
+  }
+
   e.respondWith(
-    fetch(req).then(function (res) {
-      var copy = res.clone();
-      caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
-      return res;
-    }).catch(function () {
-      return caches.match(req).then(function (hit) {
-        return hit || caches.match('./index.html');
-      });
+    caches.match(req).then(function (hit) {
+      var net = fetch(req).then(function (res) { put(req, res.clone()); return res; }).catch(function () { return hit; });
+      return hit || net;
     })
   );
 });
