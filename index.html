@@ -121,6 +121,21 @@ button{font-family:inherit}
 .card-img{max-width:100%;max-height:150px;border-radius:14px;border:1px solid var(--line);margin-bottom:6px}
 .card-aud{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);color:var(--accent);font-family:inherit;font-size:13px;font-weight:600;border-radius:12px;padding:8px 12px;cursor:pointer;margin:4px 0}
 .lib-empty{font-size:12.5px;color:var(--muted);text-align:center;padding:16px 0}
+.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.st-card{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:12px 13px}
+.st-card b{display:block;font-size:22px;font-weight:700;line-height:1.15}
+.st-card span{font-size:11.5px;color:var(--muted)}
+.st-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.st-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold))}
+.st-chart{display:flex;align-items:flex-end;gap:7px;height:96px;margin:6px 0 4px}
+.st-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+.st-col i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:var(--accent-soft);min-height:4px}
+.st-col.on i{background:linear-gradient(180deg,var(--accent),#0a6b57)}
+.st-col span{font-size:10.5px;color:var(--muted)}
+.st-goal{display:flex;align-items:center;gap:10px;margin-top:6px}
+.st-goal .g-val{font-size:17px;font-weight:700;min-width:44px;text-align:center}
+.st-goal button{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:19px;font-weight:600;cursor:pointer}
+.st-h{font-size:13px;font-weight:600;margin:16px 2px 8px}
 
 /* library: sources, streak, sheet rows */
 .streak{margin:-6px 4px 14px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;min-height:16px}
@@ -608,6 +623,13 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   ];
 
   var DAILY_COUNT = 8;
+
+  function goalCount() {
+    var g = parseInt(state.goal, 10);
+    if (!g || g < 5) g = 8;
+    if (g > 50) g = 50;
+    return g;
+  }
   var CATS = [{id: 'all', ar: 'الكل'}];
   var DATA_KEY = 'flashcards:v1';
   var THEME_KEY = 'flashcards:theme';
@@ -685,6 +707,8 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       sub: '',
       known: {},
       srs: {},
+      goal: 8,
+      history: {},
       edits: {},
       hidden: {},
       media: {},
@@ -709,6 +733,8 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     if (typeof s.src !== 'string' || !s.src) s.src = (s.cat === 'shifra') ? 'shifra' : 'taleek';
     if (typeof s.autoSpeak !== 'boolean') s.autoSpeak = true;
     if (!s.edits || typeof s.edits !== 'object') s.edits = {};
+    if (typeof s.goal !== 'number' || s.goal < 5 || s.goal > 50) s.goal = 8;
+    if (!s.history || typeof s.history !== 'object') s.history = {};
     if (!s.hidden || typeof s.hidden !== 'object') s.hidden = {};
     if (!s.media || typeof s.media !== 'object') s.media = {};
     if (typeof s.kind !== 'string' || !s.kind) s.kind = 'all';
@@ -777,8 +803,9 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   function buildDaily(key, round) {
     var all = allCards();
     var fresh = all.filter(function (c) { return !state.known[c.key]; });
-    var pool = fresh.length >= DAILY_COUNT ? fresh : all;
-    var picked = seededShuffle(pool, hashSeed(key + '#' + (round || 0))).slice(0, DAILY_COUNT);
+    var want = goalCount();
+    var pool = fresh.length >= want ? fresh : all;
+    var picked = seededShuffle(pool, hashSeed(key + '#' + (round || 0))).slice(0, want);
     return picked.map(function (c) { return c.key; });
   }
 
@@ -793,7 +820,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     });
     if (!fresh.length) return false;
     var round = (d.round || 0) + 1;
-    var picked = seededShuffle(fresh, hashSeed(todayKey() + '#' + round)).slice(0, DAILY_COUNT);
+    var picked = seededShuffle(fresh, hashSeed(todayKey() + '#' + round)).slice(0, goalCount());
     if (!picked.length) return false;
     d.round = round;
     d.ids = picked.map(function (c) { return c.key; });
@@ -1355,6 +1382,85 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     renderStreak();
   }
 
+
+  /* ------------------------------------------------------------------
+     stats
+  ------------------------------------------------------------------ */
+  function openStats() {
+    var sheet = $id('statsSheet');
+    if (!sheet) return;
+    closeSheet();
+    renderStats();
+    sheet.hidden = false;
+  }
+
+  function renderStats() {
+    var body = $id('statsBody');
+    var sub = $id('statsSub');
+    if (!body) return;
+    var all = masteryAll();
+    var src = state.src || 'taleek';
+    var s = state.streak || {};
+    var today = (s.day === todayKey()) ? (s.done || 0) : 0;
+    var due = dueCount();
+    var weak = weakList().length;
+    var seen = Object.keys(state.srs).length;
+    if (sub) sub.textContent = 'حفظت ' + num(masteryPct(src)) + '٪ من ' + (srcLabel(src) || 'القسم');
+    var html = '<div class="st-grid">'
+      + '<div class="st-card"><b>' + num(all.pct) + '٪</b><span>إجمالي اللي حفظته (' + num(all.known) + ' من ' + num(all.n) + ')</span><div class="st-bar"><i style="width:' + all.pct + '%"></i></div></div>'
+      + '<div class="st-card"><b>' + num(s.count || 0) + '</b><span>يوم متواصل · أحسن ' + num(s.best || s.count || 0) + '</span></div>'
+      + '<div class="st-card"><b>' + num(today) + '</b><span>كارت النهاردة · الهدف ' + num(goalCount()) + '</span></div>'
+      + '<div class="st-card"><b>' + num(due) + '</b><span>مستحق للمراجعة</span></div>'
+      + '<div class="st-card"><b>' + num(seen) + '</b><span>كلمة في جدول المراجعة</span></div>'
+      + '<div class="st-card"><b>' + num(weak) + '</b><span>كلمة في الصعبة</span></div>'
+      + '</div>'
+      + '<div class="st-h">آخر ٧ أيام</div><div class="st-chart" id="stChart"></div>'
+      + '<div class="st-h">هدف اليوم</div>'
+      + '<div class="st-goal"><button data-goal="-5" type="button">−</button><span class="g-val" id="gVal">' + num(goalCount()) + '</span><button data-goal="5" type="button">+</button><span style="font-size:12px;color:var(--muted)">كارت في اليوم</span></div>';
+    body.innerHTML = html;
+
+    var chart = $id('stChart');
+    if (!chart) return;
+    var names = ['أحد', 'اتنين', 'تلات', 'أربع', 'خميس', 'جمعة', 'سبت'];
+    var days = [], max = 1, i, d, k, n;
+    for (i = 6; i >= 0; i--) {
+      d = new Date();
+      d.setDate(d.getDate() - i);
+      k = todayKey(d);
+      n = (state.history && state.history[k]) ? state.history[k] : 0;
+      if (n > max) max = n;
+      days.push({n: n, label: names[d.getDay()]});
+    }
+    for (i = 0; i < days.length; i++) {
+      var col = el('div', 'st-col' + (days[i].n ? ' on' : ''));
+      col.innerHTML = '<i style="height:' + Math.max(4, Math.round(days[i].n / max * 74)) + 'px"></i><span>' + days[i].label + '</span>';
+      chart.appendChild(col);
+    }
+  }
+
+  function changeGoal(delta) {
+    var g = goalCount() + delta;
+    if (g < 5) g = 5;
+    if (g > 50) g = 50;
+    state.goal = g;
+    save();
+    renderStats();
+    renderStreak();
+    toast('هدف اليوم بقى ' + num(g) + ' كارت، وبيتطبق من الدفعة الجاية');
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#statsClose') || t.closest('#statsBack')) {
+      var sheet = $id('statsSheet');
+      if (sheet) sheet.hidden = true;
+      return;
+    }
+    var gb = t.closest('[data-goal]');
+    if (gb) { changeGoal(parseInt(gb.getAttribute('data-goal'), 10) || 0); return; }
+  });
+
   document.addEventListener('input', function (ev) {
     if (ev.target && ev.target.id === 'libSearch') renderLibSearch(ev.target.value);
   });
@@ -1800,6 +1906,11 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       for (i = 0; i < WORDS.length; i++) if (weak.indexOf(WORDS[i].en) >= 0 && ok(WORDS[i]) && !isHidden(WORDS[i])) out.push(WORDS[i]);
       return out;
     }
+    if (id === 'all') {
+      for (i = 0; i < WORDS.length; i++) if (!isHidden(WORDS[i]) && ok(WORDS[i])) out.push(WORDS[i]);
+      for (i = 0; i < state.words.length; i++) if (ok(state.words[i])) out.push(state.words[i]);
+      return out;
+    }
     if (id === 'terms') {
       for (i = 0; i < WORDS.length; i++) if (wordKind(WORDS[i]) === 'expression' && !isHidden(WORDS[i])) out.push(WORDS[i]);
       for (i = 0; i < state.words.length; i++) if (wordKind(state.words[i]) === 'expression') out.push(state.words[i]);
@@ -1855,7 +1966,31 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       s.count = (s.last === todayKey(y)) ? (s.count || 0) + 1 : 1;
       s.last = t;
     }
+    if (!s.best || s.count > s.best) s.best = s.count;
     state.streak = s;
+    if (!state.history || typeof state.history !== 'object') state.history = {};
+    state.history[t] = (state.history[t] || 0) + 1;
+    var keys = Object.keys(state.history).sort();
+    while (keys.length > 90) { delete state.history[keys.shift()]; }
+  }
+
+  function masteryPct(src) {
+    var list = srcWordList(src || 'all'), n = 0, known = 0;
+    for (var i = 0; i < list.length; i++) {
+      n++;
+      if (state.known[list[i].en] || state.known[list[i].id]) known++;
+    }
+    return n ? Math.round((known / n) * 100) : 0;
+  }
+
+  function masteryAll() {
+    var list = WORDS.concat(state.words), n = 0, known = 0, i;
+    for (i = 0; i < list.length; i++) {
+      if (isHidden(list[i])) continue;
+      n++;
+      if (state.known[list[i].en] || state.known[list[i].id]) known++;
+    }
+    return {n: n, known: known, pct: n ? Math.round((known / n) * 100) : 0};
   }
 
   function renderStreak() {
@@ -1868,7 +2003,9 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     if (done) parts.push('النهاردة ' + num(done) + ' كارت');
     var due = dueCount();
     if (due) parts.push(num(due) + ' مستحق للمراجعة');
-    box.textContent = parts.length ? parts.join(' · ') : 'ابدأ سلسلتك النهاردة بكارت واحد';
+    var m = masteryPct(state.src || 'taleek');
+    parts.push('حفظت ' + num(m) + '٪ من القسم');
+    box.textContent = parts.join(' · ');
   }
 
   function catLabel(id) {
@@ -2007,6 +2144,13 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
         + '<span class="src-n">' + num(srcWordList('terms').length) + '</span>';
       grid.appendChild(tr);
 
+      var stRow = el('button', 'src-row', '');
+      stRow.type = 'button';
+      stRow.setAttribute('data-action', 'stats');
+      stRow.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-check"></use></svg></span>'
+        + '<span class="src-txt"><strong>إحصائياتي</strong><em>حفظت كام، والسلسلة، وآخر ٧ أيام</em></span>';
+      grid.appendChild(stRow);
+
       var sr = el('button', 'src-row', '');
       sr.type = 'button';
       sr.setAttribute('data-action', 'search');
@@ -2121,6 +2265,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       return;
     }
     if (t.closest('[data-action="search"]')) { openSearch(); return; }
+    if (t.closest('[data-action="stats"]')) { openStats(); return; }
     var krow = t.closest('[data-kind]');
     if (krow) {
       sheetKind = krow.getAttribute('data-kind');
@@ -3304,6 +3449,23 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
         <button class="btn btn-primary btn-sm" id="edSave" type="button">حفظ</button>
         <button class="btn btn-ghost btn-sm" id="edDelete" type="button">حذف الكلمة</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ============ stats ============ -->
+  <div class="sheet-wrap" id="statsSheet" hidden>
+    <div class="sheet-back" id="statsBack"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="statsTitle">إحصائياتي</h2>
+          <p id="statsSub"></p>
+        </div>
+        <button class="icon-btn" id="statsClose" type="button" aria-label="إغلاق">
+          <svg class="i"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div id="statsBody"></div>
     </div>
   </div>
 
