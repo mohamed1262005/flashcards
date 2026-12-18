@@ -192,6 +192,36 @@ button{font-family:inherit}
 }
 
 /* ---------- pronunciation practice ---------- */
+/* ---------- practice ---------- */
+.pr-modes{display:flex;gap:8px;margin:4px 4px 14px}
+.pr-mode{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;padding:10px 6px;border-radius:13px;cursor:pointer;transition:background .15s ease,color .15s ease}
+.pr-mode[aria-selected=true]{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.pr-start{width:100%;margin:0 0 18px}
+.pr-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:22px 20px;margin-bottom:14px}
+.pr-head{font-size:12px;color:var(--muted);margin-bottom:14px}
+.pr-prompt{font-size:26px;font-weight:700;line-height:1.5;text-align:center;margin:6px 0 10px;color:var(--ink)}
+.pr-prompt.ltr{direction:ltr;unicode-bidi:isolate;font-size:20px;font-weight:600;color:var(--accent)}
+.pr-hint{font-size:13px;color:var(--muted);text-align:center;margin-bottom:16px}
+.pr-input{width:100%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:14px;padding:14px 16px;font-family:inherit;font-size:19px;font-weight:600;text-align:center;direction:ltr;outline:none}
+.pr-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pr-actions{display:flex;gap:10px;margin-top:14px}
+.pr-fb{margin-top:14px;border-radius:14px;padding:12px 14px;border:1px solid #f0c9c1;background:linear-gradient(180deg,#fff4f1,#ffece7);font-size:14px;line-height:1.8}
+.pr-fb .verdict{display:inline-block;font-weight:750;border-radius:999px;padding:3px 12px;font-size:13px;background:#a8352a;color:#fff;margin-inline-end:8px}
+.pr-fb .pr-answer{margin-top:6px}
+.pr-fb .pr-answer b{font-size:17px}
+.pr-fb .pr-ex{margin-top:6px;color:var(--ink);opacity:.85;direction:ltr;unicode-bidi:isolate;font-size:13.5px}
+.pr-fb .pr-exar{color:var(--muted);font-size:13px}
+.pr-score{background:linear-gradient(160deg,var(--accent),#0a6b57);color:#fff;border-radius:var(--r);padding:26px 20px;text-align:center;margin-bottom:14px;box-shadow:0 16px 34px rgba(13,122,99,.26)}
+.pr-score .big{font-size:40px;font-weight:800;line-height:1.1}
+.pr-score p{margin:8px 0 0;font-size:14px;opacity:.92}
+.pr-score .best{font-size:12.5px;opacity:.85;margin-top:6px}
+.pr-result-actions{display:flex;gap:10px;margin-bottom:16px}
+.pr-empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:26px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.8}
+.say-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.backup-row{display:flex;gap:10px;margin:14px 0 6px}
+.backup-row[hidden]{display:none}
+.backup-row .btn{flex:1}
+.backup-note{font-size:12.5px;color:var(--muted);line-height:1.7;margin:0 4px 16px}
 .mic-block{margin-top:10px}
 .btn-mic{width:100%;background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);color:var(--ink);font-weight:650}
 .btn-mic.rec{background:linear-gradient(180deg,#ffe9e4,#ffd9d1);border-color:#f0b6a8;color:#8a2b16;animation:pulse 1.1s ease-in-out infinite}
@@ -259,6 +289,9 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.7-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20.4 4.4v5.4h-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.6 10.8 12 15.2l4.4-4.4M5 19.4h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7.6 9.2 12 4.8l4.4 4.4M5 19.4h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4.5 19.5h15M6.4 15.4l8.4-8.4a2.1 2.1 0 0 1 3 3l-8.4 8.4-3.6.6.6-3.6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.6 11.4a6.4 6.4 0 0 0 12.8 0M12 17.8V21M9 21h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.6 19.4l.9-4.2 9.6-9.6a2.2 2.2 0 0 1 3.1 3.1l-9.6 9.6-4 .9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M13.9 6.6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
 </svg>
@@ -284,6 +317,9 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     </button>
     <button class="tab" role="tab" id="tabTerms" aria-selected="false" aria-controls="paneTerms">
       <svg class="i"><use href="#i-list"></use></svg> كلماتي
+    </button>
+    <button class="tab" role="tab" id="tabPractice" aria-selected="false" aria-controls="panePractice">
+      <svg class="i"><use href="#i-pen"></use></svg> تمارين
     </button>
     <button class="tab" role="tab" id="tabReview" aria-selected="false" aria-controls="paneReview">
       <svg class="i"><use href="#i-refresh"></use></svg> المراجعة
@@ -350,6 +386,16 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       </button>
     </div>
 
+    <div class="backup-row" id="backupRow" hidden>
+      <button class="btn btn-ghost btn-sm" id="exportBtn" type="button">
+        <svg class="i"><use href="#i-down"></use></svg> نسخة احتياطية
+      </button>
+      <button class="btn btn-ghost btn-sm" id="importBtn" type="button">
+        <svg class="i"><use href="#i-up"></use></svg> استيراد
+      </button>
+    </div>
+    <p class="backup-note">الملف بيحفظ كلماتك اللي ضفتها وتقدمك في الحفظ. احفظه في Drive أو أي مكان، ولو مسحت التطبيق أو غيّرت الموبايل ارجع استورده.</p>
+
     <form class="add-panel" id="addPanel" autocomplete="off">
       <div class="field">
         <label for="enInput">المصطلح بالإنجليزي</label>
@@ -369,6 +415,27 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   </section>
 
   <!-- ============ review ============ -->
+  <!-- ============ practice ============ -->
+  <section class="pane" id="panePractice" role="tabpanel" aria-labelledby="tabPractice" hidden>
+    <div class="row-head">
+      <h2>تمارين</h2>
+      <div class="meta" id="practiceMeta">اكتب، وصحّح، واتعلّم</div>
+    </div>
+
+    <div class="decks" id="practiceDecks"></div>
+    <div class="decks subs" id="practiceSubs" hidden></div>
+
+    <div class="pr-modes" id="prModes" role="tablist" aria-label="نوع التمرين">
+      <button class="pr-mode" data-mode="spell" type="button">تهجّي الكلمة</button>
+      <button class="pr-mode" data-mode="blank" type="button">أكمل الجملة</button>
+      <button class="pr-mode" data-mode="mix" type="button" aria-selected="true">الاثنين مع بعض</button>
+    </div>
+
+    <button class="btn btn-primary pr-start" id="prStart" type="button">ابدأ تمرين من ١٠ أسئلة</button>
+
+    <div id="prArea"></div>
+  </section>
+
   <section class="pane" id="paneReview" role="tabpanel" aria-labelledby="tabReview" hidden>
     <div class="row-head">
       <h2>المراجعة</h2>
@@ -693,6 +760,89 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     return list[0];
   }
 
+  /* --------------------------------------------------- backup / restore */
+  function backupPayload() {
+    var keys = {};
+    try { keys[DATA_KEY] = localStorage.getItem(DATA_KEY); } catch (e) {}
+    try { keys[THEME_KEY] = localStorage.getItem(THEME_KEY); } catch (e) {}
+    return JSON.stringify({app: 'flashcards', v: 1, savedAt: new Date().toISOString(), keys: keys});
+  }
+
+  function backupName() {
+    var d = new Date();
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    return 'flashcards-backup-' + d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + '.json';
+  }
+
+  function doExport() {
+    var json = backupPayload();
+    var host = window.AndroidHost;
+    if (host && typeof host.exportData === 'function') {
+      try { host.exportData(json, backupName()); return; } catch (e) {}
+    }
+    try {
+      var blob = new Blob([json], {type: 'application/json'});
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = backupName();
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { URL.revokeObjectURL(a.href); a.remove(); } catch (e) {} }, 1500);
+      toast('اتحفظ ملف النسخة الاحتياطية');
+    } catch (e) {
+      toast('مش عرفت أعمل النسخة الاحتياطية');
+    }
+  }
+
+  function doImport() {
+    var host = window.AndroidHost;
+    if (host && typeof host.importData === 'function') {
+      try { host.importData(); return; } catch (e) {}
+    }
+    var inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = '.json,application/json';
+    inp.onchange = function () {
+      var f = inp.files && inp.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () { applyImport(String(r.result)); };
+      r.readAsText(f);
+    };
+    inp.click();
+  }
+
+  function applyImport(text) {
+    var data = null;
+    try { data = JSON.parse(text); } catch (e) { data = null; }
+    if (!data || data.app !== 'flashcards' || !data.keys) {
+      toast('الملف ده مش نسخة احتياطية من التطبيق');
+      return;
+    }
+    var n = 0;
+    for (var k in data.keys) {
+      if (!data.keys.hasOwnProperty(k)) continue;
+      if (k.indexOf('flashcards:') !== 0) continue;
+      try { localStorage.setItem(k, data.keys[k]); n++; } catch (e) {}
+    }
+    if (!n) { toast('مفيش حاجة في الملف تتنقل'); return; }
+    toast('تم الاستيراد، بنعيد تشغيل الصفحة…');
+    setTimeout(function () { location.reload(); }, 900);
+  }
+
+  window.__data = function (kind, payload) {
+    if (kind === 'exported') {
+      if (payload === 'ok') toast('اتحفظ ملف النسخة الاحتياطية');
+      else if (payload === 'cancelled') toast('اتلغى الحفظ');
+      else toast('مش عرفت أحفظ الملف');
+      return;
+    }
+    if (kind === 'imported') {
+      if (!payload) { toast('مقدرتش أقرا الملف'); return; }
+      applyImport(payload);
+    }
+  };
+
   /* --------------------------------------------------- pronunciation check */
   var micTarget = null, micOut = null, micBtn = null, micFallback = null;
 
@@ -771,12 +921,12 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     micReset();
   }
 
-  function micStart(w, btn, out) {
-    micTarget = w.en;
+  function micStart(target, btn, out) {
+    micTarget = String(target || '');
     micBtn = btn; micOut = out;
     btn.disabled = true;
     btn.classList.add('rec');
-    micSay('wait', 'بسمعك… انطق «' + esc(w.en) + '»');
+    micSay('wait', 'بسمعك… انطق «' + esc(micTarget) + '»');
     var host = window.AndroidHost;
     if (host && typeof host.listen === 'function') {
       try { host.listen('en-US'); } catch (e) { micSay('warn', 'الميك مش اشتغل. جرّب تاني.'); micReset(); }
@@ -811,6 +961,16 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     }
   }
 
+  var backupRow = document.getElementById('backupRow');
+  if (backupRow) {
+    var canBackup = !!(window.AndroidHost && typeof window.AndroidHost.exportData === 'function');
+    if (canBackup) backupRow.hidden = false;
+  }
+  var exportBtn = document.getElementById('exportBtn');
+  if (exportBtn) exportBtn.addEventListener('click', function (ev) { ev.preventDefault(); doExport(); });
+  var importBtn = document.getElementById('importBtn');
+  if (importBtn) importBtn.addEventListener('click', function (ev) { ev.preventDefault(); doImport(); });
+
   function buildMic(w) {
     var wrap = el('div', 'mic-block');
     var btn = el('button', 'btn btn-mic');
@@ -820,7 +980,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     out.style.display = 'none';
     btn.addEventListener('click', function (ev) {
       ev.stopPropagation();
-      micStart(w, btn, out);
+      micStart(w.en, btn, out);
     });
     wrap.appendChild(btn);
     wrap.appendChild(out);
@@ -1070,7 +1230,21 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
           ev.stopPropagation();
           speak(w.exEn, 'en-US', say);
         });
-        card.appendChild(say);
+        var sayRow = el('div', 'say-row');
+        sayRow.appendChild(say);
+        var sayMic = el('button', 'say');
+        sayMic.type = 'button';
+        sayMic.setAttribute('aria-label', 'انطق الجملة وأنا أصحح');
+        sayMic.innerHTML = '<svg class="i"><use href="#i-mic"></use></svg> انطق الجملة';
+        var sayOut = el('div', 'mic-out');
+        sayOut.style.display = 'none';
+        sayMic.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          micStart(w.exEn, sayMic, sayOut);
+        });
+        sayRow.appendChild(sayMic);
+        card.appendChild(sayRow);
+        card.appendChild(sayOut);
       }
     }
     function toggleCard() {
@@ -1530,7 +1704,21 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
           ev.stopPropagation();
           speak(w.exEn, 'en-US', say);
         });
-        card.appendChild(say);
+        var sayRow = el('div', 'say-row');
+        sayRow.appendChild(say);
+        var sayMic = el('button', 'say');
+        sayMic.type = 'button';
+        sayMic.setAttribute('aria-label', 'انطق الجملة وأنا أصحح');
+        sayMic.innerHTML = '<svg class="i"><use href="#i-mic"></use></svg> انطق الجملة';
+        var sayOut = el('div', 'mic-out');
+        sayOut.style.display = 'none';
+        sayMic.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          micStart(w.exEn, sayMic, sayOut);
+        });
+        sayRow.appendChild(sayMic);
+        card.appendChild(sayRow);
+        card.appendChild(sayOut);
       }
     }
 
@@ -1620,32 +1808,280 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   });
 
   /* ------------------------------------------------------------------
+     practice (تمارين)
+  ------------------------------------------------------------------ */
+  var pr = {active: false, qs: [], i: 0, score: 0, mode: 'mix', cat: 'all', sub: ''};
+  var practiceDecks = document.getElementById('practiceDecks');
+  var practiceSubs = document.getElementById('practiceSubs');
+  var prModes = document.getElementById('prModes');
+  var prStartBtn = document.getElementById('prStart');
+  var prArea = document.getElementById('prArea');
+
+  function prPool() {
+    var out = [];
+    for (var i = 0; i < WORDS.length; i++) {
+      var w = WORDS[i];
+      if (pr.cat !== 'all' && w.cat !== pr.cat) continue;
+      if (pr.sub && w.sub !== pr.sub) continue;
+      out.push(w);
+    }
+    return out;
+  }
+
+  function prBlank(w) {
+    var s = String(w.exEn || '');
+    if (!s) return '';
+    var esc2 = String(w.en).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var re = new RegExp('(^|[^A-Za-z])(' + esc2 + ')([^A-Za-z]|$)', 'i');
+    if (!re.test(s)) return '';
+    return s.replace(re, function (m, a, b, c) { return a + '_____' + c; });
+  }
+
+  function prShuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function prBuild(count) {
+    var pool = prPool(), blanks = [], spells = [], k;
+    for (k = 0; k < pool.length; k++) {
+      if (prBlank(pool[k])) blanks.push(pool[k]); else spells.push(pool[k]);
+    }
+    prShuffle(blanks); prShuffle(spells);
+    var wantBlank = pr.mode === 'blank' ? count : (pr.mode === 'spell' ? 0 : Math.ceil(count / 2));
+    var qs = [];
+    for (k = 0; k < wantBlank && k < blanks.length; k++) qs.push({w: blanks[k], type: 'blank'});
+    for (k = 0; qs.length < count && k < spells.length; k++) qs.push({w: spells[k], type: 'spell'});
+    for (k = 0; qs.length < count && k < blanks.length; k++) {
+      if (qs.indexOf(blanks[k]) < 0 && !qs.some(function (q) { return q.w === blanks[k]; })) qs.push({w: blanks[k], type: 'blank'});
+    }
+    return prShuffle(qs).slice(0, count);
+  }
+
+  function prRenderDecks() {
+    if (!practiceDecks) return;
+    practiceDecks.innerHTML = '';
+    var total = 0, i, k;
+    for (i = 0; i < WORDS.length; i++) total++;
+    var chips = [{id: 'all', ar: 'كل الكروت', n: total}];
+    for (i = 0; i < CATS.length; i++) {
+      var c = CATS[i];
+      if (c.id === 'all') continue;
+      var n = 0;
+      for (k = 0; k < WORDS.length; k++) if (WORDS[k].cat === c.id) n++;
+      if (n) chips.push({id: c.id, ar: c.ar, n: n});
+    }
+    for (i = 0; i < chips.length; i++) {
+      var b = el('button', 'deck', esc(chips[i].ar) + '<span class="n">' + num(chips[i].n) + '</span>');
+      b.type = 'button';
+      b.setAttribute('role', 'tab');
+      b.setAttribute('data-pcat', chips[i].id);
+      b.setAttribute('aria-selected', pr.cat === chips[i].id ? 'true' : 'false');
+      b.addEventListener('click', (function (id) {
+        return function () { pr.cat = id; pr.sub = ''; pr.active = false; prRenderDecks(); renderPractice(); };
+      })(chips[i].id));
+      practiceDecks.appendChild(b);
+    }
+  }
+
+  function prRenderSubs() {
+    if (!practiceSubs) return;
+    practiceSubs.innerHTML = '';
+    if (pr.cat === 'all') { practiceSubs.hidden = true; return; }
+    var seen = {}, subs = [], i;
+    for (i = 0; i < WORDS.length; i++) {
+      var w = WORDS[i];
+      if (w.cat !== pr.cat || !w.sub || seen[w.sub]) continue;
+      seen[w.sub] = 1; subs.push(w.sub);
+    }
+    if (!subs.length) { practiceSubs.hidden = true; return; }
+    practiceSubs.hidden = false;
+    var all = el('button', 'deck', 'كل ' + esc(catLabel(pr.cat)));
+    all.type = 'button';
+    all.setAttribute('data-psub', '');
+    all.setAttribute('aria-selected', pr.sub ? 'false' : 'true');
+    all.addEventListener('click', function () { pr.sub = ''; pr.active = false; prRenderSubs(); renderPractice(); });
+    practiceSubs.appendChild(all);
+    for (i = 0; i < subs.length; i++) {
+      var n = 0, k;
+      for (k = 0; k < WORDS.length; k++) if (WORDS[k].cat === pr.cat && WORDS[k].sub === subs[i]) n++;
+      var b = el('button', 'deck', esc(subs[i]) + '<span class="n">' + num(n) + '</span>');
+      b.type = 'button';
+      b.setAttribute('data-psub', subs[i]);
+      b.setAttribute('aria-selected', pr.sub === subs[i] ? 'true' : 'false');
+      b.addEventListener('click', (function (sub) {
+        return function () { pr.sub = sub; pr.active = false; prRenderSubs(); renderPractice(); };
+      })(subs[i]));
+      practiceSubs.appendChild(b);
+    }
+  }
+
+  function prStart() {
+    var pool = prPool();
+    if (pool.length < 4) { toast('محتاج ٤ كروت على الأقل في القسم ده'); return; }
+    pr.qs = prBuild(Math.min(10, pool.length));
+    pr.i = 0; pr.score = 0; pr.active = true;
+    renderPractice();
+    if (prArea) prArea.scrollIntoView({block: 'start', behavior: 'smooth'});
+  }
+
+  function prResult() {
+    var box = el('div');
+    var total = pr.qs.length;
+    var pct = total ? Math.round((pr.score / total) * 100) : 0;
+    var card = el('div', 'pr-score');
+    card.innerHTML = '<div class="big">' + num(pr.score) + '</div>' +
+      '<p>صح من ' + num(total) + ' سؤال</p>' +
+      '<p>' + (pct >= 90 ? 'ممتاز، حفظتها' : pct >= 70 ? 'كويس، فاضل شوية' : pct >= 40 ? 'محتاجة مراجعة' : 'راجع القسم ده تاني') + '</p>' +
+      '<div class="best">نسبة الصح ' + num(pct) + '٪</div>';
+    box.appendChild(card);
+    var actions = el('div', 'pr-result-actions');
+    var again = el('button', 'btn btn-primary', 'تمرين تاني');
+    again.type = 'button';
+    again.addEventListener('click', function () { prStart(); });
+    var other = el('button', 'btn btn-ghost', 'غيّر القسم');
+    other.type = 'button';
+    other.addEventListener('click', function () { pr.active = false; renderPractice(); });
+    actions.appendChild(again); actions.appendChild(other);
+    box.appendChild(actions);
+    return box;
+  }
+
+  function renderPractice() {
+    if (!prArea) return;
+    prRenderDecks();
+    prRenderSubs();
+    prArea.innerHTML = '';
+
+    if (!pr.active) {
+      var pool = prPool();
+      prArea.appendChild(el('div', 'pr-empty',
+        pool.length ? ('القسم ده فيه ' + num(pool.length) + ' كارت جاهزين للتمرين. اختار نوع التمرين من فوق واضغط ابدأ.')
+                    : 'مفيش كروت في القسم ده.'));
+      return;
+    }
+    if (pr.i >= pr.qs.length) { prArea.appendChild(prResult()); return; }
+
+    var q = pr.qs[pr.i], w = q.w;
+    var box = el('div', 'pr-card');
+    box.appendChild(el('div', 'pr-head', 'سؤال ' + num(pr.i + 1) + ' من ' + num(pr.qs.length) +
+      ' · ' + (q.type === 'blank' ? 'أكمل الجملة' : 'تهجّي الكلمة')));
+
+    if (q.type === 'blank') {
+      box.appendChild(el('div', 'pr-prompt ltr', esc(prBlank(w))));
+      box.appendChild(el('div', 'pr-hint', 'الكلمة الناقصة معناها: ' + esc(w.ar)));
+    } else {
+      box.appendChild(el('div', 'pr-prompt', esc(w.ar)));
+      box.appendChild(el('div', 'pr-hint', 'اكتب الكلمة بالإنجليزي'));
+    }
+
+    var input = el('input', 'pr-input');
+    input.type = 'text';
+    input.dir = 'ltr';
+    input.autocomplete = 'off';
+    input.spellcheck = false;
+    input.placeholder = 'اكتب هنا…';
+    box.appendChild(input);
+
+    var fb = el('div', 'pr-fb');
+    fb.hidden = true;
+    box.appendChild(fb);
+
+    var row = el('div', 'pr-actions');
+    var check = el('button', 'btn btn-primary', 'تحقّق');
+    check.type = 'button';
+    var skip = el('button', 'btn btn-ghost', 'تخطّي');
+    skip.type = 'button';
+    row.appendChild(check); row.appendChild(skip);
+    box.appendChild(row);
+
+    var settled = false;
+
+    function advance(scored) {
+      if (scored) pr.score++;
+      pr.i++;
+      renderPractice();
+    }
+
+    function grade() {
+      var val = input.value;
+      if (!normEn(val)) { toast('اكتب إجابتك الأول'); return; }
+      if (normEn(val) === normEn(w.en)) { advance(!settled); return; }
+      settled = true;
+      fb.hidden = false;
+      fb.innerHTML = '<span class="verdict">مش صح</span>' +
+        '<div class="pr-answer">الصح: <b class="ltr">' + esc(w.en) + '</b></div>' +
+        (w.exEn ? '<div class="pr-ex">' + esc(w.exEn) + '</div>' : '') +
+        (w.exAr ? '<div class="pr-exar">' + esc(w.exAr) + '</div>' : '');
+      check.textContent = 'كمّل';
+      check.removeEventListener('click', grade);
+      check.addEventListener('click', function () { advance(false); });
+      skip.textContent = 'تخطّي';
+      input.value = '';
+      input.focus();
+    }
+
+    check.addEventListener('click', grade);
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); check.click(); }
+    });
+    skip.addEventListener('click', function () { advance(false); });
+
+    prArea.appendChild(box);
+    setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
+  }
+
+  if (prModes) {
+    prModes.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.pr-mode') : null;
+      if (!b) return;
+      var mode = b.getAttribute('data-mode');
+      var all = prModes.querySelectorAll('.pr-mode');
+      for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-selected', all[i] === b ? 'true' : 'false');
+      pr.mode = mode;
+      pr.active = false;
+      renderPractice();
+    });
+  }
+  if (prStartBtn) prStartBtn.addEventListener('click', function () { prStart(); });
+
+  /* ------------------------------------------------------------------
      tabs
   ------------------------------------------------------------------ */
   var tabCards = document.getElementById('tabCards');
   var tabTerms = document.getElementById('tabTerms');
+  var tabPractice = document.getElementById('tabPractice');
   var tabReview = document.getElementById('tabReview');
   var paneCards = document.getElementById('paneCards');
   var paneTerms = document.getElementById('paneTerms');
+  var panePractice = document.getElementById('panePractice');
   var paneReview = document.getElementById('paneReview');
 
   function switchTab(name) {
     var isCards = name === 'cards';
     var isTerms = name === 'terms';
-    var isReview = !isCards && !isTerms;
+    var isPractice = name === 'practice';
+    var isReview = name === 'review';
     tabCards.setAttribute('aria-selected', isCards ? 'true' : 'false');
     tabTerms.setAttribute('aria-selected', isTerms ? 'true' : 'false');
+    if (tabPractice) tabPractice.setAttribute('aria-selected', isPractice ? 'true' : 'false');
     tabReview.setAttribute('aria-selected', isReview ? 'true' : 'false');
     paneCards.hidden = !isCards;
     paneTerms.hidden = !isTerms;
+    if (panePractice) panePractice.hidden = !isPractice;
     paneReview.hidden = !isReview;
     if (isTerms) renderTerms();
+    if (isPractice) renderPractice();
     if (isReview) renderReview();
     window.scrollTo({top: 0, behavior: 'smooth'});
   }
 
   tabCards.addEventListener('click', function () { switchTab('cards'); });
   tabTerms.addEventListener('click', function () { switchTab('terms'); });
+  if (tabPractice) tabPractice.addEventListener('click', function () { switchTab('practice'); });
   tabReview.addEventListener('click', function () { switchTab('review'); });
 
   /* ------------------------------------------------------------------
