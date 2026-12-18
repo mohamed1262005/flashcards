@@ -1,5 +1,5 @@
 {
- "version": 48,
+ "version": 49,
  "updated": "2026-12-18",
  "count": 830,
  "categories": [
@@ -1860,8 +1860,8 @@
   {
    "en": "Music",
    "ar": "الموسيقى",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Music makes the long drive feel short.",
+   "exAr": "المزيكا بتخلي المشوار الطويل يعدي بسرعة.",
    "cat": "music",
    "sub": "الموسيقى",
    "kind": "word"
@@ -1869,8 +1869,8 @@
   {
    "en": "Guitar",
    "ar": "جيتار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He plays the guitar every Friday night.",
+   "exAr": "بيعزف جيتار كل جمعة بالليل.",
    "cat": "music",
    "sub": "الموسيقى",
    "kind": "word"
@@ -1878,8 +1878,8 @@
   {
    "en": "Flute",
    "ar": "فلوت (ناي)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She learned the flute at school.",
+   "exAr": "اتعلمت الفلوت في المدرسة.",
    "cat": "music",
    "sub": "الموسيقى",
    "kind": "word"
@@ -1887,8 +1887,8 @@
   {
    "en": "Playlist",
    "ar": "قائمة تشغيل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I made a playlist for the trip.",
+   "exAr": "عملت قائمة تشغيل للسفرية.",
    "cat": "music",
    "sub": "الموسيقى",
    "kind": "word"
@@ -1896,8 +1896,8 @@
   {
    "en": "Melody",
    "ar": "لحن",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "That melody stays in my head all day.",
+   "exAr": "اللحن ده بيفضل في دماغي اليوم كله.",
    "cat": "music",
    "sub": "الموسيقى",
    "kind": "word"
@@ -1905,8 +1905,8 @@
   {
    "en": "Lyrics",
    "ar": "كلمات الأغنية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I know the lyrics by heart.",
+   "exAr": "حافظ كلمات الأغنية.",
    "cat": "music",
    "sub": "الموسيقى",
    "kind": "word"
@@ -1914,8 +1914,8 @@
   {
    "en": "Practice",
    "ar": "يتدرّب، تمرين",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "You need to practice speaking every day.",
+   "exAr": "محتاج تتدرّب على الكلام كل يوم.",
    "cat": "music",
    "sub": "الموسيقى",
    "kind": "word"
@@ -1923,8 +1923,8 @@
   {
    "en": "Perform",
    "ar": "يؤدّي، يعزف على المسرح",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They will perform on stage tonight.",
+   "exAr": "هيعزفوا على المسرح النهاردة.",
    "cat": "music",
    "sub": "الموسيقى",
    "kind": "word"
@@ -1932,8 +1932,8 @@
   {
    "en": "Voice",
    "ar": "صوت (صوت الغنا)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Her voice is calm and clear.",
+   "exAr": "صوتها هادي وواضح.",
    "cat": "music",
    "sub": "الموسيقى",
    "kind": "word"
@@ -1941,8 +1941,8 @@
   {
    "en": "Festival",
    "ar": "مهرجان",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The music festival lasts three days.",
+   "exAr": "المهرجان الموسيقي بيستمر تلات أيام.",
    "cat": "music",
    "sub": "الموسيقى",
    "kind": "word"
@@ -1950,8 +1950,8 @@
   {
    "en": "Reporter",
    "ar": "مراسل صحفي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "A reporter asked him two questions.",
+   "exAr": "مراسل سأله سؤالين.",
    "cat": "music",
    "sub": "الموسيقى",
    "kind": "word"
@@ -1959,8 +1959,8 @@
   {
    "en": "Airport",
    "ar": "مطار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We reached the airport two hours early.",
+   "exAr": "وصلنا المطار بدري ساعتين.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -1968,8 +1968,8 @@
   {
    "en": "Check-in desk",
    "ar": "مكتب تسجيل الوصول",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The check-in desk is on the left.",
+   "exAr": "مكتب تسجيل الوصول على الشمال.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -1979,8 +1979,8 @@
   {
    "en": "Customs",
    "ar": "الجمارك",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Customs took only five minutes.",
+   "exAr": "الجمارك خدت خمس دقايق بس.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -1988,8 +1988,8 @@
   {
    "en": "Pilot",
    "ar": "طيّار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The pilot spoke to us before take-off.",
+   "exAr": "الطيّار كلمنا قبل الإقلاع.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -1997,8 +1997,8 @@
   {
    "en": "Flight attendant",
    "ar": "مضيف أو مضيفة طيران",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The flight attendant brought some water.",
+   "exAr": "مضيفة الطيران جابت شوية ميه.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -2008,8 +2008,8 @@
   {
    "en": "Passenger",
    "ar": "مسافر، راكب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Every passenger must fasten the belt.",
+   "exAr": "كل مسافر لازم يربط الحزام.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -2017,8 +2017,8 @@
   {
    "en": "Travel documents",
    "ar": "أوراق السفر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Keep your travel documents in one folder.",
+   "exAr": "خلي أوراق السفر في فولدر واحد.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -2028,8 +2028,8 @@
   {
    "en": "Visa",
    "ar": "تأشيرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "His visa is valid for six months.",
+   "exAr": "تأشيرته سارية ست شهور.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -2037,8 +2037,8 @@
   {
    "en": "Ticket",
    "ar": "تذكرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I bought a return ticket.",
+   "exAr": "اشتريت تذكرة ذهاب وعودة.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -2046,8 +2046,8 @@
   {
    "en": "Boarding pass",
    "ar": "بطاقة الصعود للطائرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Show your boarding pass at the gate.",
+   "exAr": "ورّي بطاقة الصعود عند البوابة.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -2057,8 +2057,8 @@
   {
    "en": "Bags",
    "ar": "شنط، حقائب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Our bags were the last ones out.",
+   "exAr": "شنطنا كانت آخر اللي طلعت.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -2066,8 +2066,8 @@
   {
    "en": "Baggage claim",
    "ar": "استلام الأمتعة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Baggage claim is downstairs.",
+   "exAr": "استلام الأمتعة تحت.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -2077,8 +2077,8 @@
   {
    "en": "Baggage claim area",
    "ar": "منطقة استلام الأمتعة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Wait for me in the baggage claim area.",
+   "exAr": "استناني في منطقة استلام الأمتعة.",
    "cat": "expressions",
    "sub": "السفر",
    "kind": "expression",
@@ -2088,8 +2088,8 @@
   {
    "en": "Departure",
    "ar": "مغادرة، سفر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Departure is at six in the morning.",
+   "exAr": "المغادرة الساعة ستة الصبح.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -2097,8 +2097,8 @@
   {
    "en": "Conductor",
    "ar": "كمساري (اللي بيحصّل التذاكر في القطر)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The conductor checked our tickets.",
+   "exAr": "الكمساري راجع تذاكرنا.",
    "cat": "travel",
    "sub": "السفر العام",
    "kind": "word"
@@ -2106,8 +2106,8 @@
   {
    "en": "Apartment",
    "ar": "شقة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Their apartment is on the third floor.",
+   "exAr": "شقتهم في الدور التالت.",
    "cat": "home",
    "sub": "أنواع السكن",
    "kind": "word"
@@ -2115,8 +2115,8 @@
   {
    "en": "House",
    "ar": "بيت",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The house has a small garden.",
+   "exAr": "البيت فيه جنينة صغيرة.",
    "cat": "home",
    "sub": "أنواع السكن",
    "kind": "word"
@@ -2124,8 +2124,8 @@
   {
    "en": "Villa",
    "ar": "فيلا",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They rented a villa by the sea.",
+   "exAr": "أجروا فيلا على البحر.",
    "cat": "home",
    "sub": "أنواع السكن",
    "kind": "word"
@@ -2133,8 +2133,8 @@
   {
    "en": "Cottage",
    "ar": "بيت ريفي صغير",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We stayed in a cottage in the countryside.",
+   "exAr": "قعدنا في بيت ريفي في الريف.",
    "cat": "home",
    "sub": "أنواع السكن",
    "kind": "word"
@@ -2142,8 +2142,8 @@
   {
    "en": "Balcony",
    "ar": "بلكونة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I drink my coffee on the balcony.",
+   "exAr": "بشرب قهوتي على البلكونة.",
    "cat": "home",
    "sub": "أجزاء البيت",
    "kind": "word"
@@ -2151,8 +2151,8 @@
   {
    "en": "Garden",
    "ar": "حديقة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The garden needs water every morning.",
+   "exAr": "الجنينة محتاجة ميه كل صباح.",
    "cat": "home",
    "sub": "أجزاء البيت",
    "kind": "word"
@@ -2160,8 +2160,8 @@
   {
    "en": "Garage",
    "ar": "جراج",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The car is in the garage.",
+   "exAr": "العربية في الجراج.",
    "cat": "home",
    "sub": "أجزاء البيت",
    "kind": "word"
@@ -2169,8 +2169,8 @@
   {
    "en": "Gate",
    "ar": "بوابة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Close the gate when you leave.",
+   "exAr": "اقفل البوابة وانت خارج.",
    "cat": "home",
    "sub": "أجزاء البيت",
    "kind": "word"
@@ -2178,8 +2178,8 @@
   {
    "en": "Rent",
    "ar": "إيجار (يأجّر)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They rent a flat near the metro.",
+   "exAr": "بيأجروا شقة قريبة من المترو.",
    "cat": "home",
    "sub": "الإيجار والعقار",
    "kind": "word"
@@ -2187,8 +2187,8 @@
   {
    "en": "Lease",
    "ar": "عقد إيجار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We signed a one-year lease.",
+   "exAr": "وقّعنا عقد إيجار لسنة.",
    "cat": "home",
    "sub": "الإيجار والعقار",
    "kind": "word"
@@ -2196,8 +2196,8 @@
   {
    "en": "Landlord",
    "ar": "صاحب العقار (المالك)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The landlord fixed the water heater.",
+   "exAr": "صاحب العقار صلّح السخان.",
    "cat": "home",
    "sub": "الإيجار والعقار",
    "kind": "word"
@@ -2205,8 +2205,8 @@
   {
    "en": "Deposit",
    "ar": "تأمين مسترد، مقدم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He paid one month as a deposit.",
+   "exAr": "دفع شهر تأمين.",
    "cat": "home",
    "sub": "الإيجار والعقار",
    "kind": "word"
@@ -2214,8 +2214,8 @@
   {
    "en": "Mortgage",
    "ar": "قرض عقاري",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They took a mortgage to buy the flat.",
+   "exAr": "خدوا قرض عقاري عشان يشتروا الشقة.",
    "cat": "home",
    "sub": "الإيجار والعقار",
    "kind": "word"
@@ -2223,8 +2223,8 @@
   {
    "en": "Library",
    "ar": "مكتبة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I study in the library on Sundays.",
+   "exAr": "بذاكر في المكتبة أيام الحد.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
@@ -2232,8 +2232,8 @@
   {
    "en": "Supermarket",
    "ar": "سوبر ماركت",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The supermarket closes at midnight.",
+   "exAr": "السوبر ماركت بيقفل نص الليل.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
@@ -2241,8 +2241,8 @@
   {
    "en": "Bakery",
    "ar": "مخبز",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The bakery sells fresh bread every morning.",
+   "exAr": "المخبز بيبيع عيش طازة كل صباح.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
@@ -2250,8 +2250,8 @@
   {
    "en": "Pharmacy",
    "ar": "صيدلية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The pharmacy is next to the bakery.",
+   "exAr": "الصيدلية جنب المخبز.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
@@ -2259,8 +2259,8 @@
   {
    "en": "Post office",
    "ar": "مكتب بريد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I sent the letter from the post office.",
+   "exAr": "بعتت الجواب من مكتب البريد.",
    "cat": "expressions",
    "sub": "الأماكن",
    "kind": "expression",
@@ -2270,8 +2270,8 @@
   {
    "en": "Cafe",
    "ar": "كافيه",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We met at a small cafe.",
+   "exAr": "اتقابلنا في كافيه صغير.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
