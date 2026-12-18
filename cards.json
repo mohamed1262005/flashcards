@@ -1,7 +1,7 @@
 {
- "version": 37,
+ "version": 39,
  "updated": "2026-12-18",
- "count": 726,
+ "count": 754,
  "categories": [
   {
    "id": "basics",
@@ -6994,6 +6994,258 @@
    "cat": "food",
    "sub": "الطبخ والوصفات",
    "kind": "word"
+  },
+  {
+   "en": "cucumber",
+   "ar": "خيار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المزارعين",
+   "kind": "word"
+  },
+  {
+   "en": "carrot",
+   "ar": "جزر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المزارعين",
+   "kind": "word"
+  },
+  {
+   "en": "onion",
+   "ar": "بصل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المزارعين",
+   "kind": "word"
+  },
+  {
+   "en": "garlic",
+   "ar": "توم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المزارعين",
+   "kind": "word"
+  },
+  {
+   "en": "lettuce",
+   "ar": "خس",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المزارعين",
+   "kind": "word"
+  },
+  {
+   "en": "spinach",
+   "ar": "سبانخ",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المزارعين",
+   "kind": "word"
+  },
+  {
+   "en": "cabbage",
+   "ar": "كرنب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المزارعين",
+   "kind": "word"
+  },
+  {
+   "en": "broccoli",
+   "ar": "بروكلي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المزارعين",
+   "kind": "word"
+  },
+  {
+   "en": "cauliflower",
+   "ar": "قرنبيط",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المزارعين",
+   "kind": "word"
+  },
+  {
+   "en": "peas",
+   "ar": "بسلة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المزارعين",
+   "kind": "word"
+  },
+  {
+   "en": "eggplant",
+   "ar": "باذنجان",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المزارعين",
+   "kind": "word"
+  },
+  {
+   "en": "watermelon",
+   "ar": "بطيخ",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المزارعين",
+   "kind": "word"
+  },
+  {
+   "en": "exchange",
+   "ar": "استبدال",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "word"
+  },
+  {
+   "en": "fix",
+   "ar": "يصلح",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "word"
+  },
+  {
+   "en": "broken",
+   "ar": "مكسور",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "word"
+  },
+  {
+   "en": "damaged",
+   "ar": "تالف",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "word"
+  },
+  {
+   "en": "faulty",
+   "ar": "معيب (عيب من المصنع)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "word"
+  },
+  {
+   "en": "replace",
+   "ar": "يستبدل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "word"
+  },
+  {
+   "en": "policy",
+   "ar": "سياسة (سياسة المحل مثلًا)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "word"
+  },
+  {
+   "en": "manager",
+   "ar": "مدير",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "word"
+  },
+  {
+   "en": "assistant",
+   "ar": "مساعد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "word"
+  },
+  {
+   "en": "service desk",
+   "ar": "مكتب خدمة العملاء",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "expression"
+  },
+  {
+   "en": "hotline",
+   "ar": "خط ساخن",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "word"
+  },
+  {
+   "en": "feedback",
+   "ar": "تقييم، رأي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "word"
+  },
+  {
+   "en": "customer satisfaction",
+   "ar": "رضا العملاء",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "expression"
+  },
+  {
+   "en": "error",
+   "ar": "خطأ",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "word"
+  },
+  {
+   "en": "response",
+   "ar": "رد، استجابة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "word"
+  },
+  {
+   "en": "call center",
+   "ar": "مركز اتصال",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "خدمة العملاء",
+   "kind": "expression"
   }
  ]
 }
