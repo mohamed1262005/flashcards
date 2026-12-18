@@ -647,19 +647,40 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     return list;
   }
 
-  function buildDaily(key) {
+  function buildDaily(key, round) {
     var all = allCards();
     var fresh = all.filter(function (c) { return !state.known[c.key]; });
     var pool = fresh.length >= DAILY_COUNT ? fresh : all;
-    var picked = seededShuffle(pool, hashSeed(key)).slice(0, DAILY_COUNT);
+    var picked = seededShuffle(pool, hashSeed(key + '#' + (round || 0))).slice(0, DAILY_COUNT);
     return picked.map(function (c) { return c.key; });
+  }
+
+  /* after a finished batch: the words just done are already in the review pool,
+     so pull a fresh batch and carry on instead of waiting for tomorrow */
+  function startNextDailyBatch() {
+    var d = state.daily;
+    if (!d) return false;
+    var all = allCards();
+    var fresh = all.filter(function (c) {
+      return !state.known[c.key] && d.ids.indexOf(c.key) < 0;
+    });
+    if (!fresh.length) return false;
+    var round = (d.round || 0) + 1;
+    var picked = seededShuffle(fresh, hashSeed(todayKey() + '#' + round)).slice(0, DAILY_COUNT);
+    if (!picked.length) return false;
+    d.round = round;
+    d.ids = picked.map(function (c) { return c.key; });
+    d.idx = 0;
+    d.revealed = false;
+    save();
+    return true;
   }
 
   function ensureDaily() {
     var key = todayKey();
     var d = state.daily;
     if (!d || d.date !== key || d.cat !== state.cat || (d.sub || '') !== (state.sub || '') || !Array.isArray(d.ids) || !d.ids.length) {
-      state.daily = {date: key, cat: state.cat, sub: state.sub || '', ids: buildDaily(key), idx: 0, revealed: false};
+      state.daily = {date: key, cat: state.cat, sub: state.sub || '', ids: buildDaily(key, 0), idx: 0, revealed: false, round: 0};
       save();
     }
     return state.daily;
@@ -1326,12 +1347,14 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     if (markKnown) state.known[d.ids[d.idx]] = true;
     d.idx = Math.min(d.idx + 1, d.ids.length);
     d.revealed = false;
+    var finished = d.idx >= d.ids.length;
+    var more = false;
+    if (finished) more = startNextDailyBatch();
     save();
     renderCards();
-    if (d.idx >= d.ids.length) {
-      var total = d.ids.length;
-      var knownCount = d.ids.filter(function (en) { return state.known[en]; }).length;
-      toast(knownCount === total ? 'حفظت كروت النهارده كلها' : 'وصلت لآخر كارت النهارده');
+    if (finished) {
+      toast(more ? 'اللي خلصته بقى في المراجعة، وجبنالك دفعة جديدة'
+                 : 'خلصت كل الكروت المتاحة، راجعهم من قسم المراجعة');
     }
   }
 
@@ -1339,27 +1362,24 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     var box = el('div', 'done');
     box.innerHTML =
       '<div class="done-ic"><svg class="i"><use href="#i-check"></use></svg></div>' +
-      '<h3>خلصت كروت النهارده</h3>' +
-      '<p>حفظت ' + num(knownCount) + ' من ' + num(total) + '. كروت جديدة هتظهر بكرة.</p>';
+      '<h3>خلصت كل الكروت المتاحة</h3>' +
+      '<p>حفظت ' + num(knownCount) + ' من ' + num(total) + ' في الدفعة دي. كل اللي حفظته موجود في قسم المراجعة.</p>';
 
     var acts = el('div', 'actions');
-    var again = el('button', 'btn btn-ghost');
-    again.type = 'button';
-    again.innerHTML = '<svg class="i"><use href="#i-refresh"></use></svg> راجعهم تاني';
-    again.addEventListener('click', function () {
-      var d = ensureDaily();
-      d.idx = 0;
-      d.revealed = false;
-      save();
-      renderCards();
+    var toReview = el('button', 'btn btn-primary');
+    toReview.type = 'button';
+    toReview.innerHTML = '<svg class="i"><use href="#i-refresh"></use></svg> ابدأ مراجعة';
+    toReview.addEventListener('click', function () {
+      switchTab('review');
+      startReview(20);
     });
 
-    var toTerms = el('button', 'btn btn-primary');
+    var toTerms = el('button', 'btn btn-ghost');
     toTerms.type = 'button';
     toTerms.textContent = 'كلماتي';
     toTerms.addEventListener('click', function () { switchTab('terms'); });
 
-    acts.appendChild(again);
+    acts.appendChild(toReview);
     acts.appendChild(toTerms);
     box.appendChild(acts);
     return box;
