@@ -110,6 +110,11 @@ button{font-family:inherit}
 .cat-tile .cbar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
 .cat-tile .cbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold))}
 .sheet-note{margin:14px 4px 0;font-size:12px;color:var(--muted);line-height:1.65}
+.acct-who{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13.5px}
+.acct-who svg{width:16px;height:16px;color:var(--accent)}
+.acct-note{margin:12px 4px 0;font-size:12px;color:var(--muted);line-height:1.75}
+.acct-status{margin-top:10px;font-size:12.5px;color:var(--muted);min-height:18px}
+.acct-status.err{color:#c0392b}
 /* edit sheet + search results */
 .edit-media{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 8px}
 .edit-media .btn{flex:0 0 auto;padding:9px 12px;min-height:38px;font-size:12.5px}
@@ -401,6 +406,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 7.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.7-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20.4 4.4v5.4h-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.8 20c.7-3.7 3.7-5.7 7.2-5.7s6.5 2 7.2 5.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.6 10.8 12 15.2l4.4-4.4M5 19.4h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7.6 9.2 12 4.8l4.4 4.4M5 19.4h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -754,7 +760,455 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
 
   function save() {
     try { localStorage.setItem(DATA_KEY, JSON.stringify(state)); } catch (e) {}
+    if (signedIn()) markDirty();
   }
+
+  /* ------------------------------------------------------------------
+     merging a device and an account without losing anything
+     (used the first time he signs in, and every time two devices meet)
+  ------------------------------------------------------------------ */
+// merge two flashcards states (local device + account) without losing anything
+function laterDate(a, b) {
+  if (!a) return b || '';
+  if (!b) return a;
+  return a > b ? a : b;
+}
+
+function mergeSrsEntry(a, b) {
+  if (!a) return b;
+  if (!b) return a;
+  var out = {};
+  var keys = ['iv', 'ef', 'reps', 'lapses', 'wrong'];
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    var av = typeof a[k] === 'number' ? a[k] : 0;
+    var bv = typeof b[k] === 'number' ? b[k] : 0;
+    out[k] = k === 'wrong' || k === 'lapses' || k === 'reps' ? Math.max(av, bv) : Math.max(av, bv);
+  }
+  var ad = a.due || '', bd = b.due || '';
+  if (ad && bd) {
+    // the later due date is the more advanced card; keep its interval and ease
+    if (ad >= bd) { out.due = ad; out.iv = typeof a.iv === 'number' ? a.iv : out.iv; out.ef = typeof a.ef === 'number' ? a.ef : out.ef; }
+    else { out.due = bd; out.iv = typeof b.iv === 'number' ? b.iv : out.iv; out.ef = typeof b.ef === 'number' ? b.ef : out.ef; }
+  } else {
+    out.due = ad || bd;
+  }
+  return out;
+}
+
+function mergeStates(local, remote) {
+  var L = local || {}, R = remote || {};
+  var out = {};
+
+  out.known = {};
+  ['known'].forEach(function (f) {
+    var src = [R[f] || {}, L[f] || {}];
+    for (var i = 0; i < src.length; i++) {
+      for (var k in src[i]) if (src[i].hasOwnProperty(k) && src[i][k]) out.known[k] = true;
+    }
+  });
+
+  out.srs = {};
+  var sk = {};
+  [R.srs || {}, L.srs || {}].forEach(function (m) { for (var k in m) if (m.hasOwnProperty(k)) sk[k] = 1; });
+  for (var k in sk) out.srs[k] = mergeSrsEntry(L.srs && L.srs[k], R.srs && R.srs[k]);
+
+  out.words = [];
+  var seen = {};
+  (L.words || []).concat(R.words || []).forEach(function (w) {
+    if (!w || !w.en) return;
+    var low = String(w.en).toLowerCase();
+    if (seen[low]) return;
+    seen[low] = 1;
+    out.words.push(w);
+  });
+
+  out.edits = {};
+  var ek = {};
+  [R.edits || {}, L.edits || {}].forEach(function (m) { for (var k in m) if (m.hasOwnProperty(k)) ek[k] = 1; });
+  for (var k2 in ek) out.edits[k2] = (L.edits && L.edits[k2]) || (R.edits && R.edits[k2]);
+
+  out.hidden = {};
+  [R.hidden || {}, L.hidden || {}].forEach(function (m) {
+    for (var k in m) if (m.hasOwnProperty(k) && m[k]) out.hidden[k] = true;
+  });
+
+  out.media = {};
+  var mk = {};
+  [R.media || {}, L.media || {}].forEach(function (m) { for (var k in m) if (m.hasOwnProperty(k)) mk[k] = 1; });
+  for (var k3 in mk) out.media[k3] = (L.media && L.media[k3]) || (R.media && R.media[k3]);
+
+  var ls = L.streak || {}, rs = R.streak || {};
+  out.streak = {
+    count: Math.max(ls.count || 0, rs.count || 0),
+    best: Math.max(ls.best || 0, rs.best || 0, ls.count || 0, rs.count || 0),
+    last: laterDate(ls.last, rs.last),
+    day: laterDate(ls.day, rs.day),
+    done: (laterDate(ls.day, rs.day) === (ls.day || '')) ? (ls.done || 0) : (rs.done || 0)
+  };
+
+  out.history = {};
+  var hk = {};
+  [(R.history || {}), (L.history || {})].forEach(function (m) { for (var k in m) if (m.hasOwnProperty(k)) hk[k] = 1; });
+  for (var k4 in hk) out.history[k4] = Math.max((L.history && L.history[k4]) || 0, (R.history && R.history[k4]) || 0);
+
+  out.goal = (typeof L.goal === 'number' && L.goal) ? L.goal : (R.goal || 8);
+  out.autoSpeak = (typeof L.autoSpeak === 'boolean') ? L.autoSpeak : (typeof R.autoSpeak === 'boolean' ? R.autoSpeak : true);
+  out.reminder = L.reminder || R.reminder || {on: false, hour: 20, last: ''};
+  out.src = L.src || R.src || 'taleek';
+  out.kind = L.kind || R.kind || 'all';
+  out.cat = L.cat || R.cat || 'all';
+  out.sub = L.sub || R.sub || '';
+  out.daily = L.daily || R.daily || null;
+  out.review = null;
+  out.v = 1;
+  return out;
+}
+
+
+  /* ------------------------------------------------------------------
+     account + sync
+     progress is saved on the device first, so the app keeps working with
+     no internet; signing in puts the same state in his own account and
+     brings it back on any other phone
+  ------------------------------------------------------------------ */
+  var SYNC_URL = 'https://ujlcdvzzwirgjusxchei.supabase.co';
+  var SYNC_KEY = 'sb_publishable_tbxMZO85_4E_Ce7ao2fs4g_hPpM2arx';
+  var AUTH_KEY = 'flashcards:auth';
+  var auth = loadAuth();
+  var syncInfo = {busy: false, last: 0, error: '', dirty: false};
+  var syncTimer = null;
+
+  function loadAuth() {
+    var a = null;
+    try { a = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch (e) { a = null; }
+    if (!a || !a.access || !a.uid) return null;
+    return a;
+  }
+
+  function saveAuth() {
+    try {
+      if (auth) localStorage.setItem(AUTH_KEY, JSON.stringify(auth));
+      else localStorage.removeItem(AUTH_KEY);
+    } catch (e) {}
+  }
+
+  function signedIn() { return !!(auth && auth.access && auth.uid); }
+
+  function api(path, opts) {
+    opts = opts || {};
+    var headers = {'apikey': SYNC_KEY, 'Content-Type': 'application/json'};
+    if (opts.token) headers['Authorization'] = 'Bearer ' + opts.token;
+    if (opts.prefer) headers['Prefer'] = opts.prefer;
+    var init = {method: opts.method || 'GET', headers: headers};
+    if (opts.body) init.body = JSON.stringify(opts.body);
+    return fetch(SYNC_URL + path, init).then(function (res) {
+      return res.text().then(function (txt) {
+        var data = null;
+        try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
+        if (!res.ok) {
+          var msg = (data && (data.error_description || data.msg || data.message || data.error)) || ('HTTP ' + res.status);
+          var err = new Error(msg);
+          err.status = res.status;
+          throw err;
+        }
+        return data;
+      });
+    });
+  }
+
+  function storeSession(d) {
+    if (!d || !d.access_token || !d.user) throw new Error('بيانات الدخول ناقصة');
+    auth = {
+      email: d.user.email || '',
+      uid: d.user.id,
+      access: d.access_token,
+      refresh: d.refresh_token || '',
+      exp: Date.now() + ((d.expires_in || 3600) * 1000)
+    };
+    saveAuth();
+    return auth;
+  }
+
+  function signIn(email, pass) {
+    return api('/auth/v1/token?grant_type=password', {method: 'POST', body: {email: email, password: pass}}).then(storeSession);
+  }
+
+  function signUp(email, pass) {
+    return api('/auth/v1/signup', {method: 'POST', body: {email: email, password: pass}}).then(function (d) {
+      if (!d || !d.access_token) throw new Error('الحساب اتعمل بس محتاج تأكيد الإيميل');
+      return storeSession(d);
+    });
+  }
+
+  function signOutRemote() {
+    var tok = auth && auth.access;
+    if (!tok) return Promise.resolve();
+    return api('/auth/v1/logout', {method: 'POST', token: tok}).catch(function () {});
+  }
+
+  function freshToken() {
+    if (!signedIn()) return Promise.reject(new Error('مش مسجل دخول'));
+    if (auth.exp && Date.now() < auth.exp - 60000) return Promise.resolve(auth.access);
+    if (!auth.refresh) return Promise.reject(new Error('الجلسة انتهت، سجّل دخول تاني'));
+    return api('/auth/v1/token?grant_type=refresh_token', {method: 'POST', body: {refresh_token: auth.refresh}})
+      .then(storeSession)
+      .then(function (a) { return a.access; });
+  }
+
+  function friendly(err) {
+    var m = String((err && err.message) || err || '');
+    if (/invalid login credentials/i.test(m)) return 'الإيميل أو كلمة السر غلط';
+    if (/already registered|already been registered/i.test(m)) return 'الإيميل ده مسجل قبل كده، اعمل تسجيل دخول';
+    if (/password should be at least|weak password/i.test(m)) return 'كلمة السر قصيرة، ٦ حروف على الأقل';
+    if (/unable to validate email|invalid email/i.test(m)) return 'الإيميل مش صحيح';
+    if (/failed to fetch|networkerror|load failed/i.test(m)) return 'مفيش نت دلوقتي، هنزامن أول ما يرجع';
+    if (/row-level security/i.test(m)) return 'مشكلة في صلاحيات الحساب';
+    return m || 'حصلت مشكلة، جرّب تاني';
+  }
+
+  function pullRemote() {
+    return freshToken().then(function (tok) {
+      return api('/rest/v1/fc_state?select=state,updated_at&user_id=eq.' + auth.uid, {token: tok});
+    }).then(function (rows) { return (rows && rows[0]) || null; });
+  }
+
+  function pushRemote(payload) {
+    return freshToken().then(function (tok) {
+      return api('/rest/v1/fc_state?on_conflict=user_id', {
+        method: 'POST',
+        token: tok,
+        prefer: 'resolution=merge-duplicates,return=minimal',
+        body: {user_id: auth.uid, state: payload, updated_at: new Date().toISOString()}
+      });
+    });
+  }
+
+  function stateCopy() {
+    try { return JSON.parse(JSON.stringify(state)); } catch (e) { return null; }
+  }
+
+  function refreshScreens() {
+    var fns = ['renderDecks', 'renderSubdecks', 'renderCards', 'renderStreak'];
+    for (var i = 0; i < fns.length; i++) {
+      try { if (typeof window[fns[i]] === 'function') window[fns[i]](); } catch (e) {}
+    }
+  }
+
+  function syncNow(mergeFirst) {
+    if (!signedIn()) return Promise.resolve(false);
+    if (typeof fetch !== 'function') return Promise.resolve(false);
+    if (syncInfo.busy) return Promise.resolve(false);
+    syncInfo.busy = true;
+    syncInfo.error = '';
+    renderAccount();
+    var work;
+    if (mergeFirst) {
+      work = pullRemote().then(function (row) {
+        if (row && row.state) {
+          var merged = mergeStates(stateCopy(), row.state);
+          if (state.terms && state.terms.length) merged.terms = state.terms;
+          else if (row.state.terms && row.state.terms.length) merged.terms = row.state.terms;
+          state = merged;
+          save();
+          refreshScreens();
+        }
+        return true;
+      });
+    } else {
+      work = Promise.resolve(true);
+    }
+    return work.then(function () {
+      return pushRemote(stateCopy());
+    }).then(function () {
+      syncInfo.busy = false;
+      syncInfo.dirty = false;
+      syncInfo.last = Date.now();
+      renderAccount();
+      return true;
+    }).catch(function (err) {
+      syncInfo.busy = false;
+      syncInfo.dirty = true;
+      syncInfo.error = friendly(err);
+      renderAccount();
+      return false;
+    });
+  }
+
+  function markDirty() {
+    if (!signedIn()) return;
+    syncInfo.dirty = true;
+    if (syncTimer) return;
+    syncTimer = setTimeout(function () {
+      syncTimer = null;
+      if (!syncInfo.dirty) return;
+      syncNow(false);
+    }, 6000);
+  }
+
+  function lastSyncText() {
+    if (syncInfo.busy) return 'بيزامن دلوقتي...';
+    if (syncInfo.error) return syncInfo.error;
+    if (!syncInfo.last) return 'لسه مزامنش من أول ما فتحت';
+    var d = new Date(syncInfo.last);
+    var t = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
+    return 'آخر مزامنة: ' + t + (syncInfo.dirty ? ' · فيه تغييرات هتطلع لوحدها' : '');
+  }
+
+  function openAccount() {
+    var sheet = $id('acctSheet');
+    if (!sheet) return;
+    renderAccount();
+    sheet.hidden = false;
+  }
+
+  function closeAccount() {
+    var sheet = $id('acctSheet');
+    if (sheet) sheet.hidden = true;
+  }
+
+  function renderAccount() {
+    var body = $id('acctBody');
+    if (!body) return;
+    var sub = $id('acctSub');
+    if (sub) sub.textContent = signedIn() ? 'تقدمك محفوظ في حسابك وعلى الجهاز' : 'اختار إيميل وكلمة سر، وخلي تقدمك معاك على كل جهاز';
+    while (body.firstChild) body.removeChild(body.firstChild);
+
+    var status = el('div', 'acct-status' + (syncInfo.error ? ' err' : ''), lastSyncText());
+
+    if (signedIn()) {
+      var who = el('div', 'acct-who', '');
+      who.innerHTML = '<svg class="i"><use href="#i-check"></use></svg><span>متزامن مع <strong>' + esc(auth.email || 'حسابك') + '</strong></span>';
+      body.appendChild(who);
+
+      var syncBtn = el('button', 'btn btn-primary btn-sm', syncInfo.busy ? 'بيزامن...' : 'مزامنة الآن');
+      syncBtn.type = 'button';
+      syncBtn.disabled = !!syncInfo.busy;
+      syncBtn.addEventListener('click', function () { syncNow(true); });
+      body.appendChild(syncBtn);
+
+      var outBtn = el('button', 'btn btn-ghost btn-sm', 'تسجيل الخروج');
+      outBtn.type = 'button';
+      outBtn.style.marginTop = '8px';
+      outBtn.addEventListener('click', function () {
+        openConfirm('تسجيل الخروج؟', 'الكلمات والتقدم هيفضلوا على الجهاز، وبس هتقف المزامنة.', 'اخرج', function () {
+          signOutRemote().then(function () {
+            auth = null;
+            saveAuth();
+            syncInfo.last = 0;
+            syncInfo.error = '';
+            renderAccount();
+            renderSheet();
+            toast('اتقفل تسجيل الدخول');
+          });
+        });
+      });
+      body.appendChild(outBtn);
+      body.appendChild(status);
+      body.appendChild(el('p', 'acct-note', 'البرنامج شغال عادي من غير نت، وأول ما النت يرجع بيطلّع اللي اتغير. وتسجيل الدخول على جهاز تاني بيجيب نفس الكلمات والتقدم.'));
+      return;
+    }
+
+    var f1 = el('div', 'field', '');
+    f1.innerHTML = '<label for="acEmail">الإيميل</label>';
+    var email = document.createElement('input');
+    email.id = 'acEmail';
+    email.type = 'email';
+    email.className = 'ltr';
+    email.dir = 'ltr';
+    email.autocomplete = 'email';
+    email.placeholder = 'name@example.com';
+    f1.appendChild(email);
+    body.appendChild(f1);
+
+    var f2 = el('div', 'field', '');
+    f2.innerHTML = '<label for="acPass">كلمة السر</label>';
+    var pass = document.createElement('input');
+    pass.id = 'acPass';
+    pass.type = 'password';
+    pass.className = 'ltr';
+    pass.dir = 'ltr';
+    pass.autocomplete = 'current-password';
+    pass.placeholder = '٦ حروف على الأقل';
+    f2.appendChild(pass);
+    body.appendChild(f2);
+
+    var row = el('div', 'add-actions', '');
+    var inBtn = el('button', 'btn btn-primary btn-sm', syncInfo.busy ? 'لحظة...' : 'تسجيل الدخول');
+    inBtn.type = 'button';
+    inBtn.disabled = !!syncInfo.busy;
+    var upBtn = el('button', 'btn btn-ghost btn-sm', 'إنشاء حساب');
+    upBtn.type = 'button';
+    upBtn.disabled = !!syncInfo.busy;
+    row.appendChild(inBtn);
+    row.appendChild(upBtn);
+    body.appendChild(row);
+
+    function creds() {
+      var e = (email.value || '').trim();
+      var p = pass.value || '';
+      if (!e || e.indexOf('@') < 0) { toast('اكتب إيميل صحيح'); return null; }
+      if (p.length < 6) { toast('كلمة السر ٦ حروف على الأقل'); return null; }
+      return {email: e, password: p};
+    }
+
+    inBtn.addEventListener('click', function () {
+      var c = creds();
+      if (!c) return;
+      syncInfo.busy = true;
+      syncInfo.error = '';
+      renderAccount();
+      signIn(c.email, c.password).then(function () {
+        return syncNow(true);
+      }).then(function (ok) {
+        if (ok) toast('تم تسجيل الدخول، وتقدمك اتزامن');
+        renderSheet();
+      }).catch(function (err) {
+        syncInfo.busy = false;
+        syncInfo.error = friendly(err);
+        renderAccount();
+      });
+    });
+
+    upBtn.addEventListener('click', function () {
+      var c = creds();
+      if (!c) return;
+      syncInfo.busy = true;
+      syncInfo.error = '';
+      renderAccount();
+      signUp(c.email, c.password).then(function () {
+        return syncNow(true);
+      }).then(function (ok) {
+        if (ok) toast('الحساب اتعمل، واللي على الجهاز اتزامن معاه');
+        renderSheet();
+      }).catch(function (err) {
+        syncInfo.busy = false;
+        syncInfo.error = friendly(err);
+        renderAccount();
+      });
+    });
+
+    body.appendChild(status);
+    body.appendChild(el('p', 'acct-note', 'أول ما تسجل دخول، الكلمات والتقدم اللي على الجهاز بيتضم لحسابك ومش بيتشال. ولو سجلت من جهاز تاني هتلاقي نفس الكلمات والتقدم.'));
+  }
+
+  function syncOnOpen() {
+    if (!signedIn()) return;
+    setTimeout(function () { syncNow(true); }, 1800);
+  }
+
+  window.addEventListener('online', function () {
+    if (signedIn()) syncNow(true);
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      if (signedIn() && syncInfo.dirty) syncNow(false);
+    } else if (signedIn()) {
+      syncNow(true);
+    }
+  });
+  syncOnOpen();
+
 
   /* ------------------------------------------------------------------
      the day's set of cards (same all day, changes tomorrow)
@@ -1514,6 +1968,15 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   ------------------------------------------------------------------ */
   function askReminder() {
     var r = state.reminder || (state.reminder = {on: false, hour: 20, last: ''});
+    if (window.AndroidHost && window.AndroidHost.setReminder) {
+      if (window.AndroidHost.askNotify && !window.AndroidHost.canNotify()) window.AndroidHost.askNotify();
+      r.on = !r.on;
+      save();
+      try { window.AndroidHost.setReminder(r.on ? 1 : 0, r.hour || 20); } catch (e) {}
+      renderSheet();
+      toast(r.on ? 'التذكير شغال كل يوم الساعة ' + num(r.hour || 20) : 'اتقفل التذكير');
+      return;
+    }
     if (r.on) { r.on = false; save(); renderSheet(); toast('اتقفل التذكير'); return; }
     if (!('Notification' in window)) { toast('الجهاز ده مش بيدعم التنبيهات'); return; }
     var enable = function () {
@@ -1599,8 +2062,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       var t = ev.changedTouches && ev.changedTouches[0];
       if (!t) return;
       var dx = t.clientX - sx, dy = t.clientY - sy;
-      var card = area.querySelector('.card');
-      if (dy < -70 && Math.abs(dy) > Math.abs(dx)) { if (card) card.click(); return; }
+      /* swiping grades a card, it never reveals one: only a tap flips */
       if (Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy)) return;
       if (dx < 0) gradeVisible('تمام'); else gradeVisible('صعب');
     }, {passive: true});
@@ -2300,6 +2762,14 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
         + '<span class="switch' + (state.reminder && state.reminder.on ? ' on' : '') + '"></span>';
       grid.appendChild(rm);
 
+      var acct = el('button', 'src-row', '');
+      acct.type = 'button';
+      acct.setAttribute('data-toggle', 'account');
+      acct.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-user"></use></svg></span>'
+        + '<span class="src-txt"><strong>الحساب والمزامنة</strong><em>' + (signedIn() ? 'متزامن مع ' + esc(auth.email || 'حسابك') : 'سجّل دخولك وتقدمك يمشي معاك على كل جهاز') + '</em></span>'
+        + '<span class="switch' + (signedIn() ? ' on' : '') + '"></span>';
+      grid.appendChild(acct);
+
       var tg = el('button', 'src-row', '');
       tg.type = 'button';
       tg.setAttribute('data-toggle', 'speak');
@@ -2380,6 +2850,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       var kind = tg.getAttribute('data-toggle');
       if (kind === 'speak') { state.autoSpeak = !state.autoSpeak; save(); renderSheet(); }
       else if (kind === 'reminder') { askReminder(); }
+      else if (kind === 'account') { closeSheet(); openAccount(); }
       return;
     }
     if (t.closest('[data-action="search"]')) { openSearch(); return; }
@@ -2429,6 +2900,8 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       return 'كروت اليوم';
     }
   }
+
+  var lastCardPaint = 0;
 
   function renderCards() {
     var d = ensureDaily();
@@ -2502,6 +2975,9 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       }
     }
     function toggleCard() {
+      /* a click that belongs to the previous screen (the finger was still on
+         the old layout) must not flip the card that just appeared */
+      if (Date.now() - lastCardPaint < 320) return;
       d.revealed = !d.revealed;
       save();
       renderCards();
@@ -2590,6 +3066,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     nav.appendChild(counter);
     nav.appendChild(next);
     cardArea.appendChild(nav);
+    lastCardPaint = Date.now();
   }
 
   function advance(mode) {
@@ -3004,6 +3481,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     }
 
     function toggleCard() {
+      if (Date.now() - lastCardPaint < 320) return;
       r.revealed = !r.revealed;
       save();
       renderReview();
@@ -3060,6 +3538,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     var counter = el('div', 'counter', 'الكارت ' + num(r.idx + 1) + ' من ' + num(total));
     nav.appendChild(counter);
     reviewArea.appendChild(nav);
+    lastCardPaint = Date.now();
   }
 
   function reviewDone(total) {
@@ -3630,5 +4109,31 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       <div id="libResults" class="lib-results"></div>
     </div>
   </div>
+  <!-- ============ account + sync ============ -->
+  <div class="sheet-wrap" id="acctSheet" hidden>
+    <div class="sheet-back" id="acctBack"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="acctTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="acctTitle">الحساب والمزامنة</h2>
+          <p id="acctSub"></p>
+        </div>
+        <button class="icon-btn" id="acctClose" type="button" aria-label="إغلاق">
+          <svg class="i"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div id="acctBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (!t || !t.closest) return;
+        if (t.closest('#acctClose') || t.closest('#acctBack')) closeAccount();
+      });
+    })();
+  </script>
 </body>
 </html>
