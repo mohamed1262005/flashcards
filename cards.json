@@ -1,7 +1,7 @@
 {
- "version": 10,
+ "version": 11,
  "updated": "2026-12-18",
- "count": 356,
+ "count": 368,
  "categories": [
   {
    "id": "basics",
@@ -2533,6 +2533,90 @@
   {
    "en": "colleague",
    "ar": "زميل شغل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "salary",
+   "ar": "راتب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "income",
+   "ar": "دخل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "paycheck",
+   "ar": "قسيمة المرتب، شيك الراتب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "pay slip",
+   "ar": "قسيمة المرتب (بريطاني)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "holiday",
+   "ar": "إجازة رسمية (بريطاني)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "vacation",
+   "ar": "إجازة (أمريكي)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "sick leave",
+   "ar": "إجازة مرضية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "leave",
+   "ar": "تصريح غياب رسمي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "maternity leave",
+   "ar": "إجازة وضع للأم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "tax",
+   "ar": "ضريبة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "bonus",
+   "ar": "مكافأة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "benefits",
+   "ar": "مزايا الوظيفة",
    "exEn": "",
    "exAr": "",
    "cat": "work"
