@@ -1,7 +1,7 @@
 {
- "version": 42,
+ "version": 44,
  "updated": "2026-12-18",
- "count": 799,
+ "count": 801,
  "categories": [
   {
    "id": "basics",
@@ -7651,6 +7651,24 @@
    "cat": "food",
    "sub": "الشوي",
    "kind": "expression"
+  },
+  {
+   "en": "park",
+   "ar": "منتزه، حديقة عامة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places",
+   "sub": "الحي والخدمات",
+   "kind": "word"
+  },
+  {
+   "en": "school",
+   "ar": "مدرسة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "places",
+   "sub": "الحي والخدمات",
+   "kind": "word"
   }
  ]
 }
