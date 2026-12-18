@@ -1,7 +1,7 @@
 {
- "version": 45,
+ "version": 46,
  "updated": "2026-12-18",
- "count": 808,
+ "count": 825,
  "categories": [
   {
    "id": "basics",
@@ -7732,6 +7732,159 @@
    "cat": "shopping",
    "sub": "سوق المدينة",
    "kind": "word"
+  },
+  {
+   "en": "coat",
+   "ar": "بالطو، معطف",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "sweater",
+   "ar": "بلوفر، تريكو",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "t-shirt",
+   "ar": "تي شيرت",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "boots",
+   "ar": "بوت، جزمة طويلة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "sandals",
+   "ar": "صندل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "socks",
+   "ar": "شرابات",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "hat",
+   "ar": "قبعة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "scarf",
+   "ar": "سكارف، وشاح",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "belt",
+   "ar": "حزام",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "tie",
+   "ar": "كرافة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "earrings",
+   "ar": "حلق، أقراط",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "necklace",
+   "ar": "عقد، سلسلة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "ring",
+   "ar": "خاتم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "handbag",
+   "ar": "شنطة يد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "backpack",
+   "ar": "شنطة ظهر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "wallet",
+   "ar": "محفظة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "word"
+  },
+  {
+   "en": "shop assistant",
+   "ar": "بائع في محل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "محل الملابس",
+   "kind": "expression"
   }
  ]
 }
