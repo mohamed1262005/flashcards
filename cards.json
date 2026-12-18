@@ -1,7 +1,7 @@
 {
- "version": 6,
+ "version": 7,
  "updated": "2026-12-18",
- "count": 252,
+ "count": 287,
  "categories": [
   {
    "id": "basics",
@@ -34,6 +34,10 @@
   {
    "id": "shopping",
    "ar": "التسوق أونلاين"
+  },
+  {
+   "id": "school",
+   "ar": "الدراسة والمدرسة"
   }
  ],
  "words": [
@@ -1800,6 +1804,251 @@
    "exEn": "",
    "exAr": "",
    "cat": "shopping"
+  },
+  {
+   "en": "desk",
+   "ar": "مكتب (ترابيزة الدراسة)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "chair",
+   "ar": "كرسي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "chalk",
+   "ar": "طباشير",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "chalkboard",
+   "ar": "سبورة طباشير",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "cupboard",
+   "ar": "دولاب، خزانة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "pen",
+   "ar": "قلم جاف",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "pencil",
+   "ar": "قلم رصاص",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "eraser",
+   "ar": "أستيكة، ممحاة (أمريكي)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "rubber",
+   "ar": "أستيكة (بريطاني)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "ruler",
+   "ar": "مسطرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "notebook",
+   "ar": "كراسة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "book",
+   "ar": "كتاب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "sharpener",
+   "ar": "براية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "marker",
+   "ar": "قلم ماركر للسبورة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "computer",
+   "ar": "كمبيوتر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "tablet",
+   "ar": "تابلت",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "projector",
+   "ar": "جهاز عرض (بروجيكتور)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "screen",
+   "ar": "شاشة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "speaker",
+   "ar": "سماعة، مكبر صوت",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "map",
+   "ar": "خريطة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "globe",
+   "ar": "مجسم الكرة الأرضية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "clock",
+   "ar": "ساعة حائط",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "watch",
+   "ar": "ساعة يد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "poster",
+   "ar": "ملصق",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "dictionary",
+   "ar": "قاموس",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "revise",
+   "ar": "يراجع (بريطاني)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "concentrate on",
+   "ar": "يركّز على",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "organize",
+   "ar": "ينظّم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "schedule",
+   "ar": "جدول مواعيد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "memorize",
+   "ar": "يحفظ عن ظهر قلب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "take notes",
+   "ar": "يدوّن ملاحظات",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "procrastinate",
+   "ar": "يأجّل ويأجّل الشغل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "forget",
+   "ar": "ينسى",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "distract",
+   "ar": "يشتّت الانتباه",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
+  },
+  {
+   "en": "bookstore",
+   "ar": "مكتبة بتبيع كتب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "school"
   }
  ]
 }
