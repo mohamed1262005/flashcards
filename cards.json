@@ -1,5 +1,5 @@
 {
- "version": 61,
+ "version": 62,
  "updated": "2026-12-18",
  "count": 830,
  "categories": [
@@ -7538,8 +7538,8 @@
   {
    "en": "perfume",
    "ar": "برفان، عطر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She wears a light perfume.",
+   "exAr": "بتحط برفان خفيف.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "word"
@@ -7547,8 +7547,8 @@
   {
    "en": "cosmetics",
    "ar": "مستحضرات تجميل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Cosmetics are cheaper online.",
+   "exAr": "مستحضرات التجميل أرخص أونلاين.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "word"
@@ -7556,8 +7556,8 @@
   {
    "en": "grind",
    "ar": "يطحن",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Grind the coffee finely.",
+   "exAr": "اطحن القهوة ناعم.",
    "cat": "food",
    "sub": "الشوي",
    "kind": "word"
@@ -7565,8 +7565,8 @@
   {
    "en": "ground",
    "ar": "مطحون",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I bought ground beef.",
+   "exAr": "اشتريت لحمة مفرومة.",
    "cat": "food",
    "sub": "الشوي",
    "kind": "word"
@@ -7574,8 +7574,8 @@
   {
    "en": "fish",
    "ar": "سمك",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We eat fish on Fridays.",
+   "exAr": "بناكل سمك يوم الجمعة.",
    "cat": "food",
    "sub": "الشوي",
    "kind": "word"
@@ -7583,8 +7583,8 @@
   {
    "en": "salmon",
    "ar": "سلمون",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Grill the salmon for ten minutes.",
+   "exAr": "اشوي السلمون عشر دقايق.",
    "cat": "food",
    "sub": "الشوي",
    "kind": "word"
@@ -7592,8 +7592,8 @@
   {
    "en": "tuna",
    "ar": "تونة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I made a tuna sandwich.",
+   "exAr": "عملت ساندوتش تونة.",
    "cat": "food",
    "sub": "الشوي",
    "kind": "word"
@@ -7601,8 +7601,8 @@
   {
    "en": "crab",
    "ar": "كابوريا، سلطعون",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The crab is very fresh.",
+   "exAr": "الكابوريا طازة جدا.",
    "cat": "food",
    "sub": "الشوي",
    "kind": "word"
@@ -7610,8 +7610,8 @@
   {
    "en": "seafood",
    "ar": "مأكولات بحرية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This restaurant is famous for seafood.",
+   "exAr": "المطعم ده مشهور بالمأكولات البحرية.",
    "cat": "food",
    "sub": "الشوي",
    "kind": "word"
@@ -7619,8 +7619,8 @@
   {
    "en": "butter",
    "ar": "زبدة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Put butter on the bread.",
+   "exAr": "حط زبدة على العيش.",
    "cat": "food",
    "sub": "الشوي",
    "kind": "word"
@@ -7628,8 +7628,8 @@
   {
    "en": "cream",
    "ar": "كريمة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Add cream to the soup.",
+   "exAr": "ضيف كريمة على الشوربة.",
    "cat": "food",
    "sub": "الشوي",
    "kind": "word"
@@ -7637,8 +7637,8 @@
   {
    "en": "yogurt",
    "ar": "زبادي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I eat yogurt with honey.",
+   "exAr": "باكل زبادي بعسل.",
    "cat": "food",
    "sub": "الشوي",
    "kind": "word"
@@ -7646,8 +7646,8 @@
   {
    "en": "sour cream",
    "ar": "كريمة حامضة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The potatoes come with sour cream.",
+   "exAr": "البطاطس بتيجي مع كريمة حامضة.",
    "cat": "food",
    "sub": "الشوي",
    "kind": "expression"
@@ -7655,8 +7655,8 @@
   {
    "en": "park",
    "ar": "منتزه، حديقة عامة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We walk in the park every evening.",
+   "exAr": "بنتمشى في المنتزه كل عصر.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
@@ -7664,8 +7664,8 @@
   {
    "en": "school",
    "ar": "مدرسة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The school is close to my house.",
+   "exAr": "المدرسة قريبة من بيتي.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
@@ -7673,8 +7673,8 @@
   {
    "en": "haggle",
    "ar": "يفاصل في السعر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "You can haggle in the market.",
+   "exAr": "تقدر تفاصل في السوق.",
    "cat": "shopping",
    "sub": "سوق المدينة",
    "kind": "word"
@@ -7682,8 +7682,8 @@
   {
    "en": "negotiate",
    "ar": "يتفاوض",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He tried to negotiate the price.",
+   "exAr": "حاول يتفاوض على السعر.",
    "cat": "shopping",
    "sub": "سوق المدينة",
    "kind": "word"
@@ -7691,8 +7691,8 @@
   {
    "en": "sample",
    "ar": "عينة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Can I try a sample?",
+   "exAr": "ممكن أجرب عينة؟",
    "cat": "shopping",
    "sub": "سوق المدينة",
    "kind": "word"
@@ -7700,8 +7700,8 @@
   {
    "en": "secondhand",
    "ar": "مستعمل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I buy secondhand books.",
+   "exAr": "بشتري كتب مستعملة.",
    "cat": "shopping",
    "sub": "سوق المدينة",
    "kind": "word"
@@ -7709,8 +7709,8 @@
   {
    "en": "handmade",
    "ar": "مصنوع يدوي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "These shoes are handmade.",
+   "exAr": "الجزم دي مصنوعة يدوي.",
    "cat": "shopping",
    "sub": "سوق المدينة",
    "kind": "word"
@@ -7718,8 +7718,8 @@
   {
    "en": "local products",
    "ar": "منتجات محلية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The shop sells local products.",
+   "exAr": "المحل بيبيع منتجات محلية.",
    "cat": "shopping",
    "sub": "سوق المدينة",
    "kind": "expression"
@@ -7727,8 +7727,8 @@
   {
    "en": "wholesale",
    "ar": "بيع بالجملة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They sell wholesale only.",
+   "exAr": "بيبيعوا بالجملة بس.",
    "cat": "shopping",
    "sub": "سوق المدينة",
    "kind": "word"
@@ -7736,8 +7736,8 @@
   {
    "en": "coat",
    "ar": "بالطو، معطف",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Wear a coat, it's cold.",
+   "exAr": "البس بالطو، الجو برد.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7745,8 +7745,8 @@
   {
    "en": "sweater",
    "ar": "بلوفر، تريكو",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This sweater is warm.",
+   "exAr": "البلوفر ده دافي.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7754,8 +7754,8 @@
   {
    "en": "t-shirt",
    "ar": "تي شيرت",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I need a white t-shirt.",
+   "exAr": "محتاج تي شيرت أبيض.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7763,8 +7763,8 @@
   {
    "en": "boots",
    "ar": "بوت، جزمة طويلة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My boots are full of mud.",
+   "exAr": "البوت بتاعي مليان طين.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7772,8 +7772,8 @@
   {
    "en": "sandals",
    "ar": "صندل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He wears sandals in summer.",
+   "exAr": "بيلبس صندل في الصيف.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7781,8 +7781,8 @@
   {
    "en": "socks",
    "ar": "شرابات",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I can't find my socks.",
+   "exAr": "مش لاقي شراباتي.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7790,8 +7790,8 @@
   {
    "en": "hat",
    "ar": "قبعة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "That hat suits you.",
+   "exAr": "القبعة دي بتليق عليك.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7799,8 +7799,8 @@
   {
    "en": "scarf",
    "ar": "سكارف، وشاح",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She bought a wool scarf.",
+   "exAr": "اشترت سكارف صوف.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7808,8 +7808,8 @@
   {
    "en": "belt",
    "ar": "حزام",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This belt is too tight.",
+   "exAr": "الحزام ده ضيق زيادة.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7817,8 +7817,8 @@
   {
    "en": "tie",
    "ar": "كرافة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He wore a blue tie.",
+   "exAr": "لبس كرافة زرقا.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7826,8 +7826,8 @@
   {
    "en": "earrings",
    "ar": "حلق، أقراط",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The earrings are silver.",
+   "exAr": "الحلق ده فضة.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7835,8 +7835,8 @@
   {
    "en": "necklace",
    "ar": "عقد، سلسلة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She lost her necklace.",
+   "exAr": "ضيعت العقد بتاعها.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7844,8 +7844,8 @@
   {
    "en": "ring",
    "ar": "خاتم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My ring is too big.",
+   "exAr": "الخاتم بتاعي كبير.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7853,8 +7853,8 @@
   {
    "en": "handbag",
    "ar": "شنطة يد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Her handbag is on the chair.",
+   "exAr": "شنطة اليد بتاعتها على الكرسي.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7862,8 +7862,8 @@
   {
    "en": "backpack",
    "ar": "شنطة ظهر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My backpack is heavy today.",
+   "exAr": "شنطة الظهر بتاعتي تقيلة النهاردة.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7871,8 +7871,8 @@
   {
    "en": "wallet",
    "ar": "محفظة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I left my wallet at home.",
+   "exAr": "نسيت المحفظة بتاعتي في البيت.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "word"
@@ -7880,8 +7880,8 @@
   {
    "en": "shop assistant",
    "ar": "بائع في محل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The shop assistant helped me.",
+   "exAr": "البائع في المحل ساعدني.",
    "cat": "shopping",
    "sub": "محل الملابس",
    "kind": "expression"
@@ -7889,8 +7889,8 @@
   {
    "en": "neighborhood",
    "ar": "الحي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Our neighborhood is quiet.",
+   "exAr": "الحي بتاعنا هادي.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
@@ -7898,8 +7898,8 @@
   {
    "en": "street",
    "ar": "شارع",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The street is closed today.",
+   "exAr": "الشارع مقفول النهاردة.",
    "cat": "places",
    "sub": "الحي والخدمات",
    "kind": "word"
@@ -7907,8 +7907,8 @@
   {
    "en": "shipping",
    "ar": "شحن",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Shipping takes three days.",
+   "exAr": "الشحن بياخد تلات أيام.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "word"
@@ -7916,8 +7916,8 @@
   {
    "en": "credit card",
    "ar": "بطاقة ائتمان",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I paid with a credit card.",
+   "exAr": "دفعت ببطاقة ائتمان.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "expression"
@@ -7925,8 +7925,8 @@
   {
    "en": "cash on delivery",
    "ar": "الدفع عند الاستلام",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I prefer cash on delivery.",
+   "exAr": "بفضل الدفع عند الاستلام.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
    "kind": "expression"
