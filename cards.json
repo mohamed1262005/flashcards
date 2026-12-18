@@ -1,7 +1,7 @@
 {
- "version": 44,
+ "version": 45,
  "updated": "2026-12-18",
- "count": 801,
+ "count": 808,
  "categories": [
   {
    "id": "basics",
@@ -7668,6 +7668,69 @@
    "exAr": "",
    "cat": "places",
    "sub": "الحي والخدمات",
+   "kind": "word"
+  },
+  {
+   "en": "haggle",
+   "ar": "يفاصل في السعر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المدينة",
+   "kind": "word"
+  },
+  {
+   "en": "negotiate",
+   "ar": "يتفاوض",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المدينة",
+   "kind": "word"
+  },
+  {
+   "en": "sample",
+   "ar": "عينة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المدينة",
+   "kind": "word"
+  },
+  {
+   "en": "secondhand",
+   "ar": "مستعمل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المدينة",
+   "kind": "word"
+  },
+  {
+   "en": "handmade",
+   "ar": "مصنوع يدوي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المدينة",
+   "kind": "word"
+  },
+  {
+   "en": "local products",
+   "ar": "منتجات محلية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المدينة",
+   "kind": "expression"
+  },
+  {
+   "en": "wholesale",
+   "ar": "بيع بالجملة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "shopping",
+   "sub": "سوق المدينة",
    "kind": "word"
   }
  ]
