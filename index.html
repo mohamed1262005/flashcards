@@ -107,6 +107,27 @@ button{font-family:inherit}
 .cat-tile .cbar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
 .cat-tile .cbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold))}
 .sheet-note{margin:14px 4px 0;font-size:12px;color:var(--muted);line-height:1.65}
+/* library: sources, streak, sheet rows */
+.streak{margin:-6px 4px 14px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;min-height:16px}
+.src-list{display:flex;flex-direction:column;gap:9px}
+.src-row{display:flex;align-items:center;gap:12px;width:100%;text-align:start;font-family:inherit;cursor:pointer;border:1px solid var(--line);background:var(--surface-2);border-radius:16px;padding:12px 13px;color:var(--ink);transition:transform .12s ease,background .15s ease}
+.src-row:active{transform:scale(.985)}
+.src-row[aria-selected=true]{background:var(--accent-soft);border-color:var(--accent)}
+.src-ico{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:18px;background:var(--surface);border:1px solid var(--line)}
+.src-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.src-txt strong{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src-txt em{font-style:normal;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src-n{font-size:12.5px;font-weight:600;color:var(--accent);flex:none}
+.src-weak .src-n{color:var(--danger)}
+.switch{width:38px;height:22px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .18s ease}
+.switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:99px;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.2);transition:inset-inline-start .18s ease}
+.switch.on{background:var(--accent)}
+.switch.on::after{inset-inline-start:19px}
+.sheet-head .back{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none;margin-inline-end:8px}
+.sheet-head .back[hidden]{display:none}
+.sheet-head .back svg{width:17px;height:17px;transform:scaleX(-1)}
+.sheet-title-row{display:flex;align-items:center;gap:2px}
+
 
 /* shared section bits */
 .pane[hidden]{display:none}
@@ -147,7 +168,9 @@ button{font-family:inherit}
 .btn-ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
 .btn-soft{background:var(--accent-soft);color:var(--accent)}
 .btn-sm{min-height:46px;font-size:14px;border-radius:13px}
-.actions{display:flex;gap:10px;margin-bottom:12px}
+.actions{display:flex;gap:8px;margin-bottom:12px}
+.actions .btn{font-size:14px;padding:15px 8px}
+.actions .btn.speak-only{flex:0 0 52px;padding:0}
 
 /* prev / next */
 .nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -356,6 +379,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   <!-- ============ daily word cards ============ -->
   <section class="pane" id="paneCards" role="tabpanel" aria-labelledby="tabCards">
     <div class="coll" id="decks"></div>
+    <div class="streak" id="streakLine"></div>
     <div class="decks subs" id="subdecks" role="tablist" aria-label="أقسام داخل المجموعة" hidden></div>
     <div class="row-head">
       <h2 id="todayLabel">كروت اليوم</h2>
@@ -599,9 +623,13 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   function defaults() {
     return {
       v: 1,
+      src: 'taleek',
       cat: 'all',
       sub: '',
       known: {},
+      srs: {},
+      streak: {count: 0, last: '', day: '', done: 0},
+      autoSpeak: true,
       daily: null,
       review: null,
       words: [],
@@ -616,6 +644,10 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     try { s = JSON.parse(localStorage.getItem(DATA_KEY) || 'null'); } catch (e) { s = null; }
     if (!s || typeof s !== 'object') s = defaults();
     if (!s.known || typeof s.known !== 'object') s.known = {};
+    if (!s.srs || typeof s.srs !== 'object') s.srs = {};
+    if (!s.streak || typeof s.streak !== 'object') s.streak = {count: 0, last: '', day: '', done: 0};
+    if (typeof s.src !== 'string' || !s.src) s.src = (s.cat === 'shifra') ? 'shifra' : 'taleek';
+    if (typeof s.autoSpeak !== 'boolean') s.autoSpeak = true;
     if (!s.cat) s.cat = 'all';
     if (typeof s.sub !== 'string') s.sub = '';
     if (!Array.isArray(s.words)) s.words = [];
@@ -665,12 +697,19 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     var list = [];
     var cat = state.cat || 'all';
     var sub = state.sub || '';
+    var src = state.src || 'taleek';
+    var weak = src === 'weak' ? weakList() : null;
     for (var i = 0; i < WORDS.length; i++) {
+      if (src === 'mine') break;
+      if (weak) { if (weak.indexOf(WORDS[i].en) < 0) continue; }
+      else if (wordSrc(WORDS[i]) !== src) continue;
       if (cat !== 'all' && WORDS[i].cat !== cat) continue;
       if (sub && WORDS[i].sub !== sub) continue;
       list.push({key: WORDS[i].en, w: WORDS[i]});
     }
-    for (var j = 0; j < state.words.length; j++) list.push({key: state.words[j].id, w: state.words[j]});
+    if (src === 'mine') {
+      for (var j = 0; j < state.words.length; j++) list.push({key: state.words[j].id, w: state.words[j]});
+    }
     return list;
   }
 
@@ -706,8 +745,8 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   function ensureDaily() {
     var key = todayKey();
     var d = state.daily;
-    if (!d || d.date !== key || d.cat !== state.cat || (d.sub || '') !== (state.sub || '') || !Array.isArray(d.ids) || !d.ids.length) {
-      state.daily = {date: key, cat: state.cat, sub: state.sub || '', ids: buildDaily(key, 0), idx: 0, revealed: false, round: 0};
+    if (!d || d.date !== key || d.src !== state.src || d.cat !== state.cat || (d.sub || '') !== (state.sub || '') || !Array.isArray(d.ids) || !d.ids.length) {
+      state.daily = {date: key, src: state.src, cat: state.cat, sub: state.sub || '', ids: buildDaily(key, 0), idx: 0, revealed: false, round: 0};
       save();
     }
     return state.daily;
@@ -1130,36 +1169,158 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   ------------------------------------------------------------------ */
   var decksEl = document.getElementById('decks');
 
-  function catLabel(id) {
-    for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].ar;
+  var SOURCES = [
+    {id: 'taleek', ar: 'أهم 5000 كلمة', note: 'كورس طليق — إبراهيم عادل'},
+    {id: 'shifra', ar: 'شفرة أمريكا', note: 'كلمات ومصطلحات من الفيديو'},
+    {id: 'mine', ar: 'كلماتي', note: 'الكلمات اللي ضفتها بنفسك'}
+  ];
+
+  var SRS_DAYS = [1, 3, 7, 21, 60];
+
+  function srcLabel(id) {
+    for (var i = 0; i < SOURCES.length; i++) if (SOURCES[i].id === id) return SOURCES[i].ar;
+    if (id === 'weak') return 'الكلمات الصعبة';
     return '';
   }
 
-    function catCount(id) {
-    var n = 0;
-    for (var k = 0; k < WORDS.length; k++) if (id === 'all' || WORDS[k].cat === id) n++;
-    return n;
+  function wordSrc(w) {
+    if (w && w.src) return w.src;
+    if (w && w.custom) return 'mine';
+    return (w && w.cat === 'shifra') ? 'shifra' : 'taleek';
   }
 
-  function catKnown(id) {
-    var n = 0;
-    for (var k = 0; k < WORDS.length; k++) {
-      var w = WORDS[k];
-      if ((id === 'all' || w.cat === id) && state.known[w.en]) n++;
+  function addDaysKey(n) {
+    var d = new Date();
+    d.setDate(d.getDate() + n);
+    return todayKey(d);
+  }
+
+  function srsOf(key) {
+    if (!state.srs[key]) state.srs[key] = {lv: 0, due: '', wrong: 0};
+    return state.srs[key];
+  }
+
+  function srsKnow(key) {
+    var s = srsOf(key);
+    s.lv = Math.min((s.lv || 0) + 1, SRS_DAYS.length);
+    s.due = addDaysKey(SRS_DAYS[s.lv - 1]);
+  }
+
+  function srsHard(key) {
+    var s = srsOf(key);
+    s.wrong = (s.wrong || 0) + 1;
+    s.lv = 1;
+    s.due = todayKey();
+  }
+
+  function srsLater(key) {
+    var s = srsOf(key);
+    if (!s.lv) s.lv = 1;
+    s.due = todayKey();
+  }
+
+  function noteWrong(key) {
+    if (!key) return;
+    var s = srsOf(key);
+    s.wrong = (s.wrong || 0) + 1;
+  }
+
+  function isDue(key) {
+    var s = state.srs[key];
+    return !!(s && s.due && s.due <= todayKey());
+  }
+
+  function dueCount() {
+    var n = 0, k;
+    for (k in state.srs) {
+      if (!state.srs.hasOwnProperty(k)) continue;
+      if (isDue(k) && wordByKey(k)) n++;
     }
     return n;
   }
 
-  function catSections() {
+  function weakList() {
+    var out = [], k;
+    for (k in state.srs) {
+      if (!state.srs.hasOwnProperty(k)) continue;
+      if ((state.srs[k].wrong || 0) >= 2 && wordByKey(k)) out.push(k);
+    }
+    return out;
+  }
+
+  function srcWordList(id) {
+    var out = [], i;
+    if (id === 'mine') {
+      for (i = 0; i < state.words.length; i++) out.push(state.words[i]);
+      return out;
+    }
+    if (id === 'weak') {
+      var weak = weakList();
+      for (i = 0; i < WORDS.length; i++) if (weak.indexOf(WORDS[i].en) >= 0) out.push(WORDS[i]);
+      return out;
+    }
+    for (i = 0; i < WORDS.length; i++) if (wordSrc(WORDS[i]) === id) out.push(WORDS[i]);
+    return out;
+  }
+
+  function catCount(id, src) {
+    var list = srcWordList(src || state.src || 'taleek'), n = 0;
+    for (var k = 0; k < list.length; k++) if (id === 'all' || list[k].cat === id) n++;
+    return n;
+  }
+
+  function catKnown(id, src) {
+    var list = srcWordList(src || state.src || 'taleek'), n = 0;
+    for (var k = 0; k < list.length; k++) {
+      var w = list[k];
+      if (id !== 'all' && w.cat !== id) continue;
+      if (state.known[w.en] || state.known[w.id]) n++;
+    }
+    return n;
+  }
+
+  function srcSections(src) {
     var out = [], seen = {};
     for (var i = 0; i < CATS.length; i++) {
       var c = CATS[i];
       if (!c || c.id === 'all' || seen[c.id]) continue;
-      if (!catCount(c.id)) continue;
+      if (!catCount(c.id, src)) continue;
       seen[c.id] = 1;
       out.push({id: c.id, ar: c.ar});
     }
     return out;
+  }
+
+  function bumpStreak() {
+    var t = todayKey();
+    var s = state.streak || {count: 0, last: '', day: '', done: 0};
+    if (s.day !== t) { s.day = t; s.done = 0; }
+    s.done = (s.done || 0) + 1;
+    if (s.last !== t) {
+      var y = new Date();
+      y.setDate(y.getDate() - 1);
+      s.count = (s.last === todayKey(y)) ? (s.count || 0) + 1 : 1;
+      s.last = t;
+    }
+    state.streak = s;
+  }
+
+  function renderStreak() {
+    var box = document.getElementById('streakLine');
+    if (!box) return;
+    var s = state.streak || {count: 0, done: 0, day: ''};
+    var done = s.day === todayKey() ? (s.done || 0) : 0;
+    var parts = [];
+    if (s.count > 0) parts.push('🔥 ' + num(s.count) + ' يوم متواصل');
+    if (done) parts.push('النهاردة ' + num(done) + ' كارت');
+    var due = dueCount();
+    if (due) parts.push(num(due) + ' مستحق للمراجعة');
+    box.textContent = parts.length ? parts.join(' · ') : 'ابدأ سلسلتك النهاردة بكارت واحد';
+  }
+
+  function catLabel(id) {
+    for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].ar;
+    return '';
   }
 
   function collCard(title, meta, id) {
@@ -1174,25 +1335,35 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
 
   function renderDecks() {
     if (!decksEl) return;
+    var src = state.src || 'taleek';
     var id = state.cat || 'all';
-    var n = catCount(id);
-    var title = id === 'all' ? '\u0623\u0647\u0645 5000 \u0643\u0644\u0645\u0629' : '\u0623\u0647\u0645 5000 \u0643\u0644\u0645\u0629 \u203a ' + catLabel(id);
-    var meta = id === 'all'
-      ? num(n) + ' \u0643\u0644\u0645\u0629 \u0645\u0646 5000 \u00b7 ' + num(catSections().length) + ' \u0642\u0633\u0645'
-      : num(n) + ' \u0643\u0644\u0645\u0629' + (state.sub ? ' \u00b7 ' + state.sub : '');
+    var list = srcWordList(src);
+    var n = 0;
+    for (var k = 0; k < list.length; k++) if (id === 'all' || list[k].cat === id) n++;
+    var title = srcLabel(src) || 'المكتبة';
+    if (id !== 'all' && catLabel(id)) title += ' › ' + catLabel(id);
+    var meta;
+    if (id === 'all') {
+      var secs = srcSections(src).length;
+      meta = num(n) + ' كلمة' + (secs > 1 ? ' · ' + num(secs) + ' قسم' : '');
+    } else {
+      meta = num(n) + ' كلمة' + (state.sub ? ' · ' + state.sub : '');
+    }
     decksEl.innerHTML = '';
     var b = collCard(title, meta, 'collBtn');
     b.addEventListener('click', function () { openSheet('cards'); });
     decksEl.appendChild(b);
   }
 
+
   var subdecksEl = document.getElementById('subdecks');
 
   function deckSubs() {
     var out = [], seen = {};
     if (!state.cat || state.cat === 'all') return out;
-    for (var i = 0; i < WORDS.length; i++) {
-      var w = WORDS[i];
+    var list = srcWordList(state.src || 'taleek');
+    for (var i = 0; i < list.length; i++) {
+      var w = list[i];
       if (w.cat !== state.cat || !w.sub || seen[w.sub]) continue;
       seen[w.sub] = 1; out.push(w.sub);
     }
@@ -1237,37 +1408,18 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   }
 
     var sheetMode = 'cards';
+  var sheetStep = 'src';
+  var sheetSrc = 'taleek';
 
   function sheetWrap() { return document.getElementById('catSheet'); }
 
   function openSheet(mode) {
     var wrap = sheetWrap();
     if (!wrap) return;
-    var grid = document.getElementById('catGrid');
-    var subEl = document.getElementById('sheetSub');
-    var noteEl = document.getElementById('sheetNote');
-    if (!grid) return;
     sheetMode = mode;
-    var cur = mode === 'practice' ? pr.cat : state.cat;
-    var total = catCount('all');
-    var secs = catSections();
-    grid.innerHTML = '';
-    var tiles = [{id: 'all', ar: '\u0643\u0644 \u0627\u0644\u0643\u0644\u0645\u0627\u062a'}].concat(secs);
-    for (var i = 0; i < tiles.length; i++) {
-      var t = tiles[i], n = catCount(t.id), kn = catKnown(t.id);
-      var pct = n ? Math.round((kn / n) * 100) : 0;
-      var b = el('button', 'cat-tile', '');
-      b.type = 'button';
-      b.setAttribute('data-cid', t.id);
-      b.setAttribute('aria-selected', (cur || 'all') === t.id ? 'true' : 'false');
-      b.innerHTML = '<span class="ct">' + esc(t.ar) + '</span>'
-        + '<span class="cn">' + num(n) + ' \u0643\u0644\u0645\u0629 \u00b7 \u062d\u0641\u0638\u062a ' + num(kn) + '</span>'
-        + '<span class="cbar"><i style="width:' + pct + '%"></i></span>';
-      grid.appendChild(b);
-    }
-    if (subEl) subEl.textContent = num(total) + ' \u0643\u0644\u0645\u0629 \u0645\u0646 \u0627\u0644\u0643\u062a\u0627\u0628 \u00b7 ' + num(secs.length) + ' \u0642\u0633\u0645';
-    if (noteEl) noteEl.textContent = '\u0627\u0644\u0643\u062a\u0627\u0628 \u0641\u064a\u0647 5000 \u0643\u0644\u0645\u0629\u060c \u0648\u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0641\u064a\u0647 ' + num(total) + ' \u0644\u062d\u062f \u062f\u0644\u0648\u0642\u062a\u064a.';
+    sheetStep = 'src';
     wrap.hidden = false;
+    renderSheet();
   }
 
   function closeSheet() {
@@ -1275,13 +1427,85 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     if (wrap) wrap.hidden = true;
   }
 
-  function pickSection(id) {
+  function renderSheet() {
+    var grid = document.getElementById('catGrid');
+    var subEl = document.getElementById('sheetSub');
+    var titleEl = document.getElementById('sheetTitle');
+    var noteEl = document.getElementById('sheetNote');
+    var backBtn = document.getElementById('sheetBack2');
+    if (!grid) return;
+    var curSrc = sheetMode === 'practice' ? (pr.src || 'taleek') : (state.src || 'taleek');
+    var curCat = sheetMode === 'practice' ? (pr.cat || 'all') : (state.cat || 'all');
+    grid.innerHTML = '';
+    grid.className = sheetStep === 'src' ? 'src-list' : 'cat-grid';
+
+    if (sheetStep === 'src') {
+      if (backBtn) backBtn.hidden = true;
+      if (titleEl) titleEl.textContent = 'المكتبة';
+      var totalAll = 0;
+      for (var s = 0; s < SOURCES.length; s++) {
+        var sid = SOURCES[s].id;
+        var list = srcWordList(sid);
+        totalAll += list.length;
+        var row = el('button', 'src-row', '');
+        row.type = 'button';
+        row.setAttribute('data-src', sid);
+        row.setAttribute('aria-selected', curSrc === sid ? 'true' : 'false');
+        row.innerHTML = '<span class="src-ico">' + (sid === 'mine' ? '✍️' : '📚') + '</span>'
+          + '<span class="src-txt"><strong>' + esc(SOURCES[s].ar) + '</strong><em>' + esc(SOURCES[s].note) + '</em></span>'
+          + '<span class="src-n">' + num(list.length) + '</span>';
+        grid.appendChild(row);
+      }
+      var weak = weakList();
+      if (weak.length) {
+        var rw = el('button', 'src-row src-weak', '');
+        rw.type = 'button';
+        rw.setAttribute('data-src', 'weak');
+        rw.setAttribute('aria-selected', curSrc === 'weak' ? 'true' : 'false');
+        rw.innerHTML = '<span class="src-ico">🔥</span>'
+          + '<span class="src-txt"><strong>الكلمات الصعبة</strong><em>اللي بتغلط فيها أكتر من مرة</em></span>'
+          + '<span class="src-n">' + num(weak.length) + '</span>';
+        grid.appendChild(rw);
+      }
+      var tg = el('button', 'src-row', '');
+      tg.type = 'button';
+      tg.setAttribute('data-toggle', 'speak');
+      tg.innerHTML = '<span class="src-ico">🔊</span>'
+        + '<span class="src-txt"><strong>النطق التلقائي</strong><em>ينطق الكلمة أول ما تكشف الكارت</em></span>'
+        + '<span class="switch' + (state.autoSpeak ? ' on' : '') + '"></span>';
+      grid.appendChild(tg);
+      if (subEl) subEl.textContent = num(totalAll) + ' كلمة في ' + num(SOURCES.length) + ' أقسام';
+      if (noteEl) noteEl.textContent = 'كل قسم لوحده: كورس طليق، شفرة أمريكا، وكلماتك. وجوّه كل قسم تقسيماته.';
+    } else {
+      if (backBtn) backBtn.hidden = false;
+      if (titleEl) titleEl.textContent = srcLabel(sheetSrc) || 'الأقسام';
+      var secs = srcSections(sheetSrc);
+      var tiles = [{id: 'all', ar: 'كل ' + (srcLabel(sheetSrc) || 'الكلمات')}].concat(secs);
+      for (var i = 0; i < tiles.length; i++) {
+        var t = tiles[i], n = catCount(t.id, sheetSrc), kn = catKnown(t.id, sheetSrc);
+        var pct = n ? Math.round((kn / n) * 100) : 0;
+        var b = el('button', 'cat-tile', '');
+        b.type = 'button';
+        b.setAttribute('data-cid', t.id);
+        b.setAttribute('aria-selected', (curSrc === sheetSrc && (curCat || 'all') === t.id) ? 'true' : 'false');
+        b.innerHTML = '<span class="ct">' + esc(t.ar) + '</span>'
+          + '<span class="cn">' + num(n) + ' كلمة · حفظت ' + num(kn) + '</span>'
+          + '<span class="cbar"><i style="width:' + pct + '%"></i></span>';
+        grid.appendChild(b);
+      }
+      if (subEl) subEl.textContent = num(catCount('all', sheetSrc)) + ' كلمة · ' + num(secs.length) + ' قسم';
+      if (noteEl) noteEl.textContent = '';
+    }
+  }
+
+  function pickSection(src, cat) {
     if (sheetMode === 'practice') {
-      pr.cat = id; pr.sub = ''; pr.active = false;
+      pr.src = src; pr.cat = cat || 'all'; pr.sub = ''; pr.active = false;
       prRenderDecks(); prRenderSubs(); renderPractice();
     } else {
-      state.cat = id; state.sub = ''; state.daily = null; save();
-      renderDecks(); renderSubdecks(); renderCards();
+      state.src = src; state.cat = cat || 'all'; state.sub = ''; state.daily = null;
+      save();
+      renderDecks(); renderSubdecks(); renderCards(); renderStreak();
     }
     closeSheet();
   }
@@ -1290,8 +1514,22 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     var t = ev.target;
     if (!t || !t.closest) return;
     if (t.closest('#sheetClose') || t.closest('#sheetBack')) { closeSheet(); return; }
+    if (t.closest('#sheetBack2')) { sheetStep = 'src'; renderSheet(); return; }
+    var tg = t.closest('[data-toggle]');
+    if (tg) {
+      if (tg.getAttribute('data-toggle') === 'speak') { state.autoSpeak = !state.autoSpeak; save(); renderSheet(); }
+      return;
+    }
+    var row = t.closest('.src-row');
+    if (row && row.getAttribute('data-src')) {
+      var id = row.getAttribute('data-src');
+      if (id === 'mine' && !state.words.length) { closeSheet(); toast('لسه مضفتش كلمات. اضغط «إضافة كلمة» في تاب الكروت.'); return; }
+      if (id === 'weak' || srcSections(id).length <= 1) { pickSection(id, 'all'); return; }
+      sheetSrc = id; sheetStep = 'cat'; renderSheet();
+      return;
+    }
     var tile = t.closest('.cat-tile');
-    if (tile && tile.getAttribute('data-cid') !== null) pickSection(tile.getAttribute('data-cid'));
+    if (tile && tile.getAttribute('data-cid') !== null) pickSection(sheetSrc, tile.getAttribute('data-cid'));
   });
 
   document.addEventListener('keydown', function (ev) {
@@ -1321,6 +1559,13 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     bar.style.width = (total ? Math.round((knownCount / total) * 100) : 0) + '%';
 
     cardArea.innerHTML = '';
+
+    if (!total) {
+      cardArea.appendChild(el('div', 'empty', state.src === 'mine'
+        ? 'لسه مضفتش كلمات من عندك. اضغط «إضافة كلمة» واكتب الكلمة ومعناها، وهتلاقيها هنا.'
+        : 'مفيش كروت في القسم ده.'));
+      return;
+    }
 
     if (d.idx >= total) {
       cardArea.appendChild(donePanel(knownCount, total));
@@ -1379,6 +1624,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       d.revealed = !d.revealed;
       save();
       renderCards();
+      if (d.revealed && state.autoSpeak) speak(w.en, 'en-US');
     }
     card.addEventListener('click', toggleCard);
     card.addEventListener('keydown', function (ev) {
@@ -1395,14 +1641,24 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     var knowBtn = el('button', 'btn btn-primary');
     knowBtn.type = 'button';
     knowBtn.innerHTML = '<svg class="i"><use href="#i-check"></use></svg> أعرفها';
-    knowBtn.addEventListener('click', function () { advance(true); });
+    knowBtn.addEventListener('click', function () { advance('know'); });
+
+    var hardBtn = el('button', 'btn btn-ghost');
+    hardBtn.type = 'button';
+    hardBtn.textContent = 'صعبة';
+    hardBtn.addEventListener('click', function () { advance('hard'); });
 
     var laterBtn = el('button', 'btn btn-ghost');
     laterBtn.type = 'button';
     laterBtn.textContent = 'لاحقًا';
-    laterBtn.addEventListener('click', function () { advance(false); });
+    laterBtn.addEventListener('click', function () { advance('later'); });
+
+    speakBtn.className = 'btn btn-ghost speak-only';
+    speakBtn.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg>';
+    speakBtn.setAttribute('aria-label', 'نطق الكلمة');
 
     actions.appendChild(speakBtn);
+    actions.appendChild(hardBtn);
     actions.appendChild(knowBtn);
     actions.appendChild(laterBtn);
     cardArea.appendChild(actions);
@@ -1448,10 +1704,14 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     cardArea.appendChild(nav);
   }
 
-  function advance(markKnown) {
+  function advance(mode) {
     var d = ensureDaily();
     if (d.idx >= d.ids.length) return;
-    if (markKnown) state.known[d.ids[d.idx]] = true;
+    var key = d.ids[d.idx];
+    if (mode === 'know' || mode === true) { state.known[key] = true; srsKnow(key); }
+    else if (mode === 'hard') { srsHard(key); }
+    else { srsLater(key); }
+    bumpStreak();
     d.idx = Math.min(d.idx + 1, d.ids.length);
     d.revealed = false;
     var finished = d.idx >= d.ids.length;
@@ -1459,6 +1719,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     if (finished) more = startNextDailyBatch();
     save();
     renderCards();
+    renderStreak();
     if (finished) {
       toast(more ? 'اللي خلصته بقى في المراجعة، وجبنالك دفعة جديدة'
                  : 'خلصت كل الكروت المتاحة، راجعهم من قسم المراجعة');
@@ -1733,8 +1994,11 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       seen[key] = 1;
       out.push(key);
     }
-    for (var i = 0; i < WORDS.length; i++) if (state.known[WORDS[i].en]) add(WORDS[i].en);
-    for (var j = 0; j < state.words.length; j++) add(state.words[j].id);
+    var i, j;
+    for (i = 0; i < WORDS.length; i++) if (isDue(WORDS[i].en)) add(WORDS[i].en);
+    for (j = 0; j < state.words.length; j++) if (isDue(state.words[j].id)) add(state.words[j].id);
+    for (i = 0; i < WORDS.length; i++) if (state.known[WORDS[i].en]) add(WORDS[i].en);
+    for (j = 0; j < state.words.length; j++) add(state.words[j].id);
     return out;
   }
 
@@ -1774,7 +2038,10 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     var r = ensureReview();
     var chips = reviewChips.querySelectorAll('.chip');
     var i;
-    reviewMeta.textContent = pool.length ? (num(pool.length) + ' كارت متاح') : 'مفيش كروت';
+    var dueNow = dueCount();
+    reviewMeta.textContent = pool.length
+      ? (num(pool.length) + ' كارت متاح' + (dueNow ? ' · ' + num(dueNow) + ' مستحق النهاردة' : ''))
+      : 'مفيش كروت';
     for (i = 0; i < chips.length; i++) {
       var n = parseInt(chips[i].getAttribute('data-n'), 10);
       chips[i].setAttribute('aria-pressed', (r.ids.length && n === r.size) ? 'true' : 'false');
@@ -1853,6 +2120,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       r.revealed = !r.revealed;
       save();
       renderReview();
+      if (r.revealed && state.autoSpeak) speak(w.en, 'en-US');
     }
     card.addEventListener('click', toggleCard);
     card.addEventListener('keydown', function (ev) {
@@ -1872,6 +2140,8 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       ? '<svg class="i"><use href="#i-check"></use></svg> خلصت'
       : 'التالي <svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"></use></svg>';
     nextBtn.addEventListener('click', function () {
+      if (r.revealed) { state.known[r.ids[r.idx]] = true; srsKnow(r.ids[r.idx]); } else { srsLater(r.ids[r.idx]); }
+      bumpStreak();
       r.idx = Math.min(r.idx + 1, total);
       r.revealed = false;
       save();
@@ -1937,7 +2207,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   /* ------------------------------------------------------------------
      practice (تمارين)
   ------------------------------------------------------------------ */
-  var pr = {active: false, qs: [], i: 0, score: 0, mode: 'mix', cat: 'all', sub: ''};
+  var pr = {active: false, qs: [], i: 0, score: 0, mode: 'mix', src: 'taleek', cat: 'all', sub: ''};
   var practiceDecks = document.getElementById('practiceDecks');
   var practiceSubs = document.getElementById('practiceSubs');
   var prModes = document.getElementById('prModes');
@@ -1946,8 +2216,12 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
 
   function prPool() {
     var out = [];
+    var src = pr.src || 'taleek';
+    var weak = src === 'weak' ? weakList() : null;
     for (var i = 0; i < WORDS.length; i++) {
       var w = WORDS[i];
+      if (weak) { if (weak.indexOf(w.en) < 0) continue; }
+      else if (wordSrc(w) !== src) continue;
       if (pr.cat !== 'all' && w.cat !== pr.cat) continue;
       if (pr.sub && w.sub !== pr.sub) continue;
       out.push(w);
@@ -1990,25 +2264,31 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
 
     function prRenderDecks() {
     if (!practiceDecks) return;
+    var src = pr.src || 'taleek';
     var id = pr.cat || 'all';
-    var n = catCount(id);
-    var title = id === 'all' ? '\u0623\u0647\u0645 5000 \u0643\u0644\u0645\u0629' : '\u0623\u0647\u0645 5000 \u0643\u0644\u0645\u0629 \u203a ' + catLabel(id);
+    var list = srcWordList(src);
+    var n = 0;
+    for (var k = 0; k < list.length; k++) if (id === 'all' || list[k].cat === id) n++;
+    var title = srcLabel(src) || 'المكتبة';
+    if (id !== 'all' && catLabel(id)) title += ' › ' + catLabel(id);
     var meta = id === 'all'
-      ? num(n) + ' \u0643\u0644\u0645\u0629 \u0645\u0646 5000 \u00b7 ' + num(catSections().length) + ' \u0642\u0633\u0645'
-      : num(n) + ' \u0643\u0644\u0645\u0629' + (pr.sub ? ' \u00b7 ' + pr.sub : '');
+      ? num(n) + ' كلمة · ' + num(srcSections(src).length) + ' قسم'
+      : num(n) + ' كلمة' + (pr.sub ? ' · ' + pr.sub : '');
     practiceDecks.innerHTML = '';
     var b = collCard(title, meta, 'prCollBtn');
     b.addEventListener('click', function () { openSheet('practice'); });
     practiceDecks.appendChild(b);
   }
 
+
   function prRenderSubs() {
     if (!practiceSubs) return;
     practiceSubs.innerHTML = '';
     if (pr.cat === 'all') { practiceSubs.hidden = true; return; }
     var seen = {}, subs = [], i;
-    for (i = 0; i < WORDS.length; i++) {
-      var w = WORDS[i];
+    var plist = srcWordList(pr.src || 'taleek');
+    for (i = 0; i < plist.length; i++) {
+      var w = plist[i];
       if (w.cat !== pr.cat || !w.sub || seen[w.sub]) continue;
       seen[w.sub] = 1; subs.push(w.sub);
     }
@@ -2022,7 +2302,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     practiceSubs.appendChild(all);
     for (i = 0; i < subs.length; i++) {
       var n = 0, k;
-      for (k = 0; k < WORDS.length; k++) if (WORDS[k].cat === pr.cat && WORDS[k].sub === subs[i]) n++;
+      for (k = 0; k < plist.length; k++) if (plist[k].cat === pr.cat && plist[k].sub === subs[i]) n++;
       var b = el('button', 'deck', esc(subs[i]) + '<span class="n">' + num(n) + '</span>');
       b.type = 'button';
       b.setAttribute('data-psub', subs[i]);
@@ -2125,6 +2405,8 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       var val = input.value;
       if (!normEn(val)) { toast('اكتب إجابتك الأول'); return; }
       if (normEn(val) === normEn(w.en)) { advance(!settled); return; }
+      noteWrong(w.en);
+      save();
       settled = true;
       fb.hidden = false;
       fb.innerHTML = '<span class="verdict">مش صح</span>' +
@@ -2204,6 +2486,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   ------------------------------------------------------------------ */
   loadCards();
   renderDecks();
+  renderStreak();
   renderSubdecks();
   if (WORDS.length) renderCards();
   renderTerms();
@@ -2221,9 +2504,14 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     <div class="sheet-back" id="sheetBack"></div>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
       <div class="sheet-head">
-        <div>
-          <h2 id="sheetTitle">أهم 5000 كلمة</h2>
-          <p id="sheetSub"></p>
+        <div class="sheet-title-row">
+          <button class="back" id="sheetBack2" type="button" aria-label="رجوع" hidden>
+            <svg class="i"><use href="#i-chev"></use></svg>
+          </button>
+          <div>
+            <h2 id="sheetTitle">المكتبة</h2>
+            <p id="sheetSub"></p>
+          </div>
         </div>
         <button class="icon-btn" id="sheetClose" type="button" aria-label="إغلاق">
           <svg class="i"><use href="#i-close"></use></svg>
