@@ -1,5 +1,5 @@
 {
- "version": 28,
+ "version": 29,
  "updated": "2026-12-18",
  "count": 599,
  "categories": [
@@ -54,6 +54,10 @@
   {
    "id": "shifra",
    "ar": "شفرة أمريكا"
+  },
+  {
+   "id": "expressions",
+   "ar": "مصطلحات"
   }
  ],
  "words": [
@@ -63,7 +67,8 @@
    "exEn": "Can I borrow your pen for a minute?",
    "exAr": "ممكن أستلف قلمك دقيقة؟",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "arrive",
@@ -71,7 +76,8 @@
    "exEn": "The train arrives at nine.",
    "exAr": "يصل القطار الساعة التاسعة.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "improve",
@@ -79,7 +85,8 @@
    "exEn": "I want to improve my English.",
    "exAr": "أريد أن أحسّن لغتي الإنجليزية.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "avoid",
@@ -87,7 +94,8 @@
    "exEn": "Try to avoid the crowded road.",
    "exAr": "حاول أن تتجنّب الطريق المزدحم.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "complain",
@@ -95,7 +103,8 @@
    "exEn": "The client complained about the delay.",
    "exAr": "اشتكى العميل من التأخير.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "promise",
@@ -103,7 +112,8 @@
    "exEn": "He promised to finish the work today.",
    "exAr": "وعد بأن ينتهي من العمل اليوم.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "decide",
@@ -111,7 +121,8 @@
    "exEn": "We decided to postpone the meeting.",
    "exAr": "قرّرنا تأجيل الاجتماع.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "explain",
@@ -119,7 +130,8 @@
    "exEn": "Can you explain the idea again?",
    "exAr": "هل يمكنك أن تشرح الفكرة مرة أخرى؟",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "accept",
@@ -127,7 +139,8 @@
    "exEn": "He accepted the offer after thinking.",
    "exAr": "قَبِل العرض بعد تفكير.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "refuse",
@@ -135,7 +148,8 @@
    "exEn": "She refused to sign the contract.",
    "exAr": "رفضت توقيع العقد.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "suggest",
@@ -143,7 +157,8 @@
    "exEn": "I suggest we start early.",
    "exAr": "أقترح أن نبدأ مبكرًا.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "apologize",
@@ -151,7 +166,8 @@
    "exEn": "He apologized for being late.",
    "exAr": "اعتذر عن التأخير.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "appreciate",
@@ -159,7 +175,8 @@
    "exEn": "I really appreciate your help.",
    "exAr": "أقدّر مساعدتك كثيرًا.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "attend",
@@ -167,7 +184,8 @@
    "exEn": "I will attend the meeting tomorrow.",
    "exAr": "سأحضر الاجتماع غدًا.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "apply",
@@ -175,7 +193,8 @@
    "exEn": "He applied for a new job last week.",
    "exAr": "تقدّم لوظيفة جديدة الأسبوع الماضي.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "afford",
@@ -183,7 +202,8 @@
    "exEn": "I can't afford a new car now.",
    "exAr": "لا أستطيع تحمّل تكلفة سيارة جديدة الآن.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "achieve",
@@ -191,7 +211,8 @@
    "exEn": "She achieved her goal before the deadline.",
    "exAr": "حقّقت هدفها قبل الموعد النهائي.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "increase",
@@ -199,7 +220,8 @@
    "exEn": "Electricity prices increased this year.",
    "exAr": "زادت أسعار الكهرباء هذا العام.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "decrease",
@@ -207,7 +229,8 @@
    "exEn": "We decreased water use at home.",
    "exAr": "قلّلنا استهلاك الماء في المنزل.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "choose",
@@ -215,7 +238,8 @@
    "exEn": "Choose the color you like.",
    "exAr": "اختر اللون الذي تحبه.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "deliver",
@@ -223,7 +247,8 @@
    "exEn": "The order will be delivered tomorrow.",
    "exAr": "سيتم توصيل الطلب غدًا.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "repair",
@@ -231,7 +256,8 @@
    "exEn": "The technician repaired the washing machine.",
    "exAr": "أصلح الفني الغسالة.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "cancel",
@@ -239,7 +265,8 @@
    "exEn": "I cancelled the booking because I was sick.",
    "exAr": "ألغيت الحجز لأنني كنت مريضًا.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "remind",
@@ -247,7 +274,8 @@
    "exEn": "Remind me to call him tonight.",
    "exAr": "ذكّرني بالاتصال به الليلة.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "measure",
@@ -255,7 +283,8 @@
    "exEn": "Measure the room before buying the carpet.",
    "exAr": "قِس الغرفة قبل شراء السجادة.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "compare",
@@ -263,7 +292,8 @@
    "exEn": "Compare prices before you buy.",
    "exAr": "قارن الأسعار قبل الشراء.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "believe",
@@ -271,7 +301,8 @@
    "exEn": "I believe the idea is good.",
    "exAr": "أعتقد أن الفكرة جيدة.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "expect",
@@ -279,7 +310,8 @@
    "exEn": "I expect him to arrive soon.",
    "exAr": "أتوقّع وصوله قريبًا.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "mention",
@@ -287,7 +319,8 @@
    "exEn": "He mentioned your name in the meeting.",
    "exAr": "ذكر اسمك في الاجتماع.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "require",
@@ -295,7 +328,8 @@
    "exEn": "This job requires two years of experience.",
    "exAr": "هذا العمل يتطلّب خبرة سنتين.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "prepare",
@@ -303,7 +337,8 @@
    "exEn": "Prepare the slides before the meeting.",
    "exAr": "جهّز العرض قبل الاجتماع.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "receive",
@@ -311,7 +346,8 @@
    "exEn": "I received your message this morning.",
    "exAr": "استلمت رسالتك هذا الصباح.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "return",
@@ -319,7 +355,8 @@
    "exEn": "Return the book to the library.",
    "exAr": "أعد الكتاب إلى المكتبة.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "spend",
@@ -327,7 +364,8 @@
    "exEn": "He spends a lot on coffee.",
    "exAr": "ينفق كثيرًا على القهوة.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "save",
@@ -335,7 +373,8 @@
    "exEn": "Save part of your salary every month.",
    "exAr": "وفّر جزءًا من راتبك كل شهر.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "hire",
@@ -343,7 +382,8 @@
    "exEn": "The company hired two new engineers.",
    "exAr": "وظّفت الشركة مهندسين جديدين.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "quit",
@@ -351,7 +391,8 @@
    "exEn": "He quit his job after three years.",
    "exAr": "استقال من العمل بعد ثلاث سنوات.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "available",
@@ -359,7 +400,8 @@
    "exEn": "Is the room available next week?",
    "exAr": "هل الغرفة متاحة الأسبوع القادم؟",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "busy",
@@ -367,7 +409,8 @@
    "exEn": "I am busy until the evening.",
    "exAr": "أنا مشغول حتى المساء.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "enough",
@@ -375,7 +418,8 @@
    "exEn": "We have enough time to finish.",
    "exAr": "لدينا وقت كافٍ لإنهاء العمل.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "cheap",
@@ -383,7 +427,8 @@
    "exEn": "This restaurant is cheap and good.",
    "exAr": "هذا المطعم رخيص ولذيذ.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "quiet",
@@ -391,7 +436,8 @@
    "exEn": "The street is quiet at night.",
    "exAr": "الشارع هادئ في الليل.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "honest",
@@ -399,7 +445,8 @@
    "exEn": "Be honest in your review.",
    "exAr": "كن صادقًا في تقييمك.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "careful",
@@ -407,7 +454,8 @@
    "exEn": "Be careful with electricity.",
    "exAr": "كن حريصًا عند التعامل مع الكهرباء.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "deadline",
@@ -415,23 +463,30 @@
    "exEn": "The deadline is on Sunday.",
    "exAr": "الموعد النهائي يوم الأحد.",
    "cat": "basics",
-   "sub": "كلمات أساسية"
+   "sub": "كلمات أساسية",
+   "kind": "word"
   },
   {
    "en": "fit right in",
    "ar": "تندمج وسط الناس فورًا وتلاقي مكانك",
    "exEn": "Don't worry, you'll fit right in.",
    "exAr": "متقلقش، هتندمج وسطنا على طول.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "people of faith",
    "ar": "أهل الإيمان (تعبير دافئ عن المتدينين)",
    "exEn": "We're people of faith and we respect each other.",
    "exAr": "إحنا ناس مؤمنة وبنحترم بعض.",
-   "cat": "religion",
-   "sub": "الدين"
+   "cat": "expressions",
+   "sub": "الدين",
+   "kind": "expression",
+   "origCat": "religion",
+   "origSub": "الدين"
   },
   {
    "en": "practicing",
@@ -439,15 +494,19 @@
    "exEn": "I'm a practicing Muslim, I pray five times a day.",
    "exAr": "أنا مسلم ملتزم، بصلي خمس مرات في اليوم.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "head to",
    "ar": "يتّجه إلى، يروح (مكان)",
    "exEn": "I head to church every Sunday morning.",
    "exAr": "بروح الكنيسة كل يوم أحد الصبح.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "volunteer",
@@ -455,23 +514,30 @@
    "exEn": "He volunteers at the food bank every week.",
    "exAr": "بيتطوّع في بنك الطعام كل أسبوع.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "food pantry",
    "ar": "بنك طعام صغير بيوزّع أكل مجاني للمحتاجين",
    "exEn": "The church pantry gives free food to families in need.",
    "exAr": "مخزن الطعام بتاع الكنيسة بيوزّع أكل مجاني للأسر المحتاجة.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "say grace",
    "ar": "يقول صلاة الشكر على الأكل قبل ما ياكل",
    "exEn": "Do you mind if I say grace?",
    "exAr": "عندك مانع لو قلت صلاة الشكر قبل الأكل؟",
-   "cat": "religion",
-   "sub": "الدين"
+   "cat": "expressions",
+   "sub": "الدين",
+   "kind": "expression",
+   "origCat": "religion",
+   "origSub": "الدين"
   },
   {
    "en": "blessing",
@@ -479,15 +545,19 @@
    "exEn": "We thank God for His blessings.",
    "exAr": "بنشكر ربنا على نعمه.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "Do you mind if I…?",
    "ar": "هل يضايقك لو…؟ (أرقى طريقة تستأذن بيها)",
    "exEn": "Do you mind if I pray before we eat?",
    "exAr": "يضايقك لو صليت قبل ما ناكل؟",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "beliefs",
@@ -495,7 +565,8 @@
    "exEn": "We respect each other's beliefs.",
    "exAr": "بنحترم معتقدات بعض.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "impose",
@@ -503,7 +574,8 @@
    "exEn": "Nobody here is trying to impose their beliefs on me.",
    "exAr": "مفيش حد هنا بيحاول يفرض معتقداته عليّا.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "push",
@@ -511,15 +583,19 @@
    "exEn": "He pushed the door open.",
    "exAr": "زق الباب فاتحه.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "common ground",
    "ar": "أرضية مشتركة تجمع الطرفين",
    "exEn": "We just need to find common ground.",
    "exAr": "إحنا بس محتاجين نلاقي أرضية مشتركة.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "space",
@@ -527,31 +603,41 @@
    "exEn": "Give me some space, please.",
    "exAr": "سيبلي مساحتي، لو سمحت.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "hold on",
    "ar": "استنى لحظة، اتمهّل",
    "exEn": "Hold on a second, what did you just say?",
    "exAr": "استنى ثانية، إنت قلت إيه دلوقتي؟",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "my bad",
    "ar": "غلطي أنا، حقك عليّا (اعتذار سريع من الشارع)",
    "exEn": "My bad, I didn't mean to be rude.",
    "exAr": "غلطي أنا، ما كانش قصدي أكون قليل الذوق.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "come off as",
    "ar": "يظهر للناس بشكل معين، يدي انطباع معين",
    "exEn": "I didn't mean to come off as rude.",
    "exAr": "ما كانش قصدي أبان قليل الذوق.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "rude",
@@ -559,15 +645,19 @@
    "exEn": "It came off as rude.",
    "exAr": "ده بان قليل الذوق.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "extend an olive branch",
    "ar": "يمد غصن الزيتون، يبادر بالصلح",
    "exEn": "He extended an olive branch with a cheesecake.",
    "exAr": "بادر بالصلح وجاب تشيز كيك.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "tenant",
@@ -575,15 +665,19 @@
    "exEn": "He's the new tenant on the second floor.",
    "exAr": "ده الساكن الجديد في الدور التاني.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "get caught in the rain",
    "ar": "المطر يمسكه وهو مش معاه حاجة تحميه",
    "exEn": "I got caught in the rain with no umbrella.",
    "exAr": "المطر مسّكني ومش معايا شمسية.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "downpour",
@@ -591,31 +685,41 @@
    "exEn": "We ran home in the downpour.",
    "exAr": "جريت البيت في المطر الغزير.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "break the ice",
    "ar": "يكسر الجليد، يزيل الرهبة بين الناس",
    "exEn": "I brought you some bagels to break the ice.",
    "exAr": "جبتلك بيجل نكسر الجليد بينّا.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "make it",
    "ar": "يوصل أو يلحق الميعاد بعد تعب",
    "exEn": "I couldn't have made it here on time.",
    "exAr": "ما كنتش هقدر أوصل هنا في الميعاد.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "pass away",
    "ar": "يتوفى (تعبير مؤدب بدل الكلمة الحادة)",
    "exEn": "Since my father passed away, I've been the man of the house.",
    "exAr": "من ساعة ما والدي توفى وأنا راجل البيت.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "breadwinner",
@@ -623,15 +727,19 @@
    "exEn": "He's the breadwinner of the family.",
    "exAr": "هو عائل الأسرة.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "Good Samaritan",
    "ar": "شخص شهم بيساعد الغرباء من غير مقابل",
    "exEn": "A Good Samaritan helped me at the station.",
    "exAr": "شخص شهم ساعدني في المحطة.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "multi-faith",
@@ -639,87 +747,118 @@
    "exEn": "Our building is a multi-faith community.",
    "exAr": "عمارتنا مجتمع متعدد الأديان.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "in the same boat",
    "ar": "في نفس المركب، نفس الظروف",
    "exEn": "We're both in the same boat.",
    "exAr": "إحنا الاتنين في مركب واحدة.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "strapped for cash",
    "ar": "مزنوق في الفلوس، على الحديدة",
    "exEn": "If you're still strapped for cash after your breakup…",
    "exAr": "لو إنت لسه مزنوق في الفلوس بعد ما سابتك…",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "off the books",
    "ar": "بره الدفاتر الرسمية، مش متسجل ولا معروف مصدره",
    "exEn": "I have some off-the-books errands that pay fast.",
    "exAr": "عندي شوية مشاوير بره الدفاتر بتجيب فلوس سريعة.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "walk out on someone",
    "ar": "يسيب حد ويمشي في وقت أزمة",
    "exEn": "My girlfriend walked out on me.",
    "exAr": "خطيبتي سابتني ومشيت.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "drowning in debt",
    "ar": "غرقان في الديون",
    "exEn": "I'm drowning in debt.",
    "exAr": "أنا غرقان في الديون.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "settle down",
    "ar": "يستقر، يكوّن أسرة وحياة ثابتة",
    "exEn": "All I ever wanted was to settle down and have a family.",
    "exAr": "كل اللي كنت بتمناه إني أستقر وأكوّن أسرة.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "start off on the right foot",
    "ar": "يبدأ بداية صح من أول خطوة",
    "exEn": "Let's start off on the right foot.",
    "exAr": "تعالى نبدأ بداية صح.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "first impression",
    "ar": "الانطباع الأول",
    "exEn": "I want to leave a great first impression.",
    "exAr": "عايز أسيب انطباع أول ممتاز.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "keep the faith",
    "ar": "تمسّك بإيمانك وأملك",
    "exEn": "Keep the faith and leave tomorrow to God.",
    "exAr": "خلّي إيمانك كبير وسيب بكرة على ربنا.",
-   "cat": "religion",
-   "sub": "الدين"
+   "cat": "expressions",
+   "sub": "الدين",
+   "kind": "expression",
+   "origCat": "religion",
+   "origSub": "الدين"
   },
   {
    "en": "by the way",
    "ar": "بالمناسبة، على فكرة",
    "exEn": "By the way, the client meeting is at 1:15.",
    "exAr": "بالمناسبة، اجتماع العميل الساعة 1:15.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "mandatory",
@@ -727,7 +866,8 @@
    "exEn": "The client meeting is mandatory.",
    "exAr": "اجتماع العميل إلزامي.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "optional",
@@ -735,7 +875,8 @@
    "exEn": "Attendance is optional.",
    "exAr": "الحضور اختياري.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "pitch",
@@ -743,7 +884,8 @@
    "exEn": "Raj wants the pitch at 1:15 sharp.",
    "exAr": "راج عايز العرض الساعة 1:15 بالظبط.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "sharp",
@@ -751,31 +893,41 @@
    "exEn": "Be there at 1:15 sharp.",
    "exAr": "خليك هناك 1:15 بالظبط.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "no exceptions",
    "ar": "بدون استثناءات ولا أعذار",
    "exEn": "No exceptions, no excuses.",
    "exAr": "مفيش استثناءات ومفيش أعذار.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "whatever you do",
    "ar": "مهما تعمل، إياك أن (تحذير)",
    "exEn": "Whatever you do, don't bring up his family.",
    "exAr": "مهما تعمل، ما تجيبش سيرة أهله.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "bring up",
    "ar": "يفتح موضوع، يجيب سيرة حد",
    "exEn": "Don't bring up Kevin in front of Raj.",
    "exAr": "ما تجيبش سيرة كيفن قدام راج.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "devout",
@@ -783,15 +935,19 @@
    "exEn": "Raj comes from a devout family.",
    "exAr": "راج جاي من عيلة متدينة جدًا.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "arranged marriage",
    "ar": "جواز الصالونات، زيجة بترتيب الأهل",
    "exEn": "Arranged marriage is still common in his family.",
    "exAr": "جواز الصالونات لسه شائع في عيلته.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "sermon",
@@ -799,15 +955,19 @@
    "exEn": "He won't miss the Friday sermon.",
    "exAr": "مش هيفوّت خطبة الجمعة.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "Sunday best",
    "ar": "أحسن هدومه، اللي بيلبسها في المناسبات",
    "exEn": "They wear their Sunday best for church.",
    "exAr": "بيلبسوا أحسن هدومهم للكنيسة.",
-   "cat": "religion",
-   "sub": "الدين"
+   "cat": "expressions",
+   "sub": "الدين",
+   "kind": "expression",
+   "origCat": "religion",
+   "origSub": "الدين"
   },
   {
    "en": "service",
@@ -815,7 +975,8 @@
    "exEn": "Sunday service starts at nine.",
    "exAr": "خدمة الأحد بتبدأ الساعة تسعة.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "startle",
@@ -823,23 +984,30 @@
    "exEn": "I didn't mean to startle you.",
    "exAr": "ما كانش قصدي أفزعك.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "stake out",
    "ar": "يراقب مكان سرًا ويفضل عينه عليه",
    "exEn": "He was staking out the stray cat.",
    "exAr": "كان بيراقب القطة الضالة.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "stray cat",
    "ar": "قطة ضالة",
    "exEn": "I'm just watching this stray cat.",
    "exAr": "أنا بس براقب القطة الضالة دي.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "observant",
@@ -847,63 +1015,85 @@
    "exEn": "He's a strictly observant Jew.",
    "exAr": "هو يهودي ملتزم جدًا بشعائره.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "curiosity killed the cat",
    "ar": "الفضول الزيادة بيضر صاحبه",
    "exEn": "Careful, curiosity killed the cat.",
    "exAr": "خد بالك، الفضول الزيادة بيدبّس.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "tight corner",
    "ar": "ورطة، موقف صعب الخروج منه",
    "exEn": "Curiosity can get you into a tight corner.",
    "exAr": "الفضول ممكن يحطك في ورطة.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "clear your mind",
    "ar": "يفضّي دماغه، يريّح باله",
    "exEn": "I brought you tea to clear your mind.",
    "exAr": "جبتلك شاي تفضّي بيه دماغك.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "in good conscience",
    "ar": "بضمير مرتاح، بضمير صاحي",
    "exEn": "In good conscience, I couldn't just watch.",
    "exAr": "بضمير مرتاح، ما كنتش أقدر أسكت.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "mess with",
    "ar": "يتلاعب، يتعمّد يضايق حد في حاجة بتخصه",
    "exEn": "Raj was messing with your prayer time.",
    "exAr": "راج كان بيتلاعب في وقت صلاتك.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "religious accommodation",
    "ar": "تسهيل أو تعديل ديني (مصطلح قانوني أمريكي)",
    "exEn": "I'd like to request a religious accommodation.",
    "exAr": "أحب أطلب تسهيل ديني.",
-   "cat": "religion",
-   "sub": "الدين"
+   "cat": "expressions",
+   "sub": "الدين",
+   "kind": "expression",
+   "origCat": "religion",
+   "origSub": "الدين"
   },
   {
    "en": "I'll be right back",
    "ar": "راجع حالًا، لحظة وأرجع",
    "exEn": "One minute, I'll be right back.",
    "exAr": "دقيقة واحدة وراجع.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "congregational",
@@ -911,47 +1101,63 @@
    "exEn": "Congregational prayer is at the mosque.",
    "exAr": "صلاة الجماعة في المسجد.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "hold the fort",
    "ar": "امسك الموقف، أنا مغطّي عليك",
    "exEn": "Hold the fort, I've got this.",
    "exAr": "امسك الموقف، أنا هتصرّف.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "push back",
    "ar": "يأجّل الموعد، يرجّعه بعد",
    "exEn": "Let's push the appointment back.",
    "exAr": "تعالى نأجّل الموعد.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "for good",
    "ar": "نهائيًا، بصفة دائمة",
    "exEn": "He's off this project for good.",
    "exAr": "خرج من المشروع نهائيًا.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "practice what you preach",
    "ar": "طبّق اللي بتقوله، متقولش حاجة وتعمل غيرها",
    "exEn": "In this company we practice what we preach.",
    "exAr": "في الشركة دي بنطبّق اللي بنقوله.",
-   "cat": "religion",
-   "sub": "الدين"
+   "cat": "expressions",
+   "sub": "الدين",
+   "kind": "expression",
+   "origCat": "religion",
+   "origSub": "الدين"
   },
   {
    "en": "behind closed doors",
    "ar": "في اجتماعات مقفولة بعيد عن العيون",
    "exEn": "We need to talk behind closed doors.",
    "exAr": "محتاجين نتكلم بعيد عن العيون.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "ablution",
@@ -959,23 +1165,30 @@
    "exEn": "He performed ablution before prayer.",
    "exAr": "توضّى قبل الصلاة.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "come on in",
    "ar": "اتفضل ادخل (ترحيب ودود)",
    "exEn": "Come on in, Tarek.",
    "exAr": "اتفضل ادخل يا طارق.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "I'd like you to meet…",
    "ar": "أحب أعرفك بـ… (تقديم رسمي مهذب)",
    "exEn": "I'd like you to meet David Goldstein.",
    "exAr": "أحب أعرفك بديفيد جولدستين.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "caterer",
@@ -983,7 +1196,8 @@
    "exEn": "He works as a caterer for company events.",
    "exAr": "بيشتغل متعهد ضيافة لمناسبات الشركات.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "sponsor",
@@ -991,79 +1205,107 @@
    "exEn": "David sponsors the new community center.",
    "exAr": "ديفيد بيرعى المركز الثقافي الجديد.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "community center",
    "ar": "مركز ثقافي/مجتمعي بيجمع أهل المنطقة",
    "exEn": "The new community center opens in Queens.",
    "exAr": "المركز الثقافي الجديد بيفتح في كوينز.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "on behalf of",
    "ar": "بالنيابة عن",
    "exEn": "I'm here on behalf of the company.",
    "exAr": "أنا هنا بالنيابة عن الشركة.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "small world",
    "ar": "الدنيا صغيرة",
    "exEn": "Small world, Tarek.",
    "exAr": "الدنيا صغيرة يا طارق.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "break bread",
    "ar": "يتقاسم العيش والأكل، يفتح بيته لغيره",
    "exEn": "Nothing brings people together like breaking bread.",
    "exAr": "مفيش حاجة بتقرّب الناس زي تقاسم الأكل.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "motion blur",
    "ar": "تغبيش الحركة في الصورة",
    "exEn": "Great, motion blur.",
    "exAr": "عظيم، تغبيش حركة.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "so much for",
    "ar": "سلم لي على، راحت عليك (لما أمل يطلع على الفاضي)",
    "exEn": "So much for my smoking gun.",
    "exAr": "سلم لي على دليلي القاطع.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "smoking gun",
    "ar": "دليل قاطع لا يقبل الشك",
    "exEn": "So much for my smoking gun.",
    "exAr": "سلم لي على دليلي القاطع.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "read between the lines",
    "ar": "يقرأ ما بين السطور، يفهم المعنى المخفي",
    "exEn": "Anyone can read between the lines.",
    "exAr": "أي حد يعرف يقرأ ما بين السطور.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "barge in",
    "ar": "يدخل أو يقاطع بلا استئذان",
    "exEn": "Sorry to barge in, boys.",
    "exAr": "معلش إني دخلت عليكم كده.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "owe",
@@ -1071,31 +1313,41 @@
    "exEn": "I still owe you one, Sarah.",
    "exAr": "أنا لسه مدين لك بجميل يا سارة.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "stand up for",
    "ar": "يقف في صف حد ويدافع عنه",
    "exEn": "You stood up for me this morning.",
    "exAr": "وقفتي في صفي الصبح.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "take a stand",
    "ar": "يتخذ موقف شجاع",
    "exEn": "What made you take a stand?",
    "exAr": "إيه اللي خلاك تاخدي موقف زي ده؟",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "live and let live",
    "ar": "عيش ودع غيرك يعيش",
    "exEn": "I believe in live and let live.",
    "exAr": "أنا مؤمنة بمبدأ عيش ودع غيرك يعيش.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "open-minded",
@@ -1103,23 +1355,30 @@
    "exEn": "I try to stay open-minded.",
    "exAr": "بحاول أفضل عقل متفتح.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "false alarm",
    "ar": "إنذار كاذب",
    "exEn": "False alarm, David.",
    "exAr": "إنذار كاذب يا ديفيد.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "observe the Sabbath",
    "ar": "يحفظ السبت ويلتزم بشعائره",
    "exEn": "I'd love a shot of the challah before you observe the Sabbath.",
    "exAr": "نفسي أصور الحلّة قبل ما تحفظوا السبت.",
-   "cat": "religion",
-   "sub": "الدين"
+   "cat": "expressions",
+   "sub": "الدين",
+   "kind": "expression",
+   "origCat": "religion",
+   "origSub": "الدين"
   },
   {
    "en": "unplug",
@@ -1127,47 +1386,63 @@
    "exEn": "We have to unplug for our day of rest.",
    "exAr": "لازم نفصل كل حاجة في يوم راحتنا.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "put on a front",
    "ar": "يعمل واجهة، يظهر خلاف حقيقته",
    "exEn": "His uncle may be a genuinely pious man, but David is putting on a front.",
    "exAr": "عمه ممكن يكون راجل تقي بجد، بس ديفيد عامل واجهة مزيفة.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "lean on your faith",
    "ar": "استند على إيمانك",
    "exEn": "Lean on your faith and take this as a loan between brothers.",
    "exAr": "استند على إيمانك وخد ده قرض بين أخين.",
-   "cat": "religion",
-   "sub": "الدين"
+   "cat": "expressions",
+   "sub": "الدين",
+   "kind": "expression",
+   "origCat": "religion",
+   "origSub": "الدين"
   },
   {
    "en": "get back on your feet",
    "ar": "يقف على رجله تاني بعد أزمة",
    "exEn": "Take this until you get back on your feet.",
    "exAr": "خد ده لحد ما تقف على رجلك.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "a blessing in disguise",
    "ar": "محنة طلعت في الآخر نعمة",
    "exEn": "It turned out to be a blessing in disguise.",
    "exAr": "طلعت في الآخر محنة في ثوب نعمة.",
-   "cat": "religion",
-   "sub": "الدين"
+   "cat": "expressions",
+   "sub": "الدين",
+   "kind": "expression",
+   "origCat": "religion",
+   "origSub": "الدين"
   },
   {
    "en": "run into",
    "ar": "يقابل حد بالصدفة",
    "exEn": "I ran into my ex-girlfriend on the way home.",
    "exAr": "قابلت خطيبتي السابقة بالصدفة وأنا مروّح.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "scripture",
@@ -1175,39 +1450,52 @@
    "exEn": "He was reading scripture all night.",
    "exAr": "كان بيقرأ في الكتب المقدسة طول الليل.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "give in to temptation",
    "ar": "يستسلم للإغراء",
    "exEn": "So I don't give in to temptation.",
    "exAr": "علشان ما أستسلمش للإغراء.",
-   "cat": "religion",
-   "sub": "الدين"
+   "cat": "expressions",
+   "sub": "الدين",
+   "kind": "expression",
+   "origCat": "religion",
+   "origSub": "الدين"
   },
   {
    "en": "dirty money",
    "ar": "فلوس حرام أو مشبوهة",
    "exEn": "I won't take David's dirty money.",
    "exAr": "مش هاخد فلوس ديفيد المشبوهة.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "interest-free loan",
    "ar": "قرض بدون فوائد (قرض حسن)",
    "exEn": "Take this as an interest-free loan between brothers.",
    "exAr": "خد ده قرض حسن بدون فوائد بين أخين.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "answer to my prayer",
    "ar": "استجابة لدعائي",
    "exEn": "You're an answer to my prayer, Tarek.",
    "exAr": "إنت استجابة لدعائي يا طارق.",
-   "cat": "religion",
-   "sub": "الدين"
+   "cat": "expressions",
+   "sub": "الدين",
+   "kind": "expression",
+   "origCat": "religion",
+   "origSub": "الدين"
   },
   {
    "en": "pastor",
@@ -1215,15 +1503,19 @@
    "exEn": "My pastor always says God works in mysterious ways.",
    "exAr": "راعي الكنيسة بتاعي دايماً بيقول إن ربنا بيدبّر بطرق غامضة.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "God works in mysterious ways",
    "ar": "ربنا بيدبّر بطرق غامضة علينا",
    "exEn": "My pastor always says God works in mysterious ways.",
    "exAr": "راعي الكنيسة بتاعي دايماً بيقول إن ربنا بيدبّر بطرق غامضة.",
-   "cat": "religion",
-   "sub": "الدين"
+   "cat": "expressions",
+   "sub": "الدين",
+   "kind": "expression",
+   "origCat": "religion",
+   "origSub": "الدين"
   },
   {
    "en": "coincidence",
@@ -1231,95 +1523,129 @@
    "exEn": "What an odd coincidence.",
    "exAr": "صدفة غريبة قوي.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "cross a sacred line",
    "ar": "يتخطى خط أحمر مقدس",
    "exEn": "Let's hope your crowd doesn't cross a sacred line.",
    "exAr": "لنتمنى إن شلتك ما تتخطاش خط مقدس.",
-   "cat": "religion",
-   "sub": "الدين"
+   "cat": "expressions",
+   "sub": "الدين",
+   "kind": "expression",
+   "origCat": "religion",
+   "origSub": "الدين"
   },
   {
    "en": "bad blood",
    "ar": "عداوة قديمة مكتومة",
    "exEn": "Don't drag old bad blood into my project.",
    "exAr": "ما تجرّش عداوات قديمة لمشروعي.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "have your hands full",
    "ar": "مشغول على الآخر، إيدك مليانة",
    "exEn": "Looks like Tarek has his hands full.",
    "exAr": "واضح إن طارق إيده مشغولة على الآخر.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "keep the peace",
    "ar": "يحافظ على السلام ويفضّ النزاع",
    "exEn": "He has his hands full keeping the peace.",
    "exAr": "إيده مشغولة وهو بيحافظ على السلام.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "keep someone's name out of your mouth",
    "ar": "ما تجيبش سيرة حد غالي على لسانك",
    "exEn": "Keep my sister's name out of your mouth.",
    "exAr": "ما تجيبش سيرة أختي على لسانك.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "stay off my block",
    "ar": "ابعد عن منطقتي",
    "exEn": "Stay off my block, Kevin.",
    "exAr": "ابعد عن منطقتي يا كيفن.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "cross the line",
    "ar": "يتخطى حدوده، يعدّي الخط الأحمر",
    "exEn": "You crossed the line once.",
    "exAr": "إنت اتخطيت حدودك مرة.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "don't push your luck",
    "ar": "ما تجازفش، ما تزقّش حظك",
    "exEn": "Don't push your luck tonight.",
    "exAr": "ما تجازفش بحظك الليلة دي.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "I hear you",
    "ar": "أنا فاهمك وحاسس بكلامك",
    "exEn": "I hear you, Raj.",
    "exAr": "أنا فاهمك يا راج.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "pick a fight",
    "ar": "يفتعل خناقة",
    "exEn": "I'm not here to pick a fight.",
    "exAr": "أنا مش هنا جاي خناقة.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "cross paths",
    "ar": "طرقنا تتقاطع، نتقابل بالصدفة",
    "exEn": "I'm sure we'll cross paths again.",
    "exAr": "متأكد إن طرقنا هتتقاطع تاني.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "mass",
@@ -1327,7 +1653,8 @@
    "exEn": "Right after Sunday mass…",
    "exAr": "على طول بعد قداس الأحد…",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "parish",
@@ -1335,23 +1662,30 @@
    "exEn": "We open the parish hall.",
    "exAr": "بنفتح قاعة الرعية.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "count on",
    "ar": "يعتمد على، واثق إنه مش هيخذلك",
    "exEn": "Forty families are counting on us.",
    "exAr": "أربعين أسرة بتعتمد علينا.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "lend a helping hand",
    "ar": "يمد يد العون والمساعدة",
    "exEn": "Thank you both for lending a helping hand.",
    "exAr": "شكرًا ليكم الاتنين إنكم مدّيتوا يد العون.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "clergy",
@@ -1359,7 +1693,8 @@
    "exEn": "Our clergy and congregations can stand together.",
    "exAr": "رجال الدين والمصلين عندنا يقدروا يقفوا مع بعض.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "congregation",
@@ -1367,7 +1702,8 @@
    "exEn": "Our clergy and congregations stand together.",
    "exAr": "رجال الدين والمصلين عندنا بيقفوا مع بعض.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "synagogue",
@@ -1375,63 +1711,85 @@
    "exEn": "Our church, mosque and synagogue stand together.",
    "exAr": "كنيستنا ومسجدنا ومعبدنا واقفين مع بعض.",
    "cat": "religion",
-   "sub": "الدين"
+   "sub": "الدين",
+   "kind": "word"
   },
   {
    "en": "Abrahamic house",
    "ar": "البيت الإبراهيمي (فكرة تجمع الأديان في بيت واحد)",
    "exEn": "Maybe one day we can build one Abrahamic house.",
    "exAr": "ممكن يوم من الأيام نبني بيت إبراهيمي واحد.",
-   "cat": "religion",
-   "sub": "الدين"
+   "cat": "expressions",
+   "sub": "الدين",
+   "kind": "expression",
+   "origCat": "religion",
+   "origSub": "الدين"
   },
   {
    "en": "shoulder to shoulder",
    "ar": "كتف بكتف، جنب بعض",
    "exEn": "We can stand shoulder to shoulder.",
    "exAr": "نقدر نقف كتف بكتف.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "blur the lines",
    "ar": "يميّع الحدود الفاصلة",
    "exEn": "Let's not blur the lines.",
    "exAr": "تعالى ما نسيبهاش تميّع الحدود.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "actions speak louder than words",
    "ar": "الأفعال أبلغ من الأقوال",
    "exEn": "Actions speak louder than words, gentlemen.",
    "exAr": "الأفعال أبلغ من الأقوال يا جماعة.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "draw the line",
    "ar": "يحط خط أحمر فاصل",
    "exEn": "Let's draw the line at letting forty families freeze outside.",
    "exAr": "تعالى نحط الحد عند إن أربعين أسرة تتجمد بره.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "debt collector",
    "ar": "محصل ديون",
    "exEn": "How's that debt collector treating you?",
    "exAr": "محصل الديون عامل معاك إيه؟",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "How's … treating you?",
    "ar": "الدنيا عاملة إيه معاك في…؟",
    "exEn": "How's your new job treating you?",
    "exAr": "وظيفتك الجديدة عاملة معاك إيه؟",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "provide",
@@ -1439,7 +1797,8 @@
    "exEn": "God provided, David.",
    "exAr": "ربنا رزق يا ديفيد.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "favor",
@@ -1447,15 +1806,19 @@
    "exEn": "I don't need any favors.",
    "exAr": "أنا مش محتاج أي جمايل من حد.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "no way",
    "ar": "مستحيل، ما يمكنش",
    "exEn": "No way, bagels weigh this much.",
    "exAr": "مستحيل، البيجل وزنه يكون كده.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "weigh",
@@ -1463,15 +1826,19 @@
    "exEn": "These bagels weigh too much.",
    "exAr": "البيجل ده وزنه زيادة قوي.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "false bottom",
    "ar": "قاع مزدوج سري في صندوق أو شنطة",
    "exEn": "A false bottom with Goldstein's stamp.",
    "exAr": "قاع مزدوج وعليه ختم جولدستين.",
-   "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "cat": "expressions",
+   "sub": "حوار ومحادثة",
+   "kind": "expression",
+   "origCat": "dialogue",
+   "origSub": "حوار الأديان"
   },
   {
    "en": "penthouse",
@@ -1479,7 +1846,8 @@
    "exEn": "Addressed to a Manhattan penthouse.",
    "exAr": "العنوان شقة فاخرة في مانهاتن.",
    "cat": "dialogue",
-   "sub": "حوار الأديان"
+   "sub": "حوار الأديان",
+   "kind": "word"
   },
   {
    "en": "Music",
@@ -1487,7 +1855,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "music",
-   "sub": "الموسيقى"
+   "sub": "الموسيقى",
+   "kind": "word"
   },
   {
    "en": "Guitar",
@@ -1495,7 +1864,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "music",
-   "sub": "الموسيقى"
+   "sub": "الموسيقى",
+   "kind": "word"
   },
   {
    "en": "Flute",
@@ -1503,7 +1873,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "music",
-   "sub": "الموسيقى"
+   "sub": "الموسيقى",
+   "kind": "word"
   },
   {
    "en": "Playlist",
@@ -1511,7 +1882,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "music",
-   "sub": "الموسيقى"
+   "sub": "الموسيقى",
+   "kind": "word"
   },
   {
    "en": "Melody",
@@ -1519,7 +1891,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "music",
-   "sub": "الموسيقى"
+   "sub": "الموسيقى",
+   "kind": "word"
   },
   {
    "en": "Lyrics",
@@ -1527,7 +1900,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "music",
-   "sub": "الموسيقى"
+   "sub": "الموسيقى",
+   "kind": "word"
   },
   {
    "en": "Practice",
@@ -1535,7 +1909,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "music",
-   "sub": "الموسيقى"
+   "sub": "الموسيقى",
+   "kind": "word"
   },
   {
    "en": "Perform",
@@ -1543,7 +1918,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "music",
-   "sub": "الموسيقى"
+   "sub": "الموسيقى",
+   "kind": "word"
   },
   {
    "en": "Voice",
@@ -1551,7 +1927,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "music",
-   "sub": "الموسيقى"
+   "sub": "الموسيقى",
+   "kind": "word"
   },
   {
    "en": "Festival",
@@ -1559,7 +1936,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "music",
-   "sub": "الموسيقى"
+   "sub": "الموسيقى",
+   "kind": "word"
   },
   {
    "en": "Reporter",
@@ -1567,7 +1945,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "music",
-   "sub": "الموسيقى"
+   "sub": "الموسيقى",
+   "kind": "word"
   },
   {
    "en": "Airport",
@@ -1575,15 +1954,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "Check-in desk",
    "ar": "مكتب تسجيل الوصول",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "السفر العام"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "السفر العام"
   },
   {
    "en": "Customs",
@@ -1591,7 +1974,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "Pilot",
@@ -1599,15 +1983,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "Flight attendant",
    "ar": "مضيف أو مضيفة طيران",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "السفر العام"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "السفر العام"
   },
   {
    "en": "Passenger",
@@ -1615,15 +2003,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "Travel documents",
    "ar": "أوراق السفر",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "السفر العام"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "السفر العام"
   },
   {
    "en": "Visa",
@@ -1631,7 +2023,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "Ticket",
@@ -1639,15 +2032,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "Boarding pass",
    "ar": "بطاقة الصعود للطائرة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "السفر العام"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "السفر العام"
   },
   {
    "en": "Bags",
@@ -1655,23 +2052,30 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "Baggage claim",
    "ar": "استلام الأمتعة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "السفر العام"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "السفر العام"
   },
   {
    "en": "Baggage claim area",
    "ar": "منطقة استلام الأمتعة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "السفر العام"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "السفر العام"
   },
   {
    "en": "Departure",
@@ -1679,7 +2083,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "Conductor",
@@ -1687,7 +2092,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "Apartment",
@@ -1695,7 +2101,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن"
+   "sub": "البيت والسكن",
+   "kind": "word"
   },
   {
    "en": "House",
@@ -1703,7 +2110,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن"
+   "sub": "البيت والسكن",
+   "kind": "word"
   },
   {
    "en": "Villa",
@@ -1711,7 +2119,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن"
+   "sub": "البيت والسكن",
+   "kind": "word"
   },
   {
    "en": "Cottage",
@@ -1719,7 +2128,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن"
+   "sub": "البيت والسكن",
+   "kind": "word"
   },
   {
    "en": "Balcony",
@@ -1727,7 +2137,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن"
+   "sub": "البيت والسكن",
+   "kind": "word"
   },
   {
    "en": "Garden",
@@ -1735,7 +2146,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن"
+   "sub": "البيت والسكن",
+   "kind": "word"
   },
   {
    "en": "Garage",
@@ -1743,7 +2155,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن"
+   "sub": "البيت والسكن",
+   "kind": "word"
   },
   {
    "en": "Gate",
@@ -1751,7 +2164,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن"
+   "sub": "البيت والسكن",
+   "kind": "word"
   },
   {
    "en": "Rent",
@@ -1759,7 +2173,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن"
+   "sub": "البيت والسكن",
+   "kind": "word"
   },
   {
    "en": "Lease",
@@ -1767,7 +2182,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن"
+   "sub": "البيت والسكن",
+   "kind": "word"
   },
   {
    "en": "Landlord",
@@ -1775,7 +2191,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن"
+   "sub": "البيت والسكن",
+   "kind": "word"
   },
   {
    "en": "Deposit",
@@ -1783,7 +2200,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن"
+   "sub": "البيت والسكن",
+   "kind": "word"
   },
   {
    "en": "Mortgage",
@@ -1791,7 +2209,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "home",
-   "sub": "البيت والسكن"
+   "sub": "البيت والسكن",
+   "kind": "word"
   },
   {
    "en": "Library",
@@ -1799,7 +2218,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "places",
-   "sub": "الحي والخدمات"
+   "sub": "الحي والخدمات",
+   "kind": "word"
   },
   {
    "en": "Supermarket",
@@ -1807,7 +2227,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "places",
-   "sub": "الحي والخدمات"
+   "sub": "الحي والخدمات",
+   "kind": "word"
   },
   {
    "en": "Bakery",
@@ -1815,7 +2236,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "places",
-   "sub": "الحي والخدمات"
+   "sub": "الحي والخدمات",
+   "kind": "word"
   },
   {
    "en": "Pharmacy",
@@ -1823,15 +2245,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "places",
-   "sub": "الحي والخدمات"
+   "sub": "الحي والخدمات",
+   "kind": "word"
   },
   {
    "en": "Post office",
    "ar": "مكتب بريد",
    "exEn": "",
    "exAr": "",
-   "cat": "places",
-   "sub": "الحي والخدمات"
+   "cat": "expressions",
+   "sub": "الأماكن",
+   "kind": "expression",
+   "origCat": "places",
+   "origSub": "الحي والخدمات"
   },
   {
    "en": "Cafe",
@@ -1839,7 +2265,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "places",
-   "sub": "الحي والخدمات"
+   "sub": "الحي والخدمات",
+   "kind": "word"
   },
   {
    "en": "Cinema",
@@ -1847,15 +2274,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "places",
-   "sub": "الحي والخدمات"
+   "sub": "الحي والخدمات",
+   "kind": "word"
   },
   {
    "en": "Police station",
    "ar": "قسم شرطة",
    "exEn": "",
    "exAr": "",
-   "cat": "places",
-   "sub": "الحي والخدمات"
+   "cat": "expressions",
+   "sub": "الأماكن",
+   "kind": "expression",
+   "origCat": "places",
+   "origSub": "الحي والخدمات"
   },
   {
    "en": "Hospital",
@@ -1863,15 +2294,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "places",
-   "sub": "الحي والخدمات"
+   "sub": "الحي والخدمات",
+   "kind": "word"
   },
   {
    "en": "Bus stop",
    "ar": "موقف أتوبيس",
    "exEn": "",
    "exAr": "",
-   "cat": "places",
-   "sub": "الحي والخدمات"
+   "cat": "expressions",
+   "sub": "الأماكن",
+   "kind": "expression",
+   "origCat": "places",
+   "origSub": "الحي والخدمات"
   },
   {
    "en": "Shopkeeper",
@@ -1879,7 +2314,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "places",
-   "sub": "الحي والخدمات"
+   "sub": "الحي والخدمات",
+   "kind": "word"
   },
   {
    "en": "Mailman",
@@ -1887,15 +2323,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "places",
-   "sub": "الحي والخدمات"
+   "sub": "الحي والخدمات",
+   "kind": "word"
   },
   {
    "en": "Police officer",
    "ar": "ضابط شرطة",
    "exEn": "",
    "exAr": "",
-   "cat": "places",
-   "sub": "الحي والخدمات"
+   "cat": "expressions",
+   "sub": "الأماكن",
+   "kind": "expression",
+   "origCat": "places",
+   "origSub": "الحي والخدمات"
   },
   {
    "en": "Playground",
@@ -1903,7 +2343,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "places",
-   "sub": "الحي والخدمات"
+   "sub": "الحي والخدمات",
+   "kind": "word"
   },
   {
    "en": "Crosswalk",
@@ -1911,7 +2352,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "places",
-   "sub": "الحي والخدمات"
+   "sub": "الحي والخدمات",
+   "kind": "word"
   },
   {
    "en": "Bench",
@@ -1919,7 +2361,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "places",
-   "sub": "الحي والخدمات"
+   "sub": "الحي والخدمات",
+   "kind": "word"
   },
   {
    "en": "Website",
@@ -1927,7 +2370,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "sub": "التسوق أونلاين",
+   "kind": "word"
   },
   {
    "en": "Account",
@@ -1935,7 +2379,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "sub": "التسوق أونلاين",
+   "kind": "word"
   },
   {
    "en": "Password",
@@ -1943,7 +2388,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "sub": "التسوق أونلاين",
+   "kind": "word"
   },
   {
    "en": "Login",
@@ -1951,23 +2397,30 @@
    "exEn": "",
    "exAr": "",
    "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "sub": "التسوق أونلاين",
+   "kind": "word"
   },
   {
    "en": "Sign up",
    "ar": "يعمل حساب جديد",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "cat": "expressions",
+   "sub": "التسوق",
+   "kind": "expression",
+   "origCat": "shopping",
+   "origSub": "التسوق أونلاين"
   },
   {
    "en": "Shopping cart",
    "ar": "سلة المشتريات",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "cat": "expressions",
+   "sub": "التسوق",
+   "kind": "expression",
+   "origCat": "shopping",
+   "origSub": "التسوق أونلاين"
   },
   {
    "en": "Wishlist",
@@ -1975,7 +2428,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "sub": "التسوق أونلاين",
+   "kind": "word"
   },
   {
    "en": "Item",
@@ -1983,7 +2437,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "sub": "التسوق أونلاين",
+   "kind": "word"
   },
   {
    "en": "Product",
@@ -1991,7 +2446,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "sub": "التسوق أونلاين",
+   "kind": "word"
   },
   {
    "en": "Size",
@@ -1999,7 +2455,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "sub": "التسوق أونلاين",
+   "kind": "word"
   },
   {
    "en": "Color",
@@ -2007,15 +2464,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "sub": "التسوق أونلاين",
+   "kind": "word"
   },
   {
    "en": "Add to cart",
    "ar": "أضف للسلة",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "cat": "expressions",
+   "sub": "التسوق",
+   "kind": "expression",
+   "origCat": "shopping",
+   "origSub": "التسوق أونلاين"
   },
   {
    "en": "Delivery",
@@ -2023,23 +2484,30 @@
    "exEn": "",
    "exAr": "",
    "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "sub": "التسوق أونلاين",
+   "kind": "word"
   },
   {
    "en": "Shipping address",
    "ar": "عنوان الشحن",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "cat": "expressions",
+   "sub": "التسوق",
+   "kind": "expression",
+   "origCat": "shopping",
+   "origSub": "التسوق أونلاين"
   },
   {
    "en": "Billing address",
    "ar": "عنوان الفاتورة",
    "exEn": "",
    "exAr": "",
-   "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "cat": "expressions",
+   "sub": "التسوق",
+   "kind": "expression",
+   "origCat": "shopping",
+   "origSub": "التسوق أونلاين"
   },
   {
    "en": "Payment",
@@ -2047,7 +2515,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "sub": "التسوق أونلاين",
+   "kind": "word"
   },
   {
    "en": "Order",
@@ -2055,7 +2524,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "sub": "التسوق أونلاين",
+   "kind": "word"
   },
   {
    "en": "Review",
@@ -2063,7 +2533,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "sub": "التسوق أونلاين",
+   "kind": "word"
   },
   {
    "en": "Refund",
@@ -2071,7 +2542,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shopping",
-   "sub": "التسوق أونلاين"
+   "sub": "التسوق أونلاين",
+   "kind": "word"
   },
   {
    "en": "desk",
@@ -2079,7 +2551,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "chair",
@@ -2087,7 +2560,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "chalk",
@@ -2095,7 +2569,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "chalkboard",
@@ -2103,7 +2578,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "cupboard",
@@ -2111,7 +2587,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "pen",
@@ -2119,7 +2596,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "pencil",
@@ -2127,7 +2605,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "eraser",
@@ -2135,7 +2614,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "rubber",
@@ -2143,7 +2623,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "ruler",
@@ -2151,7 +2632,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "notebook",
@@ -2159,7 +2641,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "book",
@@ -2167,7 +2650,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "sharpener",
@@ -2175,7 +2659,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "marker",
@@ -2183,7 +2668,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "computer",
@@ -2191,7 +2677,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "tablet",
@@ -2199,7 +2686,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "projector",
@@ -2207,7 +2695,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "screen",
@@ -2215,7 +2704,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "speaker",
@@ -2223,7 +2713,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "map",
@@ -2231,7 +2722,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "globe",
@@ -2239,7 +2731,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "clock",
@@ -2247,7 +2740,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "watch",
@@ -2255,7 +2749,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "poster",
@@ -2263,7 +2758,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "dictionary",
@@ -2271,7 +2767,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "الصف والأدوات"
+   "sub": "الصف والأدوات",
+   "kind": "word"
   },
   {
    "en": "revise",
@@ -2279,15 +2776,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "عادات المذاكرة"
+   "sub": "عادات المذاكرة",
+   "kind": "word"
   },
   {
    "en": "concentrate on",
    "ar": "يركّز على",
    "exEn": "",
    "exAr": "",
-   "cat": "school",
-   "sub": "الصف والأدوات"
+   "cat": "expressions",
+   "sub": "المدرسة",
+   "kind": "expression",
+   "origCat": "school",
+   "origSub": "الصف والأدوات"
   },
   {
    "en": "organize",
@@ -2295,7 +2796,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "عادات المذاكرة"
+   "sub": "عادات المذاكرة",
+   "kind": "word"
   },
   {
    "en": "schedule",
@@ -2303,7 +2805,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "عادات المذاكرة"
+   "sub": "عادات المذاكرة",
+   "kind": "word"
   },
   {
    "en": "memorize",
@@ -2311,15 +2814,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "عادات المذاكرة"
+   "sub": "عادات المذاكرة",
+   "kind": "word"
   },
   {
    "en": "take notes",
    "ar": "يدوّن ملاحظات",
    "exEn": "",
    "exAr": "",
-   "cat": "school",
-   "sub": "الصف والأدوات"
+   "cat": "expressions",
+   "sub": "المدرسة",
+   "kind": "expression",
+   "origCat": "school",
+   "origSub": "الصف والأدوات"
   },
   {
    "en": "procrastinate",
@@ -2327,7 +2834,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "عادات المذاكرة"
+   "sub": "عادات المذاكرة",
+   "kind": "word"
   },
   {
    "en": "forget",
@@ -2335,7 +2843,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "عادات المذاكرة"
+   "sub": "عادات المذاكرة",
+   "kind": "word"
   },
   {
    "en": "distract",
@@ -2343,7 +2852,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "عادات المذاكرة"
+   "sub": "عادات المذاكرة",
+   "kind": "word"
   },
   {
    "en": "bookstore",
@@ -2351,7 +2861,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "عادات المذاكرة"
+   "sub": "عادات المذاكرة",
+   "kind": "word"
   },
   {
    "en": "pupil",
@@ -2359,7 +2870,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "classmate",
@@ -2367,7 +2879,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "principal",
@@ -2375,7 +2888,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "headmaster",
@@ -2383,7 +2897,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "teacher",
@@ -2391,7 +2906,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "mentor",
@@ -2399,7 +2915,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "ask",
@@ -2407,7 +2924,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "answer",
@@ -2415,7 +2933,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "teach",
@@ -2423,15 +2942,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "give homework",
    "ar": "يعطي واجب",
    "exEn": "",
    "exAr": "",
-   "cat": "school",
-   "sub": "الصف والأدوات"
+   "cat": "expressions",
+   "sub": "المدرسة",
+   "kind": "expression",
+   "origCat": "school",
+   "origSub": "الصف والأدوات"
   },
   {
    "en": "grade",
@@ -2439,7 +2962,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "mark",
@@ -2447,7 +2971,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "year",
@@ -2455,7 +2980,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "discipline",
@@ -2463,15 +2989,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "listen to",
    "ar": "يستمع إلى",
    "exEn": "",
    "exAr": "",
-   "cat": "school",
-   "sub": "الصف والأدوات"
+   "cat": "expressions",
+   "sub": "المدرسة",
+   "kind": "expression",
+   "origCat": "school",
+   "origSub": "الصف والأدوات"
   },
   {
    "en": "study",
@@ -2479,23 +3009,30 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "participate in",
    "ar": "يشارك في",
    "exEn": "",
    "exAr": "",
-   "cat": "school",
-   "sub": "الصف والأدوات"
+   "cat": "expressions",
+   "sub": "المدرسة",
+   "kind": "expression",
+   "origCat": "school",
+   "origSub": "الصف والأدوات"
   },
   {
    "en": "raise a hand",
    "ar": "يرفع إيده",
    "exEn": "",
    "exAr": "",
-   "cat": "school",
-   "sub": "الصف والأدوات"
+   "cat": "expressions",
+   "sub": "المدرسة",
+   "kind": "expression",
+   "origCat": "school",
+   "origSub": "الصف والأدوات"
   },
   {
    "en": "cheat",
@@ -2503,7 +3040,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "respect",
@@ -2511,7 +3049,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "strict",
@@ -2519,7 +3058,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "patient",
@@ -2527,7 +3067,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "helpful",
@@ -2535,7 +3076,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "funny",
@@ -2543,7 +3085,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "serious",
@@ -2551,7 +3094,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المدرسون والطلاب"
+   "sub": "المدرسون والطلاب",
+   "kind": "word"
   },
   {
    "en": "subject",
@@ -2559,7 +3103,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "maths",
@@ -2567,7 +3112,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "math",
@@ -2575,7 +3121,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "history",
@@ -2583,15 +3130,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "ancient civilizations",
    "ar": "الحضارات القديمة",
    "exEn": "",
    "exAr": "",
-   "cat": "school",
-   "sub": "الصف والأدوات"
+   "cat": "expressions",
+   "sub": "المدرسة",
+   "kind": "expression",
+   "origCat": "school",
+   "origSub": "الصف والأدوات"
   },
   {
    "en": "geography",
@@ -2599,7 +3150,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "literature",
@@ -2607,7 +3159,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "biology",
@@ -2615,7 +3168,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "chemistry",
@@ -2623,7 +3177,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "physics",
@@ -2631,7 +3186,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "science",
@@ -2639,7 +3195,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "compulsory",
@@ -2647,7 +3204,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "exam",
@@ -2655,7 +3213,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "test",
@@ -2663,7 +3222,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "quiz",
@@ -2671,7 +3231,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "score",
@@ -2679,15 +3240,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "living things",
    "ar": "كائنات حية",
    "exEn": "",
    "exAr": "",
-   "cat": "school",
-   "sub": "الصف والأدوات"
+   "cat": "expressions",
+   "sub": "المدرسة",
+   "kind": "expression",
+   "origCat": "school",
+   "origSub": "الصف والأدوات"
   },
   {
    "en": "matter",
@@ -2695,7 +3260,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "energy",
@@ -2703,7 +3269,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "motion",
@@ -2711,7 +3278,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "force",
@@ -2719,7 +3287,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "substance",
@@ -2727,7 +3296,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "school",
-   "sub": "المواد والامتحانات"
+   "sub": "المواد والامتحانات",
+   "kind": "word"
   },
   {
    "en": "stress",
@@ -2735,7 +3305,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "conflict",
@@ -2743,7 +3314,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "argument",
@@ -2751,7 +3323,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "mistake",
@@ -2759,7 +3332,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "failure",
@@ -2767,7 +3341,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "unemployment",
@@ -2775,7 +3350,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "resignation",
@@ -2783,7 +3359,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "advice",
@@ -2791,7 +3368,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "guidance",
@@ -2799,7 +3377,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "solution",
@@ -2807,7 +3386,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "senior",
@@ -2815,7 +3395,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "support",
@@ -2823,7 +3404,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "management",
@@ -2831,7 +3413,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "HR",
@@ -2839,7 +3422,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "difficult",
@@ -2847,7 +3431,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "negative",
@@ -2855,7 +3440,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "constructive",
@@ -2863,7 +3449,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "confidence",
@@ -2871,7 +3458,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "encouragement",
@@ -2879,7 +3467,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "productivity",
@@ -2887,7 +3476,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "training",
@@ -2895,7 +3485,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "colleague",
@@ -2903,7 +3494,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الثقافة والصراعات"
+   "sub": "الثقافة والصراعات",
+   "kind": "word"
   },
   {
    "en": "salary",
@@ -2911,7 +3503,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الرواتب والمزايا"
+   "sub": "الرواتب والمزايا",
+   "kind": "word"
   },
   {
    "en": "income",
@@ -2919,7 +3512,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الرواتب والمزايا"
+   "sub": "الرواتب والمزايا",
+   "kind": "word"
   },
   {
    "en": "paycheck",
@@ -2927,15 +3521,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الرواتب والمزايا"
+   "sub": "الرواتب والمزايا",
+   "kind": "word"
   },
   {
    "en": "pay slip",
    "ar": "قسيمة المرتب (بريطاني)",
    "exEn": "",
    "exAr": "",
-   "cat": "work",
-   "sub": "مهارات العمل"
+   "cat": "expressions",
+   "sub": "العمل",
+   "kind": "expression",
+   "origCat": "work",
+   "origSub": "مهارات العمل"
   },
   {
    "en": "holiday",
@@ -2943,7 +3541,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الرواتب والمزايا"
+   "sub": "الرواتب والمزايا",
+   "kind": "word"
   },
   {
    "en": "vacation",
@@ -2951,15 +3550,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الرواتب والمزايا"
+   "sub": "الرواتب والمزايا",
+   "kind": "word"
   },
   {
    "en": "sick leave",
    "ar": "إجازة مرضية",
    "exEn": "",
    "exAr": "",
-   "cat": "work",
-   "sub": "مهارات العمل"
+   "cat": "expressions",
+   "sub": "العمل",
+   "kind": "expression",
+   "origCat": "work",
+   "origSub": "مهارات العمل"
   },
   {
    "en": "leave",
@@ -2967,15 +3570,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الرواتب والمزايا"
+   "sub": "الرواتب والمزايا",
+   "kind": "word"
   },
   {
    "en": "maternity leave",
    "ar": "إجازة وضع للأم",
    "exEn": "",
    "exAr": "",
-   "cat": "work",
-   "sub": "مهارات العمل"
+   "cat": "expressions",
+   "sub": "العمل",
+   "kind": "expression",
+   "origCat": "work",
+   "origSub": "مهارات العمل"
   },
   {
    "en": "tax",
@@ -2983,7 +3590,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الرواتب والمزايا"
+   "sub": "الرواتب والمزايا",
+   "kind": "word"
   },
   {
    "en": "bonus",
@@ -2991,7 +3599,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الرواتب والمزايا"
+   "sub": "الرواتب والمزايا",
+   "kind": "word"
   },
   {
    "en": "benefits",
@@ -2999,7 +3608,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الرواتب والمزايا"
+   "sub": "الرواتب والمزايا",
+   "kind": "word"
   },
   {
    "en": "skills",
@@ -3007,7 +3617,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "communication",
@@ -3015,7 +3626,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "teamwork",
@@ -3023,7 +3635,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "leadership",
@@ -3031,15 +3644,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "problem solving",
    "ar": "حل المشكلات",
    "exEn": "",
    "exAr": "",
-   "cat": "work",
-   "sub": "مهارات العمل"
+   "cat": "expressions",
+   "sub": "العمل",
+   "kind": "expression",
+   "origCat": "work",
+   "origSub": "مهارات العمل"
   },
   {
    "en": "creativity",
@@ -3047,7 +3664,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "responsibility",
@@ -3055,7 +3673,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "decision-making",
@@ -3063,7 +3682,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "reliable",
@@ -3071,7 +3691,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "flexible",
@@ -3079,7 +3700,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "hard-working",
@@ -3087,7 +3709,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "task",
@@ -3095,7 +3718,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "duty",
@@ -3103,7 +3727,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "obligation",
@@ -3111,15 +3736,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "job description",
    "ar": "الوصف الوظيفي",
    "exEn": "",
    "exAr": "",
-   "cat": "work",
-   "sub": "مهارات العمل"
+   "cat": "expressions",
+   "sub": "العمل",
+   "kind": "expression",
+   "origCat": "work",
+   "origSub": "مهارات العمل"
   },
   {
    "en": "supervise",
@@ -3127,7 +3756,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "efficient",
@@ -3135,7 +3765,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "interview",
@@ -3143,7 +3774,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مقابلة العمل"
+   "sub": "مقابلة العمل",
+   "kind": "word"
   },
   {
    "en": "employer",
@@ -3151,7 +3783,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مقابلة العمل"
+   "sub": "مقابلة العمل",
+   "kind": "word"
   },
   {
    "en": "employee",
@@ -3159,7 +3792,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مقابلة العمل"
+   "sub": "مقابلة العمل",
+   "kind": "word"
   },
   {
    "en": "candidate",
@@ -3167,7 +3801,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مقابلة العمل"
+   "sub": "مقابلة العمل",
+   "kind": "word"
   },
   {
    "en": "applicant",
@@ -3175,7 +3810,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مقابلة العمل"
+   "sub": "مقابلة العمل",
+   "kind": "word"
   },
   {
    "en": "CV",
@@ -3183,15 +3819,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "curriculum vitae",
    "ar": "السيرة الذاتية (الاسم الكامل)",
    "exEn": "",
    "exAr": "",
-   "cat": "work",
-   "sub": "مهارات العمل"
+   "cat": "expressions",
+   "sub": "العمل",
+   "kind": "expression",
+   "origCat": "work",
+   "origSub": "مهارات العمل"
   },
   {
    "en": "resume",
@@ -3199,15 +3839,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مقابلة العمل"
+   "sub": "مقابلة العمل",
+   "kind": "word"
   },
   {
    "en": "cover letter",
    "ar": "خطاب التقديم مع السيرة",
    "exEn": "",
    "exAr": "",
-   "cat": "work",
-   "sub": "مهارات العمل"
+   "cat": "expressions",
+   "sub": "العمل",
+   "kind": "expression",
+   "origCat": "work",
+   "origSub": "مهارات العمل"
   },
   {
    "en": "position",
@@ -3215,7 +3859,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مقابلة العمل"
+   "sub": "مقابلة العمل",
+   "kind": "word"
   },
   {
    "en": "qualified",
@@ -3223,7 +3868,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مقابلة العمل"
+   "sub": "مقابلة العمل",
+   "kind": "word"
   },
   {
    "en": "prepared",
@@ -3231,7 +3877,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مقابلة العمل"
+   "sub": "مقابلة العمل",
+   "kind": "word"
   },
   {
    "en": "professional",
@@ -3239,7 +3886,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مقابلة العمل"
+   "sub": "مقابلة العمل",
+   "kind": "word"
   },
   {
    "en": "successful",
@@ -3247,7 +3895,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مقابلة العمل"
+   "sub": "مقابلة العمل",
+   "kind": "word"
   },
   {
    "en": "unsuccessful",
@@ -3255,7 +3904,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مقابلة العمل"
+   "sub": "مقابلة العمل",
+   "kind": "word"
   },
   {
    "en": "laptop",
@@ -3263,7 +3913,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الأدوات والمكتب"
+   "sub": "الأدوات والمكتب",
+   "kind": "word"
   },
   {
    "en": "printer",
@@ -3271,7 +3922,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الأدوات والمكتب"
+   "sub": "الأدوات والمكتب",
+   "kind": "word"
   },
   {
    "en": "phone",
@@ -3279,7 +3931,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الأدوات والمكتب"
+   "sub": "الأدوات والمكتب",
+   "kind": "word"
   },
   {
    "en": "document",
@@ -3287,15 +3940,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الأدوات والمكتب"
+   "sub": "الأدوات والمكتب",
+   "kind": "word"
   },
   {
    "en": "administrative assistant",
    "ar": "مساعد إداري",
    "exEn": "",
    "exAr": "",
-   "cat": "work",
-   "sub": "مهارات العمل"
+   "cat": "expressions",
+   "sub": "العمل",
+   "kind": "expression",
+   "origCat": "work",
+   "origSub": "مهارات العمل"
   },
   {
    "en": "audience",
@@ -3303,7 +3960,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الأدوات والمكتب"
+   "sub": "الأدوات والمكتب",
+   "kind": "word"
   },
   {
    "en": "presentation",
@@ -3311,7 +3969,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الأدوات والمكتب"
+   "sub": "الأدوات والمكتب",
+   "kind": "word"
   },
   {
    "en": "memo",
@@ -3319,7 +3978,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الأدوات والمكتب"
+   "sub": "الأدوات والمكتب",
+   "kind": "word"
   },
   {
    "en": "reception",
@@ -3327,7 +3987,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الأدوات والمكتب"
+   "sub": "الأدوات والمكتب",
+   "kind": "word"
   },
   {
    "en": "hallway",
@@ -3335,7 +3996,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الأدوات والمكتب"
+   "sub": "الأدوات والمكتب",
+   "kind": "word"
   },
   {
    "en": "corridor",
@@ -3343,7 +4005,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الأدوات والمكتب"
+   "sub": "الأدوات والمكتب",
+   "kind": "word"
   },
   {
    "en": "cubicle",
@@ -3351,7 +4014,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الأدوات والمكتب"
+   "sub": "الأدوات والمكتب",
+   "kind": "word"
   },
   {
    "en": "meeting",
@@ -3359,7 +4023,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الأدوات والمكتب"
+   "sub": "الأدوات والمكتب",
+   "kind": "word"
   },
   {
    "en": "full-time",
@@ -3367,7 +4032,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الوظائف والمهن"
+   "sub": "الوظائف والمهن",
+   "kind": "word"
   },
   {
    "en": "part-time",
@@ -3375,7 +4041,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الوظائف والمهن"
+   "sub": "الوظائف والمهن",
+   "kind": "word"
   },
   {
    "en": "job",
@@ -3383,7 +4050,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "مهارات العمل"
+   "sub": "مهارات العمل",
+   "kind": "word"
   },
   {
    "en": "occupation",
@@ -3391,7 +4059,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الوظائف والمهن"
+   "sub": "الوظائف والمهن",
+   "kind": "word"
   },
   {
    "en": "career",
@@ -3399,7 +4068,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الوظائف والمهن"
+   "sub": "الوظائف والمهن",
+   "kind": "word"
   },
   {
    "en": "journalist",
@@ -3407,7 +4077,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الوظائف والمهن"
+   "sub": "الوظائف والمهن",
+   "kind": "word"
   },
   {
    "en": "doctor",
@@ -3415,7 +4086,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الوظائف والمهن"
+   "sub": "الوظائف والمهن",
+   "kind": "word"
   },
   {
    "en": "nurse",
@@ -3423,7 +4095,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الوظائف والمهن"
+   "sub": "الوظائف والمهن",
+   "kind": "word"
   },
   {
    "en": "engineer",
@@ -3431,7 +4104,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الوظائف والمهن"
+   "sub": "الوظائف والمهن",
+   "kind": "word"
   },
   {
    "en": "driver",
@@ -3439,7 +4113,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الوظائف والمهن"
+   "sub": "الوظائف والمهن",
+   "kind": "word"
   },
   {
    "en": "firefighter",
@@ -3447,7 +4122,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الوظائف والمهن"
+   "sub": "الوظائف والمهن",
+   "kind": "word"
   },
   {
    "en": "lawyer",
@@ -3455,7 +4131,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الوظائف والمهن"
+   "sub": "الوظائف والمهن",
+   "kind": "word"
   },
   {
    "en": "architect",
@@ -3463,7 +4140,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الوظائف والمهن"
+   "sub": "الوظائف والمهن",
+   "kind": "word"
   },
   {
    "en": "construction",
@@ -3471,23 +4149,30 @@
    "exEn": "",
    "exAr": "",
    "cat": "work",
-   "sub": "الوظائف والمهن"
+   "sub": "الوظائف والمهن",
+   "kind": "word"
   },
   {
    "en": "lost luggage",
    "ar": "شنط ضايعة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "المشاكل والحلول"
   },
   {
    "en": "missed flight",
    "ar": "طيران فاتك",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "المشاكل والحلول"
   },
   {
    "en": "delay",
@@ -3495,7 +4180,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "sub": "المشاكل والحلول",
+   "kind": "word"
   },
   {
    "en": "cancellation",
@@ -3503,7 +4189,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "sub": "المشاكل والحلول",
+   "kind": "word"
   },
   {
    "en": "overbooked",
@@ -3511,7 +4198,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "sub": "المشاكل والحلول",
+   "kind": "word"
   },
   {
    "en": "theft",
@@ -3519,7 +4207,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "sub": "المشاكل والحلول",
+   "kind": "word"
   },
   {
    "en": "emergency",
@@ -3527,7 +4216,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "sub": "المشاكل والحلول",
+   "kind": "word"
   },
   {
    "en": "insurance",
@@ -3535,7 +4225,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "sub": "المشاكل والحلول",
+   "kind": "word"
   },
   {
    "en": "complaint",
@@ -3543,7 +4234,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "sub": "المشاكل والحلول",
+   "kind": "word"
   },
   {
    "en": "replacement",
@@ -3551,7 +4243,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "sub": "المشاكل والحلول",
+   "kind": "word"
   },
   {
    "en": "rebook",
@@ -3559,7 +4252,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "sub": "المشاكل والحلول",
+   "kind": "word"
   },
   {
    "en": "reschedule",
@@ -3567,23 +4261,30 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "sub": "المشاكل والحلول",
+   "kind": "word"
   },
   {
    "en": "customer service",
    "ar": "خدمة العملاء",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "المشاكل والحلول"
   },
   {
    "en": "first aid",
    "ar": "إسعافات أولية",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "المشاكل والحلول"
   },
   {
    "en": "patience",
@@ -3591,15 +4292,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "sub": "المشاكل والحلول",
+   "kind": "word"
   },
   {
    "en": "traffic jam",
    "ar": "زحمة مرور",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "المشاكل والحلول"
   },
   {
    "en": "terminal",
@@ -3607,7 +4312,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المشاكل والحلول"
+   "sub": "المشاكل والحلول",
+   "kind": "word"
   },
   {
    "en": "underground",
@@ -3615,7 +4321,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "subway",
@@ -3623,7 +4330,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "station",
@@ -3631,7 +4339,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "platform",
@@ -3639,7 +4348,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "line",
@@ -3647,15 +4357,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "ticket machine",
    "ar": "ماكينة التذاكر",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "السفر العام"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "السفر العام"
   },
   {
    "en": "turnstile",
@@ -3663,7 +4377,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "carpool",
@@ -3671,7 +4386,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "shuttle",
@@ -3679,7 +4395,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "السفر العام"
+   "sub": "السفر العام",
+   "kind": "word"
   },
   {
    "en": "backpacking",
@@ -3687,7 +4404,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "hiking",
@@ -3695,7 +4413,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "swimming",
@@ -3703,7 +4422,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "sunbathing",
@@ -3711,7 +4431,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "surfing",
@@ -3719,7 +4440,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "diving",
@@ -3727,7 +4449,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "exploring",
@@ -3735,7 +4458,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "tourist",
@@ -3743,7 +4467,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "traveler",
@@ -3751,7 +4476,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "journey",
@@ -3759,7 +4485,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "trip",
@@ -3767,7 +4494,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "tour",
@@ -3775,7 +4503,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "guide",
@@ -3783,7 +4512,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "itinerary",
@@ -3791,7 +4521,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "exciting",
@@ -3799,7 +4530,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "relaxing",
@@ -3807,7 +4539,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "adventurous",
@@ -3815,7 +4548,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "unforgettable",
@@ -3823,7 +4557,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "resort",
@@ -3831,7 +4566,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "unpack",
@@ -3839,7 +4575,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "sunglasses",
@@ -3847,7 +4584,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "العطلات والأنشطة"
+   "sub": "العطلات والأنشطة",
+   "kind": "word"
   },
   {
    "en": "attraction",
@@ -3855,7 +4593,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المعالم والأنشطة"
+   "sub": "المعالم والأنشطة",
+   "kind": "word"
   },
   {
    "en": "aquarium",
@@ -3863,15 +4602,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المعالم والأنشطة"
+   "sub": "المعالم والأنشطة",
+   "kind": "word"
   },
   {
    "en": "theme park",
    "ar": "مدينة ملاهي",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "المعالم والأنشطة"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "المعالم والأنشطة"
   },
   {
    "en": "sightseeing",
@@ -3879,23 +4622,30 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المعالم والأنشطة"
+   "sub": "المعالم والأنشطة",
+   "kind": "word"
   },
   {
    "en": "guided tour",
    "ar": "جولة مع مرشد",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "المعالم والأنشطة"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "المعالم والأنشطة"
   },
   {
    "en": "entry fee",
    "ar": "رسوم الدخول",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "المعالم والأنشطة"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "المعالم والأنشطة"
   },
   {
    "en": "souvenir",
@@ -3903,7 +4653,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المعالم والأنشطة"
+   "sub": "المعالم والأنشطة",
+   "kind": "word"
   },
   {
    "en": "discount",
@@ -3911,7 +4662,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المعالم والأنشطة"
+   "sub": "المعالم والأنشطة",
+   "kind": "word"
   },
   {
    "en": "excursion",
@@ -3919,7 +4671,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المعالم والأنشطة"
+   "sub": "المعالم والأنشطة",
+   "kind": "word"
   },
   {
    "en": "museum",
@@ -3927,7 +4680,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المعالم والأنشطة"
+   "sub": "المعالم والأنشطة",
+   "kind": "word"
   },
   {
    "en": "monument",
@@ -3935,7 +4689,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المعالم والأنشطة"
+   "sub": "المعالم والأنشطة",
+   "kind": "word"
   },
   {
    "en": "hotel",
@@ -3943,7 +4698,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "الفندق والإقامة"
+   "sub": "الفندق والإقامة",
+   "kind": "word"
   },
   {
    "en": "hostel",
@@ -3951,15 +4707,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "الفندق والإقامة"
+   "sub": "الفندق والإقامة",
+   "kind": "word"
   },
   {
    "en": "guest house",
    "ar": "بيت ضيافة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "الفندق والإقامة"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "الفندق والإقامة"
   },
   {
    "en": "motel",
@@ -3967,23 +4727,30 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "الفندق والإقامة"
+   "sub": "الفندق والإقامة",
+   "kind": "word"
   },
   {
    "en": "single room",
    "ar": "أوضة فردية",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "الفندق والإقامة"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "الفندق والإقامة"
   },
   {
    "en": "double room",
    "ar": "أوضة مزدوجة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "الفندق والإقامة"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "الفندق والإقامة"
   },
   {
    "en": "suite",
@@ -3991,7 +4758,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "الفندق والإقامة"
+   "sub": "الفندق والإقامة",
+   "kind": "word"
   },
   {
    "en": "lobby",
@@ -3999,15 +4767,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "الفندق والإقامة"
+   "sub": "الفندق والإقامة",
+   "kind": "word"
   },
   {
    "en": "key card",
    "ar": "كارت مفتاح الأوضة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "الفندق والإقامة"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "الفندق والإقامة"
   },
   {
    "en": "spa",
@@ -4015,31 +4787,41 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "الفندق والإقامة"
+   "sub": "الفندق والإقامة",
+   "kind": "word"
   },
   {
    "en": "check in",
    "ar": "تسجيل الوصول",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "الفندق والإقامة"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "الفندق والإقامة"
   },
   {
    "en": "check out",
    "ar": "تسجيل المغادرة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "الفندق والإقامة"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "الفندق والإقامة"
   },
   {
    "en": "laundry service",
    "ar": "خدمة غسيل الهدوم",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "الفندق والإقامة"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "الفندق والإقامة"
   },
   {
    "en": "concierge",
@@ -4047,7 +4829,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "الفندق والإقامة"
+   "sub": "الفندق والإقامة",
+   "kind": "word"
   },
   {
    "en": "reservation",
@@ -4055,7 +4838,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "الفندق والإقامة"
+   "sub": "الفندق والإقامة",
+   "kind": "word"
   },
   {
    "en": "carriage",
@@ -4063,23 +4847,30 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "القطر والأتوبيس"
+   "sub": "القطر والأتوبيس",
+   "kind": "word"
   },
   {
    "en": "passenger car",
    "ar": "عربية ركاب (أمريكي)",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "القطر والأتوبيس"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "القطر والأتوبيس"
   },
   {
    "en": "ticket office",
    "ar": "شباك التذاكر",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "القطر والأتوبيس"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "القطر والأتوبيس"
   },
   {
    "en": "timetable",
@@ -4087,7 +4878,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "القطر والأتوبيس"
+   "sub": "القطر والأتوبيس",
+   "kind": "word"
   },
   {
    "en": "railway",
@@ -4095,7 +4887,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "القطر والأتوبيس"
+   "sub": "القطر والأتوبيس",
+   "kind": "word"
   },
   {
    "en": "railroad",
@@ -4103,7 +4896,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "القطر والأتوبيس"
+   "sub": "القطر والأتوبيس",
+   "kind": "word"
   },
   {
    "en": "track",
@@ -4111,31 +4905,41 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "القطر والأتوبيس"
+   "sub": "القطر والأتوبيس",
+   "kind": "word"
   },
   {
    "en": "express train",
    "ar": "قطر سريع",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "القطر والأتوبيس"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "القطر والأتوبيس"
   },
   {
    "en": "sleeper train",
    "ar": "قطر بيه أوض نوم",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "القطر والأتوبيس"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "القطر والأتوبيس"
   },
   {
    "en": "bus station",
    "ar": "موقف أتوبيسات كبير",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "القطر والأتوبيس"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "القطر والأتوبيس"
   },
   {
    "en": "route",
@@ -4143,7 +4947,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "القطر والأتوبيس"
+   "sub": "القطر والأتوبيس",
+   "kind": "word"
   },
   {
    "en": "luggage",
@@ -4151,7 +4956,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المطار والطيران"
+   "sub": "المطار والطيران",
+   "kind": "word"
   },
   {
    "en": "carry-on",
@@ -4159,7 +4965,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المطار والطيران"
+   "sub": "المطار والطيران",
+   "kind": "word"
   },
   {
    "en": "runway",
@@ -4167,23 +4974,30 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المطار والطيران"
+   "sub": "المطار والطيران",
+   "kind": "word"
   },
   {
    "en": "aisle seat",
    "ar": "كرسي على الممر",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "المطار والطيران"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "المطار والطيران"
   },
   {
    "en": "window seat",
    "ar": "كرسي جنب الشباك",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "المطار والطيران"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "المطار والطيران"
   },
   {
    "en": "turbulence",
@@ -4191,15 +5005,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "travel",
-   "sub": "المطار والطيران"
+   "sub": "المطار والطيران",
+   "kind": "word"
   },
   {
    "en": "jet lag",
    "ar": "إرهاق تغيير التوقيت",
    "exEn": "",
    "exAr": "",
-   "cat": "travel",
-   "sub": "المطار والطيران"
+   "cat": "expressions",
+   "sub": "السفر",
+   "kind": "expression",
+   "origCat": "travel",
+   "origSub": "المطار والطيران"
   },
   {
    "en": "hose",
@@ -4207,7 +5025,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "gloves",
@@ -4215,7 +5034,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "pot",
@@ -4223,7 +5043,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "dig",
@@ -4231,7 +5052,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "water",
@@ -4239,7 +5061,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "grow",
@@ -4247,7 +5070,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "cut",
@@ -4255,7 +5079,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "prune",
@@ -4263,23 +5088,30 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "vegetable garden",
    "ar": "حديقة خضار",
    "exEn": "",
    "exAr": "",
-   "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "cat": "expressions",
+   "sub": "الطبيعة",
+   "kind": "expression",
+   "origCat": "nature",
+   "origSub": "الحديقة والزرع"
   },
   {
    "en": "flower bed",
    "ar": "حوض زهور",
    "exEn": "",
    "exAr": "",
-   "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "cat": "expressions",
+   "sub": "الطبيعة",
+   "kind": "expression",
+   "origCat": "nature",
+   "origSub": "الحديقة والزرع"
   },
   {
    "en": "orchard",
@@ -4287,7 +5119,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "compost",
@@ -4295,7 +5128,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "fertilizer",
@@ -4303,7 +5137,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "soil",
@@ -4311,7 +5146,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "sunlight",
@@ -4319,7 +5155,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "shade",
@@ -4327,7 +5164,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "greenhouse",
@@ -4335,7 +5173,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "rake",
@@ -4343,7 +5182,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "plant",
@@ -4351,7 +5191,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "tree",
@@ -4359,7 +5200,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "overgrown",
@@ -4367,39 +5209,52 @@
    "exEn": "",
    "exAr": "",
    "cat": "nature",
-   "sub": "الحديقة والزرع"
+   "sub": "الحديقة والزرع",
+   "kind": "word"
   },
   {
    "en": "morning routine",
    "ar": "روتين الصبح",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "wake up",
    "ar": "يصحى من النوم",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "brush teeth",
    "ar": "يغسل سنانه",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "wash your face",
    "ar": "يغسل وشه",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "shower",
@@ -4407,167 +5262,228 @@
    "exEn": "",
    "exAr": "",
    "cat": "daily",
-   "sub": "الروتين اليومي"
+   "sub": "الروتين اليومي",
+   "kind": "word"
   },
   {
    "en": "take a shower",
    "ar": "يستحمى (أمريكي)",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "have a shower",
    "ar": "يستحمى (بريطاني)",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "afternoon routine",
    "ar": "روتين بعد الضهر",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "night routine",
    "ar": "روتين بالليل",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "wash the dishes",
    "ar": "يغسل المواعين",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "do the dishes",
    "ar": "يغسل المواعين (أمريكي)",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "do the washing up",
    "ar": "يغسل المواعين (بريطاني)",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "prepare clothes",
    "ar": "يجهّز هدوم اليوم اللي بعده",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "family meeting",
    "ar": "لمة العيلة",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "movie night",
    "ar": "ليلة فيلم",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "film night",
    "ar": "ليلة فيلم (بريطاني)",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "visiting relatives",
    "ar": "زيارة الأقارب",
    "exEn": "",
    "exAr": "",
-   "cat": "daily",
-   "sub": "الروتين اليومي"
+   "cat": "expressions",
+   "sub": "الحياة اليومية",
+   "kind": "expression",
+   "origCat": "daily",
+   "origSub": "الروتين اليومي"
   },
   {
    "en": "mass incarceration",
    "ar": "الحبس الجماعي",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "private prison",
    "ar": "سجن خاص",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "for-profit prison",
    "ar": "سجن بيكسب فلوس",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "locked up",
    "ar": "محبوس",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "doing time",
    "ar": "بيقضي مدة العقوبة",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "behind bars",
    "ar": "ورا القضبان",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "cash cow",
    "ar": "مصدر فلوس سهل وضخم",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "stock ticker",
    "ar": "شريط أسعار الأسهم",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "investor",
@@ -4575,39 +5491,52 @@
    "exEn": "",
    "exAr": "",
    "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "sub": "السياسة والاقتصاد",
+   "kind": "word"
   },
   {
    "en": "prison industrial complex",
    "ar": "مجمع السجون الصناعي",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "occupancy quota",
    "ar": "نسبة إشغال مضمونة",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "taxpayer money",
    "ar": "فلوس دافعي الضرايب",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "petty crime",
    "ar": "جريمة صغيرة",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "misdemeanor",
@@ -4615,7 +5544,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "sub": "السياسة والاقتصاد",
+   "kind": "word"
   },
   {
    "en": "felony",
@@ -4623,7 +5553,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "sub": "السياسة والاقتصاد",
+   "kind": "word"
   },
   {
    "en": "fine",
@@ -4631,15 +5562,19 @@
    "exEn": "",
    "exAr": "",
    "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "sub": "السياسة والاقتصاد",
+   "kind": "word"
   },
   {
    "en": "conflict of interest",
    "ar": "تضارب مصالح",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "bail",
@@ -4647,47 +5582,63 @@
    "exEn": "",
    "exAr": "",
    "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "sub": "السياسة والاقتصاد",
+   "kind": "word"
   },
   {
    "en": "post bail",
    "ar": "يدفع الكفالة",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "public defender",
    "ar": "محامي المعونة",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "plea bargain",
    "ar": "اتفاق اعتراف مقابل تخفيف",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "plead guilty",
    "ar": "يعترف بالذنب",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "felony record",
    "ar": "سابقة جناية",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "inmate",
@@ -4695,23 +5646,30 @@
    "exEn": "",
    "exAr": "",
    "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "sub": "السياسة والاقتصاد",
+   "kind": "word"
   },
   {
    "en": "prison labor",
    "ar": "عمل السجناء",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "minimum wage",
    "ar": "الحد الأدنى للأجور",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "loophole",
@@ -4719,39 +5677,52 @@
    "exEn": "",
    "exAr": "",
    "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "sub": "السياسة والاقتصاد",
+   "kind": "word"
   },
   {
    "en": "second-class citizen",
    "ar": "مواطن من الدرجة التانية",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "criminal record",
    "ar": "سجل جنائي",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "revolving door",
    "ar": "باب دوار (يرجع للسجن)",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "Wall Street",
    "ar": "وول ستريت",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "Congress",
@@ -4759,7 +5730,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "sub": "السياسة والاقتصاد",
+   "kind": "word"
   },
   {
    "en": "Democrats",
@@ -4767,7 +5739,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "sub": "السياسة والاقتصاد",
+   "kind": "word"
   },
   {
    "en": "Republicans",
@@ -4775,7 +5748,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "sub": "السياسة والاقتصاد",
+   "kind": "word"
   },
   {
    "en": "lobbyist",
@@ -4783,7 +5757,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "sub": "السياسة والاقتصاد",
+   "kind": "word"
   },
   {
    "en": "debate",
@@ -4791,7 +5766,8 @@
    "exEn": "",
    "exAr": "",
    "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "sub": "السياسة والاقتصاد",
+   "kind": "word"
   },
   {
    "en": "election",
@@ -4799,55 +5775,74 @@
    "exEn": "",
    "exAr": "",
    "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "sub": "السياسة والاقتصاد",
+   "kind": "word"
   },
   {
    "en": "paycheck to paycheck",
    "ar": "من الراتب للراتب",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "flat broke",
    "ar": "مفلس تماماً",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "rat race",
    "ar": "سباق الفئران، لفة الشغل اللي مش بتخلص",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "the American dream",
    "ar": "الحلم الأمريكي",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "carrot and stick",
    "ar": "العصاية والجزرة",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   },
   {
    "en": "dangling a carrot",
    "ar": "بيعلّق الجزرة قدامك",
    "exEn": "",
    "exAr": "",
-   "cat": "shifra",
-   "sub": "السياسة والاقتصاد"
+   "cat": "expressions",
+   "sub": "شفرة أمريكا",
+   "kind": "expression",
+   "origCat": "shifra",
+   "origSub": "السياسة والاقتصاد"
   }
  ]
 }
