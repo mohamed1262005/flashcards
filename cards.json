@@ -1,7 +1,7 @@
 {
- "version": 12,
+ "version": 13,
  "updated": "2026-12-18",
- "count": 385,
+ "count": 400,
  "categories": [
   {
    "id": "basics",
@@ -2736,6 +2736,111 @@
   {
    "en": "efficient",
    "ar": "فعّال، من غير هدر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "interview",
+   "ar": "مقابلة عمل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "employer",
+   "ar": "صاحب العمل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "employee",
+   "ar": "موظف",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "candidate",
+   "ar": "مرشح للوظيفة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "applicant",
+   "ar": "متقدم للوظيفة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "CV",
+   "ar": "السيرة الذاتية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "curriculum vitae",
+   "ar": "السيرة الذاتية (الاسم الكامل)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "resume",
+   "ar": "السيرة الذاتية (أمريكي)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "cover letter",
+   "ar": "خطاب التقديم مع السيرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "position",
+   "ar": "وظيفة، منصب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "qualified",
+   "ar": "مؤهل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "prepared",
+   "ar": "مستعد، مجهّز نفسه",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "professional",
+   "ar": "محترف، مهني",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "successful",
+   "ar": "ناجح",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "unsuccessful",
+   "ar": "غير ناجح",
    "exEn": "",
    "exAr": "",
    "cat": "work"
