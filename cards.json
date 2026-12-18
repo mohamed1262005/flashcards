@@ -1,7 +1,7 @@
 {
- "version": 35,
+ "version": 37,
  "updated": "2026-12-18",
- "count": 699,
+ "count": 726,
  "categories": [
   {
    "id": "basics",
@@ -6751,6 +6751,249 @@
    "cat": "food",
    "sub": "المطعم",
    "kind": "expression"
+  },
+  {
+   "en": "coffee",
+   "ar": "قهوة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "cappuccino",
+   "ar": "كابتشينو",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "hot chocolate",
+   "ar": "شوكولاتة ساخنة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "expression"
+  },
+  {
+   "en": "milkshake",
+   "ar": "ميلك شيك",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "smoothie",
+   "ar": "سموذي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "wine",
+   "ar": "نبيت",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "beer",
+   "ar": "بيرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "cocktail",
+   "ar": "كوكتيل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "cup",
+   "ar": "فنجان، كوباية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "glass",
+   "ar": "كوباية زجاج",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "mug",
+   "ar": "كوباية بيد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "can",
+   "ar": "علبة كانز",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "jug",
+   "ar": "إبريق",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "roast",
+   "ar": "يشوي في الفرن",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الطبخ والوصفات",
+   "kind": "word"
+  },
+  {
+   "en": "bake",
+   "ar": "يخبز",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الطبخ والوصفات",
+   "kind": "word"
+  },
+  {
+   "en": "steam",
+   "ar": "يطهو على البخار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الطبخ والوصفات",
+   "kind": "word"
+  },
+  {
+   "en": "stir",
+   "ar": "يقلّب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الطبخ والوصفات",
+   "kind": "word"
+  },
+  {
+   "en": "mix",
+   "ar": "يخلط",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الطبخ والوصفات",
+   "kind": "word"
+  },
+  {
+   "en": "pan",
+   "ar": "طاسة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الطبخ والوصفات",
+   "kind": "word"
+  },
+  {
+   "en": "stove",
+   "ar": "بوتاجاز، موقد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الطبخ والوصفات",
+   "kind": "word"
+  },
+  {
+   "en": "knife",
+   "ar": "سكينة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الطبخ والوصفات",
+   "kind": "word"
+  },
+  {
+   "en": "cutting board",
+   "ar": "لوح التقطيع",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الطبخ والوصفات",
+   "kind": "expression"
+  },
+  {
+   "en": "bowl",
+   "ar": "سلطانية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الطبخ والوصفات",
+   "kind": "word"
+  },
+  {
+   "en": "cooking method",
+   "ar": "طريقة الطهي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الطبخ والوصفات",
+   "kind": "expression"
+  },
+  {
+   "en": "ingredients",
+   "ar": "مكونات",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الطبخ والوصفات",
+   "kind": "word"
+  },
+  {
+   "en": "flour",
+   "ar": "دقيق",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الطبخ والوصفات",
+   "kind": "word"
+  },
+  {
+   "en": "recipe",
+   "ar": "وصفة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الطبخ والوصفات",
+   "kind": "word"
   }
  ]
 }
