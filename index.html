@@ -107,6 +107,21 @@ button{font-family:inherit}
 .cat-tile .cbar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
 .cat-tile .cbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold))}
 .sheet-note{margin:14px 4px 0;font-size:12px;color:var(--muted);line-height:1.65}
+/* edit sheet + search results */
+.edit-media{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 8px}
+.edit-media .btn{flex:0 0 auto;padding:9px 12px;min-height:38px;font-size:12.5px}
+.edit-preview{margin:4px 0 10px}
+.edit-preview img{max-width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.edit-preview audio{width:100%;margin-top:8px}
+.lib-results{max-height:56vh;overflow:auto;margin-top:10px}
+.lib-row{display:flex;align-items:center;gap:10px;width:100%;text-align:start;font-family:inherit;border:1px solid var(--line);background:var(--surface-2);border-radius:14px;padding:11px 12px;margin-bottom:8px;cursor:pointer;color:var(--ink)}
+.lib-row strong{font-size:14.5px;font-weight:600;direction:ltr;unicode-bidi:isolate}
+.lib-row span{font-size:12px;color:var(--muted)}
+.lib-row .lib-cat{margin-inline-start:auto;font-size:11px;color:var(--muted);white-space:nowrap}
+.card-img{max-width:100%;max-height:150px;border-radius:14px;border:1px solid var(--line);margin-bottom:6px}
+.card-aud{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--line);color:var(--accent);font-family:inherit;font-size:13px;font-weight:600;border-radius:12px;padding:8px 12px;cursor:pointer;margin:4px 0}
+.lib-empty{font-size:12.5px;color:var(--muted);text-align:center;padding:16px 0}
+
 /* library: sources, streak, sheet rows */
 .streak{margin:-6px 4px 14px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;min-height:16px}
 .src-list{display:flex;flex-direction:column;gap:9px}
@@ -264,8 +279,17 @@ button{font-family:inherit}
 
 /* ---------- pronunciation practice ---------- */
 /* ---------- practice ---------- */
-.pr-modes{display:flex;gap:8px;margin:4px 4px 14px}
-.pr-mode{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;padding:10px 6px;border-radius:13px;cursor:pointer;transition:background .15s ease,color .15s ease}
+.pr-modes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 4px 14px}
+.pr-mode{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;padding:10px 13px;border-radius:13px;cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease}
+.pr-dirs{display:flex;gap:8px;margin:-2px 0 12px}
+.pr-dir{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;padding:9px 8px;border-radius:12px;cursor:pointer}
+.pr-dir[aria-selected=true]{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent)}
+.pr-opt{width:100%;text-align:start;font-family:inherit;font-size:15.5px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:14px 15px;cursor:pointer;margin-bottom:9px;transition:transform .12s ease,background .15s ease,border-color .15s ease}
+.pr-opt:active{transform:scale(.99)}
+.pr-opt.ok{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+.pr-opt.bad{background:rgba(179,64,47,.10);border-color:var(--danger);color:var(--danger)}
+.pr-opt:disabled{cursor:default}
+.pr-opts{margin-top:6px}
 .pr-mode[aria-selected=true]{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
 .pr-start{width:100%;margin:0 0 18px}
 .pr-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:22px 20px;margin-bottom:14px}
@@ -469,7 +493,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
         <svg class="i"><use href="#i-up"></use></svg> استيراد
       </button>
     </div>
-    <p class="backup-note">نسخة JSON بترجّع كل حاجة زي ما هي (كلماتك وتقدمك وجدول المراجعة). ملف CSV بيفتح في Excel أو Google Sheets، وفيه كل الكلمات مع تقدمك. الاستيراد بيقبل الاتنين: نسخة JSON بترجّع كل حاجة، أو ملف CSV فيه كلمات جديدة بتتضاف لقسم «كلماتي».</p>
+    <p class="backup-note"><b>نسخة JSON</b> بتحفظ كل حاجة على جهازك: كلماتك، تقدمك، جدول المراجعة، والوضع الليلي. <b>الاسترجاع من نسخة JSON بيستبدل اللي على الجهاز باللي في الملف</b>، فاعمل نسخة الأول لو مش متأكد.<br><b>ملف CSV</b> بيفتح في Excel أو Google Sheets وفيه كل الكلمات مع تقدمك، و<b>استيراده بيضيف</b> الكلمات الجديدة لقسم «كلماتي» من غير ما يلمس اللي عندك.</p>
 
     <form class="add-panel" id="addPanel" autocomplete="off">
       <div class="field">
@@ -501,9 +525,16 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     <div class="decks subs" id="practiceSubs" hidden></div>
 
     <div class="pr-modes" id="prModes" role="tablist" aria-label="نوع التمرين">
-      <button class="pr-mode" data-mode="spell" type="button">تهجّي الكلمة</button>
+      <button class="pr-mode" data-mode="mix" type="button" aria-selected="true">كل الأنواع</button>
+      <button class="pr-mode" data-mode="choice" type="button">اختيار من متعدد</button>
+      <button class="pr-mode" data-mode="spell" type="button">اكتب الكلمة</button>
+      <button class="pr-mode" data-mode="listen" type="button">اسمع واكتب</button>
       <button class="pr-mode" data-mode="blank" type="button">أكمل الجملة</button>
-      <button class="pr-mode" data-mode="mix" type="button" aria-selected="true">الاثنين مع بعض</button>
+    </div>
+
+    <div class="pr-dirs" id="prDirs" role="tablist" aria-label="اتجاه السؤال">
+      <button class="pr-dir" data-dir="ar2en" type="button" aria-selected="true">عربي ← إنجليزي</button>
+      <button class="pr-dir" data-dir="en2ar" type="button">إنجليزي ← عربي</button>
     </div>
 
     <button class="btn btn-primary pr-start" id="prStart" type="button">ابدأ تمرين من ١٠ أسئلة</button>
@@ -619,7 +650,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   function loadCards() {
     var cached = null;
     try { cached = JSON.parse(localStorage.getItem(CARDS_KEY) || 'null'); } catch (e) { cached = null; }
-    if (cached && cached.words && cached.words.length) applyCards(cached.words, cached.categories);
+    if (cached && cached.words && cached.words.length) { applyCards(cached.words, cached.categories); applyEdits(); }
 
     if (typeof fetch !== 'function') return;
     fetch(CARDS_URL, {cache: 'no-store'}).then(function (res) {
@@ -631,6 +662,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
         localStorage.setItem(CARDS_KEY, JSON.stringify({version: data.version || 0, words: data.words, categories: data.categories || []}));
       } catch (e) {}
       applyCards(data.words, data.categories);
+      applyEdits();
       renderDecks();
       renderSubdecks();
       renderCards();
@@ -653,6 +685,9 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       sub: '',
       known: {},
       srs: {},
+      edits: {},
+      hidden: {},
+      media: {},
       streak: {count: 0, last: '', day: '', done: 0},
       autoSpeak: true,
       daily: null,
@@ -673,6 +708,9 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     if (!s.streak || typeof s.streak !== 'object') s.streak = {count: 0, last: '', day: '', done: 0};
     if (typeof s.src !== 'string' || !s.src) s.src = (s.cat === 'shifra') ? 'shifra' : 'taleek';
     if (typeof s.autoSpeak !== 'boolean') s.autoSpeak = true;
+    if (!s.edits || typeof s.edits !== 'object') s.edits = {};
+    if (!s.hidden || typeof s.hidden !== 'object') s.hidden = {};
+    if (!s.media || typeof s.media !== 'object') s.media = {};
     if (typeof s.kind !== 'string' || !s.kind) s.kind = 'all';
     if (s.srs) { for (var sk in s.srs) if (s.srs.hasOwnProperty(sk) && !s.srs[sk].due) delete s.srs[sk]; }
     if (!s.cat) s.cat = 'all';
@@ -962,9 +1000,44 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   function applyImportFile(text) {
     var t = String(text || '').replace(/^\ufeff/, '').trim();
     if (!t) { toast('الملف فاضي'); return; }
-    if (t.charAt(0) === '{' || t.charAt(0) === '[') { applyImport(t); return; }
+    if (t.charAt(0) === '{' || t.charAt(0) === '[') {
+      openConfirm('استرجاع نسخة JSON',
+        'ده بيستبدل الكلمات والتقدم وجدول المراجعة اللي على الجهاز باللي في الملف. لو عندك حاجة عايز تحافظ عليها، اعمل «نسخة JSON» الأول وارجع استوردها بعدين.',
+        'استرجع الملف',
+        function () { applyImport(t); });
+      return;
+    }
     importCSV(t);
   }
+
+  var confirmAction = null;
+
+  function openConfirm(title, body, okLabel, action) {
+    var sheet = document.getElementById('confirmSheet');
+    if (!sheet) { if (typeof window.confirm === 'function' && window.confirm(body)) action(); return; }
+    confirmAction = action;
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmBody').textContent = body;
+    document.getElementById('confirmOk').textContent = okLabel || 'كمّل';
+    sheet.hidden = false;
+  }
+
+  function closeConfirm() {
+    var sheet = document.getElementById('confirmSheet');
+    if (sheet) sheet.hidden = true;
+    confirmAction = null;
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#confirmCancel') || t.closest('#confirmClose') || t.closest('#confirmBack')) { closeConfirm(); return; }
+    if (t.closest('#confirmOk')) {
+      var fn = confirmAction;
+      closeConfirm();
+      if (fn) fn();
+    }
+  });
 
   function parseCSV(text) {
     var rows = [], row = [], cur = '', q = false, i, c;
@@ -1063,6 +1136,266 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       applyImportFile(payload);
     }
   };
+
+
+  /* ------------------------------------------------------------------
+     one word: edit, picture, sound, delete  (the sheets live after this
+     script, so every element is looked up when it is needed)
+  ------------------------------------------------------------------ */
+  var editWord = null, editCustom = false;
+
+  function $id(x) { return document.getElementById(x); }
+
+  function mediaBlock(w) {
+    var md = state.media[keyOf(w)];
+    if (!md || (!md.img && !md.aud)) return null;
+    var wrap = el('div', 'card-media');
+    if (md.img) {
+      var im = document.createElement('img');
+      im.className = 'card-img';
+      im.src = md.img;
+      im.alt = '';
+      wrap.appendChild(im);
+    }
+    if (md.aud) {
+      var pb = el('button', 'card-aud', '<svg class="i"><use href="#i-sound"></use></svg> تسجيلك للكلمة');
+      pb.type = 'button';
+      pb.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        try { new Audio(md.aud).play(); } catch (e) { toast('مش عرفت أشغّل التسجيل'); }
+      });
+      wrap.appendChild(pb);
+    }
+    return wrap;
+  }
+
+  function paintEditPreview() {
+    var box = $id('edPreview');
+    if (!box) return;
+    if (!editWord) { box.innerHTML = ''; return; }
+    var md = state.media[keyOf(editWord)] || {};
+    var html = '';
+    if (md.img) html += '<img src="' + md.img + '" alt="">';
+    if (md.aud) html += '<audio controls src="' + md.aud + '"></audio>';
+    box.innerHTML = html || '<span class="lib-empty">مفيش صورة أو تسجيل للكلمة دي</span>';
+  }
+
+  function openEdit(w, custom) {
+    var sheet = $id('editSheet');
+    if (!sheet || !w) return;
+    editWord = w;
+    editCustom = !!custom;
+    var en = $id('edEn'), ar = $id('edAr'), exEn = $id('edExEn'), exAr = $id('edExAr');
+    en.value = w.en || '';
+    en.readOnly = !editCustom;
+    ar.value = w.ar || '';
+    exEn.value = w.exEn || '';
+    exAr.value = w.exAr || '';
+    var t = $id('editTitle'), s = $id('editSub');
+    if (t) t.textContent = editCustom ? 'تعديل كلمتك' : 'تعديل الكلمة';
+    if (s) s.textContent = editCustom ? 'كلمة من عندك' : 'التعديل بيتحفظ على جهازك، والكلمة الأصلية زي ما هي';
+    paintEditPreview();
+    sheet.hidden = false;
+  }
+
+  function closeEdit() {
+    var sheet = $id('editSheet');
+    if (sheet) sheet.hidden = true;
+    editWord = null;
+  }
+
+  function pickFile(accept, cb) {
+    var inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = accept;
+    inp.onchange = function () {
+      var f = inp.files && inp.files[0];
+      if (f) cb(f);
+    };
+    inp.click();
+  }
+
+  function shrinkImage(src, cb) {
+    var img = new Image();
+    img.onload = function () {
+      var max = 720, w = img.width || max, hh = img.height || max;
+      if (w > max || hh > max) { var s = Math.min(max / w, max / hh); w = Math.round(w * s); hh = Math.round(hh * s); }
+      try {
+        var c = document.createElement('canvas');
+        c.width = w;
+        c.height = hh;
+        c.getContext('2d').drawImage(img, 0, 0, w, hh);
+        cb(c.toDataURL('image/jpeg', 0.72));
+      } catch (e) { cb(src); }
+    };
+    img.onerror = function () { cb(src); };
+    img.src = src;
+  }
+
+  function setMedia(kind, val) {
+    if (!editWord) return;
+    var k = keyOf(editWord);
+    var m = state.media[k] || (state.media[k] = {});
+    var before = m[kind];
+    m[kind] = val;
+    try { save(); } catch (e) {
+      if (before) m[kind] = before; else delete m[kind];
+      toast('مساحة التخزين على الجهاز مليانة، جرّب صورة أو تسجيل أصغر');
+      return;
+    }
+    paintEditPreview();
+    toast(kind === 'img' ? 'اتضافت الصورة' : 'اتضاف التسجيل');
+  }
+
+  function saveEdit() {
+    if (!editWord) return;
+    var ar = clean($id('edAr').value);
+    var exEn = clean($id('edExEn').value);
+    var exAr = clean($id('edExAr').value);
+    if (!ar) { toast('اكتب المعنى بالعربي'); return; }
+    if (editCustom) {
+      for (var i = 0; i < state.words.length; i++) {
+        if (state.words[i].id === editWord.id) {
+          state.words[i].ar = ar;
+          state.words[i].exEn = exEn;
+          state.words[i].exAr = exAr;
+          break;
+        }
+      }
+    } else {
+      state.edits[editWord.en] = {ar: ar, exEn: exEn, exAr: exAr};
+      applyEdits();
+    }
+    save();
+    closeEdit();
+    renderCards();
+    renderReview();
+    renderDecks();
+    renderSubdecks();
+    toast('اتحفظت التعديلات');
+  }
+
+  function deleteEdit() {
+    if (!editWord) return;
+    var k = keyOf(editWord);
+    if (editCustom) {
+      for (var i = 0; i < state.words.length; i++) {
+        if (state.words[i].id === k) { state.words.splice(i, 1); break; }
+      }
+      var d = state.daily;
+      if (d && d.ids) {
+        var at = d.ids.indexOf(k);
+        if (at >= 0) { d.ids.splice(at, 1); if (d.idx > at) d.idx--; }
+      }
+    } else {
+      state.hidden[k] = true;
+    }
+    delete state.media[k];
+    save();
+    closeEdit();
+    renderDecks();
+    renderSubdecks();
+    renderCards();
+    renderReview();
+    renderStreak();
+    toast('اتشالت من القوائم');
+  }
+
+  /* ------------------------------------------------------------------
+     search across every word
+  ------------------------------------------------------------------ */
+  function openSearch() {
+    var sheet = $id('searchSheet');
+    if (!sheet) return;
+    closeSheet();
+    sheet.hidden = false;
+    renderLibSearch('');
+    setTimeout(function () { try { $id('libSearch').focus(); } catch (e) {} }, 90);
+  }
+
+  function renderLibSearch(q) {
+    var box = $id('libResults');
+    if (!box) return;
+    var query = String(q || '').trim().toLowerCase();
+    if (query.length < 2) { box.innerHTML = '<div class="lib-empty">اكتب حرفين على الأقل</div>'; return; }
+    var out = [], i, w, all = WORDS.concat(state.words);
+    for (i = 0; i < all.length && out.length < 40; i++) {
+      w = all[i];
+      if (isHidden(w)) continue;
+      if (String(w.en).toLowerCase().indexOf(query) >= 0 || String(w.ar).indexOf(query) >= 0) out.push(w);
+    }
+    if (!out.length) { box.innerHTML = '<div class="lib-empty">مفيش نتائج</div>'; return; }
+    box.innerHTML = '';
+    for (i = 0; i < out.length; i++) {
+      (function (word) {
+        var b = el('button', 'lib-row', '');
+        b.type = 'button';
+        b.innerHTML = '<span><strong>' + esc(word.en) + '</strong><br><span>' + esc(word.ar) + '</span></span>'
+          + '<span class="lib-cat">' + esc(word.id ? 'كلماتي' : (catLabel(word.cat) || srcLabel(wordSrc(word)))) + '</span>';
+        b.addEventListener('click', function () { jumpTo(word); });
+        box.appendChild(b);
+      })(out[i]);
+    }
+  }
+
+  function jumpTo(w) {
+    var k = keyOf(w);
+    state.src = w.id ? 'mine' : wordSrc(w);
+    state.kind = wordKind(w);
+    state.cat = w.cat || 'all';
+    state.sub = w.sub || '';
+    state.daily = {date: todayKey(), src: state.src, kind: state.kind, cat: state.cat, sub: state.sub, ids: [k], idx: 0, revealed: false, round: 0};
+    save();
+    var sheet = $id('searchSheet');
+    if (sheet) sheet.hidden = true;
+    switchTab('cards');
+    renderDecks();
+    renderSubdecks();
+    renderCards();
+    renderStreak();
+  }
+
+  document.addEventListener('input', function (ev) {
+    if (ev.target && ev.target.id === 'libSearch') renderLibSearch(ev.target.value);
+  });
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#editClose') || t.closest('#editBack')) { closeEdit(); return; }
+    if (t.closest('#edSave')) { saveEdit(); return; }
+    if (t.closest('#edDelete')) { deleteEdit(); return; }
+    if (t.closest('#edClearBtn')) {
+      if (!editWord) return;
+      delete state.media[keyOf(editWord)];
+      save();
+      paintEditPreview();
+      toast('اتمسحت الصورة والتسجيل');
+      return;
+    }
+    if (t.closest('#edImgBtn')) {
+      pickFile('image/*', function (f) {
+        var r = new FileReader();
+        r.onload = function () { shrinkImage(String(r.result), function (d) { setMedia('img', d); }); };
+        r.readAsDataURL(f);
+      });
+      return;
+    }
+    if (t.closest('#edAudBtn')) {
+      pickFile('audio/*', function (f) {
+        if (f.size > 700000) { toast('التسجيل كبير، اختار ملف أصغر من 700 كيلو'); return; }
+        var r = new FileReader();
+        r.onload = function () { setMedia('aud', String(r.result)); };
+        r.readAsDataURL(f);
+      });
+      return;
+    }
+    if (t.closest('#searchClose') || t.closest('#searchBack')) {
+      var ss = $id('searchSheet');
+      if (ss) ss.hidden = true;
+      return;
+    }
+  });
 
   /* --------------------------------------------------- pronunciation check */
   var micTarget = null, micOut = null, micBtn = null, micFallback = null;
@@ -1315,6 +1648,25 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     return '';
   }
 
+  function keyOf(w) {
+    if (!w) return '';
+    return w.id ? w.id : w.en;
+  }
+
+  function applyEdits() {
+    for (var i = 0; i < WORDS.length; i++) {
+      var e = state.edits[WORDS[i].en];
+      if (!e) continue;
+      if (typeof e.ar === 'string' && e.ar) WORDS[i].ar = e.ar;
+      if (typeof e.exEn === 'string') WORDS[i].exEn = e.exEn;
+      if (typeof e.exAr === 'string') WORDS[i].exAr = e.exAr;
+    }
+  }
+
+  function isHidden(w) {
+    return !!(w && state.hidden[keyOf(w)]);
+  }
+
   function wordKind(w) {
     return (w && w.kind === 'expression') ? 'expression' : 'word';
   }
@@ -1408,7 +1760,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
 
   function noteWrong(key) {
     if (!key) return;
-    var s = srsOf(key);
+    var s = srsCard(key);
     s.wrong = (s.wrong || 0) + 1;
   }
 
@@ -1445,15 +1797,18 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     }
     if (id === 'weak') {
       var weak = weakList();
-      for (i = 0; i < WORDS.length; i++) if (weak.indexOf(WORDS[i].en) >= 0 && ok(WORDS[i])) out.push(WORDS[i]);
+      for (i = 0; i < WORDS.length; i++) if (weak.indexOf(WORDS[i].en) >= 0 && ok(WORDS[i]) && !isHidden(WORDS[i])) out.push(WORDS[i]);
       return out;
     }
     if (id === 'terms') {
-      for (i = 0; i < WORDS.length; i++) if (wordKind(WORDS[i]) === 'expression') out.push(WORDS[i]);
+      for (i = 0; i < WORDS.length; i++) if (wordKind(WORDS[i]) === 'expression' && !isHidden(WORDS[i])) out.push(WORDS[i]);
       for (i = 0; i < state.words.length; i++) if (wordKind(state.words[i]) === 'expression') out.push(state.words[i]);
       return out;
     }
-    for (i = 0; i < WORDS.length; i++) if (wordSrc(WORDS[i]) === id && ok(WORDS[i])) out.push(WORDS[i]);
+    for (i = 0; i < WORDS.length; i++) {
+      if (isHidden(WORDS[i])) continue;
+      if (wordSrc(WORDS[i]) === id && ok(WORDS[i])) out.push(WORDS[i]);
+    }
     return out;
   }
 
@@ -1652,6 +2007,13 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
         + '<span class="src-n">' + num(srcWordList('terms').length) + '</span>';
       grid.appendChild(tr);
 
+      var sr = el('button', 'src-row', '');
+      sr.type = 'button';
+      sr.setAttribute('data-action', 'search');
+      sr.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-search"></use></svg></span>'
+        + '<span class="src-txt"><strong>بحث في كل الكلمات</strong><em>أي كلمة بالعربي أو بالإنجليزي</em></span>';
+      grid.appendChild(sr);
+
       for (s = 0; s < SOURCES.length; s++) {
         var sid = SOURCES[s].id;
         var list = srcWordList(sid);
@@ -1758,6 +2120,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       if (tg.getAttribute('data-toggle') === 'speak') { state.autoSpeak = !state.autoSpeak; save(); renderSheet(); }
       return;
     }
+    if (t.closest('[data-action="search"]')) { openSearch(); return; }
     var krow = t.closest('[data-kind]');
     if (krow) {
       sheetKind = krow.getAttribute('data-kind');
@@ -1881,6 +2244,10 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       renderCards();
       if (d.revealed && state.autoSpeak) speak(w.en, 'en-US');
     }
+    if (d.revealed) {
+      var mblock = mediaBlock(w);
+      if (mblock) card.insertBefore(mblock, card.firstChild);
+    }
     card.addEventListener('click', toggleCard);
     card.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleCard(); }
@@ -1919,12 +2286,12 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     cardArea.appendChild(actions);
     cardArea.appendChild(buildMic(w));
 
-    if (found.custom) {
+    {
       var tools = el('div', 'word-tools');
       var editBtn = el('button', 'btn btn-ghost btn-sm');
       editBtn.type = 'button';
       editBtn.innerHTML = '<svg class="i"><use href="#i-edit"></use></svg> تعديل الكلمة';
-      editBtn.addEventListener('click', function () { openWordForm(true, w); });
+      editBtn.addEventListener('click', function () { openEdit(w, found.custom); });
       var delWordBtn = el('button', 'btn btn-ghost btn-sm');
       delWordBtn.type = 'button';
       delWordBtn.innerHTML = '<svg class="i"><use href="#i-trash"></use></svg> حذف';
@@ -2376,6 +2743,10 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       renderReview();
       if (r.revealed && state.autoSpeak) speak(w.en, 'en-US');
     }
+    if (r.revealed) {
+      var mblock2 = mediaBlock(w);
+      if (mblock2) card.insertBefore(mblock2, card.firstChild);
+    }
     card.addEventListener('click', toggleCard);
     card.addEventListener('keydown', function (ev) {
       if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleCard(); }
@@ -2473,7 +2844,18 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   /* ------------------------------------------------------------------
      practice (تمارين)
   ------------------------------------------------------------------ */
-  var pr = {active: false, qs: [], i: 0, score: 0, mode: 'mix', src: 'taleek', kind: 'all', cat: 'all', sub: ''};
+  var pr = {active: false, qs: [], i: 0, score: 0, mode: 'mix', dir: 'ar2en', src: 'taleek', kind: 'all', cat: 'all', sub: ''};
+
+  function normAr(s) {
+    return String(s == null ? '' : s)
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622\u0671]/g, '\u0627')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/[^\u0621-\u064Aa-zA-Z0-9 ]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
   var practiceDecks = document.getElementById('practiceDecks');
   var practiceSubs = document.getElementById('practiceSubs');
   var prModes = document.getElementById('prModes');
@@ -2510,18 +2892,43 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     return a;
   }
 
-  function prBuild(count) {
-    var pool = prPool(), blanks = [], spells = [], k;
-    for (k = 0; k < pool.length; k++) {
-      if (prBlank(pool[k])) blanks.push(pool[k]); else spells.push(pool[k]);
+  function prPick(list, n, avoid) {
+    var out = [], guard = 0;
+    while (out.length < n && guard < 400) {
+      guard++;
+      var w = list[Math.floor(Math.random() * list.length)];
+      if (!w || w === avoid) continue;
+      if (out.indexOf(w) >= 0) continue;
+      out.push(w);
     }
-    prShuffle(blanks); prShuffle(spells);
-    var wantBlank = pr.mode === 'blank' ? count : (pr.mode === 'spell' ? 0 : Math.ceil(count / 2));
-    var qs = [];
-    for (k = 0; k < wantBlank && k < blanks.length; k++) qs.push({w: blanks[k], type: 'blank'});
-    for (k = 0; qs.length < count && k < spells.length; k++) qs.push({w: spells[k], type: 'spell'});
-    for (k = 0; qs.length < count && k < blanks.length; k++) {
-      if (qs.indexOf(blanks[k]) < 0 && !qs.some(function (q) { return q.w === blanks[k]; })) qs.push({w: blanks[k], type: 'blank'});
+    return out;
+  }
+
+  function prBuild(count) {
+    var pool = prPool();
+    if (!pool.length) return [];
+    var dir = pr.dir === 'en2ar' ? 'en2ar' : 'ar2en';
+    var poolBlank = [], k;
+    for (k = 0; k < pool.length; k++) if (prBlank(pool[k])) poolBlank.push(pool[k]);
+    var types = pr.mode === 'mix' ? ['choice', 'spell', 'listen', 'blank'] : [pr.mode];
+    var picked = prShuffle(pool.slice());
+    var qs = [], i = 0;
+    for (i = 0; i < count; i++) {
+      var t = types[i % types.length];
+      var w = null;
+      if (t === 'blank') {
+        w = poolBlank.length ? poolBlank[i % poolBlank.length] : null;
+        if (!w) { t = 'choice'; }
+      }
+      if (!w) w = picked[i % picked.length];
+      var q = {w: w, type: t, dir: dir};
+      if (t === 'choice') {
+        var others = prPick(pool, 3, w);
+        var opts = others.slice();
+        opts.push(w);
+        q.opts = prShuffle(opts);
+      }
+      qs.push(q);
     }
     return prShuffle(qs).slice(0, count);
   }
@@ -2625,28 +3032,93 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     if (pr.i >= pr.qs.length) { prArea.appendChild(prResult()); return; }
 
     var q = pr.qs[pr.i], w = q.w;
+    var dir = q.dir === 'en2ar' ? 'en2ar' : 'ar2en';
     var box = el('div', 'pr-card');
-    box.appendChild(el('div', 'pr-head', 'سؤال ' + num(pr.i + 1) + ' من ' + num(pr.qs.length) +
-      ' · ' + (q.type === 'blank' ? 'أكمل الجملة' : 'تهجّي الكلمة')));
+    var headText = q.type === 'blank' ? 'أكمل الجملة'
+      : q.type === 'choice' ? 'اختيار من متعدد'
+      : q.type === 'listen' ? 'اسمع واكتب'
+      : (dir === 'en2ar' ? 'اكتب المعنى بالعربي' : 'اكتب الكلمة بالإنجليزي');
+    box.appendChild(el('div', 'pr-head', 'سؤال ' + num(pr.i + 1) + ' من ' + num(pr.qs.length) + ' · ' + headText));
 
     if (q.type === 'blank') {
       box.appendChild(el('div', 'pr-prompt ltr', esc(prBlank(w))));
       box.appendChild(el('div', 'pr-hint', 'الكلمة الناقصة معناها: ' + esc(w.ar)));
+    } else if (q.type === 'listen') {
+      box.appendChild(el('div', 'pr-prompt', '🔊'));
+      box.appendChild(el('div', 'pr-hint', 'اضغط تسمع الكلمة، وبعدين اكتبها بالإنجليزي'));
+      var listenBtn = el('button', 'btn btn-soft btn-sm', 'اسمع الكلمة');
+      listenBtn.type = 'button';
+      listenBtn.addEventListener('click', function () { speak(w.en, 'en-US', listenBtn); });
+      box.appendChild(listenBtn);
+      setTimeout(function () { try { speak(w.en, 'en-US'); } catch (e) {} }, 220);
+    } else if (dir === 'en2ar') {
+      box.appendChild(el('div', 'pr-prompt ltr', esc(w.en)));
+      box.appendChild(el('div', 'pr-hint', q.type === 'choice' ? 'اختار المعنى الصح' : 'اكتب معنى الكلمة بالعربي'));
     } else {
       box.appendChild(el('div', 'pr-prompt', esc(w.ar)));
-      box.appendChild(el('div', 'pr-hint', 'اكتب الكلمة بالإنجليزي'));
+      box.appendChild(el('div', 'pr-hint', q.type === 'choice' ? 'اختار الكلمة الصح' : 'اكتب الكلمة بالإنجليزي'));
+    }
+
+    var fb = el('div', 'pr-fb');
+    fb.hidden = true;
+
+    var settled = false;
+    function advance(scored) {
+      if (scored) pr.score++;
+      pr.i++;
+      renderPractice();
+    }
+    function answerText(x) { return dir === 'en2ar' ? x.ar : x.en; }
+    function normAnswer(s) { return dir === 'en2ar' ? normAr(s) : normEn(s); }
+    function showAnswer(mine) {
+      settled = true;
+      fb.hidden = false;
+      fb.innerHTML = '<span class="verdict">' + (mine ? 'صح' : 'مش صح') + '</span>' +
+        '<div class="pr-answer">الصح: <b class="' + (dir === 'en2ar' ? '' : 'ltr') + '">' + esc(answerText(w)) + '</b></div>' +
+        (w.exEn ? '<div class="pr-ex ltr">' + esc(w.exEn) + '</div>' : '') +
+        (w.exAr ? '<div class="pr-exar">' + esc(w.exAr) + '</div>' : '');
+    }
+
+    if (q.type === 'choice') {
+      var opts = el('div', 'pr-opts');
+      var btns = [];
+      for (var oi = 0; oi < q.opts.length; oi++) {
+        var opt = q.opts[oi];
+        var b = el('button', 'pr-opt' + (dir === 'en2ar' ? '' : ' ltr'), esc(answerText(opt)));
+        b.type = 'button';
+        (function (btn, o) {
+          btn.addEventListener('click', function () {
+            if (settled) return;
+            var right = o === w;
+            for (var z = 0; z < btns.length; z++) btns[z].disabled = true;
+            btn.className += right ? ' ok' : ' bad';
+            if (!right) {
+              noteWrong(w.en);
+              save();
+              for (var y = 0; y < btns.length; y++) if (q.opts[y] === w) btns[y].className += ' ok';
+            }
+            showAnswer(right);
+            var next = el('button', 'btn btn-primary', 'كمّل');
+            next.type = 'button';
+            next.addEventListener('click', function () { advance(right); });
+            row.appendChild(next);
+            check.style.display = 'none';
+            skip.style.display = 'none';
+          });
+        })(b, opt);
+        btns.push(b);
+        opts.appendChild(b);
+      }
+      box.appendChild(opts);
     }
 
     var input = el('input', 'pr-input');
     input.type = 'text';
-    input.dir = 'ltr';
+    input.dir = dir === 'en2ar' ? 'rtl' : 'ltr';
     input.autocomplete = 'off';
     input.spellcheck = false;
-    input.placeholder = 'اكتب هنا…';
-    box.appendChild(input);
-
-    var fb = el('div', 'pr-fb');
-    fb.hidden = true;
+    input.placeholder = dir === 'en2ar' ? 'اكتب المعنى…' : 'اكتب هنا…';
+    if (q.type !== 'choice') box.appendChild(input);
     box.appendChild(fb);
 
     var row = el('div', 'pr-actions');
@@ -2657,26 +3129,13 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     row.appendChild(check); row.appendChild(skip);
     box.appendChild(row);
 
-    var settled = false;
-
-    function advance(scored) {
-      if (scored) pr.score++;
-      pr.i++;
-      renderPractice();
-    }
-
     function grade() {
       var val = input.value;
-      if (!normEn(val)) { toast('اكتب إجابتك الأول'); return; }
-      if (normEn(val) === normEn(w.en)) { advance(!settled); return; }
+      if (!normAnswer(val)) { toast('اكتب إجابتك الأول'); return; }
+      if (normAnswer(val) === normAnswer(answerText(w))) { advance(!settled); return; }
       noteWrong(w.en);
       save();
-      settled = true;
-      fb.hidden = false;
-      fb.innerHTML = '<span class="verdict">مش صح</span>' +
-        '<div class="pr-answer">الصح: <b class="ltr">' + esc(w.en) + '</b></div>' +
-        (w.exEn ? '<div class="pr-ex">' + esc(w.exEn) + '</div>' : '') +
-        (w.exAr ? '<div class="pr-exar">' + esc(w.exAr) + '</div>' : '');
+      showAnswer(false);
       check.textContent = 'كمّل';
       check.removeEventListener('click', grade);
       check.addEventListener('click', function () { advance(false); });
@@ -2685,14 +3144,18 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       input.focus();
     }
 
-    check.addEventListener('click', grade);
-    input.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter') { ev.preventDefault(); check.click(); }
-    });
+    if (q.type !== 'choice') {
+      check.addEventListener('click', grade);
+      input.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); check.click(); }
+      });
+    } else {
+      check.style.display = 'none';
+    }
     skip.addEventListener('click', function () { advance(false); });
 
     prArea.appendChild(box);
-    setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
+    if (q.type !== 'choice') setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
   }
 
   if (prModes) {
@@ -2703,6 +3166,18 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       var all = prModes.querySelectorAll('.pr-mode');
       for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-selected', all[i] === b ? 'true' : 'false');
       pr.mode = mode;
+      pr.active = false;
+      renderPractice();
+    });
+  }
+  var prDirs = document.getElementById('prDirs');
+  if (prDirs) {
+    prDirs.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.pr-dir') : null;
+      if (!b) return;
+      var all = prDirs.querySelectorAll('.pr-dir');
+      for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-selected', all[i] === b ? 'true' : 'false');
+      pr.dir = b.getAttribute('data-dir');
       pr.active = false;
       renderPractice();
     });
@@ -2783,6 +3258,93 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       </div>
       <div class="cat-grid" id="catGrid"></div>
       <p class="sheet-note" id="sheetNote"></p>
+    </div>
+  </div>
+
+  <!-- ============ edit one word: text, image, audio, delete ============ -->
+  <div class="sheet-wrap" id="editSheet" hidden>
+    <div class="sheet-back" id="editBack"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="editTitle">تعديل الكلمة</h2>
+          <p id="editSub"></p>
+        </div>
+        <button class="icon-btn" id="editClose" type="button" aria-label="إغلاق">
+          <svg class="i"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="field">
+        <label for="edEn">الكلمة بالإنجليزي</label>
+        <input id="edEn" class="ltr" type="text" dir="ltr">
+      </div>
+      <div class="field">
+        <label for="edAr">المعنى بالعربي</label>
+        <input id="edAr" type="text">
+      </div>
+      <div class="field">
+        <label for="edExEn">جملة مثال بالإنجليزي</label>
+        <input id="edExEn" class="ltr" type="text" dir="ltr">
+      </div>
+      <div class="field">
+        <label for="edExAr">ترجمة المثال</label>
+        <input id="edExAr" type="text">
+      </div>
+      <div class="edit-media">
+        <button class="btn btn-ghost btn-sm" id="edImgBtn" type="button">
+          <svg class="i"><use href="#i-plus"></use></svg> صورة
+        </button>
+        <button class="btn btn-ghost btn-sm" id="edAudBtn" type="button">
+          <svg class="i"><use href="#i-mic"></use></svg> تسجيل صوت
+        </button>
+        <button class="btn btn-ghost btn-sm" id="edClearBtn" type="button">مسح الصورة والصوت</button>
+      </div>
+      <div class="edit-preview" id="edPreview"></div>
+      <div class="add-actions">
+        <button class="btn btn-primary btn-sm" id="edSave" type="button">حفظ</button>
+        <button class="btn btn-ghost btn-sm" id="edDelete" type="button">حذف الكلمة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ask before replacing what is on the device ============ -->
+  <div class="sheet-wrap" id="confirmSheet" hidden>
+    <div class="sheet-back" id="confirmBack"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="confirmTitle">تأكيد</h2>
+          <p id="confirmBody"></p>
+        </div>
+        <button class="icon-btn" id="confirmClose" type="button" aria-label="إغلاق">
+          <svg class="i"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="add-actions">
+        <button class="btn btn-primary btn-sm" id="confirmOk" type="button">كمّل</button>
+        <button class="btn btn-ghost btn-sm" id="confirmCancel" type="button">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ search across every word ============ -->
+  <div class="sheet-wrap" id="searchSheet" hidden>
+    <div class="sheet-back" id="searchBack"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="searchTitle">بحث</h2>
+          <p id="searchSub">كل الكلمات في كل الأقسام</p>
+        </div>
+        <button class="icon-btn" id="searchClose" type="button" aria-label="إغلاق">
+          <svg class="i"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="search">
+        <svg class="i"><use href="#i-search"></use></svg>
+        <input id="libSearch" type="search" placeholder="اكتب كلمة بالعربي أو بالإنجليزي" autocomplete="off">
+      </div>
+      <div id="libResults" class="lib-results"></div>
     </div>
   </div>
 </body>
