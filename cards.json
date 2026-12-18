@@ -1,5 +1,5 @@
 {
- "version": 60,
+ "version": 61,
  "updated": "2026-12-18",
  "count": 830,
  "categories": [
@@ -7133,8 +7133,8 @@
   {
    "en": "damaged",
    "ar": "تالف",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The box arrived damaged.",
+   "exAr": "الكرتونة وصلت تالفة.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "word"
@@ -7142,8 +7142,8 @@
   {
    "en": "faulty",
    "ar": "معيب (عيب من المصنع)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The charger is faulty.",
+   "exAr": "الشاحن معيب.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "word"
@@ -7151,8 +7151,8 @@
   {
    "en": "replace",
    "ar": "يستبدل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Can you replace this bag?",
+   "exAr": "تقدر تستبدل الشنطة دي؟",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "word"
@@ -7160,8 +7160,8 @@
   {
    "en": "policy",
    "ar": "سياسة (سياسة المحل مثلًا)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "What is your return policy?",
+   "exAr": "سياسة الاسترجاع عندكم إيه؟",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "word"
@@ -7169,8 +7169,8 @@
   {
    "en": "manager",
    "ar": "مدير",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I want to talk to the manager.",
+   "exAr": "عايز أتكلم مع المدير.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "word"
@@ -7178,8 +7178,8 @@
   {
    "en": "assistant",
    "ar": "مساعد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The shop assistant was helpful.",
+   "exAr": "مساعد المحل كان بيساعد.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "word"
@@ -7187,8 +7187,8 @@
   {
    "en": "service desk",
    "ar": "مكتب خدمة العملاء",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Go to the service desk upstairs.",
+   "exAr": "روح مكتب خدمة العملاء اللي فوق.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "expression"
@@ -7196,8 +7196,8 @@
   {
    "en": "hotline",
    "ar": "خط ساخن",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Call the hotline for help.",
+   "exAr": "اتصل بالخط الساخن للمساعدة.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "word"
@@ -7205,8 +7205,8 @@
   {
    "en": "feedback",
    "ar": "تقييم، رأي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I left good feedback.",
+   "exAr": "سيب تقييم حلو.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "word"
@@ -7214,8 +7214,8 @@
   {
    "en": "customer satisfaction",
    "ar": "رضا العملاء",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Customer satisfaction is their goal.",
+   "exAr": "رضا العملاء هو هدفهم.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "expression"
@@ -7223,8 +7223,8 @@
   {
    "en": "error",
    "ar": "خطأ",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "There is an error in the receipt.",
+   "exAr": "فيه خطأ في الفاتورة.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "word"
@@ -7232,8 +7232,8 @@
   {
    "en": "response",
    "ar": "رد، استجابة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I got no response yet.",
+   "exAr": "مجانيش رد لحد دلوقتي.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "word"
@@ -7241,8 +7241,8 @@
   {
    "en": "call center",
    "ar": "مركز اتصال",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The call center is closed now.",
+   "exAr": "مركز الاتصال مقفول دلوقتي.",
    "cat": "shopping",
    "sub": "خدمة العملاء",
    "kind": "expression"
@@ -7250,8 +7250,8 @@
   {
    "en": "sale",
    "ar": "تخفيض، عروض",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The sale starts at midnight.",
+   "exAr": "التخفيضات بتبدأ نص الليل.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "word"
@@ -7259,8 +7259,8 @@
   {
    "en": "on sale",
    "ar": "عليه تخفيض",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This jacket is on sale.",
+   "exAr": "الجاكيت ده عليه تخفيض.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "expression"
@@ -7268,8 +7268,8 @@
   {
    "en": "for sale",
    "ar": "معروض للبيع",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Is this table for sale?",
+   "exAr": "الترابيزة دي معروضة للبيع؟",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "expression"
@@ -7277,8 +7277,8 @@
   {
    "en": "bargain",
    "ar": "صفقة رابحة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "That was a real bargain.",
+   "exAr": "كانت صفقة رابحة بجد.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "word"
@@ -7286,8 +7286,8 @@
   {
    "en": "special offer",
    "ar": "عرض خاص",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They have a special offer today.",
+   "exAr": "عندهم عرض خاص النهاردة.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "expression"
@@ -7295,8 +7295,8 @@
   {
    "en": "clearance",
    "ar": "تصفية المخزن",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I bought it in the clearance.",
+   "exAr": "اشتريته في تصفية المخزن.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "word"
@@ -7304,8 +7304,8 @@
   {
    "en": "coupon",
    "ar": "كوبون خصم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I used a coupon.",
+   "exAr": "استخدمت كوبون خصم.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "word"
@@ -7313,8 +7313,8 @@
   {
    "en": "half price",
    "ar": "نص السعر",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Shoes are half price today.",
+   "exAr": "الجزمة نص السعر النهاردة.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "expression"
@@ -7322,8 +7322,8 @@
   {
    "en": "reduced",
    "ar": "مخفّض",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "All bags are reduced.",
+   "exAr": "كل الشنط مخفّضة.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "word"
@@ -7331,8 +7331,8 @@
   {
    "en": "percentage",
    "ar": "نسبة مئوية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "What percentage is the discount?",
+   "exAr": "الخصم نسبة مئوية كام؟",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "word"
@@ -7340,8 +7340,8 @@
   {
    "en": "saving",
    "ar": "توفير",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The saving is 200 pounds.",
+   "exAr": "التوفير 200 جنيه.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "word"
@@ -7349,8 +7349,8 @@
   {
    "en": "buy one get one free",
    "ar": "اشتري واحدة وخد التانية ببلاش",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The shirts are buy one get one free.",
+   "exAr": "القمصان اشتري واحدة وخد التانية ببلاش.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "expression"
@@ -7358,8 +7358,8 @@
   {
    "en": "limited time",
    "ar": "وقت محدود",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This price is for a limited time.",
+   "exAr": "السعر ده لوقت محدود.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "expression"
@@ -7367,8 +7367,8 @@
   {
    "en": "seasonal sale",
    "ar": "تخفيضات موسمية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They have a seasonal sale in July.",
+   "exAr": "عندهم تخفيضات موسمية في يوليو.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "expression"
@@ -7376,8 +7376,8 @@
   {
    "en": "Black Friday",
    "ar": "الجمعة السودا",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Black Friday is next week.",
+   "exAr": "الجمعة السودا الأسبوع الجاي.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "expression"
@@ -7385,8 +7385,8 @@
   {
    "en": "end of season",
    "ar": "آخر الموسم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Prices drop at end of season.",
+   "exAr": "الأسعار بتقل في آخر الموسم.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "expression"
@@ -7394,8 +7394,8 @@
   {
    "en": "outlet",
    "ar": "منفذ بيع",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We found it in an outlet.",
+   "exAr": "لقيناه في منفذ بيع.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "word"
@@ -7403,8 +7403,8 @@
   {
    "en": "bulk",
    "ar": "كمية كبيرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "It's cheaper to buy in bulk.",
+   "exAr": "أرخص تشتري كمية كبيرة.",
    "cat": "shopping",
    "sub": "الجمعة السوداء",
    "kind": "word"
@@ -7412,8 +7412,8 @@
   {
    "en": "luxurious",
    "ar": "فخم، مترف",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The hotel room is luxurious.",
+   "exAr": "أوضة الفندق فخمة.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "word"
@@ -7421,8 +7421,8 @@
   {
    "en": "brand",
    "ar": "ماركة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Which brand do you prefer?",
+   "exAr": "بتفضل ماركة إيه؟",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "word"
@@ -7430,8 +7430,8 @@
   {
    "en": "designer",
    "ar": "مصمم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She only buys designer bags.",
+   "exAr": "بتشتري شنط مصممين بس.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "word"
@@ -7439,8 +7439,8 @@
   {
    "en": "designer clothes",
    "ar": "هدوم ماركات مصممين",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Designer clothes are expensive.",
+   "exAr": "هدوم ماركات المصممين غالية.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "expression"
@@ -7448,8 +7448,8 @@
   {
    "en": "boutique",
    "ar": "بوتيك، محل صغير فخم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "There is a small boutique nearby.",
+   "exAr": "فيه بوتيك صغير قريب.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "word"
@@ -7457,8 +7457,8 @@
   {
    "en": "limited edition",
    "ar": "إصدار محدود",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This watch is a limited edition.",
+   "exAr": "الساعة دي إصدار محدود.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "expression"
@@ -7466,8 +7466,8 @@
   {
    "en": "elegant",
    "ar": "أنيق، راقي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "That dress is elegant.",
+   "exAr": "الفستان ده أنيق.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "word"
@@ -7475,8 +7475,8 @@
   {
    "en": "stylish",
    "ar": "شيك، مودرن",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "His shoes are very stylish.",
+   "exAr": "جزمته شيك جدا.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "word"
@@ -7484,8 +7484,8 @@
   {
    "en": "fashionable",
    "ar": "موضة، على الموضة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "That color is fashionable now.",
+   "exAr": "اللون ده موضة دلوقتي.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "word"
@@ -7493,8 +7493,8 @@
   {
    "en": "high-quality",
    "ar": "جودة عالية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This is high-quality leather.",
+   "exAr": "الجلد ده جودة عالية.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "word"
@@ -7502,8 +7502,8 @@
   {
    "en": "low quality",
    "ar": "جودة ضعيفة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The fabric is low quality.",
+   "exAr": "القماش جودة ضعيفة.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "expression"
@@ -7511,8 +7511,8 @@
   {
    "en": "leather",
    "ar": "جلد طبيعي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I want a leather wallet.",
+   "exAr": "عايز محفظة جلد طبيعي.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "word"
@@ -7520,8 +7520,8 @@
   {
    "en": "jewelry",
    "ar": "مجوهرات",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She keeps her jewelry in a box.",
+   "exAr": "بتحط مجوهراتها في علبة.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "word"
@@ -7529,8 +7529,8 @@
   {
    "en": "bracelet",
    "ar": "إسورة، غويشة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He bought her a gold bracelet.",
+   "exAr": "اشترالها إسورة دهب.",
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "word"
