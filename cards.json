@@ -1,7 +1,7 @@
 {
- "version": 41,
+ "version": 42,
  "updated": "2026-12-18",
- "count": 788,
+ "count": 799,
  "categories": [
   {
    "id": "basics",
@@ -7552,6 +7552,105 @@
    "cat": "shopping",
    "sub": "السلع الفاخرة",
    "kind": "word"
+  },
+  {
+   "en": "grind",
+   "ar": "يطحن",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الشوي",
+   "kind": "word"
+  },
+  {
+   "en": "ground",
+   "ar": "مطحون",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الشوي",
+   "kind": "word"
+  },
+  {
+   "en": "fish",
+   "ar": "سمك",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الشوي",
+   "kind": "word"
+  },
+  {
+   "en": "salmon",
+   "ar": "سلمون",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الشوي",
+   "kind": "word"
+  },
+  {
+   "en": "tuna",
+   "ar": "تونة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الشوي",
+   "kind": "word"
+  },
+  {
+   "en": "crab",
+   "ar": "كابوريا، سلطعون",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الشوي",
+   "kind": "word"
+  },
+  {
+   "en": "seafood",
+   "ar": "مأكولات بحرية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الشوي",
+   "kind": "word"
+  },
+  {
+   "en": "butter",
+   "ar": "زبدة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الشوي",
+   "kind": "word"
+  },
+  {
+   "en": "cream",
+   "ar": "كريمة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الشوي",
+   "kind": "word"
+  },
+  {
+   "en": "yogurt",
+   "ar": "زبادي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الشوي",
+   "kind": "word"
+  },
+  {
+   "en": "sour cream",
+   "ar": "كريمة حامضة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "الشوي",
+   "kind": "expression"
   }
  ]
 }
