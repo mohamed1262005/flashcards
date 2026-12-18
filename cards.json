@@ -1,5 +1,5 @@
 {
- "version": 23,
+ "version": 24,
  "updated": "2026-12-18",
  "count": 518,
  "categories": [
@@ -1373,105 +1373,120 @@
    "ar": "مطار",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "Check-in desk",
    "ar": "مكتب تسجيل الوصول",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "Customs",
    "ar": "الجمارك",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "Pilot",
    "ar": "طيّار",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "Flight attendant",
    "ar": "مضيف أو مضيفة طيران",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "Passenger",
    "ar": "مسافر، راكب",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "Travel documents",
    "ar": "أوراق السفر",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "Visa",
    "ar": "تأشيرة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "Ticket",
    "ar": "تذكرة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "Boarding pass",
    "ar": "بطاقة الصعود للطائرة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "Bags",
    "ar": "شنط، حقائب",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "Baggage claim",
    "ar": "استلام الأمتعة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "Baggage claim area",
    "ar": "منطقة استلام الأمتعة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "Departure",
    "ar": "مغادرة، سفر",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "Conductor",
    "ar": "كمساري (اللي بيحصّل التذاكر في القطر)",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "Apartment",
@@ -3039,182 +3054,208 @@
    "ar": "شنط ضايعة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "missed flight",
    "ar": "طيران فاتك",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "delay",
    "ar": "تأخير",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "cancellation",
    "ar": "إلغاء",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "overbooked",
    "ar": "حجز زيادة عن المقاعد",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "theft",
    "ar": "سرقة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "emergency",
    "ar": "حالة طارئة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "insurance",
    "ar": "تأمين",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "complaint",
    "ar": "شكوى",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "replacement",
    "ar": "بديل، استبدال",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "rebook",
    "ar": "يعيد الحجز",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "reschedule",
    "ar": "يعيد الجدولة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "customer service",
    "ar": "خدمة العملاء",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "first aid",
    "ar": "إسعافات أولية",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "patience",
    "ar": "صبر",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "traffic jam",
    "ar": "زحمة مرور",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "terminal",
    "ar": "صالة المطار",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "المشاكل والحلول"
   },
   {
    "en": "underground",
    "ar": "مترو الأنفاق (بريطاني)",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "subway",
    "ar": "مترو (أمريكي)",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "station",
    "ar": "محطة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "platform",
    "ar": "رصيف المحطة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "line",
    "ar": "خط (مترو أو أتوبيس)",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "ticket machine",
    "ar": "ماكينة التذاكر",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "turnstile",
    "ar": "بوابة التذاكر الدوارة",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "carpool",
    "ar": "مشاركة العربية مع ناس تانيين",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "shuttle",
    "ar": "أتوبيس أو طيارة بتمشي بانتظام بين مكانين",
    "exEn": "",
    "exAr": "",
-   "cat": "travel"
+   "cat": "travel",
+   "sub": "السفر العام"
   },
   {
    "en": "backpacking",

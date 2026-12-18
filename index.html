@@ -77,6 +77,9 @@ button{font-family:inherit}
 .deck .n{font-size:11.5px;font-weight:500;opacity:.65;margin-inline-start:6px}
 .deck[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 10px 20px rgba(13,122,99,.20)}
 .deck[aria-selected=true] .n{opacity:.8}
+.decks.subs{padding-bottom:10px;margin-top:-6px}
+.decks.subs .deck{font-size:12px;font-weight:500;padding:7px 12px;background:var(--surface-2);color:var(--muted)}
+.decks.subs .deck[aria-selected=true]{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent);box-shadow:none;font-weight:600}
 
 /* shared section bits */
 .pane[hidden]{display:none}
@@ -237,6 +240,7 @@ button{font-family:inherit}
   <!-- ============ daily word cards ============ -->
   <section class="pane" id="paneCards" role="tabpanel" aria-labelledby="tabCards">
     <div class="decks" id="decks" role="tablist" aria-label="أقسام الكلمات"></div>
+    <div class="decks subs" id="subdecks" role="tablist" aria-label="أقسام داخل المجموعة" hidden></div>
     <div class="row-head">
       <h2 id="todayLabel">كروت اليوم</h2>
       <div class="meta" id="todayMeta">٠ من ٨ حفظتها</div>
@@ -433,6 +437,7 @@ button{font-family:inherit}
       } catch (e) {}
       applyCards(data.words, data.categories);
       renderDecks();
+      renderSubdecks();
       renderCards();
     }).catch(function () {});
   }
@@ -448,6 +453,7 @@ button{font-family:inherit}
     return {
       v: 1,
       cat: 'all',
+      sub: '',
       known: {},
       daily: null,
       review: null,
@@ -464,6 +470,7 @@ button{font-family:inherit}
     if (!s || typeof s !== 'object') s = defaults();
     if (!s.known || typeof s.known !== 'object') s.known = {};
     if (!s.cat) s.cat = 'all';
+    if (typeof s.sub !== 'string') s.sub = '';
     if (!Array.isArray(s.words)) s.words = [];
     if (s.review && typeof s.review !== 'object') s.review = null;
     if (!Array.isArray(s.terms) || !s.terms.length) s.terms = defaults().terms;
@@ -510,8 +517,10 @@ button{font-family:inherit}
   function allCards() {
     var list = [];
     var cat = state.cat || 'all';
+    var sub = state.sub || '';
     for (var i = 0; i < WORDS.length; i++) {
       if (cat !== 'all' && WORDS[i].cat !== cat) continue;
+      if (sub && WORDS[i].sub !== sub) continue;
       list.push({key: WORDS[i].en, w: WORDS[i]});
     }
     for (var j = 0; j < state.words.length; j++) list.push({key: state.words[j].id, w: state.words[j]});
@@ -529,8 +538,8 @@ button{font-family:inherit}
   function ensureDaily() {
     var key = todayKey();
     var d = state.daily;
-    if (!d || d.date !== key || d.cat !== state.cat || !Array.isArray(d.ids) || !d.ids.length) {
-      state.daily = {date: key, cat: state.cat, ids: buildDaily(key), idx: 0, revealed: false};
+    if (!d || d.date !== key || d.cat !== state.cat || (d.sub || '') !== (state.sub || '') || !Array.isArray(d.ids) || !d.ids.length) {
+      state.daily = {date: key, cat: state.cat, sub: state.sub || '', ids: buildDaily(key), idx: 0, revealed: false};
       save();
     }
     return state.daily;
@@ -727,6 +736,56 @@ button{font-family:inherit}
     }
   }
 
+  var subdecksEl = document.getElementById('subdecks');
+
+  function deckSubs() {
+    var out = [], seen = {};
+    if (!state.cat || state.cat === 'all') return out;
+    for (var i = 0; i < WORDS.length; i++) {
+      var w = WORDS[i];
+      if (w.cat !== state.cat || !w.sub || seen[w.sub]) continue;
+      seen[w.sub] = 1; out.push(w.sub);
+    }
+    return out;
+  }
+
+  function renderSubdecks() {
+    if (!subdecksEl) return;
+    var subs = deckSubs();
+    subdecksEl.innerHTML = '';
+    if (!subs.length) { subdecksEl.hidden = true; return; }
+    subdecksEl.hidden = false;
+    var all = el('button', 'deck', 'كل ' + esc(catLabel(state.cat)));
+    all.type = 'button'; all.setAttribute('role', 'tab');
+    all.setAttribute('data-sub', '');
+    all.setAttribute('aria-selected', state.sub ? 'false' : 'true');
+    subdecksEl.appendChild(all);
+    for (var i = 0; i < subs.length; i++) {
+      var n = 0;
+      for (var k = 0; k < WORDS.length; k++) if (WORDS[k].cat === state.cat && WORDS[k].sub === subs[i]) n++;
+      var b = el('button', 'deck', esc(subs[i]) + '<span class="n">' + num(n) + '</span>');
+      b.type = 'button'; b.setAttribute('role', 'tab');
+      b.setAttribute('data-sub', subs[i]);
+      b.setAttribute('aria-selected', state.sub === subs[i] ? 'true' : 'false');
+      subdecksEl.appendChild(b);
+    }
+  }
+
+  if (subdecksEl) {
+    subdecksEl.addEventListener('click', function (ev) {
+      var b = ev.target;
+      while (b && b !== subdecksEl && b.getAttribute('data-sub') === null) b = b.parentNode;
+      if (!b || !b.getAttribute) return;
+      var sub = b.getAttribute('data-sub') || '';
+      if (sub === (state.sub || '')) return;
+      state.sub = sub;
+      state.daily = null;
+      save();
+      renderSubdecks();
+      renderCards();
+    });
+  }
+
   if (decksEl) {
     decksEl.addEventListener('click', function (ev) {
       var b = ev.target;
@@ -735,9 +794,11 @@ button{font-family:inherit}
       var id = b.getAttribute('data-cat');
       if (id === state.cat) return;
       state.cat = id;
+      state.sub = '';
       state.daily = null;
       save();
       renderDecks();
+      renderSubdecks();
       renderCards();
     });
   }
@@ -1381,6 +1442,7 @@ button{font-family:inherit}
   ------------------------------------------------------------------ */
   loadCards();
   renderDecks();
+  renderSubdecks();
   if (WORDS.length) renderCards();
   renderTerms();
 
