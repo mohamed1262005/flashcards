@@ -1,7 +1,7 @@
 {
- "version": 31,
+ "version": 33,
  "updated": "2026-12-18",
- "count": 633,
+ "count": 676,
  "categories": [
   {
    "id": "basics",
@@ -62,6 +62,10 @@
   {
    "id": "tech",
    "ar": "التكنولوجيا"
+  },
+  {
+   "id": "food",
+   "ar": "الأكل والمطعم"
   }
  ],
  "words": [
@@ -6153,6 +6157,393 @@
    "cat": "daily",
    "sub": "أعمال البيت",
    "kind": "expression"
+  },
+  {
+   "en": "street food",
+   "ar": "أكل الشارع",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "expression"
+  },
+  {
+   "en": "stall",
+   "ar": "كشك، بسطة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "cart",
+   "ar": "عربة أكل متحركة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "vendor",
+   "ar": "بائع متجول",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "burger",
+   "ar": "برغر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "sandwich",
+   "ar": "ساندوتش",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "fries",
+   "ar": "بطاطس مقلية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "pizza",
+   "ar": "بيتزا",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "slice",
+   "ar": "شريحة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "popcorn",
+   "ar": "فشار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "corn",
+   "ar": "ذرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "crepe",
+   "ar": "كريب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "candy",
+   "ar": "حلوى، كاندي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "shawarma",
+   "ar": "شاورما",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "ice cream",
+   "ar": "آيس كريم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "expression"
+  },
+  {
+   "en": "chocolate",
+   "ar": "شوكولاتة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "melt",
+   "ar": "يذوب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "grab",
+   "ar": "يخطف، ياخد بسرعة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "أكل الشارع",
+   "kind": "word"
+  },
+  {
+   "en": "juice",
+   "ar": "عصير",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "soda",
+   "ar": "مياه غازية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "bottle",
+   "ar": "زجاجة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "straw",
+   "ar": "شفاطة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "food",
+   "sub": "المشروبات",
+   "kind": "word"
+  },
+  {
+   "en": "living room",
+   "ar": "غرفة المعيشة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "غرف البيت",
+   "kind": "expression"
+  },
+  {
+   "en": "dining room",
+   "ar": "غرفة الطعام",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "غرف البيت",
+   "kind": "expression"
+  },
+  {
+   "en": "bedroom",
+   "ar": "غرفة النوم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "غرف البيت",
+   "kind": "word"
+  },
+  {
+   "en": "bathroom",
+   "ar": "الحمام",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "غرف البيت",
+   "kind": "word"
+  },
+  {
+   "en": "ground floor",
+   "ar": "الدور الأرضي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "غرف البيت",
+   "kind": "expression"
+  },
+  {
+   "en": "floor",
+   "ar": "دور، طابق (وكمان: أرضية)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "غرف البيت",
+   "kind": "word"
+  },
+  {
+   "en": "furniture",
+   "ar": "أثاث",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الأثاث",
+   "kind": "word"
+  },
+  {
+   "en": "couch",
+   "ar": "كنبة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الأثاث",
+   "kind": "word"
+  },
+  {
+   "en": "armchair",
+   "ar": "فوتيه، كرسي بذراعين",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الأثاث",
+   "kind": "word"
+  },
+  {
+   "en": "coffee table",
+   "ar": "ترابيزة قهوة صغيرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الأثاث",
+   "kind": "expression"
+  },
+  {
+   "en": "TV stand",
+   "ar": "حامل التلفزيون",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الأثاث",
+   "kind": "expression"
+  },
+  {
+   "en": "bookshelf",
+   "ar": "رف كتب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الأثاث",
+   "kind": "word"
+  },
+  {
+   "en": "carpet",
+   "ar": "سجادة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الأثاث",
+   "kind": "word"
+  },
+  {
+   "en": "wardrobe",
+   "ar": "دولاب، خزانة ملابس",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الأثاث",
+   "kind": "word"
+  },
+  {
+   "en": "dresser",
+   "ar": "تسريحة بأدراج",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الأثاث",
+   "kind": "word"
+  },
+  {
+   "en": "pillow",
+   "ar": "وسادة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الأثاث",
+   "kind": "word"
+  },
+  {
+   "en": "blanket",
+   "ar": "بطانية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الأثاث",
+   "kind": "word"
+  },
+  {
+   "en": "lamp",
+   "ar": "لمبة، أباجورة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الأثاث",
+   "kind": "word"
+  },
+  {
+   "en": "nightstand",
+   "ar": "كومودينو",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الأثاث",
+   "kind": "word"
+  },
+  {
+   "en": "closet",
+   "ar": "خزانة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الأثاث",
+   "kind": "word"
+  },
+  {
+   "en": "counter",
+   "ar": "سطح المطبخ",
+   "exEn": "",
+   "exAr": "",
+   "cat": "home",
+   "sub": "الأثاث",
+   "kind": "word"
   }
  ]
 }
