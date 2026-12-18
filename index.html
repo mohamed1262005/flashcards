@@ -989,10 +989,12 @@ function mergeStates(local, remote) {
   }
 
   function refreshScreens() {
-    var fns = ['renderDecks', 'renderSubdecks', 'renderCards', 'renderStreak'];
-    for (var i = 0; i < fns.length; i++) {
-      try { if (typeof window[fns[i]] === 'function') window[fns[i]](); } catch (e) {}
-    }
+    try { renderDecks(); } catch (e) {}
+    try { renderSubdecks(); } catch (e) {}
+    try { renderCards(); } catch (e) {}
+    try { renderStreak(); } catch (e) {}
+    try { renderSheet(); } catch (e) {}
+    try { renderAccount(); } catch (e) {}
   }
 
   function syncNow(mergeFirst) {

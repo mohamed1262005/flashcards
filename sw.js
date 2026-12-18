@@ -2,7 +2,7 @@
    The shell is served from the cache first and refreshed in the background;
    the word list tries the network first so a new version lands, and falls
    back to the cached copy when there is none. */
-var CACHE = 'flashcards-v4';
+var CACHE = 'flashcards-v5';
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 var DATA = ['./cards.json'];
 
