@@ -1,7 +1,7 @@
 {
- "version": 13,
+ "version": 23,
  "updated": "2026-12-18",
- "count": 400,
+ "count": 518,
  "categories": [
   {
    "id": "basics",
@@ -2844,6 +2844,897 @@
    "exEn": "",
    "exAr": "",
    "cat": "work"
+  },
+  {
+   "en": "laptop",
+   "ar": "لابتوب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "printer",
+   "ar": "طابعة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "phone",
+   "ar": "تليفون",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "document",
+   "ar": "مستند",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "administrative assistant",
+   "ar": "مساعد إداري",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "audience",
+   "ar": "جمهور، حضور",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "presentation",
+   "ar": "عرض تقديمي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "memo",
+   "ar": "مذكرة داخلية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "reception",
+   "ar": "الاستقبال",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "hallway",
+   "ar": "ممر (أمريكي)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "corridor",
+   "ar": "ممر (بريطاني وأمريكي)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "cubicle",
+   "ar": "مكتب صغير بحواجز (كوبيكل)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "meeting",
+   "ar": "اجتماع",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "full-time",
+   "ar": "دوام كامل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "part-time",
+   "ar": "دوام جزئي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "job",
+   "ar": "وظيفة، شغل",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "occupation",
+   "ar": "مهنة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "career",
+   "ar": "مسار مهني، كارير",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "journalist",
+   "ar": "صحفي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "doctor",
+   "ar": "دكتور",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "nurse",
+   "ar": "ممرض، ممرضة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "engineer",
+   "ar": "مهندس",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "driver",
+   "ar": "سواق",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "firefighter",
+   "ar": "رجل إطفاء",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "lawyer",
+   "ar": "محامي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "architect",
+   "ar": "مهندس معماري",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "construction",
+   "ar": "بناء، تشييد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "work"
+  },
+  {
+   "en": "lost luggage",
+   "ar": "شنط ضايعة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "missed flight",
+   "ar": "طيران فاتك",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "delay",
+   "ar": "تأخير",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "cancellation",
+   "ar": "إلغاء",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "overbooked",
+   "ar": "حجز زيادة عن المقاعد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "theft",
+   "ar": "سرقة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "emergency",
+   "ar": "حالة طارئة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "insurance",
+   "ar": "تأمين",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "complaint",
+   "ar": "شكوى",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "replacement",
+   "ar": "بديل، استبدال",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "rebook",
+   "ar": "يعيد الحجز",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "reschedule",
+   "ar": "يعيد الجدولة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "customer service",
+   "ar": "خدمة العملاء",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "first aid",
+   "ar": "إسعافات أولية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "patience",
+   "ar": "صبر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "traffic jam",
+   "ar": "زحمة مرور",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "terminal",
+   "ar": "صالة المطار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "underground",
+   "ar": "مترو الأنفاق (بريطاني)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "subway",
+   "ar": "مترو (أمريكي)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "station",
+   "ar": "محطة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "platform",
+   "ar": "رصيف المحطة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "line",
+   "ar": "خط (مترو أو أتوبيس)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "ticket machine",
+   "ar": "ماكينة التذاكر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "turnstile",
+   "ar": "بوابة التذاكر الدوارة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "carpool",
+   "ar": "مشاركة العربية مع ناس تانيين",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "shuttle",
+   "ar": "أتوبيس أو طيارة بتمشي بانتظام بين مكانين",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel"
+  },
+  {
+   "en": "backpacking",
+   "ar": "سفر بالشنطة على الظهر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "hiking",
+   "ar": "مشي طويل في الطبيعة والجبال",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "swimming",
+   "ar": "عوم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "sunbathing",
+   "ar": "يتشمس",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "surfing",
+   "ar": "ركوب الأمواج",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "diving",
+   "ar": "غطس",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "exploring",
+   "ar": "استكشاف",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "tourist",
+   "ar": "سائح",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "traveler",
+   "ar": "مسافر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "journey",
+   "ar": "رحلة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "trip",
+   "ar": "رحلة قصيرة وترجع",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "tour",
+   "ar": "جولة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "guide",
+   "ar": "مرشد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "itinerary",
+   "ar": "خطة الرحلة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "exciting",
+   "ar": "مشوّق",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "relaxing",
+   "ar": "مريح، بيريّح",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "adventurous",
+   "ar": "محب للمغامرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "unforgettable",
+   "ar": "مش هتنساه",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "resort",
+   "ar": "منتجع",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "unpack",
+   "ar": "يفرّغ الشنطة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "sunglasses",
+   "ar": "نضارة شمس",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "العطلات والأنشطة"
+  },
+  {
+   "en": "attraction",
+   "ar": "مكان جذب سياحي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المعالم والأنشطة"
+  },
+  {
+   "en": "aquarium",
+   "ar": "أكواريوم (بيت الأسماك)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المعالم والأنشطة"
+  },
+  {
+   "en": "theme park",
+   "ar": "مدينة ملاهي",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المعالم والأنشطة"
+  },
+  {
+   "en": "sightseeing",
+   "ar": "مشاهدة المعالم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المعالم والأنشطة"
+  },
+  {
+   "en": "guided tour",
+   "ar": "جولة مع مرشد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المعالم والأنشطة"
+  },
+  {
+   "en": "entry fee",
+   "ar": "رسوم الدخول",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المعالم والأنشطة"
+  },
+  {
+   "en": "souvenir",
+   "ar": "تذكار",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المعالم والأنشطة"
+  },
+  {
+   "en": "discount",
+   "ar": "خصم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المعالم والأنشطة"
+  },
+  {
+   "en": "excursion",
+   "ar": "رحلة قصيرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المعالم والأنشطة"
+  },
+  {
+   "en": "museum",
+   "ar": "متحف",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المعالم والأنشطة"
+  },
+  {
+   "en": "monument",
+   "ar": "نصب تذكاري، أثر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المعالم والأنشطة"
+  },
+  {
+   "en": "hotel",
+   "ar": "فندق",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "الفندق والإقامة"
+  },
+  {
+   "en": "hostel",
+   "ar": "هوستل، بيت شباب",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "الفندق والإقامة"
+  },
+  {
+   "en": "guest house",
+   "ar": "بيت ضيافة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "الفندق والإقامة"
+  },
+  {
+   "en": "motel",
+   "ar": "موتيل (على الطريق السريع)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "الفندق والإقامة"
+  },
+  {
+   "en": "single room",
+   "ar": "أوضة فردية",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "الفندق والإقامة"
+  },
+  {
+   "en": "double room",
+   "ar": "أوضة مزدوجة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "الفندق والإقامة"
+  },
+  {
+   "en": "suite",
+   "ar": "سويت، أوضتين متصلين",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "الفندق والإقامة"
+  },
+  {
+   "en": "lobby",
+   "ar": "لوبي، صالة الاستقبال",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "الفندق والإقامة"
+  },
+  {
+   "en": "key card",
+   "ar": "كارت مفتاح الأوضة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "الفندق والإقامة"
+  },
+  {
+   "en": "spa",
+   "ar": "سبا (حمام بخار ومساج)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "الفندق والإقامة"
+  },
+  {
+   "en": "check in",
+   "ar": "تسجيل الوصول",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "الفندق والإقامة"
+  },
+  {
+   "en": "check out",
+   "ar": "تسجيل المغادرة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "الفندق والإقامة"
+  },
+  {
+   "en": "laundry service",
+   "ar": "خدمة غسيل الهدوم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "الفندق والإقامة"
+  },
+  {
+   "en": "concierge",
+   "ar": "موظف استقبال بيخدم النزلاء",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "الفندق والإقامة"
+  },
+  {
+   "en": "reservation",
+   "ar": "حجز",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "الفندق والإقامة"
+  },
+  {
+   "en": "carriage",
+   "ar": "عربية قطر (بريطاني)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "القطر والأتوبيس"
+  },
+  {
+   "en": "passenger car",
+   "ar": "عربية ركاب (أمريكي)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "القطر والأتوبيس"
+  },
+  {
+   "en": "ticket office",
+   "ar": "شباك التذاكر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "القطر والأتوبيس"
+  },
+  {
+   "en": "timetable",
+   "ar": "جدول مواعيد القطر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "القطر والأتوبيس"
+  },
+  {
+   "en": "railway",
+   "ar": "سكة حديد",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "القطر والأتوبيس"
+  },
+  {
+   "en": "railroad",
+   "ar": "سكة حديد (أمريكي)",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "القطر والأتوبيس"
+  },
+  {
+   "en": "track",
+   "ar": "القضبان",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "القطر والأتوبيس"
+  },
+  {
+   "en": "express train",
+   "ar": "قطر سريع",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "القطر والأتوبيس"
+  },
+  {
+   "en": "sleeper train",
+   "ar": "قطر بيه أوض نوم",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "القطر والأتوبيس"
+  },
+  {
+   "en": "bus station",
+   "ar": "موقف أتوبيسات كبير",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "القطر والأتوبيس"
+  },
+  {
+   "en": "route",
+   "ar": "خط السير",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "القطر والأتوبيس"
+  },
+  {
+   "en": "luggage",
+   "ar": "شنط السفر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المطار والطيران"
+  },
+  {
+   "en": "carry-on",
+   "ar": "شنطة صغيرة معاك في الطيارة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المطار والطيران"
+  },
+  {
+   "en": "runway",
+   "ar": "مدرج الطيارة",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المطار والطيران"
+  },
+  {
+   "en": "aisle seat",
+   "ar": "كرسي على الممر",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المطار والطيران"
+  },
+  {
+   "en": "window seat",
+   "ar": "كرسي جنب الشباك",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المطار والطيران"
+  },
+  {
+   "en": "turbulence",
+   "ar": "اضطراب جوي، مطبات الهوا",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المطار والطيران"
+  },
+  {
+   "en": "jet lag",
+   "ar": "إرهاق تغيير التوقيت",
+   "exEn": "",
+   "exAr": "",
+   "cat": "travel",
+   "sub": "المطار والطيران"
   }
  ]
 }
