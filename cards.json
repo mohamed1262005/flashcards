@@ -1,5 +1,5 @@
 {
- "version": 58,
+ "version": 59,
  "updated": "2026-12-18",
  "count": 830,
  "categories": [
@@ -5844,8 +5844,8 @@
   {
    "en": "dangling a carrot",
    "ar": "بيعلّق الجزرة قدامك",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "They keep dangling a carrot in front of us.",
+   "exAr": "بيفضلوا يعلّقوا الجزرة قدامنا.",
    "cat": "expressions",
    "sub": "شفرة أمريكا",
    "kind": "expression",
@@ -5855,8 +5855,8 @@
   {
    "en": "flat",
    "ar": "شقة (بالإنجليزي البريطاني)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We rent a small flat.",
+   "exAr": "بنأجر شقة صغيرة.",
    "cat": "home",
    "sub": "أنواع السكن",
    "kind": "word"
@@ -5864,8 +5864,8 @@
   {
    "en": "dorm",
    "ar": "سكن الطلبة (مدينة جامعية)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "He lives in a dorm.",
+   "exAr": "ساكن في سكن الطلبة.",
    "cat": "home",
    "sub": "أنواع السكن",
    "kind": "word"
@@ -5873,8 +5873,8 @@
   {
    "en": "studio",
    "ar": "شقة غرفة واحدة (استوديو)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "A studio is cheaper.",
+   "exAr": "شقة غرفة واحدة أرخص.",
    "cat": "home",
    "sub": "أنواع السكن",
    "kind": "word"
@@ -5882,8 +5882,8 @@
   {
    "en": "roof",
    "ar": "سطح البيت",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The roof needs repair.",
+   "exAr": "سطح البيت محتاج تصليح.",
    "cat": "home",
    "sub": "أجزاء البيت",
    "kind": "word"
@@ -5891,8 +5891,8 @@
   {
    "en": "key",
    "ar": "مفتاح",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I lost my key.",
+   "exAr": "ضيعت المفتاح بتاعي.",
    "cat": "home",
    "sub": "أجزاء البيت",
    "kind": "word"
@@ -5900,8 +5900,8 @@
   {
    "en": "contract",
    "ar": "عقد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Read the contract first.",
+   "exAr": "اقرا العقد الأول.",
    "cat": "home",
    "sub": "الإيجار والعقار",
    "kind": "word"
@@ -5909,8 +5909,8 @@
   {
    "en": "real estate agent",
    "ar": "وسيط عقاري، السمسار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The real estate agent showed us two flats.",
+   "exAr": "الوسيط العقاري ورّانا شقتين.",
    "cat": "home",
    "sub": "الإيجار والعقار",
    "kind": "expression"
@@ -5918,8 +5918,8 @@
   {
    "en": "furnished",
    "ar": "مفروش",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The flat is furnished.",
+   "exAr": "الشقة مفروشة.",
    "cat": "home",
    "sub": "الإيجار والعقار",
    "kind": "word"
@@ -5927,8 +5927,8 @@
   {
    "en": "unfurnished",
    "ar": "غير مفروش",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We chose an unfurnished flat.",
+   "exAr": "اخترنا شقة غير مفروشة.",
    "cat": "home",
    "sub": "الإيجار والعقار",
    "kind": "word"
@@ -5936,8 +5936,8 @@
   {
    "en": "appliance",
    "ar": "جهاز منزلي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "This appliance is new.",
+   "exAr": "الجهاز المنزلي ده جديد.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
    "kind": "word"
@@ -5945,8 +5945,8 @@
   {
    "en": "oven",
    "ar": "فرن",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Put the cake in the oven.",
+   "exAr": "حط الكيكة في الفرن.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
    "kind": "word"
@@ -5954,8 +5954,8 @@
   {
    "en": "microwave",
    "ar": "ميكروويف",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Warm it in the microwave.",
+   "exAr": "سخّنه في الميكروويف.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
    "kind": "word"
@@ -5963,8 +5963,8 @@
   {
    "en": "blender",
    "ar": "خلاط",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The blender is loud.",
+   "exAr": "الخلاط صوته عالي.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
    "kind": "word"
@@ -5972,8 +5972,8 @@
   {
    "en": "kettle",
    "ar": "غلاية مياه",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Boil water in the kettle.",
+   "exAr": "اغلي مية في الغلاية.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
    "kind": "word"
@@ -5981,8 +5981,8 @@
   {
    "en": "toaster",
    "ar": "محمصة توست",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The toaster is broken.",
+   "exAr": "محمصة التوست باظت.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
    "kind": "word"
@@ -5990,8 +5990,8 @@
   {
    "en": "fridge",
    "ar": "تلاجة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The fridge is empty.",
+   "exAr": "التلاجة فاضية.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
    "kind": "word"
@@ -5999,8 +5999,8 @@
   {
    "en": "dishwasher",
    "ar": "غسالة أطباق",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We don't have a dishwasher.",
+   "exAr": "ماعندناش غسالة أطباق.",
    "cat": "tech",
    "sub": "أجهزة المطبخ",
    "kind": "word"
@@ -6008,8 +6008,8 @@
   {
    "en": "heater",
    "ar": "دفاية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Turn on the heater.",
+   "exAr": "شغّل الدفاية.",
    "cat": "tech",
    "sub": "البيت الذكي",
    "kind": "word"
@@ -6017,8 +6017,8 @@
   {
    "en": "smart home",
    "ar": "بيت ذكي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Their smart home saves power.",
+   "exAr": "البيت الذكي بتاعهم بيوفر كهربا.",
    "cat": "tech",
    "sub": "البيت الذكي",
    "kind": "expression"
@@ -6026,8 +6026,8 @@
   {
    "en": "smart fridge",
    "ar": "تلاجة ذكية",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "A smart fridge tells you what's missing.",
+   "exAr": "التلاجة الذكية بتقولك الناقص إيه.",
    "cat": "tech",
    "sub": "البيت الذكي",
    "kind": "expression"
@@ -6035,8 +6035,8 @@
   {
    "en": "sweep",
    "ar": "يمسح الأرض بالمقشة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Sweep the kitchen after cooking.",
+   "exAr": "امسح المطبخ بالمقشة بعد الطبخ.",
    "cat": "daily",
    "sub": "أعمال البيت",
    "kind": "word"
@@ -6044,8 +6044,8 @@
   {
    "en": "mop",
    "ar": "يمسح الأرض بالمياه",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I need to mop the floor.",
+   "exAr": "لازم أمسح الأرض بالمياه.",
    "cat": "daily",
    "sub": "أعمال البيت",
    "kind": "word"
@@ -6053,8 +6053,8 @@
   {
    "en": "dust",
    "ar": "يزيل الغبار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Dust the shelves every week.",
+   "exAr": "شيل الغبار من الرفوف كل أسبوع.",
    "cat": "daily",
    "sub": "أعمال البيت",
    "kind": "word"
@@ -6062,8 +6062,8 @@
   {
    "en": "scrub",
    "ar": "يفرك، يدعك بجهد",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Scrub the pot well.",
+   "exAr": "افرك الحلة كويس.",
    "cat": "daily",
    "sub": "أعمال البيت",
    "kind": "word"
@@ -6071,8 +6071,8 @@
   {
    "en": "iron",
    "ar": "يكوي (ومعناها كمان: مكواة)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I have to iron my shirt.",
+   "exAr": "لازم أكوي القميص بتاعي.",
    "cat": "daily",
    "sub": "أعمال البيت",
    "kind": "word"
@@ -6080,8 +6080,8 @@
   {
    "en": "fold",
    "ar": "يطوي، يطبق",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Fold the towels, please.",
+   "exAr": "اطوي الفوط لو سمحت.",
    "cat": "daily",
    "sub": "أعمال البيت",
    "kind": "word"
@@ -6089,8 +6089,8 @@
   {
    "en": "hang",
    "ar": "يعلّق",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Hang the clothes outside.",
+   "exAr": "علّق الهدوم برة.",
    "cat": "daily",
    "sub": "أعمال البيت",
    "kind": "word"
@@ -6098,8 +6098,8 @@
   {
    "en": "hook",
    "ar": "خطاف، علاقة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Put the bag on the hook.",
+   "exAr": "حط الشنطة على الخطاف.",
    "cat": "daily",
    "sub": "أعمال البيت",
    "kind": "word"
@@ -6107,8 +6107,8 @@
   {
    "en": "detergent",
    "ar": "مسحوق غسيل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We ran out of detergent.",
+   "exAr": "خلص مسحوق الغسيل عندنا.",
    "cat": "daily",
    "sub": "أعمال البيت",
    "kind": "word"
@@ -6116,8 +6116,8 @@
   {
    "en": "make the bed",
    "ar": "يرتب السرير",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "I make the bed every morning.",
+   "exAr": "برتب السرير كل صبح.",
    "cat": "daily",
    "sub": "أعمال البيت",
    "kind": "expression"
@@ -6125,8 +6125,8 @@
   {
    "en": "duster",
    "ar": "منفضة الغبار",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Use the duster on the TV.",
+   "exAr": "استخدم منفضة الغبار على التلفزيون.",
    "cat": "daily",
    "sub": "أعمال البيت",
    "kind": "word"
@@ -6134,8 +6134,8 @@
   {
    "en": "sponge",
    "ar": "اسفنجة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The sponge smells bad.",
+   "exAr": "الاسفنجة ريحتها وحشة.",
    "cat": "daily",
    "sub": "أعمال البيت",
    "kind": "word"
@@ -6143,8 +6143,8 @@
   {
    "en": "laundry basket",
    "ar": "سلة الغسيل",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Put the shirt in the laundry basket.",
+   "exAr": "حط القميص في سلة الغسيل.",
    "cat": "daily",
    "sub": "أعمال البيت",
    "kind": "expression"
@@ -6152,8 +6152,8 @@
   {
    "en": "set the table",
    "ar": "يجهّز السفرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Please set the table.",
+   "exAr": "جهّز السفرة لو سمحت.",
    "cat": "daily",
    "sub": "أعمال البيت",
    "kind": "expression"
@@ -6359,8 +6359,8 @@
   {
    "en": "living room",
    "ar": "غرفة المعيشة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We watch TV in the living room.",
+   "exAr": "بنتفرج على التلفزيون في غرفة المعيشة.",
    "cat": "home",
    "sub": "غرف البيت",
    "kind": "expression"
@@ -6368,8 +6368,8 @@
   {
    "en": "dining room",
    "ar": "غرفة الطعام",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The dining room is small.",
+   "exAr": "غرفة الطعام صغيرة.",
    "cat": "home",
    "sub": "غرف البيت",
    "kind": "expression"
@@ -6377,8 +6377,8 @@
   {
    "en": "bedroom",
    "ar": "غرفة النوم",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My bedroom is upstairs.",
+   "exAr": "غرفة النوم بتاعتي فوق.",
    "cat": "home",
    "sub": "غرف البيت",
    "kind": "word"
@@ -6386,8 +6386,8 @@
   {
    "en": "bathroom",
    "ar": "الحمام",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The bathroom is next to the kitchen.",
+   "exAr": "الحمام جنب المطبخ.",
    "cat": "home",
    "sub": "غرف البيت",
    "kind": "word"
@@ -6395,8 +6395,8 @@
   {
    "en": "ground floor",
    "ar": "الدور الأرضي",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My office is on the ground floor.",
+   "exAr": "مكتبي في الدور الأرضي.",
    "cat": "home",
    "sub": "غرف البيت",
    "kind": "expression"
@@ -6404,8 +6404,8 @@
   {
    "en": "floor",
    "ar": "دور، طابق (وكمان: أرضية)",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "She lives on the third floor.",
+   "exAr": "ساكنة في الدور التالت.",
    "cat": "home",
    "sub": "غرف البيت",
    "kind": "word"
@@ -6413,8 +6413,8 @@
   {
    "en": "furniture",
    "ar": "أثاث",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We bought new furniture.",
+   "exAr": "اشترينا أثاث جديد.",
    "cat": "home",
    "sub": "الأثاث",
    "kind": "word"
@@ -6422,8 +6422,8 @@
   {
    "en": "couch",
    "ar": "كنبة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The cat sleeps on the couch.",
+   "exAr": "القطة بتنام على الكنبة.",
    "cat": "home",
    "sub": "الأثاث",
    "kind": "word"
@@ -6431,8 +6431,8 @@
   {
    "en": "armchair",
    "ar": "فوتيه، كرسي بذراعين",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "My father's armchair is by the window.",
+   "exAr": "فوتيه بابا جنب الشباك.",
    "cat": "home",
    "sub": "الأثاث",
    "kind": "word"
@@ -6440,8 +6440,8 @@
   {
    "en": "coffee table",
    "ar": "ترابيزة قهوة صغيرة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "Put the cups on the coffee table.",
+   "exAr": "حط الكوبايات على ترابيزة القهوة الصغيرة.",
    "cat": "home",
    "sub": "الأثاث",
    "kind": "expression"
@@ -6449,8 +6449,8 @@
   {
    "en": "TV stand",
    "ar": "حامل التلفزيون",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The TV stand is new.",
+   "exAr": "حامل التلفزيون جديد.",
    "cat": "home",
    "sub": "الأثاث",
    "kind": "expression"
@@ -6458,8 +6458,8 @@
   {
    "en": "bookshelf",
    "ar": "رف كتب",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "We need another bookshelf.",
+   "exAr": "محتاجين رف كتب تاني.",
    "cat": "home",
    "sub": "الأثاث",
    "kind": "word"
@@ -6467,8 +6467,8 @@
   {
    "en": "carpet",
    "ar": "سجادة",
-   "exEn": "",
-   "exAr": "",
+   "exEn": "The carpet is dirty.",
+   "exAr": "السجادة وسخة.",
    "cat": "home",
    "sub": "الأثاث",
    "kind": "word"
