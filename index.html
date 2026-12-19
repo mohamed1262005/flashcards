@@ -756,6 +756,20 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     if (!s.media || typeof s.media !== 'object') s.media = {};
     if (typeof s.kind !== 'string' || !s.kind) s.kind = 'all';
     if (s.srs) { for (var sk in s.srs) if (s.srs.hasOwnProperty(sk) && !s.srs[sk].due) delete s.srs[sk]; }
+    /* repair: an entry written with today's date by the first grader belongs
+       to its own interval, not to today's review */
+    if (s.srs) {
+      var tk = todayKey();
+      for (var rk in s.srs) {
+        if (!s.srs.hasOwnProperty(rk)) continue;
+        var re = s.srs[rk];
+        if (!re || !re.due) continue;
+        if (re.due === tk && re.last === tk) {
+          var riv = typeof re.iv === 'number' && re.iv > 0 ? re.iv : 1;
+          re.due = addDaysKey(Math.max(1, riv));
+        }
+      }
+    }
     if (!s.cat) s.cat = 'all';
     if (typeof s.sub !== 'string') s.sub = '';
     if (!Array.isArray(s.words)) s.words = [];
@@ -799,6 +813,8 @@ function mergeSrsEntry(a, b) {
   } else {
     out.due = ad || bd;
   }
+  var al = a.last || '', bl = b.last || '';
+  out.last = al > bl ? al : bl;
   return out;
 }
 
@@ -2471,6 +2487,7 @@ function mergeStates(local, remote) {
     s.iv = n.iv;
     s.ef = n.ef;
     s.due = addDaysKey(n.iv);
+    s.last = todayKey();
     s.reps = (s.reps || 0) + 1;
     if (grade === 'hard') {
       s.lapses = (s.lapses || 0) + 1;
@@ -2504,7 +2521,13 @@ function mergeStates(local, remote) {
 
   function isDue(key) {
     var s = state.srs[key];
-    return !!(s && s.due && s.due <= todayKey());
+    if (!s || !s.due) return false;
+    var t = todayKey();
+    if (s.due > t) return false;
+    /* a card he met for the first time today waits for its own interval,
+       even if something wrote today's date into it */
+    if (s.last && s.last >= t) return false;
+    return true;
   }
 
   function dueCount() {
@@ -3470,10 +3493,12 @@ function mergeStates(local, remote) {
       out.push(key);
     }
     var i, j;
-    for (i = 0; i < WORDS.length; i++) if (isDue(WORDS[i].en)) add(WORDS[i].en);
-    for (j = 0; j < state.words.length; j++) if (isDue(state.words[j].id)) add(state.words[j].id);
-    for (i = 0; i < WORDS.length; i++) if (state.known[WORDS[i].en]) add(WORDS[i].en);
-    for (j = 0; j < state.words.length; j++) add(state.words[j].id);
+    for (i = 0; i < WORDS.length; i++) {
+      if (!isHidden(WORDS[i]) && isDue(WORDS[i].en)) add(WORDS[i].en);
+    }
+    for (j = 0; j < state.words.length; j++) {
+      if (isDue(state.words[j].id)) add(state.words[j].id);
+    }
     return out;
   }
 
@@ -3528,7 +3553,7 @@ function mergeStates(local, remote) {
     reviewBar.style.width = (total ? Math.round((Math.min(r.idx, total) / total) * 100) : 0) + '%';
 
     if (!pool.length) {
-      reviewArea.appendChild(el('div', 'empty', 'لسه مفيش كروت للمراجعة. علّم كروت النهارده بزرار «أعرفها» أو ضيف كلمة من عندك، وهتلاقيها هنا.')); 
+      reviewArea.appendChild(el('div', 'empty', 'مفيش كروت مستحقة للمراجعة دلوقتي. الكارت بيرجع هنا بعد المدة اللي اخترتها (يوم أو ٣ أيام أو أسبوع)، مش في نفس اليوم.')); 
       return;
     }
     if (!total) {
