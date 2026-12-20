@@ -443,7 +443,13 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .pr-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 .pr-actions{display:flex;gap:10px;margin-top:14px}
 .pr-fb{margin-top:14px;border-radius:14px;padding:12px 14px;border:1px solid #f0c9c1;background:linear-gradient(180deg,#fff4f1,#ffece7);font-size:14px;line-height:1.8}
+.pr-fb.ok{border-color:#bfe6cf;background:linear-gradient(180deg,#f3fbf6,#e9f7ef)}
 .pr-fb .verdict{display:inline-block;font-weight:750;border-radius:999px;padding:3px 12px;font-size:13px;background:#a8352a;color:#fff;margin-inline-end:8px}
+.pr-fb.ok .verdict{background:var(--accent)}
+.pr-opt.ok,.pr-opt.bad{position:relative;padding-inline-end:40px}
+.pr-opt.ok::after,.pr-opt.bad::after{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);font-weight:800;font-size:15px;line-height:1}
+.pr-opt.ok::after{content:"✓";color:var(--accent)}
+.pr-opt.bad::after{content:"✕";color:var(--danger)}
 .pr-fb .pr-answer{margin-top:6px}
 .pr-fb .pr-answer b{font-size:17px}
 .pr-fb .pr-ex{margin-top:6px;color:var(--ink);opacity:.85;direction:ltr;unicode-bidi:isolate;font-size:13.5px}
@@ -5878,6 +5884,7 @@ function mergeGate(a, b) {
     function showAnswer(mine) {
       settled = true;
       fb.hidden = false;
+      fb.className = 'pr-fb ' + (mine ? 'ok' : 'bad');
       fb.innerHTML = '<span class="verdict">' + (mine ? gx('صح', 'Correct') : gx('مش صح', 'Not right')) + '</span>' +
         '<div class="pr-answer">' + gx('الصح: ', 'Right answer: ') + '<b class="' + (dir === 'en2ar' ? '' : 'ltr') + '">' + esc(answerText(w)) + '</b></div>' +
         (w.exEn ? '<div class="pr-ex ltr">' + esc(w.exEn) + '</div>' : '') +
@@ -5941,7 +5948,16 @@ function mergeGate(a, b) {
     function grade() {
       var val = input.value;
       if (!normAnswer(val)) { toast('اكتب إجابتك الأول'); return; }
-      if (normAnswer(val) === normAnswer(answerText(w))) { advance(!settled); return; }
+      if (normAnswer(val) === normAnswer(answerText(w))) {
+        /* a typed answer that is right says so, in the same green as a choice */
+        showAnswer(true);
+        check.textContent = 'كمّل';
+        check.removeEventListener('click', grade);
+        check.addEventListener('click', function () { advance(true); });
+        skip.textContent = 'تخطّي';
+        input.value = '';
+        return;
+      }
       noteWrong(w.en);
       save();
       showAnswer(false);
