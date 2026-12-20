@@ -340,6 +340,22 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 
 .foot{text-align:center;color:var(--muted);font-size:11.5px;padding:26px 10px 6px;line-height:1.9}
 
+/* ---------- the four books, under the card ---------- */
+.books{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 4px}
+.book{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;
+  border:1px solid var(--line);background:linear-gradient(160deg,var(--surface),var(--surface-2));
+  color:var(--ink);border-radius:15px;padding:10px 13px;font-family:inherit;cursor:pointer;text-align:start;
+  box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .15s ease,border-color .15s ease}
+.book:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+.book.on{border-color:var(--accent);background:var(--accent-soft)}
+.book-name{font-size:13px;font-weight:700;line-height:1.3}
+.book-n{font-size:12px;font-weight:800;color:var(--accent);background:var(--surface);border:1px solid var(--line);
+  border-radius:99px;padding:2px 9px;flex:none}
+.book.on .book-n{background:var(--surface);border-color:rgba(13,122,99,.25)}
+@media (min-width:1024px){
+  .books{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}
+}
+
 /* ---------- review buckets ---------- */
 .bucket-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .bucket{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;min-height:86px;
@@ -536,6 +552,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   /* --- daily cards: one card on the right, one tidy rail on the left --- */
   #paneCards:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 318px;column-gap:30px;align-items:start}
   #paneCards > #cardArea{grid-column:1;grid-row:1}
+  #paneCards > .books{grid-column:1;grid-row:2}
   #paneCards > .rail{grid-column:2;grid-row:1;align-self:start;display:flex;flex-direction:column;gap:11px;
     background:linear-gradient(160deg,var(--surface),var(--surface-2));border:1px solid var(--line);
     border-radius:22px;padding:15px;box-shadow:var(--shadow)}
@@ -800,6 +817,8 @@ html[dir=ltr] .lang-btn{font-size:12px}
    </div>
 
     <div id="cardArea"></div>
+
+    <div class="books" id="bookGrid" aria-label="الكتب"></div>
   </section>
 
   <!-- ============ terms ============ -->
@@ -1031,7 +1050,7 @@ html[dir=ltr] .lang-btn{font-size:12px}
   function loadCards() {
     var cached = null;
     try { cached = JSON.parse(localStorage.getItem(CARDS_KEY) || 'null'); } catch (e) { cached = null; }
-    if (cached && cached.words && cached.words.length) { applyCards(cached.words, cached.categories); applyEdits(); }
+    if (cached && cached.words && cached.words.length) { applyCards(cached.words, cached.categories); applyEdits(); try { renderBooks(); } catch (e) {} }
 
     if (typeof fetch !== 'function') return;
     fetch(CARDS_URL, {cache: 'no-store'}).then(function (res) {
@@ -1044,6 +1063,7 @@ html[dir=ltr] .lang-btn{font-size:12px}
       } catch (e) {}
       applyCards(data.words, data.categories);
       applyEdits();
+      try { renderBooks(); } catch (e) {}
       renderDecks();
       renderSubdecks();
       renderCards();
@@ -1459,6 +1479,7 @@ function mergeGate(a, b) {
   function refreshScreens() {
     try { renderSyncChip(); } catch (e) {}
     try { renderDecks(); } catch (e) {}
+    try { renderBooks(); } catch (e) {}
     try { renderSubdecks(); } catch (e) {}
     try { renderCards(); } catch (e) {}
     try { renderStreak(); } catch (e) {}
@@ -3746,12 +3767,12 @@ function mergeGate(a, b) {
     var s = state.streak || {count: 0, done: 0, day: ''};
     var done = s.day === todayKey() ? (s.done || 0) : 0;
     var parts = [];
-    if (s.count > 0) parts.push('🔥 ' + num(s.count) + ' يوم متواصل');
-    if (done) parts.push('النهاردة ' + num(done) + ' كارت');
+    if (s.count > 0) parts.push(gx('🔥 ' + num(s.count) + ' يوم متواصل', '🔥 ' + num(s.count) + (s.count === 1 ? ' day streak' : ' day streak')));
+    if (done) parts.push(gx('النهاردة ' + num(done) + ' كارت', num(done) + ' cards today'));
     var due = dueCount();
-    if (due) parts.push(num(due) + ' مستحق للمراجعة');
+    if (due) parts.push(gx(num(due) + ' مستحق للمراجعة', num(due) + ' due for review'));
     var m = masteryPct(state.src || 'taleek');
-    parts.push('حفظت ' + num(m) + '٪ من القسم');
+    parts.push(gx('حفظت ' + num(m) + '٪ من القسم', num(m) + '% of this book learned'));
     box.textContent = parts.join(' · ');
   }
 
@@ -3793,6 +3814,25 @@ function mergeGate(a, b) {
       syncNow(false);
     });
     box.appendChild(b);
+  }
+
+  /* the four books, on the page, one tap from the card */
+  function renderBooks() {
+    var box = document.getElementById('bookGrid');
+    if (!box) return;
+    var cur = state.src || 'taleek';
+    box.innerHTML = '';
+    for (var i = 0; i < SOURCES.length; i++) {
+      var src = SOURCES[i];
+      var n = srcWordList(src.id).length;
+      var b = el('button', 'book' + (src.id === cur ? ' on' : ''));
+      b.type = 'button';
+      b.setAttribute('data-book', src.id);
+      b.setAttribute('aria-pressed', src.id === cur ? 'true' : 'false');
+      b.innerHTML = '<span class="book-name">' + esc(src.ar) + '</span>'
+        + '<span class="book-n">' + num(n) + '</span>';
+      box.appendChild(b);
+    }
   }
 
   function renderDecks() {
@@ -5689,6 +5729,18 @@ function mergeGate(a, b) {
   var statsBtn = document.getElementById('statsBtn');
   if (statsBtn) statsBtn.addEventListener('click', function () { openStats(); });
   var searchBtn = document.getElementById('searchBtn');
+  var bookGrid = document.getElementById('bookGrid');
+  if (bookGrid) bookGrid.addEventListener('click', function (ev) {
+    var b = ev.target;
+    while (b && b !== bookGrid && !b.getAttribute('data-book')) b = b.parentNode;
+    if (!b || !b.getAttribute || !b.getAttribute('data-book')) return;
+    var id = b.getAttribute('data-book');
+    if (id === 'mine' && !state.words.length) { toast('لسه مضفتش كلمات. اضغط «إضافة كلمة» تحت الكارت.'); return; }
+    state.src = id; state.kind = 'all'; state.cat = 'all'; state.sub = '';
+    state.daily = null;
+    save();
+    renderDecks(); renderSubdecks(); renderCards(); renderStreak(); renderBooks();
+  });
   if (searchBtn) searchBtn.addEventListener('click', function () { openSearch(); });
   var settingsBtn = document.getElementById('settingsBtn');
   if (settingsBtn) settingsBtn.addEventListener('click', function () { openSettings(); });
@@ -6122,6 +6174,7 @@ function mergeGate(a, b) {
   applyLang();
   langWatch();
   loadCards();
+  try { renderBooks(); } catch (e) {}
   renderDecks();
   renderStreak();
   renderSubdecks();
