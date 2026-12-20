@@ -3694,10 +3694,22 @@ function mergeGate(a, b) {
   }
 
   function learnedToday() {
-    var d = state.learned && state.learned[todayKey()];
-    if (!d) return 0;
-    var n = 0;
-    for (var k in d) if (d.hasOwnProperty(k) && d[k]) n++;
+    /* a card he marked today, whether it was marked before this ledger
+       existed (his review schedule records the day) or after */
+    var t = todayKey();
+    var seen = {}, n = 0, k;
+    var d = state.learned && state.learned[t];
+    if (d) {
+      for (k in d) if (d.hasOwnProperty(k) && d[k] && !seen[k]) { seen[k] = 1; n++; }
+    }
+    var srs = state.srs || {};
+    for (k in srs) {
+      if (!srs.hasOwnProperty(k) || seen[k]) continue;
+      if (!srs[k] || srs[k].last !== t) continue;
+      if (!state.known || !state.known[k]) continue;
+      seen[k] = 1;
+      n++;
+    }
     return n;
   }
 
@@ -4603,6 +4615,13 @@ function mergeGate(a, b) {
     cardArea.innerHTML = '';
     paintHints(g.phase);
 
+    /* how much he has actually learned: on the screen, in every phase, and
+       never a number that disagrees with the streak line or the stats */
+    var lc = el('div', 'learn-count');
+    lc.innerHTML = '<span><b>' + num(learnedToday()) + '</b> ' + gx('كارت حفظته النهاردة', 'cards learned today') + '</span>'
+      + '<span><b>' + num(learnedTotal()) + '</b> ' + gx('كارت لحد دلوقتي', 'cards learned so far') + '</span>';
+    cardArea.appendChild(lc);
+
     if (g.phase === 'ask' || g.phase === 'wait') {
       cardArea.appendChild(gatePanel(g));
       lastCardPaint = Date.now();
@@ -4835,11 +4854,6 @@ function mergeGate(a, b) {
       nav.appendChild(counter);
       nav.appendChild(next);
       cardArea.appendChild(nav);
-
-      var lc = el('div', 'learn-count');
-      lc.innerHTML = '<span><b>' + num(learnedToday()) + '</b> ' + gx('كارت حفظته النهاردة', 'cards learned today') + '</span>'
-        + '<span><b>' + num(learnedTotal()) + '</b> ' + gx('كارت لحد دلوقتي', 'cards learned so far') + '</span>';
-      cardArea.appendChild(lc);
     }
     lastCardPaint = Date.now();
   }
