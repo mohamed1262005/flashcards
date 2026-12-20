@@ -325,6 +325,14 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 }
 /* chat:css:end */
 
+@media (max-width:560px){
+  .brand h1{font-size:17px;white-space:nowrap}
+  .brand p{font-size:10.5px;line-height:1.35;max-width:160px}
+  .top{gap:5px;padding:8px 0 14px}
+  .top .icon-btn{width:38px;height:38px;border-radius:12px}
+  .tab{flex:1 1 calc(25% - 6px);font-size:11.5px;padding:9px 4px;gap:4px}
+  .tab svg.i{width:14px;height:14px}
+}
 @media (max-width:360px){.tab{font-size:11.5px;gap:4px}.tab svg.i{width:15px;height:15px}}
 @media (max-width:340px){.tab svg.i{display:none}.tab{font-size:12px}}
 .word-tools{display:flex;gap:8px;margin-top:10px}
@@ -636,6 +644,17 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
 .sync-chip.err button{color:#a3231b;border-color:#f0c4c0;background:#fdf1f0}
 .lang-btn{font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:.02em}
 html[dir=ltr] .lang-btn{font-size:12px}
+
+/* last word on the phone header: seven tabs and four icons have to fit */
+@media (max-width:560px){
+  .brand h1{font-size:17px}
+  .brand p{font-size:10.5px;line-height:1.35;max-width:150px}
+  .top{gap:5px;padding:8px 0 14px}
+  .top .icon-btn{width:36px;height:36px;border-radius:11px}
+  .tabs{gap:5px;padding:5px}
+  .tab{flex:1 1 calc(25% - 5px);font-size:11px;padding:8px 3px;gap:3px;white-space:nowrap}
+  .tab svg.i{width:13px;height:13px}
+}
 </style>
 </head>
 <body>
@@ -653,6 +672,7 @@ html[dir=ltr] .lang-btn{font-size:12px}
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.7-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20.4 4.4v5.4h-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.8 20c.7-3.7 3.7-5.7 7.2-5.7s6.5 2 7.2 5.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.4v2.1M12 18.5v2.1M4.6 12H2.5M21.5 12h-2.1M6.8 6.8 5.3 5.3M18.7 18.7l-1.5-1.5M17.2 6.8l1.5-1.5M5.3 18.7l1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.6 10.8 12 15.2l4.4-4.4M5 19.4h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7.6 9.2 12 4.8l4.4 4.4M5 19.4h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -674,6 +694,12 @@ html[dir=ltr] .lang-btn{font-size:12px}
         <p>كلمة كل يوم، ومصطلحاتك في مكان واحد</p>
       </div>
     </div>
+    <button class="icon-btn" id="searchBtn" type="button" aria-label="بحث في الكلمات">
+      <svg class="i"><use href="#i-search"></use></svg>
+    </button>
+    <button class="icon-btn" id="settingsBtn" type="button" aria-label="الإعدادات">
+      <svg class="i"><use href="#i-gear"></use></svg>
+    </button>
     <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Switch to English">EN</button>
     <button class="icon-btn" id="themeBtn" aria-label="تغيير المظهر">
       <svg class="i" id="themeIcon"><use href="#i-moon"></use></svg>
@@ -695,6 +721,9 @@ html[dir=ltr] .lang-btn{font-size:12px}
     </button>
     <button class="tab" role="tab" id="tabGoal" aria-selected="false" aria-controls="paneGoal">
       <svg class="i"><use href="#i-up"></use></svg> الهدف
+    </button>
+    <button class="tab" role="tab" id="tabStats" aria-selected="false" aria-controls="paneCards">
+      <svg class="i"><use href="#i-check"></use></svg> إحصائياتي
     </button>
 <!-- chat:tab:start -->
     <button class="tab" role="tab" id="tabChat" aria-selected="false" aria-controls="paneChat">
@@ -2067,6 +2096,11 @@ function mergeGate(a, b) {
     'لسه مفيش كروت مستحقة': 'Nothing due yet',
     'توديه للمراجعة': 'sends it to review',
     'الهدف': 'Goal',
+    'إحصائياتي': 'My stats',
+    'الإعدادات': 'Settings',
+    'التذكير وحسابك والنطق': 'Reminder, your account and speaking',
+    'بحث في الكلمات': 'Search words',
+    'الكلمات الصعبة': 'Hard words',
     'كلمات ومصطلحات الحوار': 'Words and terms from the dialogue',
     'كورس طليق — إبراهيم عادل': 'Taleek course — Ibrahim Adel',
     'تحقّق': 'Check',
@@ -2898,6 +2932,51 @@ function mergeGate(a, b) {
   /* ------------------------------------------------------------------
      stats
   ------------------------------------------------------------------ */
+  function renderSettings() {
+    var box = $id('settingsBody');
+    if (!box) return;
+    box.innerHTML = '';
+    var rm = el('button', 'src-row', '');
+    rm.type = 'button';
+    rm.setAttribute('data-toggle', 'reminder');
+    rm.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-refresh"></use></svg></span>'
+      + '<span class="src-txt"><strong>تذكير المراجعة</strong><em>تنبيه الساعة ' + num(state.reminder && state.reminder.hour ? state.reminder.hour : 20) + ' لو فيه كروت مستحقة</em></span>'
+      + '<span class="switch' + (state.reminder && state.reminder.on ? ' on' : '') + '"></span>';
+    box.appendChild(rm);
+
+    var acct = el('button', 'src-row', '');
+    acct.type = 'button';
+    acct.setAttribute('data-toggle', 'account');
+    acct.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-user"></use></svg></span>'
+      + '<span class="src-txt"><strong>الحساب والمزامنة</strong><em>' + (signedIn() ? 'متزامن مع ' + esc(auth.email || 'حسابك') : 'سجّل دخولك وتقدمك يمشي معاك على كل جهاز') + '</em></span>'
+      + '<span class="switch' + (signedIn() ? ' on' : '') + '"></span>';
+    box.appendChild(acct);
+
+    var tg = el('button', 'src-row', '');
+    tg.type = 'button';
+    tg.setAttribute('data-toggle', 'speak');
+    tg.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-sound"></use></svg></span>'
+      + '<span class="src-txt"><strong>النطق التلقائي</strong><em>ينطق الكلمة أول ما تكشف الكارت</em></span>'
+      + '<span class="switch' + (state.autoSpeak ? ' on' : '') + '"></span>';
+    box.appendChild(tg);
+
+    var weak = weakList();
+    var rw = el('button', 'src-row', '');
+    rw.type = 'button';
+    rw.setAttribute('data-src', 'weak');
+    rw.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-list"></use></svg></span>'
+      + '<span class="src-txt"><strong>الكلمات الصعبة</strong><em>اللي بتغلط فيها أكتر من مرة</em></span>'
+      + '<span class="src-n">' + num(weak.length) + '</span>';
+    box.appendChild(rw);
+  }
+
+  function openSettings() {
+    var sheet = $id('settingsSheet');
+    if (!sheet) return;
+    renderSettings();
+    sheet.hidden = false;
+  }
+
   function openStats() {
     var sheet = $id('statsSheet');
     if (!sheet) return;
@@ -4049,58 +4128,8 @@ function mergeGate(a, b) {
         grid.appendChild(row);
       }
 
-      var stRow = el('button', 'src-row', '');
-      stRow.type = 'button';
-      stRow.setAttribute('data-action', 'stats');
-      stRow.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-check"></use></svg></span>'
-        + '<span class="src-txt"><strong>إحصائياتي</strong><em>حفظت كام، والسلسلة، وآخر ٧ أيام</em></span>';
-      grid.appendChild(stRow);
-
-      var sr = el('button', 'src-row', '');
-      sr.type = 'button';
-      sr.setAttribute('data-action', 'search');
-      sr.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-search"></use></svg></span>'
-        + '<span class="src-txt"><strong>بحث في كل الكلمات</strong><em>أي كلمة بالعربي أو بالإنجليزي</em></span>';
-      grid.appendChild(sr);
-
-      var weak = weakList();
-      if (weak.length) {
-        var rw = el('button', 'src-row src-weak', '');
-        rw.type = 'button';
-        rw.setAttribute('data-src', 'weak');
-        rw.setAttribute('aria-selected', cur.src === 'weak' ? 'true' : 'false');
-        rw.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-refresh"></use></svg></span>'
-          + '<span class="src-txt"><strong>الكلمات الصعبة</strong><em>اللي بتغلط فيها أكتر من مرة</em></span>'
-          + '<span class="src-n">' + num(weak.length) + '</span>';
-        grid.appendChild(rw);
-      }
-
-      var rm = el('button', 'src-row', '');
-      rm.type = 'button';
-      rm.setAttribute('data-toggle', 'reminder');
-      rm.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-refresh"></use></svg></span>'
-        + '<span class="src-txt"><strong>تذكير المراجعة</strong><em>تنبيه الساعة ' + num(state.reminder && state.reminder.hour ? state.reminder.hour : 20) + ' لو فيه كروت مستحقة</em></span>'
-        + '<span class="switch' + (state.reminder && state.reminder.on ? ' on' : '') + '"></span>';
-      grid.appendChild(rm);
-
-      var acct = el('button', 'src-row', '');
-      acct.type = 'button';
-      acct.setAttribute('data-toggle', 'account');
-      acct.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-user"></use></svg></span>'
-        + '<span class="src-txt"><strong>الحساب والمزامنة</strong><em>' + (signedIn() ? 'متزامن مع ' + esc(auth.email || 'حسابك') : 'سجّل دخولك وتقدمك يمشي معاك على كل جهاز') + '</em></span>'
-        + '<span class="switch' + (signedIn() ? ' on' : '') + '"></span>';
-      grid.appendChild(acct);
-
-      var tg = el('button', 'src-row', '');
-      tg.type = 'button';
-      tg.setAttribute('data-toggle', 'speak');
-      tg.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-sound"></use></svg></span>'
-        + '<span class="src-txt"><strong>النطق التلقائي</strong><em>ينطق الكلمة أول ما تكشف الكارت</em></span>'
-        + '<span class="switch' + (state.autoSpeak ? ' on' : '') + '"></span>';
-      grid.appendChild(tg);
-
-      if (subEl) subEl.textContent = num(totalAll) + ' كلمة في ' + num(SOURCES.length) + ' أقسام';
-      if (noteEl) noteEl.textContent = 'كل قسم لوحده، وجوّه كل قسم بتختار المصطلحات أو الكلمات.';
+      if (subEl) subEl.textContent = num(totalAll) + ' كلمة في ' + num(SOURCES.length) + ' كتب';
+      if (noteEl) noteEl.textContent = '';
     } else if (sheetStep === 'kind') {
       if (backBtn) backBtn.hidden = false;
       if (titleEl) titleEl.textContent = srcLabel(sheetSrc) || 'الأقسام';
@@ -4169,9 +4198,9 @@ function mergeGate(a, b) {
     var tg = t.closest('[data-toggle]');
     if (tg) {
       var kind = tg.getAttribute('data-toggle');
-      if (kind === 'speak') { state.autoSpeak = !state.autoSpeak; save(); renderSheet(); }
+      if (kind === 'speak') { state.autoSpeak = !state.autoSpeak; save(); renderSheet(); renderSettings(); }
       else if (kind === 'reminder') { askReminder(); }
-      else if (kind === 'account') { closeSheet(); openAccount(); }
+      else if (kind === 'account') { closeSheet(); var ss = $id('settingsSheet'); if (ss) ss.hidden = true; openAccount(); }
       return;
     }
     if (t.closest('[data-action="search"]')) { openSearch(); return; }
@@ -4184,6 +4213,13 @@ function mergeGate(a, b) {
       return;
     }
     var row = t.closest('[data-src]');
+    if (row && row.closest('#settingsBody')) {
+      var wid = row.getAttribute('data-src');
+      var ss2 = $id('settingsSheet');
+      if (ss2) ss2.hidden = true;
+      if (wid === 'weak') { pickSection('weak', 'all', 'all'); }
+      return;
+    }
     if (row) {
       var id = row.getAttribute('data-src');
       if (id === 'mine' && !state.words.length) { closeSheet(); toast('لسه مضفتش كلمات. اضغط «إضافة كلمة» في تاب الكروت.'); return; }
@@ -5595,6 +5631,8 @@ function mergeGate(a, b) {
   var paneGoal = document.getElementById('paneGoal');
 
   function switchTab(name) {
+    var tabStatsEl = document.getElementById('tabStats');
+    if (tabStatsEl) tabStatsEl.setAttribute('aria-selected', 'false');
     var isCards = name === 'cards';
     var isTerms = name === 'terms';
     var isPractice = name === 'practice';
@@ -5624,6 +5662,28 @@ function mergeGate(a, b) {
   if (tabPractice) tabPractice.addEventListener('click', function () { switchTab('practice'); });
   tabReview.addEventListener('click', function () { switchTab('review'); });
   if (tabGoal) tabGoal.addEventListener('click', function () { switchTab('goal'); });
+  var tabStats = document.getElementById('tabStats');
+  if (tabStats) tabStats.addEventListener('click', function () {
+    /* stats is a destination of its own, level with the tabs */
+    var b = document.getElementById('statsSheet');
+    openStats();
+    if (tabStats) tabStats.setAttribute('aria-selected', 'true');
+    if (tabGoal) tabGoal.setAttribute('aria-selected', 'false');
+  });
+  var searchBtn = document.getElementById('searchBtn');
+  if (searchBtn) searchBtn.addEventListener('click', function () { openSearch(); });
+  var settingsBtn = document.getElementById('settingsBtn');
+  if (settingsBtn) settingsBtn.addEventListener('click', function () { openSettings(); });
+  var settingsClose = document.getElementById('settingsClose');
+  if (settingsClose) settingsClose.addEventListener('click', function () {
+    var s2 = document.getElementById('settingsSheet');
+    if (s2) s2.hidden = true;
+  });
+  var settingsBack = document.getElementById('settingsBack');
+  if (settingsBack) settingsBack.addEventListener('click', function () {
+    var s2 = document.getElementById('settingsSheet');
+    if (s2) s2.hidden = true;
+  });
 
 /* chat:js:start */
   /* ------------------------------------------------------------------
@@ -6129,6 +6189,22 @@ function mergeGate(a, b) {
   </div>
 
   <!-- ============ stats ============ -->
+  <div class="sheet-wrap" id="settingsSheet" hidden>
+    <div class="sheet-back" id="settingsBack"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="settingsTitle">الإعدادات</h2>
+          <p id="settingsSub">التذكير وحسابك والنطق</p>
+        </div>
+        <button class="icon-btn" id="settingsClose" type="button" aria-label="إغلاق">
+          <svg class="i"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="src-list" id="settingsBody"></div>
+    </div>
+  </div>
+
   <div class="sheet-wrap" id="statsSheet" hidden>
     <div class="sheet-back" id="statsBack"></div>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
