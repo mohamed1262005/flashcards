@@ -578,6 +578,9 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
 .mode-banner.new span{color:var(--accent);border-color:var(--accent-soft);background:var(--accent-soft)}
 .lib-row.lib-sec{background:var(--accent-soft);border-color:var(--accent-soft)}
 .lib-row.lib-sec strong{color:var(--accent);direction:rtl}
+.sync-chip{display:flex;justify-content:center;margin:0 0 10px}
+.sync-chip button{font-family:inherit;font-size:12.5px;font-weight:700;border-radius:999px;padding:8px 14px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.sync-chip.err button{color:#a3231b;border-color:#f0c4c0;background:#fdf1f0}
 </style>
 </head>
 <body>
@@ -644,6 +647,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   <!-- ============ daily word cards ============ -->
   <section class="pane" id="paneCards" role="tabpanel" aria-labelledby="tabCards">
     <div class="coll" id="decks"></div>
+    <div class="sync-chip" id="syncChip" hidden></div>
     <div class="streak" id="streakLine"></div>
     <div class="decks subs" id="subdecks" role="tablist" aria-label="أقسام داخل المجموعة" hidden></div>
     <div class="row-head">
@@ -1102,10 +1106,44 @@ function mergeStates(local, remote) {
   out.kind = sel.kind || 'all';
   out.cat = sel.cat || 'all';
   out.sub = (sel.cat && sel.cat !== 'all') ? (sel.sub || '') : '';
-  out.daily = L.daily || R.daily || null;
+  out.daily = mergeDaily(L.daily, R.daily);
+  out.gate = mergeGate(L.gate, R.gate);
   out.review = null;
   out.v = 1;
   return out;
+}
+
+/* today's batch is one set of cards for one day: the copy that got further
+   wins, never the copy that answered last, so signing in on a second device
+   lands on the same count and the same next card instead of starting over */
+function mergeDaily(a, b) {
+  if (!a) return b || null;
+  if (!b) return a;
+  var ad = a.date || '', bd = b.date || '';
+  if (ad !== bd) return ad > bd ? a : b;
+  var win = (a.idx || 0) >= (b.idx || 0) ? a : b;
+  var out = {};
+  for (var k in win) if (win.hasOwnProperty(k)) out[k] = win[k];
+  out.revealed = false;
+  return out;
+}
+
+/* the review-then-new gate is a day marker too: further along wins */
+function mergeGate(a, b) {
+  if (!a) return b || null;
+  if (!b) return a;
+  var rank = {review: 0, wait: 1, ask: 2, new: 3};
+  if ((a.date || '') !== (b.date || '')) return (a.date || '') > (b.date || '') ? a : b;
+  var ra = rank[a.phase] || 0, rb = rank[b.phase] || 0;
+  if (ra !== rb) return ra > rb ? a : b;
+  if (a.phase === 'review') {
+    var win = (a.idx || 0) >= (b.idx || 0) ? a : b;
+    var out = {};
+    for (var k in win) if (win.hasOwnProperty(k)) out[k] = win[k];
+    out.revealed = false;
+    return out;
+  }
+  return a;
 }
 
 
@@ -1258,6 +1296,7 @@ function mergeStates(local, remote) {
   }
 
   function refreshScreens() {
+    try { renderSyncChip(); } catch (e) {}
     try { renderDecks(); } catch (e) {}
     try { renderSubdecks(); } catch (e) {}
     try { renderCards(); } catch (e) {}
@@ -1288,22 +1327,19 @@ function mergeStates(local, remote) {
     syncInfo.error = '';
     syncInfo.phase = mergeFirst ? 'pull' : 'push';
     renderAccount();
-    var work;
-    if (mergeFirst) {
-      work = pullRemote().then(function (row) {
-        if (row && row.state) {
-          var merged = mergeStates(stateCopy(), row.state);
-          if (state.terms && state.terms.length) merged.terms = state.terms;
-          else if (row.state.terms && row.state.terms.length) merged.terms = row.state.terms;
-          state = merged;
-          save();
-          refreshScreens();
-        }
-        return true;
-      });
-    } else {
-      work = Promise.resolve(true);
-    }
+    /* a push alone can wipe what another device did between two syncs, so
+       every sync reads the account first, merges it, and only then writes */
+    var work = pullRemote().then(function (row) {
+      if (row && row.state) {
+        var merged = mergeStates(stateCopy(), row.state);
+        if (state.terms && state.terms.length) merged.terms = state.terms;
+        else if (row.state.terms && row.state.terms.length) merged.terms = row.state.terms;
+        state = merged;
+        save();
+        refreshScreens();
+      }
+      return true;
+    });
     syncPromise = work.then(function () {
       syncInfo.phase = 'push';
       renderAccount();
@@ -1377,6 +1413,7 @@ function mergeStates(local, remote) {
   }
 
   function renderAccount() {
+    try { renderSyncChip(); } catch (e) {}
     var body = $id('acctBody');
     if (!body) return;
     var sub = $id('acctSub');
@@ -3061,6 +3098,25 @@ function mergeStates(local, remote) {
     return b;
   }
 
+  function renderSyncChip() {
+    var box = $id('syncChip');
+    if (!box) return;
+    if (!signedIn()) { box.hidden = true; box.innerHTML = ''; return; }
+    var msg = '', bad = false;
+    if (syncInfo.error) { msg = 'مش قادر يحفظ على حسابك · جرّب تاني'; bad = true; }
+    else if (syncInfo.busy) msg = 'بيحفظ على حسابك...';
+    else if (syncInfo.dirty) msg = 'فيه تغييرات لسه متنزلتش على حسابك';
+    if (!msg) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.className = 'sync-chip' + (bad ? ' err' : '');
+    box.innerHTML = '';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = msg;
+    b.addEventListener('click', function () { openAccount(); });
+    box.appendChild(b);
+  }
+
   function renderDecks() {
     healSelection();
     if (!decksEl) return;
@@ -3478,6 +3534,7 @@ function mergeStates(local, remote) {
 
   function renderCards() {
     healSelection();
+    try { renderSyncChip(); } catch (e) {}
     var d = ensureDaily();
     var g = todayGate();
     if (g.phase === 'review' && g.idx >= g.ids.length) { g.phase = 'ask'; g.revealed = false; save(); }
