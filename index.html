@@ -331,6 +331,19 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 
 .foot{text-align:center;color:var(--muted);font-size:11.5px;padding:26px 10px 6px;line-height:1.9}
 
+/* ---------- review buckets ---------- */
+.bucket-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.bucket{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:start;min-height:86px;
+  border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:15px;padding:11px 12px;
+  font-family:inherit;cursor:pointer;transition:transform .12s ease,box-shadow .15s ease,background .15s ease}
+.bucket:hover:not(:disabled){transform:translateY(-1px);box-shadow:var(--shadow)}
+.bucket.picked{background:var(--accent-soft);border-color:var(--accent)}
+.bucket:disabled{opacity:.5;cursor:default}
+.bucket-name{font-size:13px;font-weight:700;line-height:1.35}
+.bucket-count{font-size:20px;font-weight:800;color:var(--accent);line-height:1.25}
+.bucket-hint{font-size:10.5px;color:var(--muted);line-height:1.4}
+@media (max-width:360px){ .bucket-grid{grid-template-columns:1fr} }
+
 /* ---------- the 1000-hour goal ---------- */
 .goal-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px;box-shadow:var(--shadow)}
 .goal-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
@@ -806,13 +819,8 @@ html[dir=ltr] .lang-btn{font-size:12px}
     <div class="progress"><i id="reviewBar"></i></div>
 
     <div class="pick">
-      <div class="pick-label">كام كارت تحب تراجع النهارده؟</div>
-      <div class="chips" id="reviewChips">
-        <button class="chip" type="button" data-n="10">١٠</button>
-        <button class="chip" type="button" data-n="20">٢٠</button>
-        <button class="chip" type="button" data-n="30">٣٠</button>
-        <button class="chip" type="button" data-n="50">٥٠</button>
-      </div>
+      <div class="pick-label">اختار مجموعة المراجعة</div>
+      <div class="bucket-grid" id="reviewBuckets"></div>
     </div>
 
     <div id="reviewArea"></div>
@@ -1037,6 +1045,13 @@ html[dir=ltr] .lang-btn{font-size:12px}
     if (!s.cat) s.cat = 'all';
     if (typeof s.sub !== 'string') s.sub = '';
     if (!Array.isArray(s.words)) s.words = [];
+    /* his own words are drilled too: a new one starts due today */
+    if (s.words.length && s.srs) {
+      for (var wi = 0; wi < s.words.length; wi++) {
+        var wk = s.words[wi] && s.words[wi].id;
+        if (wk && !s.srs[wk]) s.srs[wk] = {due: todayKey(), iv: 1, last: '', reps: 0};
+      }
+    }
     if (!s.practice || typeof s.practice !== 'object') s.practice = {sec: 0, days: {}};
     if (!s.practice.days || typeof s.practice.days !== 'object') s.practice.days = {};
     if (typeof s.practice.sec !== 'number' || s.practice.sec < 0) s.practice.sec = 0;
@@ -1185,9 +1200,12 @@ function mergeDaily(a, b) {
   var ad = a.date || '', bd = b.date || '';
   if (ad !== bd) return ad > bd ? a : b;
   var win = (a.idx || 0) >= (b.idx || 0) ? a : b;
+  var lose = win === a ? b : a;
   var out = {};
   for (var k in win) if (win.hasOwnProperty(k)) out[k] = win[k];
-  out.revealed = false;
+  /* the face the card is showing is his, not the merge's: a sync must never
+     turn the card over on its own */
+  out.revealed = !!(win.revealed || lose.revealed);
   return out;
 }
 
@@ -1201,9 +1219,10 @@ function mergeGate(a, b) {
   if (ra !== rb) return ra > rb ? a : b;
   if (a.phase === 'review') {
     var win = (a.idx || 0) >= (b.idx || 0) ? a : b;
+    var lose = win === a ? b : a;
     var out = {};
     for (var k in win) if (win.hasOwnProperty(k)) out[k] = win[k];
-    out.revealed = false;
+    out.revealed = !!(win.revealed || lose.revealed);
     return out;
   }
   return a;
@@ -2007,6 +2026,8 @@ function mergeGate(a, b) {
     'لسه مفيش كروت مستحقة': 'Nothing due yet',
     'توديه للمراجعة': 'sends it to review',
     'الهدف': 'Goal',
+    'اختار مجموعة المراجعة': 'Pick a review set',
+    'اختار مجموعة من فوق، وهنراجعها بترتيب عشوائي.': 'Pick a set above and we will review it in random order.',
     'هدف الألف ساعة': 'The 1,000-hour goal',
     'يقلب الكارت': 'flip the card',
     '، فاعمل نسخة الأول لو مش متأكد.': ', so make a backup first if you are not sure.',
@@ -4764,7 +4785,7 @@ function mergeGate(a, b) {
   var reviewArea = document.getElementById('reviewArea');
   var reviewMeta = document.getElementById('reviewMeta');
   var reviewBar = document.getElementById('reviewBar');
-  var reviewChips = document.getElementById('reviewChips');
+  var reviewBuckets = document.getElementById('reviewBuckets');
   var REVIEW_STEPS = [10, 20, 30, 50];
 
   function reviewPool() {
@@ -4804,11 +4825,104 @@ function mergeGate(a, b) {
     return r;
   }
 
+  /* the review is picked by real due dates, as tiles he chooses from */
+  var REVIEW_BUCKETS = [
+    {id: 'twenty',  ar: '٢٠ كلمة',                  en: '20 words'},
+    {id: 'today',   ar: 'اليوم أو بكرة',            en: 'Today or tomorrow'},
+    {id: 'twoday',  ar: 'بعد بكرة / أول إمبارح',    en: 'Day after tomorrow / overdue'},
+    {id: 'week',    ar: 'مراجعة الأسبوع كله',       en: 'The whole week'}
+  ];
+
+  function dueOf(key) {
+    var e = state.srs[key];
+    return (e && e.due) ? String(e.due) : '';
+  }
+
+  function everyKey() {
+    var out = [], i;
+    for (i = 0; i < WORDS.length; i++) if (!isHidden(WORDS[i])) out.push(WORDS[i].en);
+    for (i = 0; i < state.words.length; i++) out.push(state.words[i].id);
+    return out;
+  }
+
+  function bucketKeys(id) {
+    var all = everyKey();
+    var t1 = addDaysKey(1), t2 = addDaysKey(2), t7 = addDaysKey(7), back2 = addDaysKey(-2);
+    var out = [], i, d;
+    for (i = 0; i < all.length; i++) {
+      var k = all[i];
+      d = dueOf(k);
+      if (!d) continue;
+      if (id === 'today') { if (d <= t1) out.push(k); }
+      else if (id === 'twoday') { if (d === t2 || d <= back2) out.push(k); }
+      else if (id === 'week') { if (d <= t7) out.push(k); }
+    }
+    if (id === 'twenty') {
+      /* twenty cards, soonest due first; cards with no date yet fill the rest */
+      var dated = [], fresh = [];
+      for (i = 0; i < all.length; i++) {
+        d = dueOf(all[i]);
+        if (d) dated.push({k: all[i], d: d}); else fresh.push(all[i]);
+      }
+      dated.sort(function (a, b) { return a.d < b.d ? -1 : (a.d > b.d ? 1 : 0); });
+      for (i = 0; i < dated.length && out.length < 20; i++) out.push(dated[i].k);
+      for (i = 0; i < fresh.length && out.length < 20; i++) out.push(fresh[i]);
+    }
+    return out;
+  }
+
+  var BUCKET_HINT = {
+    twenty: ['من الأقرب استحقاق', 'soonest due first'],
+    today:  ['مستحق دلوقتي', 'due right now'],
+    twoday: ['بعد بكرة أو متأخر', 'later or running late'],
+    week:   ['كل اللي جاي في الأسبوع', 'everything this week']
+  };
+
+  function bucketHint(id, n) {
+    if (!n) return gx('مفيش كروت هنا دلوقتي', 'nothing here right now');
+    var h = BUCKET_HINT[id] || ['', ''];
+    return gx(h[0], h[1]);
+  }
+
+  function renderBuckets() {
+    if (!reviewBuckets) return;
+    var r = ensureReview();
+    var i;
+    reviewBuckets.innerHTML = '';
+    for (i = 0; i < REVIEW_BUCKETS.length; i++) {
+      var b = REVIEW_BUCKETS[i];
+      var keys = bucketKeys(b.id);
+      var tile = el('button', 'bucket');
+      tile.type = 'button';
+      tile.setAttribute('data-bucket', b.id);
+      if (r.bucket === b.id && r.ids.length) tile.className += ' picked';
+      if (!keys.length) tile.disabled = true;
+      tile.innerHTML = '<span class="bucket-name">' + esc(gx(b.ar, b.en)) + '</span>' +
+                       '<span class="bucket-count">' + num(keys.length) + '</span>' +
+                       '<span class="bucket-hint">' + esc(bucketHint(b.id, keys.length)) + '</span>';
+      reviewBuckets.appendChild(tile);
+    }
+  }
+
+  function startBucket(id) {
+    var keys = bucketKeys(id);
+    if (!keys.length) return;
+    var r = ensureReview();
+    r.size = keys.length;
+    r.bucket = id;
+    r.ids = seededShuffle(keys, Math.floor(Math.random() * 2147483647));
+    r.idx = 0;
+    r.revealed = false;
+    save();
+    renderReview();
+  }
+
   function startReview(size) {
     var pool = reviewPool();
     var n = Math.min(size, pool.length);
     var r = ensureReview();
     r.size = size;
+    r.bucket = '';
     r.ids = seededShuffle(pool, Math.floor(Math.random() * 2147483647)).slice(0, n);
     r.idx = 0;
     r.revealed = false;
@@ -4819,17 +4933,12 @@ function mergeGate(a, b) {
   function renderReview() {
     var pool = reviewPool();
     var r = ensureReview();
-    var chips = reviewChips.querySelectorAll('.chip');
     var i;
     var dueNow = dueCount();
     reviewMeta.textContent = pool.length
       ? (num(pool.length) + ' كارت متاح' + (dueNow ? ' · ' + num(dueNow) + ' مستحق النهاردة' : ''))
       : 'مفيش كروت';
-    for (i = 0; i < chips.length; i++) {
-      var n = parseInt(chips[i].getAttribute('data-n'), 10);
-      chips[i].setAttribute('aria-pressed', (r.ids.length && n === r.size) ? 'true' : 'false');
-      chips[i].disabled = !pool.length;
-    }
+    renderBuckets();
 
     reviewArea.innerHTML = '';
     var total = r.ids.length;
@@ -4840,7 +4949,7 @@ function mergeGate(a, b) {
       return;
     }
     if (!total) {
-      reviewArea.appendChild(el('div', 'empty', 'اختار عدد الكروت من فوق، وهنراجعهم بترتيب عشوائي.'));
+      reviewArea.appendChild(el('div', 'empty', 'اختار مجموعة من فوق، وهنراجعها بترتيب عشوائي.'));
       return;
     }
     if (r.idx >= total) { reviewArea.appendChild(reviewDone(total)); return; }
@@ -4998,12 +5107,14 @@ function mergeGate(a, b) {
     return box;
   }
 
-  reviewChips.addEventListener('click', function (ev) {
-    var b = ev.target;
-    while (b && b !== reviewChips && !b.getAttribute('data-n')) b = b.parentNode;
-    if (!b || !b.getAttribute || !b.getAttribute('data-n')) return;
-    startReview(parseInt(b.getAttribute('data-n'), 10));
-  });
+  if (reviewBuckets) {
+    reviewBuckets.addEventListener('click', function (ev) {
+      var b = ev.target;
+      while (b && b !== reviewBuckets && !b.getAttribute('data-bucket')) b = b.parentNode;
+      if (!b || !b.getAttribute || !b.getAttribute('data-bucket')) return;
+      startBucket(b.getAttribute('data-bucket'));
+    });
+  }
 
   /* ------------------------------------------------------------------
      practice (تمارين)
