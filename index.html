@@ -728,7 +728,7 @@ html,body{max-width:100%;overflow-x:clip}
 .lib-part b{font-size:11px;font-weight:800;color:var(--accent)}
 .lib-part[disabled]{opacity:.45;cursor:default}
 
-.card{animation:cardIn .26s ease both}
+.card:not(.flip){animation:cardIn .26s ease both}
 @keyframes cardIn{from{opacity:0;transform:translateY(6px) scale(.995)}to{opacity:1;transform:none}}
 </style>
 </head>
