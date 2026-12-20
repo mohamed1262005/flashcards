@@ -655,6 +655,23 @@ html[dir=ltr] .lang-btn{font-size:12px}
   .tab{flex:1 1 calc(25% - 5px);font-size:11px;padding:8px 3px;gap:3px;white-space:nowrap}
   .tab svg.i{width:13px;height:13px}
 }
+
+/* the header carries four icons now: keep the name on one line */
+.brand{min-width:0}
+@media (min-width:760px){
+  .brand h1{white-space:nowrap}
+  .brand p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}
+  .top .icon-btn{width:42px;height:42px}
+}
+
+/* seven tabs + four icons: give the name its room back on a laptop */
+@media (min-width:1024px){
+  .top{gap:8px}
+  .top .icon-btn{width:40px;height:40px}
+  .tabs{gap:2px;padding:5px}
+  .tab{padding:10px 11px;font-size:12.5px;gap:5px}
+  .brand h1{overflow:hidden;text-overflow:ellipsis}
+}
 </style>
 </head>
 <body>
@@ -672,6 +689,7 @@ html[dir=ltr] .lang-btn{font-size:12px}
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.7-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20.4 4.4v5.4h-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.8 20c.7-3.7 3.7-5.7 7.2-5.7s6.5 2 7.2 5.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="5.5" y="12" width="3.4" height="6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="10.8" y="8" width="3.4" height="10" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="16.1" y="4.5" width="3.4" height="13.5" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.4v2.1M12 18.5v2.1M4.6 12H2.5M21.5 12h-2.1M6.8 6.8 5.3 5.3M18.7 18.7l-1.5-1.5M17.2 6.8l1.5-1.5M5.3 18.7l1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.6 10.8 12 15.2l4.4-4.4M5 19.4h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -694,6 +712,9 @@ html[dir=ltr] .lang-btn{font-size:12px}
         <p>كلمة كل يوم، ومصطلحاتك في مكان واحد</p>
       </div>
     </div>
+    <button class="icon-btn" id="statsBtn" type="button" aria-label="إحصائياتي">
+      <svg class="i"><use href="#i-chart"></use></svg>
+    </button>
     <button class="icon-btn" id="searchBtn" type="button" aria-label="بحث في الكلمات">
       <svg class="i"><use href="#i-search"></use></svg>
     </button>
@@ -721,9 +742,6 @@ html[dir=ltr] .lang-btn{font-size:12px}
     </button>
     <button class="tab" role="tab" id="tabGoal" aria-selected="false" aria-controls="paneGoal">
       <svg class="i"><use href="#i-up"></use></svg> الهدف
-    </button>
-    <button class="tab" role="tab" id="tabStats" aria-selected="false" aria-controls="paneCards">
-      <svg class="i"><use href="#i-check"></use></svg> إحصائياتي
     </button>
 <!-- chat:tab:start -->
     <button class="tab" role="tab" id="tabChat" aria-selected="false" aria-controls="paneChat">
@@ -1266,6 +1284,7 @@ function mergeDaily(a, b) {
   /* which side of the card is showing belongs to the screen he is looking
      at, never to the account: a sync must not turn the card over */
   out.revealed = !!a.revealed;
+  out.revKey = a.revKey || '';
   return out;
 }
 
@@ -1282,6 +1301,7 @@ function mergeGate(a, b) {
     var out = {};
     for (var k in win) if (win.hasOwnProperty(k)) out[k] = win[k];
     out.revealed = !!a.revealed;
+    out.revKey = a.revKey || '';
     return out;
   }
   return a;
@@ -4440,7 +4460,11 @@ function mergeGate(a, b) {
     }
 
     var key = inReview ? g.ids[g.idx] : d.ids[d.idx];
-    var revealed = inReview ? g.revealed : d.revealed;
+    /* the answer belongs to one card: a flag left over from another card,
+       another day or another device must never open it for him */
+    var flagHolder = inReview ? g : d;
+    var revealed = !!flagHolder.revealed && flagHolder.revKey === key;
+    if (flagHolder.revealed && flagHolder.revKey !== key) { flagHolder.revealed = false; }
     var found = wordByKey(key);
     if (!found) {
       if (inReview) { g.ids.splice(g.idx, 1); save(); renderCards(); return; }
@@ -4501,7 +4525,9 @@ function mergeGate(a, b) {
       /* always the live state: a save may have swapped it since this card
          was painted, and flipping a stale copy would do nothing */
       var live = inReview ? todayGate() : ensureDaily();
-      live.revealed = !live.revealed;
+      var liveKey = inReview ? (live.ids[live.idx] || '') : (live.ids[live.idx] || '');
+      live.revealed = !(live.revealed && live.revKey === liveKey);
+      live.revKey = live.revealed ? liveKey : '';
       save();
       renderCards();
       var after = inReview ? todayGate() : ensureDaily();
@@ -5631,8 +5657,6 @@ function mergeGate(a, b) {
   var paneGoal = document.getElementById('paneGoal');
 
   function switchTab(name) {
-    var tabStatsEl = document.getElementById('tabStats');
-    if (tabStatsEl) tabStatsEl.setAttribute('aria-selected', 'false');
     var isCards = name === 'cards';
     var isTerms = name === 'terms';
     var isPractice = name === 'practice';
@@ -5662,14 +5686,8 @@ function mergeGate(a, b) {
   if (tabPractice) tabPractice.addEventListener('click', function () { switchTab('practice'); });
   tabReview.addEventListener('click', function () { switchTab('review'); });
   if (tabGoal) tabGoal.addEventListener('click', function () { switchTab('goal'); });
-  var tabStats = document.getElementById('tabStats');
-  if (tabStats) tabStats.addEventListener('click', function () {
-    /* stats is a destination of its own, level with the tabs */
-    var b = document.getElementById('statsSheet');
-    openStats();
-    if (tabStats) tabStats.setAttribute('aria-selected', 'true');
-    if (tabGoal) tabGoal.setAttribute('aria-selected', 'false');
-  });
+  var statsBtn = document.getElementById('statsBtn');
+  if (statsBtn) statsBtn.addEventListener('click', function () { openStats(); });
   var searchBtn = document.getElementById('searchBtn');
   if (searchBtn) searchBtn.addEventListener('click', function () { openSearch(); });
   var settingsBtn = document.getElementById('settingsBtn');
