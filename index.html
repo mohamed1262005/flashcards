@@ -721,6 +721,12 @@ html,body{max-width:100%;overflow-x:clip}
 .lib-card .book{min-height:42px;padding:8px 11px;border-radius:13px;box-shadow:none;background:var(--surface)}
 .lib-card .book-name{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .lib-card .book-n{font-size:11.5px;flex:none}
+
+.lib-parts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:-2px 0 4px;padding:0 1px}
+.lib-part{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line);background:var(--surface-2);border-radius:11px;padding:7px 9px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.lib-part.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.lib-part b{font-size:11px;font-weight:800;color:var(--accent)}
+.lib-part[disabled]{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -3870,6 +3876,23 @@ function mergeGate(a, b) {
       b.innerHTML = '<span class="book-name">' + esc(src.ar) + '</span>'
         + '<span class="book-n">' + num(n) + '</span>';
       box.appendChild(b);
+      /* a book is two parts: words and terms. he picks one; he is never
+         dropped straight into a part */
+      if (src.id === cur) {
+        var wrap2 = el('div', 'lib-parts');
+        [['word', 'كلمات'], ['expression', 'مصطلحات']].forEach(function (pair) {
+          var pn = srcWordList(src.id, pair[0]).length;
+          var pb = el('button', 'lib-part' + ((state.kind === pair[0]) ? ' on' : ''));
+          pb.type = 'button';
+          pb.setAttribute('data-part', pair[0]);
+          pb.setAttribute('aria-pressed', state.kind === pair[0] ? 'true' : 'false');
+          if (!pn) pb.disabled = true;
+          pb.innerHTML = '<span>' + esc(gx(pair[1], pair[0] === 'word' ? 'Words' : 'Terms')) + '</span>'
+            + '<b>' + num(pn) + '</b>';
+          wrap2.appendChild(pb);
+        });
+        box.appendChild(wrap2);
+      }
     }
   }
 
@@ -5788,13 +5811,24 @@ function mergeGate(a, b) {
   var searchBtn = document.getElementById('searchBtn');
   var bookGrid = document.getElementById('bookGrid');
   if (bookGrid) bookGrid.addEventListener('click', function (ev) {
+    var t = ev.target;
+    while (t && t !== bookGrid && t.getAttribute && !t.getAttribute('data-part') && !t.getAttribute('data-book')) t = t.parentNode;
+    if (t && t !== bookGrid && t.getAttribute && t.getAttribute('data-part')) {
+      var part = t.getAttribute('data-part');
+      state.kind = part; state.cat = 'all'; state.sub = '';
+      state.daily = null;
+      save();
+      renderDecks(); renderSubdecks(); renderCards(); renderStreak(); renderBooks();
+      return;
+    }
     var b = ev.target;
     while (b && b !== bookGrid && !b.getAttribute('data-book')) b = b.parentNode;
     if (!b || !b.getAttribute || !b.getAttribute('data-book')) return;
     var id = b.getAttribute('data-book');
     if (id === 'mine' && !state.words.length) { toast('لسه مضفتش كلمات. اضغط «إضافة كلمة» تحت الكارت.'); return; }
+    var same = (state.src === id);
     state.src = id; state.kind = 'all'; state.cat = 'all'; state.sub = '';
-    state.daily = null;
+    if (!same) state.daily = null;
     save();
     renderDecks(); renderSubdecks(); renderCards(); renderStreak(); renderBooks();
   });
