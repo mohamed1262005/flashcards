@@ -1602,10 +1602,12 @@ function mergeGate(a, b) {
         else if (row.state.terms && row.state.terms.length) merged.terms = row.state.terms;
         /* the batch on this device is his place in the day: merging the
            account must not move the card under his finger */
-        var keepDaily = state.daily, keepGate = state.gate;
+        var keepDaily = state.daily, keepGate = state.gate, keepReview = state.review;
         state = merged;
         if (keepDaily) state.daily = keepDaily;
         if (keepGate) state.gate = keepGate;
+        /* the review he is in the middle of is his, not the account's */
+        if (keepReview) state.review = keepReview;
         /* quiet: writing the merge back must not queue another sync, and it
            must never redraw the card he is looking at */
         saveQuiet();
@@ -5263,7 +5265,7 @@ function mergeGate(a, b) {
       state.review = r;
       save();
     }
-    if (r.ids.length) {
+    if (r.ids.length && WORDS.length) {
       var kept = r.ids.filter(function (k) { return !!wordByKey(k); });
       if (kept.length !== r.ids.length) {
         r.ids = kept;
@@ -5415,7 +5417,7 @@ function mergeGate(a, b) {
     /* a set he picked is a set he can review, even when nothing else is due */
     if (!total) {
       if (!pool.length) {
-        reviewArea.appendChild(el('div', 'empty', 'مفيش كروت مستحقة للمراجعة دلوقتي. الكارت بيرجع هنا بعد المدة اللي اخترتها (يوم أو ٣ أيام أو أسبوع)، مش في نفس اليوم.'));
+        reviewArea.appendChild(el('div', 'empty', gx('مفيش كروت مستحقة للمراجعة دلوقتي. الكارت بيرجع بعد المدة اللي اخترتها، مش في نفس اليوم.', 'Nothing is due for review right now. A card comes back after the gap you picked, not the same day.')));
       } else {
         reviewArea.appendChild(el('div', 'empty', 'اختار مجموعة من فوق، وهنراجعها بترتيب عشوائي.'));
       }
