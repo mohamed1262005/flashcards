@@ -116,7 +116,9 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .acct-who{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13.5px}
 .acct-who svg{width:16px;height:16px;color:var(--accent)}
 .acct-note{margin:12px 4px 0;font-size:12px;color:var(--muted);line-height:1.75}
-.acct-status{margin-top:10px;font-size:12.5px;color:var(--muted);min-height:18px}
+.acct-status{margin-top:10px;font-size:12.5px;color:var(--muted);min-height:18px;display:flex;align-items:center;gap:8px;line-height:1.5}
+.acct-status .spin{width:13px;height:13px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
 .acct-status.err{color:#c0392b}
 /* edit sheet + search results */
 .edit-media{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 8px}
@@ -1041,8 +1043,11 @@ function mergeStates(local, remote) {
   var SYNC_KEY = 'sb_publishable_tbxMZO85_4E_Ce7ao2fs4g_hPpM2arx';
   var AUTH_KEY = 'flashcards:auth';
   var auth = loadAuth();
-  var syncInfo = {busy: false, last: 0, error: '', dirty: false};
+  var syncInfo = {busy: false, last: 0, error: '', dirty: false, phase: ''};
   var syncTimer = null;
+  var syncPromise = null;   /* the sync in flight, so a second call joins it */
+  var authBusy = false;     /* signing in or up, kept apart from syncing */
+  var acctDraft = null;     /* what he typed, so a re-render never eats it */
 
   function loadAuth() {
     var a = null;
@@ -1060,6 +1065,10 @@ function mergeStates(local, remote) {
 
   function signedIn() { return !!(auth && auth.access && auth.uid); }
 
+  var API_TIMEOUT = 15000;
+
+  /* every call gets a deadline: a request that hangs must never leave the
+     screen waiting with no way out */
   function api(path, opts) {
     opts = opts || {};
     var headers = {'apikey': SYNC_KEY, 'Content-Type': 'application/json'};
@@ -1067,7 +1076,21 @@ function mergeStates(local, remote) {
     if (opts.prefer) headers['Prefer'] = opts.prefer;
     var init = {method: opts.method || 'GET', headers: headers};
     if (opts.body) init.body = JSON.stringify(opts.body);
+    var ctrl = null, timer = null;
+    try {
+      if (typeof AbortController === 'function') {
+        ctrl = new AbortController();
+        init.signal = ctrl.signal;
+      }
+    } catch (e) { ctrl = null; }
+    if (ctrl) {
+      timer = setTimeout(function () {
+        try { ctrl.abort(); } catch (e) {}
+      }, opts.timeout || API_TIMEOUT);
+    }
+    function stopTimer() { if (timer) { clearTimeout(timer); timer = null; } }
     return fetch(SYNC_URL + path, init).then(function (res) {
+      stopTimer();
       return res.text().then(function (txt) {
         var data = null;
         try { data = txt ? JSON.parse(txt) : null; } catch (e) { data = null; }
@@ -1079,6 +1102,9 @@ function mergeStates(local, remote) {
         }
         return data;
       });
+    }, function (err) {
+      stopTimer();
+      throw err;
     });
   }
 
@@ -1127,8 +1153,10 @@ function mergeStates(local, remote) {
     if (/already registered|already been registered/i.test(m)) return 'الإيميل ده مسجل قبل كده، اعمل تسجيل دخول';
     if (/password should be at least|weak password/i.test(m)) return 'كلمة السر قصيرة، ٦ حروف على الأقل';
     if (/unable to validate email|invalid email/i.test(m)) return 'الإيميل مش صحيح';
+    if (/abort|aborted|timeout|timed out/i.test(m)) return 'السيرفر خد وقت طويل، جرّب المزامنة تاني';
     if (/failed to fetch|networkerror|load failed/i.test(m)) return 'مفيش نت دلوقتي، هنزامن أول ما يرجع';
     if (/row-level security/i.test(m)) return 'مشكلة في صلاحيات الحساب';
+    if (err && typeof err.status === 'number' && err.status >= 500) return 'السيرفر مش راضي يستجيب دلوقتي، جرّب تاني';
     return m || 'حصلت مشكلة، جرّب تاني';
   }
 
@@ -1165,9 +1193,10 @@ function mergeStates(local, remote) {
   function syncNow(mergeFirst) {
     if (!signedIn()) return Promise.resolve(false);
     if (typeof fetch !== 'function') return Promise.resolve(false);
-    if (syncInfo.busy) return Promise.resolve(false);
+    if (syncPromise) return syncPromise;   /* join the sync already running */
     syncInfo.busy = true;
     syncInfo.error = '';
+    syncInfo.phase = mergeFirst ? 'pull' : 'push';
     renderAccount();
     var work;
     if (mergeFirst) {
@@ -1185,21 +1214,41 @@ function mergeStates(local, remote) {
     } else {
       work = Promise.resolve(true);
     }
-    return work.then(function () {
+    syncPromise = work.then(function () {
+      syncInfo.phase = 'push';
+      renderAccount();
       return pushRemote(stateCopy());
     }).then(function () {
       syncInfo.busy = false;
+      syncInfo.phase = '';
       syncInfo.dirty = false;
       syncInfo.last = Date.now();
       renderAccount();
+      try { renderSheet(); } catch (e) {}
       return true;
     }).catch(function (err) {
       syncInfo.busy = false;
+      syncInfo.phase = '';
       syncInfo.dirty = true;
       syncInfo.error = friendly(err);
       renderAccount();
+      try { renderSheet(); } catch (e) {}
       return false;
+    }).then(function (ok) {
+      syncPromise = null;
+      return ok;
     });
+    /* a last line of defence: whatever happens above, the screen never
+       stays on "syncing" with no way out */
+    setTimeout(function () {
+      if (syncInfo.busy && !syncPromise) {
+        syncInfo.busy = false;
+        syncInfo.phase = '';
+        syncInfo.error = 'المزامنة واقفة، جرّب تاني';
+        renderAccount();
+      }
+    }, 50000);
+    return syncPromise;
   }
 
   function markDirty() {
@@ -1214,12 +1263,13 @@ function mergeStates(local, remote) {
   }
 
   function lastSyncText() {
-    if (syncInfo.busy) return 'بيزامن دلوقتي...';
+    if (authBusy) return 'بنسجّل الدخول...';
+    if (syncInfo.busy) return syncInfo.phase === 'pull' ? 'بنجيب اللي في حسابك...' : 'بنرفع اللي على الجهاز...';
     if (syncInfo.error) return syncInfo.error;
-    if (!syncInfo.last) return 'لسه مزامنش من أول ما فتحت';
+    if (!syncInfo.last) return signedIn() ? 'مسجل دخول، ولسه مزامنش' : 'لسه مزامنش من أول ما فتحت';
     var d = new Date(syncInfo.last);
-    var t = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0');
-    return 'آخر مزامنة: ' + t + (syncInfo.dirty ? ' · فيه تغييرات هتطلع لوحدها' : '');
+    var t = num(d.getHours()) + ':' + num(String(d.getMinutes()).padStart(2, '0'));
+    return 'متزامن · آخر مزامنة ' + t + (syncInfo.dirty ? ' · فيه تغييرات هتطلع لوحدها' : '');
   }
 
   function openAccount() {
@@ -1241,14 +1291,22 @@ function mergeStates(local, remote) {
     if (sub) sub.textContent = signedIn() ? 'تقدمك محفوظ في حسابك وعلى الجهاز' : 'اختار إيميل وكلمة سر، وخلي تقدمك معاك على كل جهاز';
     while (body.firstChild) body.removeChild(body.firstChild);
 
-    var status = el('div', 'acct-status' + (syncInfo.error ? ' err' : ''), lastSyncText());
+    var status = el('div', 'acct-status' + (syncInfo.error ? ' err' : ''));
+    if (authBusy || syncInfo.busy) {
+      var spin = el('span', 'spin', '');
+      spin.setAttribute('aria-hidden', 'true');
+      status.appendChild(spin);
+    }
+    status.appendChild(document.createTextNode(lastSyncText()));
 
     if (signedIn()) {
       var who = el('div', 'acct-who', '');
       who.innerHTML = '<svg class="i"><use href="#i-check"></use></svg><span>متزامن مع <strong>' + esc(auth.email || 'حسابك') + '</strong></span>';
       body.appendChild(who);
+      body.appendChild(status);
 
-      var syncBtn = el('button', 'btn btn-primary btn-sm', syncInfo.busy ? 'بيزامن...' : 'مزامنة الآن');
+      var syncBtn = el('button', 'btn btn-primary btn-sm',
+        syncInfo.busy ? 'بيزامن...' : (syncInfo.error ? 'جرّب المزامنة تاني' : 'مزامنة الآن'));
       syncBtn.type = 'button';
       syncBtn.disabled = !!syncInfo.busy;
       syncBtn.addEventListener('click', function () { syncNow(true); });
@@ -1262,8 +1320,11 @@ function mergeStates(local, remote) {
           signOutRemote().then(function () {
             auth = null;
             saveAuth();
+            authBusy = false;
+            acctDraft = null;
             syncInfo.last = 0;
             syncInfo.error = '';
+            syncInfo.phase = '';
             renderAccount();
             renderSheet();
             toast('اتقفل تسجيل الدخول');
@@ -1271,7 +1332,6 @@ function mergeStates(local, remote) {
         });
       });
       body.appendChild(outBtn);
-      body.appendChild(status);
       body.appendChild(el('p', 'acct-note', 'البرنامج شغال عادي من غير نت، وأول ما النت يرجع بيطلّع اللي اتغير. وتسجيل الدخول على جهاز تاني بيجيب نفس الكلمات والتقدم.'));
       return;
     }
@@ -1300,15 +1360,24 @@ function mergeStates(local, remote) {
     f2.appendChild(pass);
     body.appendChild(f2);
 
+    if (acctDraft) {
+      email.value = acctDraft.email || '';
+      pass.value = acctDraft.password || '';
+    }
+    function keepDraft() { acctDraft = {email: email.value, password: pass.value}; }
+    email.addEventListener('input', keepDraft);
+    pass.addEventListener('input', keepDraft);
+
     var row = el('div', 'add-actions', '');
-    var inBtn = el('button', 'btn btn-primary btn-sm', syncInfo.busy ? 'لحظة...' : 'تسجيل الدخول');
+    var inBtn = el('button', 'btn btn-primary btn-sm', authBusy ? 'بنسجّل الدخول...' : 'تسجيل الدخول');
     inBtn.type = 'button';
-    inBtn.disabled = !!syncInfo.busy;
-    var upBtn = el('button', 'btn btn-ghost btn-sm', 'إنشاء حساب');
+    inBtn.disabled = !!authBusy;
+    var upBtn = el('button', 'btn btn-ghost btn-sm', authBusy ? 'لحظة...' : 'إنشاء حساب');
     upBtn.type = 'button';
-    upBtn.disabled = !!syncInfo.busy;
+    upBtn.disabled = !!authBusy;
     row.appendChild(inBtn);
     row.appendChild(upBtn);
+    body.appendChild(status);
     body.appendChild(row);
 
     function creds() {
@@ -1319,43 +1388,40 @@ function mergeStates(local, remote) {
       return {email: e, password: p};
     }
 
-    inBtn.addEventListener('click', function () {
+    /* signing in is its own state: the sync that follows must not be
+       locked out by a busy flag, and the sheet must show the signed-in
+       account the moment the session lands, not after the sync ends */
+    function startAuth(kind) {
       var c = creds();
       if (!c) return;
-      syncInfo.busy = true;
+      if (authBusy) return;
+      acctDraft = {email: c.email, password: c.password};
+      authBusy = true;
       syncInfo.error = '';
       renderAccount();
-      signIn(c.email, c.password).then(function () {
-        return syncNow(true);
-      }).then(function (ok) {
-        if (ok) toast('تم تسجيل الدخول، وتقدمك اتزامن');
-        renderSheet();
+      var call = kind === 'up' ? signUp(c.email, c.password) : signIn(c.email, c.password);
+      call.then(function () {
+        authBusy = false;
+        acctDraft = null;
+        syncInfo.error = '';
+        syncInfo.phase = 'pull';
+        renderAccount();
+        try { renderSheet(); } catch (e) {}
+        toast(kind === 'up' ? 'الحساب اتعمل، بنجيب اللي في حسابك' : 'تم تسجيل الدخول، بنجيب اللي في حسابك');
+        return syncNow(true).then(function (ok) {
+          if (ok) toast('تمت المزامنة، تقدمك بقى في حسابك');
+        });
       }).catch(function (err) {
-        syncInfo.busy = false;
+        authBusy = false;
         syncInfo.error = friendly(err);
         renderAccount();
+        toast(friendly(err));
       });
-    });
+    }
 
-    upBtn.addEventListener('click', function () {
-      var c = creds();
-      if (!c) return;
-      syncInfo.busy = true;
-      syncInfo.error = '';
-      renderAccount();
-      signUp(c.email, c.password).then(function () {
-        return syncNow(true);
-      }).then(function (ok) {
-        if (ok) toast('الحساب اتعمل، واللي على الجهاز اتزامن معاه');
-        renderSheet();
-      }).catch(function (err) {
-        syncInfo.busy = false;
-        syncInfo.error = friendly(err);
-        renderAccount();
-      });
-    });
+    inBtn.addEventListener('click', function () { startAuth('in'); });
+    upBtn.addEventListener('click', function () { startAuth('up'); });
 
-    body.appendChild(status);
     body.appendChild(el('p', 'acct-note', 'أول ما تسجل دخول، الكلمات والتقدم اللي على الجهاز بيتضم لحسابك ومش بيتشال. ولو سجلت من جهاز تاني هتلاقي نفس الكلمات والتقدم.'));
   }
 
