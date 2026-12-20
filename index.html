@@ -345,13 +345,26 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 @media (max-width:360px){ .bucket-grid{grid-template-columns:1fr} }
 
 /* ---------- the 1000-hour goal ---------- */
-.goal-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 14px;box-shadow:var(--shadow)}
-.goal-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.goal-num{font-size:25px;font-weight:800;letter-spacing:-.4px;line-height:1.35}
-.goal-num small{display:block;font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:2px}
-.goal-pct{font-size:13px;font-weight:800;color:var(--gold);white-space:nowrap}
-.goal-bar{height:13px;border-radius:99px;background:var(--accent-soft);overflow:hidden;margin:13px 0 9px}
-.goal-bar i{display:block;height:100%;width:0;min-width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .5s ease}
+.goal-card{position:relative;background:linear-gradient(160deg,var(--surface) 0%,var(--surface-2) 100%);
+  border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 14px;box-shadow:var(--shadow-lg);overflow:hidden}
+.goal-card::before{content:"";position:absolute;inset-inline-start:-40px;top:-60px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,var(--accent-soft) 0%,rgba(0,0,0,0) 70%);pointer-events:none}
+.goal-hero{display:flex;align-items:center;gap:16px;margin-bottom:16px;position:relative}
+.goal-ring{--p:0;flex:0 0 auto;width:104px;height:104px;border-radius:50%;display:grid;place-content:center;text-align:center;
+  background:conic-gradient(var(--accent) calc(var(--p) * 1%), var(--accent-soft) 0);position:relative;transition:background .6s ease}
+.goal-ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--surface)}
+.goal-ring b{position:relative;z-index:1;font-size:22px;font-weight:800;color:var(--ink);line-height:1}
+.goal-ring span{position:relative;z-index:1;font-size:10px;color:var(--muted);line-height:1.3}
+.goal-ring.lit{box-shadow:0 0 0 4px var(--accent-soft)}
+.goal-hero-text{min-width:0;flex:1}
+.goal-kicker{font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--gold);text-transform:none;margin-bottom:3px}
+.goal-num{font-size:27px;font-weight:800;letter-spacing:-.5px;line-height:1.25}
+.goal-of{font-size:12.5px;font-weight:600;color:var(--muted)}
+.goal-next{font-size:12.5px;color:var(--ink);background:var(--accent-soft);border-radius:12px;padding:9px 11px;margin:0 0 13px;line-height:1.7}
+.goal-next b{color:var(--accent);font-weight:800}
+.goal-next:empty{display:none}
+.goal-bar{height:15px;border-radius:99px;background:var(--accent-soft);overflow:hidden;margin:0 0 10px}
+.goal-bar i{display:block;height:100%;width:0;min-width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .5s ease;box-shadow:0 0 10px rgba(0,0,0,.06) inset}
 .goal-bar.bump i{box-shadow:0 0 0 3px var(--accent-soft)}
 .goal-left{font-size:12.5px;color:var(--muted);margin-bottom:13px}
 .goal-today{font-size:13.5px;font-weight:700;color:var(--accent);margin-bottom:13px;line-height:1.6}
@@ -363,6 +376,7 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .goal-rate{margin-bottom:9px}
 .goal-pace b{color:var(--ink);font-weight:700}
 @media (max-width:360px){ .goal-parts{grid-template-columns:1fr 1fr} }
+@media (max-width:330px){ .goal-hero{flex-direction:column;align-items:flex-start;gap:12px} }
 
 /* toast */
 .toast{position:fixed;inset-inline:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:13px 16px;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:90}
@@ -830,12 +844,17 @@ html[dir=ltr] .lang-btn{font-size:12px}
       <h2>هدف الألف ساعة</h2>
     </div>
     <div class="goal-card">
-      <div class="goal-top">
-        <div class="goal-num"><span id="goalHours">٠</span> <small id="goalOf">من ١٠٠٠ ساعة</small></div>
-        <div class="goal-pct" id="goalPct">٠٪</div>
+      <div class="goal-hero">
+        <div class="goal-ring" id="goalRing"><b id="goalPct">٠٪</b></div>
+        <div class="goal-hero-text">
+          <div class="goal-kicker" id="goalKicker"></div>
+          <div class="goal-num"><span id="goalHours">٠</span></div>
+          <div class="goal-of" id="goalOf">من ١٠٠٠ ساعة</div>
+        </div>
       </div>
       <div class="goal-bar"><i id="goalFill"></i></div>
       <div class="goal-left" id="goalLeft"></div>
+      <div class="goal-next" id="goalNext"></div>
       <div class="goal-today" id="goalToday"></div>
       <div class="goal-parts" id="goalParts"></div>
       <div class="goal-rate" id="goalRate"></div>
@@ -2029,6 +2048,9 @@ function mergeGate(a, b) {
     'اختار مجموعة المراجعة': 'Pick a review set',
     'اختار مجموعة من فوق، وهنراجعها بترتيب عشوائي.': 'Pick a set above and we will review it in random order.',
     'هدف الألف ساعة': 'The 1,000-hour goal',
+    'ابدأ من أول كلمة': 'Start with one word',
+    'وصلت الهدف': 'Goal reached',
+    'الطريق للألف ساعة': 'The road to 1,000 hours',
     'يقلب الكارت': 'flip the card',
     '، فاعمل نسخة الأول لو مش متأكد.': ', so make a backup first if you are not sure.',
     'استيراده بيضيف': 'Importing it adds',
@@ -3790,8 +3812,35 @@ function mergeGate(a, b) {
     elH.textContent = hm(totalMin);
     var of = document.getElementById('goalOf');
     if (of) of.textContent = gx('من ١٠٠٠ ساعة', 'of 1,000 hours');
+    var pctText = (pct < 0.1 && pct > 0 ? '<' + num(1) : num(Math.round(pct * 10) / 10)) + gx('٪', '%');
     var pctEl = document.getElementById('goalPct');
-    if (pctEl) pctEl.textContent = (pct < 0.1 && pct > 0 ? '<' + num(1) : num(Math.round(pct * 10) / 10)) + gx('٪', '%');
+    if (pctEl) pctEl.textContent = pctText;
+    var ring = document.getElementById('goalRing');
+    if (ring) {
+      ring.style.setProperty('--p', String(Math.max(pct, pct > 0 ? 0.6 : 0)));
+      ring.className = 'goal-ring' + (pct > 0 ? ' lit' : '');
+    }
+    var ringOf = document.getElementById('goalRingOf');
+    if (ringOf) ringOf.textContent = gx('من ١٠٠٠', 'of 1,000');
+
+    var kicker = document.getElementById('goalKicker');
+    if (kicker) {
+      if (!totalMin) kicker.textContent = gx('ابدأ من أول كلمة', 'start with one word');
+      else if (pct >= 100) kicker.textContent = gx('وصلت الهدف', 'goal reached');
+      else kicker.textContent = gx('الطريق للألف ساعة', 'the road to 1,000 hours');
+    }
+
+    /* the next milestone is what pulls him forward */
+    var next = document.getElementById('goalNext');
+    if (next) {
+      var nextH = totalMin >= 6000 ? (Math.floor(totalMin / 6000) + 1) * 100 : (Math.floor(totalMin / 600) + 1) * 10;
+      if (nextH > GOAL_HOURS) nextH = GOAL_HOURS;
+      var gap = Math.max(0, nextH * 60 - totalMin);
+      next.innerHTML = gap > 0
+        ? gx('باقي <b>' + hm(gap) + '</b> وتوصل ' + num(nextH) + ' ساعة',
+             '<b>' + hm(gap) + '</b> to go and you hit ' + num(nextH) + ' hours')
+        : '';
+    }
 
     var fill = document.getElementById('goalFill');
     if (fill) {
