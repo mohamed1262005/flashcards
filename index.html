@@ -36,6 +36,7 @@ html[data-theme=dark]{
   --line:#25322c; --accent:#4ecfae; --accent-ink:#06231c; --accent-soft:#14302a; --gold:#d6b061;
   --danger:#e07a68; --shadow:0 8px 24px rgba(0,0,0,.35); --shadow-lg:0 16px 40px rgba(0,0,0,.45);
 }
+html.lang-swap *,html.lang-swap *::before,html.lang-swap *::after{transition:none!important;animation:none!important}
 html,body{margin:0;padding:0}
 body{
   background:var(--bg);
@@ -1405,6 +1406,7 @@ function mergeGate(a, b) {
     try { renderSheet(); } catch (e) {}
     try { renderAccount(); } catch (e) {}
     try { renderGoal(); } catch (e) {}
+    if (LANG === 'en') { try { translateTree(document.body); } catch (e) {} }
   }
 
   function syncClock() {
@@ -1755,6 +1757,7 @@ function mergeGate(a, b) {
      the app must not sit on an empty screen: drop the stale filter and
      show him the words again. */
   function healSelection() {
+    if (state.src === 'terms') { state.src = 'taleek'; state.cat = 'all'; state.sub = ''; state.kind = 'all'; save(); }
     if (state.src === 'mine') return false;
     if (!WORDS.length) return false;   /* nothing loaded yet: nothing to judge */
     var changed = false, i;
@@ -2045,7 +2048,21 @@ function mergeGate(a, b) {
     'لسه مفيش كروت مستحقة': 'Nothing due yet',
     'توديه للمراجعة': 'sends it to review',
     'الهدف': 'Goal',
+    'تحقّق': 'Check',
+    'تخطّي': 'Skip',
+    'ورّيني الإجابة': 'Show the answer',
+    'الإجابة الصح': 'The right answer',
+    'تمام': 'Right',
+    'قريب': 'Close',
+    'غلط': 'Not quite',
+    'حاول تاني': 'Try again',
+    'صح': 'Correct',
+    'كمّل': 'Continue',
+    'سؤال': 'Question',
     'اختار مجموعة المراجعة': 'Pick a review set',
+    'المحادثة محتاجة تسجيل دخول عشان تحفظ الكلام. سجّل من «كلماتي ← الحساب».': 'The conversation needs a sign-in so it can save your words. Sign in from «My words → Account».',
+    'من ١٠٠٠ ساعة': 'of 1,000 hours',
+    'المحادثة محتاجة تكون مسجل دخول. سجّل من «كلماتي ← الحساب» وهيشتغل على طول.': 'The conversation needs you signed in. Sign in from «My words → Account» and it works right away.',
     'اختار مجموعة من فوق، وهنراجعها بترتيب عشوائي.': 'Pick a set above and we will review it in random order.',
     'هدف الألف ساعة': 'The 1,000-hour goal',
     'ابدأ من أول كلمة': 'Start with one word',
@@ -2062,6 +2079,10 @@ function mergeGate(a, b) {
   function sec(name) { return EN[name] || name; }
 
   var EN_RULES = [
+    [/^صح من (.+) سؤال$/, function (m) { return 'right out of ' + m[1] + ' questions'; }],
+    [/^نسبة الصح (.+)$/, function (m) { return 'accuracy ' + m[1]; }],
+    [/^سؤال (.+) من (.+) · (.+)$/, function (m) { var h = trEn(m[3]); return 'Question ' + m[1] + ' of ' + m[2] + ' · ' + (h || m[3]); }],
+    [/^الكلمة الناقصة معناها: (.+)$/, function (m) { return 'the missing word means: ' + m[1]; }],
     [/^حفظت (.+) من (.+)$/, function (m) { return 'Learned ' + m[1] + ' of ' + m[2]; }],
     [/^(.+) من (.+) حفظتها$/, function (m) { return m[1] + ' of ' + m[2] + ' learned'; }],
     [/^(.+) كلمة · حفظت (.+)$/, function (m) { return m[1] + ' words · ' + m[2] + ' learned'; }],
@@ -2215,6 +2236,7 @@ function mergeGate(a, b) {
   var langTimer = null;
   function scheduleLang() {
     if (LANG !== 'en') return;
+    if (Date.now() - langHold < 400) return;   /* the switch itself is doing it */
     if (langTimer) return;
     langTimer = setTimeout(function () {
       langTimer = null;
@@ -2236,10 +2258,17 @@ function mergeGate(a, b) {
     else { try { untranslateTree(document.body); } catch (e) {} }
   }
 
+  var langHold = 0;
+
+  /* the switch happens in one go: everything is rebuilt in the new language
+     first, the page turns its direction once, and the words are swapped once.
+     nothing moves twice, so the screen does not jump while it changes */
   function setLang(next) {
+    var html = document.documentElement;
     LANG = next === 'en' ? 'en' : 'ar';
     try { localStorage.setItem(LANG_KEY, LANG); } catch (e) {}
-    applyLang();
+    langHold = Date.now();
+    try { html.classList.add('lang-swap'); } catch (e) {}
     try { refreshScreens(); } catch (e) {}
     try { renderCards(); } catch (e) {}
     try { renderReview(); } catch (e) {}
@@ -2248,7 +2277,9 @@ function mergeGate(a, b) {
     try { renderStats(); } catch (e) {}
     try { renderDecks(); } catch (e) {}
     try { renderSubdecks(); } catch (e) {}
+    try { renderGoal(); } catch (e) {}
     try { applyLang(); } catch (e) {}
+    setTimeout(function () { try { html.classList.remove('lang-swap'); } catch (e) {} }, 80);
   }
 
   var langObserver = null;
@@ -3156,10 +3187,10 @@ function mergeGate(a, b) {
 
   function micFinish(heard) {
     var v = verdictFor(micTarget, heard);
-    var label = v.kind === 'ok' ? 'صح' : (v.kind === 'near' ? 'قريب' : 'حاول تاني');
+    var label = v.kind === 'ok' ? gx('صح', 'Correct') : (v.kind === 'near' ? gx('قريب', 'Close') : gx('حاول تاني', 'Try again'));
     var html = '<span class="verdict">' + label + '</span>';
-    if (v.heard) html += '<span class="heard">سمعت: ' + esc(v.heard) + '</span>';
-    else html += '<span class="heard">مسمعتش حاجة واضحة</span>';
+    if (v.heard) html += '<span class="heard">' + gx('سمعت: ', 'Heard: ') + esc(v.heard) + '</span>';
+    else html += '<span class="heard">' + gx('مسمعتش حاجة واضحة', 'Did not catch that clearly') + '</span>';
     micSay('v-' + v.kind, html);
     micReset();
   }
@@ -3169,15 +3200,15 @@ function mergeGate(a, b) {
     micBtn = btn; micOut = out;
     btn.disabled = true;
     btn.classList.add('rec');
-    micSay('wait', 'بسمعك… انطق «' + esc(micTarget) + '»');
+    micSay('wait', gx('بسمعك… انطق «' + esc(micTarget) + '»', 'Listening… say “' + esc(micTarget) + '”'));
     var host = window.AndroidHost;
     if (host && typeof host.listen === 'function') {
-      try { host.listen('en-US'); } catch (e) { micSay('warn', 'الميك مش اشتغل. جرّب تاني.'); micReset(); }
+      try { host.listen('en-US'); } catch (e) { micSay('warn', gx('الميك مش اشتغل. جرّب تاني.', 'The mic did not start. Try again.')); micReset(); }
       return;
     }
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
-      micSay('warn', 'التصحيح الصوتي شغال جوه تطبيق الأندرويد بس.');
+      micSay('warn', gx('التصحيح الصوتي شغال جوه تطبيق الأندرويد بس.', 'Voice checking works inside the Android app only.'));
       micReset();
       return;
     }
@@ -3194,12 +3225,14 @@ function mergeGate(a, b) {
         micFinish(alts.join('|'));
       };
       rec.onerror = function (ev) {
-        micSay('warn', ev && ev.error === 'not-allowed' ? 'محتاج إذن المايك.' : 'مسمعتش حاجة واضحة. جرّب تاني.');
+        micSay('warn', ev && ev.error === 'not-allowed'
+          ? gx('محتاج إذن المايك.', 'Microphone permission needed.')
+          : gx('مسمعتش حاجة واضحة. جرّب تاني.', 'Did not catch that clearly. Try again.'));
         micReset();
       };
       rec.start();
     } catch (e) {
-      micSay('warn', 'الميك مش متاح. جرّب تاني.');
+      micSay('warn', gx('الميك مش متاح. جرّب تاني.', 'The mic is not available. Try again.'));
       micReset();
     }
   }
@@ -3231,7 +3264,7 @@ function mergeGate(a, b) {
     if (!micBtn && kind !== 'result') return;
     if (kind === 'listening') return;
     if (kind === 'partial') { if (text) micSay('wait', 'بسمعك… ' + esc(text)); return; }
-    if (kind === 'thinking') { micSay('wait', 'سمعتك… لحظة'); return; }
+    if (kind === 'thinking') { micSay('wait', gx('سمعتك… لحظة', 'Heard you… one moment')); return; }
     if (kind === 'result') { micFinish(text); return; }
     if (kind === 'error') {
       var msg = {
@@ -3327,7 +3360,7 @@ function mergeGate(a, b) {
 
   var SOURCES = [
     {id: 'taleek', ar: 'أهم 5000 كلمة', note: 'كورس طليق — إبراهيم عادل'},
-    {id: 'dialogue', ar: 'حوار الأديان', note: 'كلمات ومصطلحات الحوار — قسم لوحده'},
+    {id: 'dialogue', ar: 'حوار الأديان', note: 'كلمات ومصطلحات الحوار'},
     {id: 'shifra', ar: 'شفرة أمريكا', note: 'كلمات ومصطلحات من الفيديو'},
     {id: 'mine', ar: 'كلماتي', note: 'الكلمات اللي ضفتها بنفسك'}
   ];
@@ -3813,6 +3846,7 @@ function mergeGate(a, b) {
     elH.textContent = hm(totalMin);
     var of = document.getElementById('goalOf');
     if (of) of.textContent = gx('من ١٠٠٠ ساعة', 'of 1,000 hours');
+    var pctEl0 = document.getElementById('goalPct');
     var pctText = (pct < 0.1 && pct > 0 ? '<' + num(1) : num(Math.round(pct * 10) / 10)) + gx('٪', '%');
     var pctEl = document.getElementById('goalPct');
     if (pctEl) pctEl.textContent = pctText;
@@ -3968,14 +4002,20 @@ function mergeGate(a, b) {
       if (backBtn) backBtn.hidden = true;
       if (titleEl) titleEl.textContent = 'المكتبة';
       var totalAll = 0, s, i;
-      var tr = el('button', 'src-row src-terms', '');
-      tr.type = 'button';
-      tr.setAttribute('data-src', 'terms');
-      tr.setAttribute('aria-selected', cur.src === 'terms' ? 'true' : 'false');
-      tr.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-list"></use></svg></span>'
-        + '<span class="src-txt"><strong>المصطلحات والجمل</strong><em>كل الجمل والتعبيرات في التطبيق</em></span>'
-        + '<span class="src-n">' + num(srcWordList('terms').length) + '</span>';
-      grid.appendChild(tr);
+      /* the books come first, one under the other, nothing above them */
+      for (s = 0; s < SOURCES.length; s++) {
+        var sid = SOURCES[s].id;
+        var list = srcWordList(sid);
+        totalAll += list.length;
+        var row = el('button', 'src-row', '');
+        row.type = 'button';
+        row.setAttribute('data-src', sid);
+        row.setAttribute('aria-selected', cur.src === sid ? 'true' : 'false');
+        row.innerHTML = '<span class="src-ico"><svg class="i"><use href="#' + (sid === 'mine' ? 'i-pen' : 'i-cards') + '"></use></svg></span>'
+          + '<span class="src-txt"><strong>' + esc(SOURCES[s].ar) + '</strong><em>' + esc(SOURCES[s].note) + '</em></span>'
+          + '<span class="src-n">' + num(list.length) + '</span>';
+        grid.appendChild(row);
+      }
 
       var stRow = el('button', 'src-row', '');
       stRow.type = 'button';
@@ -3990,20 +4030,6 @@ function mergeGate(a, b) {
       sr.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-search"></use></svg></span>'
         + '<span class="src-txt"><strong>بحث في كل الكلمات</strong><em>أي كلمة بالعربي أو بالإنجليزي</em></span>';
       grid.appendChild(sr);
-
-      for (s = 0; s < SOURCES.length; s++) {
-        var sid = SOURCES[s].id;
-        var list = srcWordList(sid);
-        totalAll += list.length;
-        var row = el('button', 'src-row', '');
-        row.type = 'button';
-        row.setAttribute('data-src', sid);
-        row.setAttribute('aria-selected', cur.src === sid ? 'true' : 'false');
-        row.innerHTML = '<span class="src-ico"><svg class="i"><use href="#' + (sid === 'mine' ? 'i-pen' : 'i-cards') + '"></use></svg></span>'
-          + '<span class="src-txt"><strong>' + esc(SOURCES[s].ar) + '</strong><em>' + esc(SOURCES[s].note) + '</em></span>'
-          + '<span class="src-n">' + num(list.length) + '</span>';
-        grid.appendChild(row);
-      }
 
       var weak = weakList();
       if (weak.length) {
@@ -5325,15 +5351,16 @@ function mergeGate(a, b) {
     var pct = total ? Math.round((pr.score / total) * 100) : 0;
     var card = el('div', 'pr-score');
     card.innerHTML = '<div class="big">' + num(pr.score) + '</div>' +
-      '<p>صح من ' + num(total) + ' سؤال</p>' +
-      '<p>' + (pct >= 90 ? 'ممتاز، حفظتها' : pct >= 70 ? 'كويس، فاضل شوية' : pct >= 40 ? 'محتاجة مراجعة' : 'راجع القسم ده تاني') + '</p>' +
-      '<div class="best">نسبة الصح ' + num(pct) + '٪</div>';
+      '<p>' + gx('صح من ' + num(total) + ' سؤال', 'right out of ' + num(total) + ' questions') + '</p>' +
+      '<p>' + gx(pct >= 90 ? 'ممتاز، حفظتها' : pct >= 70 ? 'كويس، فاضل شوية' : pct >= 40 ? 'محتاجة مراجعة' : 'راجع القسم ده تاني',
+                  pct >= 90 ? 'Excellent, you know it' : pct >= 70 ? 'Good, a little left' : pct >= 40 ? 'Needs a review' : 'Go through this section again') + '</p>' +
+      '<div class="best">' + gx('نسبة الصح ' + num(pct) + '٪', 'accuracy ' + num(pct) + '%') + '</div>';
     box.appendChild(card);
     var actions = el('div', 'pr-result-actions');
-    var again = el('button', 'btn btn-primary', 'تمرين تاني');
+    var again = el('button', 'btn btn-primary', gx('تمرين تاني', 'Practise again'));
     again.type = 'button';
     again.addEventListener('click', function () { prStart(); });
-    var other = el('button', 'btn btn-ghost', 'غيّر القسم');
+    var other = el('button', 'btn btn-ghost', gx('غيّر القسم', 'Change the section'));
     other.type = 'button';
     other.addEventListener('click', function () { pr.active = false; renderPractice(); });
     actions.appendChild(again); actions.appendChild(other);
@@ -5359,19 +5386,20 @@ function mergeGate(a, b) {
     var q = pr.qs[pr.i], w = q.w;
     var dir = q.dir === 'en2ar' ? 'en2ar' : 'ar2en';
     var box = el('div', 'pr-card');
-    var headText = q.type === 'blank' ? 'أكمل الجملة'
-      : q.type === 'choice' ? 'اختيار من متعدد'
-      : q.type === 'listen' ? 'اسمع واكتب'
-      : (dir === 'en2ar' ? 'اكتب المعنى بالعربي' : 'اكتب الكلمة بالإنجليزي');
-    box.appendChild(el('div', 'pr-head', 'سؤال ' + num(pr.i + 1) + ' من ' + num(pr.qs.length) + ' · ' + headText));
+    var headText = q.type === 'blank' ? gx('أكمل الجملة', 'complete the sentence')
+      : q.type === 'choice' ? gx('اختيار من متعدد', 'multiple choice')
+      : q.type === 'listen' ? gx('اسمع واكتب', 'listen and write')
+      : (dir === 'en2ar' ? gx('اكتب المعنى بالعربي', 'type the meaning in Arabic') : gx('اكتب الكلمة بالإنجليزي', 'type the word in English'));
+    box.appendChild(el('div', 'pr-head', gx('سؤال ' + num(pr.i + 1) + ' من ' + num(pr.qs.length) + ' · ' + headText,
+                                             'Question ' + num(pr.i + 1) + ' of ' + num(pr.qs.length) + ' · ' + headText)));
 
     if (q.type === 'blank') {
       box.appendChild(el('div', 'pr-prompt ltr', esc(prBlank(w))));
-      box.appendChild(el('div', 'pr-hint', 'الكلمة الناقصة معناها: ' + esc(w.ar)));
+      box.appendChild(el('div', 'pr-hint', gx('الكلمة الناقصة معناها: ', 'the missing word means: ') + esc(w.ar)));
     } else if (q.type === 'listen') {
       box.appendChild(el('div', 'pr-prompt', '🔊'));
-      box.appendChild(el('div', 'pr-hint', 'اضغط تسمع الكلمة، وبعدين اكتبها بالإنجليزي'));
-      var listenBtn = el('button', 'btn btn-soft btn-sm', 'اسمع الكلمة');
+      box.appendChild(el('div', 'pr-hint', gx('اضغط تسمع الكلمة، وبعدين اكتبها بالإنجليزي', 'Tap to hear the word, then type it in English')));
+      var listenBtn = el('button', 'btn btn-soft btn-sm', gx('اسمع الكلمة', 'Hear the word'));
       listenBtn.type = 'button';
       listenBtn.addEventListener('click', function () {
         speak(w.en, 'en-US', listenBtn);
@@ -5382,10 +5410,10 @@ function mergeGate(a, b) {
       setTimeout(function () { try { speak(w.en, 'en-US'); } catch (e) {} }, 220);
     } else if (dir === 'en2ar') {
       box.appendChild(el('div', 'pr-prompt ltr', esc(w.en)));
-      box.appendChild(el('div', 'pr-hint', q.type === 'choice' ? 'اختار المعنى الصح' : 'اكتب معنى الكلمة بالعربي'));
+      box.appendChild(el('div', 'pr-hint', q.type === 'choice' ? gx('اختار المعنى الصح', 'Pick the right meaning') : gx('اكتب معنى الكلمة بالعربي', 'Type the meaning in Arabic')));
     } else {
       box.appendChild(el('div', 'pr-prompt', esc(w.ar)));
-      box.appendChild(el('div', 'pr-hint', q.type === 'choice' ? 'اختار الكلمة الصح' : 'اكتب الكلمة بالإنجليزي'));
+      box.appendChild(el('div', 'pr-hint', q.type === 'choice' ? gx('اختار الكلمة الصح', 'Pick the right word') : gx('اكتب الكلمة بالإنجليزي', 'Type the word in English')));
     }
 
     var fb = el('div', 'pr-fb');
@@ -5402,8 +5430,8 @@ function mergeGate(a, b) {
     function showAnswer(mine) {
       settled = true;
       fb.hidden = false;
-      fb.innerHTML = '<span class="verdict">' + (mine ? 'صح' : 'مش صح') + '</span>' +
-        '<div class="pr-answer">الصح: <b class="' + (dir === 'en2ar' ? '' : 'ltr') + '">' + esc(answerText(w)) + '</b></div>' +
+      fb.innerHTML = '<span class="verdict">' + (mine ? gx('صح', 'Correct') : gx('مش صح', 'Not right')) + '</span>' +
+        '<div class="pr-answer">' + gx('الصح: ', 'Right answer: ') + '<b class="' + (dir === 'en2ar' ? '' : 'ltr') + '">' + esc(answerText(w)) + '</b></div>' +
         (w.exEn ? '<div class="pr-ex ltr">' + esc(w.exEn) + '</div>' : '') +
         (w.exAr ? '<div class="pr-exar">' + esc(w.exAr) + '</div>' : '');
     }
@@ -5446,7 +5474,7 @@ function mergeGate(a, b) {
     input.dir = dir === 'en2ar' ? 'rtl' : 'ltr';
     input.autocomplete = 'off';
     input.spellcheck = false;
-    input.placeholder = dir === 'en2ar' ? 'اكتب المعنى…' : 'اكتب هنا…';
+    input.placeholder = dir === 'en2ar' ? gx('اكتب المعنى…', 'Type the meaning…') : gx('اكتب هنا…', 'Type here…');
     if (q.type !== 'choice') {
       box.appendChild(input);
       input.addEventListener('focus', function () { pr.typing = true; });
@@ -5551,6 +5579,8 @@ function mergeGate(a, b) {
     if (isTerms) renderTerms();
     if (isPractice) renderPractice();
     if (isReview) renderReview();
+    if (isGoal) renderGoal();
+    if (LANG === 'en') { try { translateTree(document.body); } catch (e) {} }
     window.scrollTo({top: 0, behavior: 'smooth'});
   }
 
@@ -5984,6 +6014,7 @@ function mergeGate(a, b) {
   renderSubdecks();
   if (WORDS.length) renderCards();
   renderTerms();
+  try { renderGoal(); } catch (e) {}
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
