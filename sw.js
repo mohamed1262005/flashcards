@@ -2,7 +2,7 @@
    The shell is served from the cache first and refreshed in the background;
    the word list tries the network first so a new version lands, and falls
    back to the cached copy when there is none. */
-var CACHE = 'flashcards-v9';
+var CACHE = 'flashcards-v10';
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 var DATA = ['./cards.json'];
 
@@ -39,7 +39,9 @@ self.addEventListener('fetch', function (e) {
   var isDoc = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') >= 0;
   if (isDoc) {
     e.respondWith(
-      fetch(req).then(function (res) { put(req, res.clone()); return res; })
+      /* no-store: the browser's own ten-minute cache must never hand him a
+         page that is older than the one on the server */
+      fetch(req, { cache: 'no-store' }).then(function (res) { put(req, res.clone()); return res; })
         .catch(function () {
           return caches.match('./index.html').then(function (hit) {
             return hit || caches.match('./');
@@ -51,7 +53,7 @@ self.addEventListener('fetch', function (e) {
 
   if (url.pathname.slice(-10) === 'cards.json') {
     e.respondWith(
-      fetch(req).then(function (res) { put(req, res.clone()); return res; })
+      fetch(req, { cache: 'no-store' }).then(function (res) { put(req, res.clone()); return res; })
         .catch(function () { return caches.match(req); })
     );
     return;

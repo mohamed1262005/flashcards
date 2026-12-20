@@ -730,6 +730,9 @@ html,body{max-width:100%;overflow-x:clip}
 
 .card:not(.flip){animation:cardIn .26s ease both}
 @keyframes cardIn{from{opacity:0;transform:translateY(6px) scale(.995)}to{opacity:1;transform:none}}
+
+.learn-count{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:14px 0 2px;color:var(--muted);font-size:12.5px}
+.learn-count b{color:var(--ink);font-size:13.5px;font-weight:700}
 </style>
 </head>
 <body>
@@ -826,12 +829,6 @@ html,body{max-width:100%;overflow-x:clip}
       <div class="meta" id="todayMeta">٠ من ٨ حفظتها</div>
     </div>
     <div class="progress"><i id="bar"></i></div>
-
-    <div class="kbd-hints" id="kbdHints" aria-hidden="true">
-      <span><b>Space</b> يقلب الكارت</span>
-      <span><b>1 2 3</b> صعب · تمام · سهل</span>
-      <span><b>&larr; &rarr;</b> تتنقل بين الكروت</span>
-    </div>
 
     <div class="actions">
       <button class="btn btn-soft btn-sm" id="wordToggle" type="button">
@@ -1255,6 +1252,13 @@ function mergeStates(local, remote) {
     }
   });
 
+  out.learned = {};
+  [(R.learned || {}), (L.learned || {})].forEach(function (m) {
+    for (var day in m) if (m.hasOwnProperty(day) && m[day] && typeof m[day] === 'object') {
+      if (!out.learned[day]) out.learned[day] = {};
+      for (var kk in m[day]) if (m[day].hasOwnProperty(kk) && m[day][kk]) out.learned[day][kk] = 1;
+    }
+  });
   out.srs = {};
   var sk = {};
   [R.srs || {}, L.srs || {}].forEach(function (m) { for (var k in m) if (m.hasOwnProperty(k)) sk[k] = 1; });
@@ -3082,7 +3086,7 @@ function mergeGate(a, b) {
     var all = masteryAll();
     var src = state.src || 'taleek';
     var s = state.streak || {};
-    var today = (s.day === todayKey()) ? (s.done || 0) : 0;
+    var today = learnedToday();
     var due = dueCount();
     var weak = weakList().length;
     var seen = Object.keys(state.srs).length;
@@ -3656,8 +3660,33 @@ function mergeGate(a, b) {
       s.wrong = (s.wrong || 0) + 1;
     } else {
       state.known[key] = true;
+      noteLearned(key);
     }
     return s;
+  }
+
+  /* a card counts once, on the day he marks it learned, not once per tap */
+  function noteLearned(key) {
+    var t = todayKey();
+    if (!state.learned || typeof state.learned !== 'object') state.learned = {};
+    if (!state.learned[t]) state.learned[t] = {};
+    state.learned[t][key] = 1;
+    var ks = Object.keys(state.learned).sort();
+    while (ks.length > 200) { delete state.learned[ks.shift()]; }
+  }
+
+  function learnedToday() {
+    var d = state.learned && state.learned[todayKey()];
+    if (!d) return 0;
+    var n = 0;
+    for (var k in d) if (d.hasOwnProperty(k) && d[k]) n++;
+    return n;
+  }
+
+  function learnedTotal() {
+    var n = 0;
+    for (var k in state.known) if (state.known.hasOwnProperty(k) && state.known[k]) n++;
+    return n;
   }
 
   function daysLabel(n) {
@@ -3814,7 +3843,7 @@ function mergeGate(a, b) {
     var box = document.getElementById('streakLine');
     if (!box) return;
     var s = state.streak || {count: 0, done: 0, day: ''};
-    var done = s.day === todayKey() ? (s.done || 0) : 0;
+    var done = learnedToday();
     var parts = [];
     if (s.count > 0) parts.push(gx('🔥 ' + num(s.count) + ' يوم متواصل', '🔥 ' + num(s.count) + (s.count === 1 ? ' day streak' : ' day streak')));
     if (done) parts.push(gx('النهاردة ' + num(done) + ' كارت', num(done) + ' cards today'));
@@ -4639,7 +4668,6 @@ function mergeGate(a, b) {
     }
     var w = found.w;
 
-    cardArea.appendChild(modeBanner(g.phase));
 
     var card = el('div', 'card' + (revealed ? ' flip' : ''));
     card.setAttribute('role', 'button');
@@ -4789,6 +4817,11 @@ function mergeGate(a, b) {
       nav.appendChild(counter);
       nav.appendChild(next);
       cardArea.appendChild(nav);
+
+      var lc = el('div', 'learn-count');
+      lc.innerHTML = '<span><b>' + num(learnedToday()) + '</b> ' + gx('كارت حفظته النهاردة', 'cards learned today') + '</span>'
+        + '<span><b>' + num(learnedTotal()) + '</b> ' + gx('كارت لحد دلوقتي', 'cards learned so far') + '</span>';
+      cardArea.appendChild(lc);
     }
     lastCardPaint = Date.now();
   }
