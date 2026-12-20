@@ -1093,10 +1093,15 @@ function mergeStates(local, remote) {
   out.goal = (typeof L.goal === 'number' && L.goal) ? L.goal : (R.goal || 8);
   out.autoSpeak = (typeof L.autoSpeak === 'boolean') ? L.autoSpeak : (typeof R.autoSpeak === 'boolean' ? R.autoSpeak : true);
   out.reminder = L.reminder || R.reminder || {on: false, hour: 20, last: ''};
-  out.src = L.src || R.src || 'taleek';
-  out.kind = L.kind || R.kind || 'all';
-  out.cat = L.cat || R.cat || 'all';
-  out.sub = L.sub || R.sub || '';
+  /* the section and its sub-topic travel together. taking cat from one
+     device and sub from the other can point at a section that does not
+     hold that sub any more, which leaves him on an empty deck */
+  var selL = (L.cat && L.cat !== 'all') || L.sub;
+  var sel = selL ? L : (((R.cat && R.cat !== 'all') || R.sub) ? R : L);
+  out.src = sel.src || L.src || R.src || 'taleek';
+  out.kind = sel.kind || 'all';
+  out.cat = sel.cat || 'all';
+  out.sub = (sel.cat && sel.cat !== 'all') ? (sel.sub || '') : '';
   out.daily = L.daily || R.daily || null;
   out.review = null;
   out.v = 1;
@@ -1114,7 +1119,7 @@ function mergeStates(local, remote) {
   var SYNC_KEY = 'sb_publishable_tbxMZO85_4E_Ce7ao2fs4g_hPpM2arx';
   var AUTH_KEY = 'flashcards:auth';
   var auth = loadAuth();
-  var syncInfo = {busy: false, last: 0, error: '', dirty: false, phase: ''};
+  var syncInfo = {busy: false, last: 0, error: '', dirty: false, phase: '', autoClose: false};
   var syncTimer = null;
   var syncPromise = null;   /* the sync in flight, so a second call joins it */
   var authBusy = false;     /* signing in or up, kept apart from syncing */
@@ -1261,6 +1266,20 @@ function mergeStates(local, remote) {
     try { renderAccount(); } catch (e) {}
   }
 
+  function syncClock() {
+    var d = new Date(syncInfo.last || Date.now());
+    return num(d.getHours()) + ':' + num(String(d.getMinutes()).padStart(2, '0'));
+  }
+
+  /* a sync he started himself ends on his cards, not on a sheet he has to
+     close: the sheet is gone the moment the sync lands */
+  function finishSyncAndGo() {
+    syncInfo.autoClose = false;
+    closeAccount();
+    switchTab('cards');
+    toast('متزامن · آخر مزامنة ' + syncClock());
+  }
+
   function syncNow(mergeFirst) {
     if (!signedIn()) return Promise.resolve(false);
     if (typeof fetch !== 'function') return Promise.resolve(false);
@@ -1296,6 +1315,7 @@ function mergeStates(local, remote) {
       syncInfo.last = Date.now();
       renderAccount();
       try { renderSheet(); } catch (e) {}
+      if (syncInfo.autoClose) finishSyncAndGo();
       return true;
     }).catch(function (err) {
       syncInfo.busy = false;
@@ -1304,6 +1324,7 @@ function mergeStates(local, remote) {
       syncInfo.error = friendly(err);
       renderAccount();
       try { renderSheet(); } catch (e) {}
+      if (syncInfo.autoClose) { syncInfo.autoClose = false; openAccount(); }
       return false;
     }).then(function (ok) {
       syncPromise = null;
@@ -1380,7 +1401,7 @@ function mergeStates(local, remote) {
         syncInfo.busy ? 'بيزامن...' : (syncInfo.error ? 'جرّب المزامنة تاني' : 'مزامنة الآن'));
       syncBtn.type = 'button';
       syncBtn.disabled = !!syncInfo.busy;
-      syncBtn.addEventListener('click', function () { syncNow(true); });
+      syncBtn.addEventListener('click', function () { syncInfo.autoClose = true; syncNow(true); });
       body.appendChild(syncBtn);
 
       var outBtn = el('button', 'btn btn-ghost btn-sm', 'تسجيل الخروج');
@@ -1476,12 +1497,13 @@ function mergeStates(local, remote) {
         acctDraft = null;
         syncInfo.error = '';
         syncInfo.phase = 'pull';
+        syncInfo.autoClose = true;
         renderAccount();
         try { renderSheet(); } catch (e) {}
+        closeAccount();
+        switchTab('cards');
         toast(kind === 'up' ? 'الحساب اتعمل، بنجيب اللي في حسابك' : 'تم تسجيل الدخول، بنجيب اللي في حسابك');
-        return syncNow(true).then(function (ok) {
-          if (ok) toast('تمت المزامنة، تقدمك بقى في حسابك');
-        });
+        return syncNow(true);
       }).catch(function (err) {
         authBusy = false;
         syncInfo.error = friendly(err);
@@ -1587,6 +1609,41 @@ function mergeStates(local, remote) {
       var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
     }
     return a;
+  }
+
+  /* a saved section, kind or sub-topic can outlive the word list it came
+     from (a deck gets regrouped, a section is renamed). When that happens
+     the app must not sit on an empty screen: drop the stale filter and
+     show him the words again. */
+  function healSelection() {
+    if (state.src === 'mine') return false;
+    if (!WORDS.length) return false;   /* nothing loaded yet: nothing to judge */
+    var changed = false, i;
+    if (state.kind !== 'all' && state.kind !== 'word' && state.kind !== 'expression') {
+      state.kind = 'all';
+      changed = true;
+    }
+    /* a sub-topic only ever belongs to a chosen section: with the whole
+       deck selected it can only filter the cards away */
+    if (state.sub && (!state.cat || state.cat === 'all')) {
+      state.sub = '';
+      changed = true;
+    }
+    var list = srcWordList(state.src || 'taleek', state.kind || 'all');
+    if (state.sub) {
+      var hasSub = false;
+      for (i = 0; i < list.length; i++) {
+        if (list[i].sub === state.sub && (state.cat === 'all' || list[i].cat === state.cat)) { hasSub = true; break; }
+      }
+      if (!hasSub) { state.sub = ''; changed = true; }
+    }
+    if (state.cat !== 'all') {
+      var hasCat = false;
+      for (i = 0; i < list.length; i++) if (list[i].cat === state.cat) { hasCat = true; break; }
+      if (!hasCat) { state.cat = 'all'; changed = true; }
+    }
+    if (changed) { state.daily = null; save(); }
+    return changed;
   }
 
   function allCards() {
@@ -3005,6 +3062,7 @@ function mergeStates(local, remote) {
   }
 
   function renderDecks() {
+    healSelection();
     if (!decksEl) return;
     var src = state.src || 'taleek';
     var kind = state.kind || 'all';
@@ -3419,6 +3477,7 @@ function mergeStates(local, remote) {
   }
 
   function renderCards() {
+    healSelection();
     var d = ensureDaily();
     var g = todayGate();
     if (g.phase === 'review' && g.idx >= g.ids.length) { g.phase = 'ask'; g.revealed = false; save(); }
@@ -3465,6 +3524,25 @@ function mergeStates(local, remote) {
       cardArea.appendChild(el('div', 'empty', state.src === 'mine'
         ? 'لسه مضفتش كلمات من عندك. اضغط «إضافة كلمة» واكتب الكلمة ومعناها، وهتلاقيها هنا.'
         : 'مفيش كروت في القسم ده.'));
+      if (state.src !== 'mine') {
+        var backRow = el('div', 'actions');
+        var backBtn = el('button', 'btn btn-soft btn-sm');
+        backBtn.type = 'button';
+        backBtn.textContent = 'رجّعني لكل الكلمات';
+        backBtn.addEventListener('click', function () {
+          state.cat = 'all';
+          state.sub = '';
+          state.kind = 'all';
+          state.daily = null;
+          save();
+          renderDecks();
+          renderSubdecks();
+          renderCards();
+          renderStreak();
+        });
+        backRow.appendChild(backBtn);
+        cardArea.appendChild(backRow);
+      }
       return;
     }
 
