@@ -550,7 +550,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   .icon-btn{width:46px;height:46px}
 
   /* --- daily cards: one card on the right, one tidy rail on the left --- */
-  #paneCards:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 318px;column-gap:30px;align-items:start}
+  #paneCards:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,318px);column-gap:24px;align-items:start}
   #paneCards > #cardArea{grid-column:1;grid-row:1}
   #paneCards > .books{grid-column:1;grid-row:2}
   #paneCards > .rail{grid-column:2;grid-row:1;align-self:start;display:flex;flex-direction:column;gap:11px;
@@ -689,6 +689,38 @@ html[dir=ltr] .lang-btn{font-size:12px}
   .tab{padding:10px 11px;font-size:12.5px;gap:5px}
   .brand h1{overflow:hidden;text-overflow:ellipsis}
 }
+
+/* fluid: the laptop layout only when there is room for it, and never a
+   horizontal scrollbar at any width or zoom */
+html,body{max-width:100%;overflow-x:clip}
+.wrap{max-width:min(1180px,100%)}
+.coll-txt{min-width:0}
+.coll-txt strong,.coll-txt em{white-space:normal;overflow:visible;text-overflow:clip}
+.coll-txt strong{line-height:1.35}
+@media (max-width:1199px){
+  /* below the laptop width the page is one column: rail, card, books */
+  .wrap{display:block}
+  .tabs{flex-wrap:wrap}
+  .tab{flex:1 1 calc(33.333% - 6px);min-width:0}
+  #paneCards:not([hidden]){display:block}
+  #paneCards > .rail{display:block}
+  #paneCards > .rail > *{margin-bottom:11px}
+  .books{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1200px){
+  .tabs{min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+  .tab{padding:10px 12px;font-size:12.5px}
+  .books{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+.lib-card{border:1px solid var(--line);background:linear-gradient(160deg,var(--surface),var(--surface-2));border-radius:20px;padding:13px 13px 12px;box-shadow:var(--shadow);min-width:0}
+.lib-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.lib-head strong{font-size:15px;font-weight:700;letter-spacing:-.2px}
+.lib-head em{font-style:normal;font-size:11.5px;color:var(--muted);text-align:end;line-height:1.35;min-width:0}
+.lib-card .books{margin:0;grid-template-columns:1fr;gap:7px}
+.lib-card .book{min-height:42px;padding:8px 11px;border-radius:13px;box-shadow:none;background:var(--surface)}
+.lib-card .book-name{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.lib-card .book-n{font-size:11.5px;flex:none}
 </style>
 </head>
 <body>
@@ -770,7 +802,13 @@ html[dir=ltr] .lang-btn{font-size:12px}
   <!-- ============ daily word cards ============ -->
   <section class="pane" id="paneCards" role="tabpanel" aria-labelledby="tabCards">
    <div class="rail">
-    <div class="coll" id="decks"></div>
+    <div class="lib-card">
+     <div class="lib-head">
+      <strong id="libTitle">المكتبة</strong>
+      <em id="libMeta"></em>
+     </div>
+     <div class="books" id="bookGrid" aria-label="الكتب"></div>
+    </div>
     <div class="sync-chip" id="syncChip" hidden></div>
     <div class="streak" id="streakLine"></div>
     <div class="decks subs" id="subdecks" role="tablist" aria-label="أقسام داخل المجموعة" hidden></div>
@@ -817,8 +855,6 @@ html[dir=ltr] .lang-btn{font-size:12px}
    </div>
 
     <div id="cardArea"></div>
-
-    <div class="books" id="bookGrid" aria-label="الكتب"></div>
   </section>
 
   <!-- ============ terms ============ -->
@@ -1918,6 +1954,8 @@ function mergeGate(a, b) {
     d.round = round;
     d.ids = picked.map(function (c) { return c.key; });
     d.idx = 0;
+    d.hist = [];
+    d.hpos = 0;
     d.revealed = false;
     save();
     return true;
@@ -1927,7 +1965,7 @@ function mergeGate(a, b) {
     var key = todayKey();
     var d = state.daily;
     if (!d || d.date !== key || d.src !== state.src || d.kind !== state.kind || d.cat !== state.cat || (d.sub || '') !== (state.sub || '') || !Array.isArray(d.ids) || !d.ids.length) {
-      state.daily = {date: key, src: state.src, kind: state.kind, cat: state.cat, sub: state.sub || '', ids: buildDaily(key, 0), idx: 0, revealed: false, round: 0};
+      state.daily = {date: key, src: state.src, kind: state.kind, cat: state.cat, sub: state.sub || '', ids: buildDaily(key, 0), idx: 0, revealed: false, round: 0, hist: [], hpos: 0};
       save();
     }
     return state.daily;
@@ -3837,25 +3875,22 @@ function mergeGate(a, b) {
 
   function renderDecks() {
     healSelection();
-    if (!decksEl) return;
     var src = state.src || 'taleek';
     var kind = state.kind || 'all';
     var id = state.cat || 'all';
     var n = catCount(id, src, kind);
-    var title = srcLabel(src) || 'المكتبة';
-    if (kind !== 'all' && src !== 'terms') title += ' · ' + kindLabel(kind);
-    if (id !== 'all' && catLabel(id)) title += ' › ' + catLabel(id);
-    var meta;
-    if (id === 'all') {
-      var secs = srcSections(src, kind).length;
-      meta = num(n) + (kind === 'expression' ? ' مصطلح' : ' كلمة') + (secs > 1 ? ' · ' + num(secs) + ' قسم' : '');
-    } else {
-      meta = num(n) + (kind === 'expression' ? ' مصطلح' : ' كلمة') + (state.sub ? ' · ' + state.sub : '');
-    }
-    decksEl.innerHTML = '';
-    var b = collCard(title, meta, 'collBtn');
-    b.addEventListener('click', function () { openSheet('cards'); });
-    decksEl.appendChild(b);
+    /* the library lives in its own card: title, then the four sections,
+       then the section he is actually in */
+    var tr2 = function (x) { return LANG === 'en' ? (EN[x] || x) : x; };
+    var where = tr2(srcLabel(src) || '');
+    if (kind !== 'all' && src !== 'terms') where += ' · ' + tr2(kindLabel(kind));
+    if (id !== 'all' && catLabel(id)) where += ' · ' + tr2(catLabel(id));
+    where += ' · ' + num(n) + ' ' + gx(kind === 'expression' ? 'مصطلح' : 'كلمة', kind === 'expression' ? 'terms' : 'words');
+    if (state.sub) where += ' · ' + tr2(state.sub);
+    var tEl = document.getElementById('libTitle');
+    if (tEl) tEl.textContent = gx('المكتبة', 'Library');
+    var mEl = document.getElementById('libMeta');
+    if (mEl) mEl.textContent = where;
   }
 
 
@@ -4356,6 +4391,7 @@ function mergeGate(a, b) {
     srsGrade(key, 'good');
     bumpStreak();
     d.idx = Math.min(d.idx + 1, d.ids.length);
+    d.hpos = (Array.isArray(d.hist) ? d.hist.length : 0);
     d.revealed = false;
     var finished = d.idx >= d.ids.length;
     var more = finished ? startNextDailyBatch() : false;
@@ -4499,7 +4535,21 @@ function mergeGate(a, b) {
       return;
     }
 
-    var key = inReview ? g.ids[g.idx] : d.ids[d.idx];
+    /* position: he moves forward and back through the cards he has actually
+       been on. السابق walks that walk backwards and stops on the first card;
+       it can never pull a card out from behind him */
+    if (!inReview) {
+      if (!Array.isArray(d.hist)) d.hist = [];
+      if (typeof d.hpos !== 'number' || d.hpos < 0 || d.hpos > d.hist.length) d.hpos = d.hist.length;
+      if (d.hpos >= d.hist.length) {
+        var nk = d.ids[d.idx];
+        if (nk) { d.hist.push(nk); d.hpos = d.hist.length - 1; }
+      } else {
+        var at = d.ids.indexOf(d.hist[d.hpos]);
+        if (at >= 0) d.idx = at;
+      }
+    }
+    var key = inReview ? g.ids[g.idx] : (d.hist[d.hpos] || d.ids[d.idx]);
     /* the answer belongs to one card: a flag left over from another card,
        another day or another device must never open it for him */
     var flagHolder = inReview ? g : d;
@@ -4508,6 +4558,11 @@ function mergeGate(a, b) {
     var found = wordByKey(key);
     if (!found) {
       if (inReview) { g.ids.splice(g.idx, 1); save(); renderCards(); return; }
+      if (d.hist && d.hist.length > 1) {
+        d.hist.splice(d.hpos, 1);
+        if (d.hpos > d.hist.length - 1) d.hpos = d.hist.length - 1;
+        save(); renderCards(); return;
+      }
       d.idx = total; save(); cardArea.appendChild(donePanel(knownCount, total)); return;
     }
     var w = found.w;
@@ -4647,9 +4702,9 @@ function mergeGate(a, b) {
       var prev = el('button', 'nav-btn');
       prev.type = 'button';
       prev.innerHTML = '<svg class="i"><use href="#i-chev"></use></svg> السابق';
-      prev.disabled = d.idx === 0;
+      prev.disabled = !(d.hpos > 0);
       prev.addEventListener('click', function () {
-        if (d.idx > 0) { d.idx--; d.revealed = false; save(); renderCards(); }
+        if (d.hpos > 0) { d.hpos--; d.revealed = false; save(); renderCards(); }
       });
 
       var counter = el('div', 'counter', 'الكارت ' + num(d.idx + 1) + ' من ' + num(total));
@@ -4657,9 +4712,10 @@ function mergeGate(a, b) {
       var next = el('button', 'nav-btn');
       next.type = 'button';
       next.innerHTML = 'التالي <svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"></use></svg>';
-      next.disabled = d.idx >= total - 1;
+      next.disabled = (d.hpos >= d.hist.length - 1) && (d.idx >= total - 1);
       next.addEventListener('click', function () {
-        if (d.idx < total - 1) { d.idx++; d.revealed = false; save(); renderCards(); }
+        if (d.hpos < d.hist.length - 1) { d.hpos++; d.revealed = false; save(); renderCards(); }
+        else if (d.idx < total - 1) { d.idx++; d.hpos = d.hist.length; d.revealed = false; save(); renderCards(); }
       });
 
       nav.appendChild(prev);
@@ -4678,6 +4734,7 @@ function mergeGate(a, b) {
     srsGrade(key, grade);
     bumpStreak();
     d.idx = Math.min(d.idx + 1, d.ids.length);
+    d.hpos = (Array.isArray(d.hist) ? d.hist.length : 0);
     d.revealed = false;
     var finished = d.idx >= d.ids.length;
     var more = false;
