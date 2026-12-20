@@ -698,11 +698,14 @@ html,body{max-width:100%;overflow-x:clip}
 .coll-txt strong,.coll-txt em{white-space:normal;overflow:visible;text-overflow:clip}
 .coll-txt strong{line-height:1.35}
 @media (max-width:1199px){
-  /* below the laptop width the page is one column: rail, card, books */
+  /* below the laptop width the page is one column, and the card comes first
+     so it is never pushed below the fold by the library */
   .wrap{display:block}
+  #paneCards:not([hidden]){display:flex;flex-direction:column}
+  #paneCards > #cardArea{order:1}
+  #paneCards > .rail{order:2;margin-top:14px}
   .tabs{flex-wrap:wrap}
   .tab{flex:1 1 calc(33.333% - 6px);min-width:0}
-  #paneCards:not([hidden]){display:block}
   #paneCards > .rail{display:block}
   #paneCards > .rail > *{margin-bottom:11px}
   .books{grid-template-columns:1fr 1fr}
@@ -733,6 +736,9 @@ html,body{max-width:100%;overflow-x:clip}
 
 .learn-count{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:14px 0 2px;color:var(--muted);font-size:12.5px}
 .learn-count b{color:var(--ink);font-size:13.5px;font-weight:700}
+
+.lib-secs-link{align-self:flex-start;margin:2px 2px 0;padding:6px 2px;border:0;background:none;color:var(--accent);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.review-start{display:flex;gap:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -948,9 +954,9 @@ html,body{max-width:100%;overflow-x:clip}
     </div>
     <div class="progress"><i id="reviewBar"></i></div>
 
-    <div class="pick">
-      <div class="pick-label">اختار مجموعة المراجعة</div>
-      <div class="bucket-grid" id="reviewBuckets"></div>
+    <div class="pick" id="reviewStart">
+      <div class="pick-label">المراجعة</div>
+      <div class="review-start" id="reviewBuckets"></div>
     </div>
 
     <div id="reviewArea"></div>
@@ -1499,6 +1505,7 @@ function mergeGate(a, b) {
     if (/unable to validate email|invalid email/i.test(m)) return 'الإيميل مش صحيح';
     if (/abort|aborted|timeout|timed out/i.test(m)) return 'السيرفر خد وقت طويل، جرّب المزامنة تاني';
     if (/failed to fetch|networkerror|load failed/i.test(m)) return 'مفيش نت دلوقتي، هنزامن أول ما يرجع';
+    if (/invalid refresh token|refresh token not found|invalid_grant|jwt expired|token has expired/i.test(m)) return gx('انتهت الجلسة. سجّل الدخول من جديد بنفس الإيميل.', 'Your session ended. Sign in again with the same email.');
     if (/row-level security/i.test(m)) return 'مشكلة في صلاحيات الحساب';
     if (err && typeof err.status === 'number' && err.status >= 500) return 'السيرفر مش راضي يستجيب دلوقتي، جرّب تاني';
     return m || 'حصلت مشكلة، جرّب تاني';
@@ -1567,7 +1574,12 @@ function mergeGate(a, b) {
         var merged = mergeStates(stateCopy(), row.state);
         if (state.terms && state.terms.length) merged.terms = state.terms;
         else if (row.state.terms && row.state.terms.length) merged.terms = row.state.terms;
+        /* the batch on this device is his place in the day: merging the
+           account must not move the card under his finger */
+        var keepDaily = state.daily, keepGate = state.gate;
         state = merged;
+        if (keepDaily) state.daily = keepDaily;
+        if (keepGate) state.gate = keepGate;
         /* quiet: writing the merge back must not queue another sync, and it
            must never redraw the card he is looking at */
         saveQuiet();
@@ -1598,7 +1610,15 @@ function mergeGate(a, b) {
       syncInfo.phase = '';
       syncInfo.dirty = true;
       syncInfo.fails = (syncInfo.fails || 0) + 1;
-      syncInfo.error = friendly(err);
+      if (/invalid refresh token|refresh token not found|invalid_grant|jwt expired|token has expired/i.test(String((err && err.message) || err || ''))) {
+        /* the session is gone: keep nothing that pretends otherwise */
+        auth = null;
+        saveAuth();
+        syncInfo.dead = true;
+        syncInfo.error = '';
+      } else {
+        syncInfo.error = friendly(err);
+      }
       renderSyncChip();
       renderAccount();
       try { renderSheet(); } catch (e) {}
@@ -1937,7 +1957,7 @@ function mergeGate(a, b) {
       var w = pool[i];
       if (cat !== 'all' && w.cat !== cat) continue;
       if (sub && w.sub !== sub) continue;
-      list.push({key: w.en || w.id, w: w});
+      list.push({key: keyOf(w), w: w});
     }
     return list;
   }
@@ -3872,23 +3892,18 @@ function mergeGate(a, b) {
   function renderSyncChip() {
     var box = $id('syncChip');
     if (!box) return;
-    if (!signedIn() || !syncInfo.error || (syncInfo.fails || 0) < 2) {
+    if (!signedIn() || !syncInfo.error || (syncInfo.fails || 0) < 3) {
       box.hidden = true;
       box.innerHTML = '';
       return;
     }
     box.hidden = false;
-    box.className = 'sync-chip err';
+    box.className = 'sync-chip';
     box.innerHTML = '';
     var b = document.createElement('button');
     b.type = 'button';
-    b.textContent = gx('مش قادر يحفظ على حسابك', 'Could not save to your account');
-    b.addEventListener('click', function () {
-      syncInfo.fails = 0;
-      syncInfo.error = '';
-      renderSyncChip();
-      syncNow(false);
-    });
+    b.textContent = gx('مش متزامن · افتح الحساب', 'Not synced · open account');
+    b.addEventListener('click', function () { openAccount(); });
     box.appendChild(b);
   }
 
@@ -3924,6 +3939,11 @@ function mergeGate(a, b) {
           wrap2.appendChild(pb);
         });
         box.appendChild(wrap2);
+        var secsBtn = el('button', 'lib-secs-link');
+        secsBtn.type = 'button';
+        secsBtn.setAttribute('data-secs', '1');
+        secsBtn.textContent = gx('تصفّح الأقسام', 'Browse sections');
+        box.appendChild(secsBtn);
       }
     }
   }
@@ -4053,6 +4073,7 @@ function mergeGate(a, b) {
   function knownCounts() {
     var map = {}, i, k;
     for (i = 0; i < WORDS.length; i++) map[keyOf(WORDS[i])] = wordKind(WORDS[i]);
+    for (i = 0; i < state.words.length; i++) map[keyOf(state.words[i])] = wordKind(state.words[i]);
     var words = 0, sents = 0, totalW = 0, totalS = 0;
     for (k in state.known) {
       if (!state.known.hasOwnProperty(k) || !state.known[k]) continue;
@@ -4060,6 +4081,9 @@ function mergeGate(a, b) {
     }
     for (i = 0; i < WORDS.length; i++) {
       if (wordKind(WORDS[i]) === 'expression') totalS++; else totalW++;
+    }
+    for (i = 0; i < state.words.length; i++) {
+      if (wordKind(state.words[i]) === 'expression') totalS++; else totalW++;
     }
     return {words: words, sents: sents, totalW: totalW, totalS: totalS};
   }
@@ -4428,7 +4452,12 @@ function mergeGate(a, b) {
 
   function gateGrade(mode) {
     var g = todayGate();
-    if (g.phase !== 'review' || g.idx >= g.ids.length) return;
+    if (g.phase !== 'review' || g.idx >= g.ids.length) {
+      /* the gate moved under him: show the phase he is really in instead of
+         swallowing the tap */
+      renderCards();
+      return;
+    }
     srsGrade(g.ids[g.idx], mode === 'hard' ? 'hard' : (mode === 'easy' ? 'easy' : 'good'));
     bumpStreak();
     g.idx++;
@@ -4649,9 +4678,10 @@ function mergeGate(a, b) {
     var found = wordByKey(key);
     if (!found) {
       if (inReview) { g.ids.splice(g.idx, 1); save(); renderCards(); return; }
+      var before = d.ids.length;
       d.ids = d.ids.filter(function (k) { return k !== key; });
       d.cur = null;
-      if (!d.ids.length) { d.done = true; save(); renderCards(); return; }
+      if (!d.ids.length || d.ids.length === before) { d.done = true; save(); cardArea.appendChild(donePanel(knownCount, total)); return; }
       save(); renderCards(); return;
     }
     var w = found.w;
@@ -5075,7 +5105,7 @@ function mergeGate(a, b) {
       }
       save();
       openWordForm(false);
-      renderCards();
+      renderCards(); renderBooks(); renderDecks();
       toast('تم تعديل «' + en + '»');
       return;
     }
@@ -5086,14 +5116,34 @@ function mergeGate(a, b) {
     if (d.ids.indexOf(id) < 0) d.ids.push(id);
     save();
     openWordForm(false);
-    renderCards();
+    renderCards(); renderBooks(); renderDecks();
     toast('تمت إضافة «' + en + '» في كروت النهارده');
   });
 
   function removeWord(id) {
     var i = -1;
     for (var k = 0; k < state.words.length; k++) if (state.words[k].id === id) { i = k; break; }
-    if (i < 0) return;
+    if (i < 0) {
+      /* a word from the site's own list: hide it everywhere instead of
+         pretending to delete it */
+      if (!id) return;
+      state.hidden = state.hidden || {};
+      state.hidden[id] = true;
+      var dd0 = state.daily;
+      if (dd0 && Array.isArray(dd0.ids)) {
+        var p0 = dd0.ids.indexOf(id);
+        if (p0 > -1) {
+          dd0.ids.splice(p0, 1);
+          if (dd0.idx > p0) dd0.idx--;
+          if (dd0.idx > dd0.ids.length) dd0.idx = dd0.ids.length;
+        }
+      }
+      if (dd0 && dd0.cur === id) dd0.cur = null;
+      save();
+      renderCards(); renderBooks(); renderDecks();
+      toast('اتشال من الكروت');
+      return;
+    }
     var removed = state.words.splice(i, 1)[0];
     var pos = -1;
     var d = state.daily;
@@ -5208,7 +5258,6 @@ function mergeGate(a, b) {
       }
       dated.sort(function (a, b) { return a.d < b.d ? -1 : (a.d > b.d ? 1 : 0); });
       for (i = 0; i < dated.length && out.length < 20; i++) out.push(dated[i].k);
-      for (i = 0; i < fresh.length && out.length < 20; i++) out.push(fresh[i]);
     }
     return out;
   }
@@ -5226,23 +5275,39 @@ function mergeGate(a, b) {
     return gx(h[0], h[1]);
   }
 
+  /* one plain review: what is due, one button, then the cards. no names to
+     choose between, and nothing that contradicts the line under it */
   function renderBuckets() {
     if (!reviewBuckets) return;
     var r = ensureReview();
-    var i;
+    var pool = reviewPool();
+    var ahead = bucketKeys('twenty');
     reviewBuckets.innerHTML = '';
-    for (i = 0; i < REVIEW_BUCKETS.length; i++) {
-      var b = REVIEW_BUCKETS[i];
-      var keys = bucketKeys(b.id);
-      var tile = el('button', 'bucket');
-      tile.type = 'button';
-      tile.setAttribute('data-bucket', b.id);
-      if (r.bucket === b.id && r.ids.length) tile.className += ' picked';
-      if (!keys.length) tile.disabled = true;
-      tile.innerHTML = '<span class="bucket-name">' + esc(gx(b.ar, b.en)) + '</span>' +
-                       '<span class="bucket-count">' + num(keys.length) + '</span>' +
-                       '<span class="bucket-hint">' + esc(bucketHint(b.id, keys.length)) + '</span>';
-      reviewBuckets.appendChild(tile);
+
+    if (r.ids.length) {
+      var again = el('button', 'btn btn-ghost btn-sm');
+      again.type = 'button';
+      again.setAttribute('data-bucket', 'restart');
+      again.textContent = gx('ابدأ المراجعة من الأول', 'Start the set again');
+      reviewBuckets.appendChild(again);
+      return;
+    }
+
+    if (pool.length) {
+      var go = el('button', 'btn btn-primary btn-sm');
+      go.type = 'button';
+      go.setAttribute('data-bucket', 'today');
+      go.innerHTML = gx('ابدأ المراجعة · ' + num(pool.length) + ' كارت', 'Start review · ' + num(pool.length) + ' cards');
+      reviewBuckets.appendChild(go);
+      return;
+    }
+
+    if (ahead.length) {
+      var early = el('button', 'btn btn-soft btn-sm');
+      early.type = 'button';
+      early.setAttribute('data-bucket', 'ahead');
+      early.innerHTML = gx('راجع قبل ميعادها · ' + num(ahead.length) + ' كارت', 'Review ahead · ' + num(ahead.length) + ' cards');
+      reviewBuckets.appendChild(early);
     }
   }
 
@@ -5277,21 +5342,22 @@ function mergeGate(a, b) {
     var r = ensureReview();
     var i;
     var dueNow = dueCount();
-    reviewMeta.textContent = pool.length
-      ? (num(pool.length) + ' كارت متاح' + (dueNow ? ' · ' + num(dueNow) + ' مستحق النهاردة' : ''))
-      : 'مفيش كروت';
+    reviewMeta.textContent = r.ids.length
+      ? (gx(num(r.ids.length) + ' كارت في الجلسة', num(r.ids.length) + ' cards in this set'))
+      : (pool.length ? (num(pool.length) + ' كارت متاح' + (dueNow ? ' · ' + num(dueNow) + ' مستحق النهاردة' : '')) : 'مفيش كروت');
     renderBuckets();
 
     reviewArea.innerHTML = '';
     var total = r.ids.length;
     reviewBar.style.width = (total ? Math.round((Math.min(r.idx, total) / total) * 100) : 0) + '%';
 
-    if (!pool.length) {
-      reviewArea.appendChild(el('div', 'empty', 'مفيش كروت مستحقة للمراجعة دلوقتي. الكارت بيرجع هنا بعد المدة اللي اخترتها (يوم أو ٣ أيام أو أسبوع)، مش في نفس اليوم.')); 
-      return;
-    }
+    /* a set he picked is a set he can review, even when nothing else is due */
     if (!total) {
-      reviewArea.appendChild(el('div', 'empty', 'اختار مجموعة من فوق، وهنراجعها بترتيب عشوائي.'));
+      if (!pool.length) {
+        reviewArea.appendChild(el('div', 'empty', 'مفيش كروت مستحقة للمراجعة دلوقتي. الكارت بيرجع هنا بعد المدة اللي اخترتها (يوم أو ٣ أيام أو أسبوع)، مش في نفس اليوم.'));
+      } else {
+        reviewArea.appendChild(el('div', 'empty', 'اختار مجموعة من فوق، وهنراجعها بترتيب عشوائي.'));
+      }
       return;
     }
     if (r.idx >= total) { reviewArea.appendChild(reviewDone(total)); return; }
@@ -5454,7 +5520,11 @@ function mergeGate(a, b) {
       var b = ev.target;
       while (b && b !== reviewBuckets && !b.getAttribute('data-bucket')) b = b.parentNode;
       if (!b || !b.getAttribute || !b.getAttribute('data-bucket')) return;
-      startBucket(b.getAttribute('data-bucket'));
+      var which = b.getAttribute('data-bucket');
+      if (which === 'today') { startReview(reviewPool().length || 20); return; }
+      if (which === 'ahead') { startBucket('twenty'); return; }
+      if (which === 'restart') { var rr = ensureReview(); rr.idx = 0; rr.revealed = false; save(); renderReview(); return; }
+      startBucket(which);
     });
   }
 
@@ -5860,6 +5930,15 @@ function mergeGate(a, b) {
   var searchBtn = document.getElementById('searchBtn');
   var bookGrid = document.getElementById('bookGrid');
   if (bookGrid) bookGrid.addEventListener('click', function (ev) {
+    var sl = ev.target && ev.target.closest ? ev.target.closest('[data-secs]') : null;
+    if (sl) {
+      sheetSrc = state.src || 'taleek';
+      sheetKind = state.kind || 'all';
+      openSheet('cards');
+      sheetStep = 'cat';
+      try { renderSheet(); } catch (e) {}
+      return;
+    }
     var t = ev.target;
     while (t && t !== bookGrid && t.getAttribute && !t.getAttribute('data-part') && !t.getAttribute('data-book')) t = t.parentNode;
     if (t && t !== bookGrid && t.getAttribute && t.getAttribute('data-part')) {
