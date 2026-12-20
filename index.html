@@ -535,6 +535,11 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   .kbd-hints{padding:10px 12px;gap:6px}
 }
 }
+.mode-banner{display:flex;justify-content:center;margin:0 0 10px}
+.mode-banner span{font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 14px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.mode-banner.new span{color:var(--accent);border-color:var(--accent-soft);background:var(--accent-soft)}
+.lib-row.lib-sec{background:var(--accent-soft);border-color:var(--accent-soft)}
+.lib-row.lib-sec strong{color:var(--accent);direction:rtl}
 </style>
 </head>
 <body>
@@ -601,7 +606,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     </div>
     <div class="progress"><i id="bar"></i></div>
 
-    <div class="kbd-hints" aria-hidden="true">
+    <div class="kbd-hints" id="kbdHints" aria-hidden="true">
       <span><b>Space</b> يقلب الكارت</span>
       <span><b>1 2 3</b> صعب · تمام · سهل</span>
       <span><b>&larr; &rarr;</b> تتنقل بين الكروت</span>
@@ -876,6 +881,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
       streak: {count: 0, last: '', day: '', done: 0},
       autoSpeak: true,
       daily: null,
+      gate: null,
       review: null,
       words: [],
       terms: SEED_TERMS.map(function (t) { return {id: 't-' + slug(t.en), en: t.en, ar: t.ar}; })
@@ -2085,8 +2091,28 @@ function mergeStates(local, remote) {
       if (isHidden(w)) continue;
       if (String(w.en).toLowerCase().indexOf(query) >= 0 || String(w.ar).indexOf(query) >= 0) out.push(w);
     }
-    if (!out.length) { box.innerHTML = '<div class="lib-empty">مفيش نتائج</div>'; return; }
+    /* the search also answers a section name, so a deck is never lost
+       just because it sits behind another source or another kind */
+    var secs = [];
+    for (i = 0; i < CATS.length; i++) {
+      var c = CATS[i];
+      if (!c || c.id === 'all' || String(c.ar || '').toLowerCase().indexOf(query) < 0) continue;
+      var n = 0;
+      for (var wi = 0; wi < WORDS.length; wi++) if (WORDS[wi].cat === c.id && !isHidden(WORDS[wi])) n++;
+      if (n) secs.push({id: c.id, ar: c.ar, n: n});
+    }
+    if (!out.length && !secs.length) { box.innerHTML = '<div class="lib-empty">مفيش نتائج</div>'; return; }
     box.innerHTML = '';
+    for (i = 0; i < secs.length; i++) {
+      (function (sec) {
+        var b = el('button', 'lib-row lib-sec', '');
+        b.type = 'button';
+        b.innerHTML = '<span><strong>' + esc(sec.ar) + '</strong><br><span>قسم · ' + num(sec.n) + ' كلمة · اضغط تفتحه</span></span>'
+          + '<span class="lib-cat">قسم</span>';
+        b.addEventListener('click', function () { openSection(sec.id); });
+        box.appendChild(b);
+      })(secs[i]);
+    }
     for (i = 0; i < out.length; i++) {
       (function (word) {
         var b = el('button', 'lib-row', '');
@@ -2097,6 +2123,32 @@ function mergeStates(local, remote) {
         box.appendChild(b);
       })(out[i]);
     }
+  }
+
+  function openSection(catId) {
+    var src = '', kinds = {}, i;
+    for (i = 0; i < WORDS.length; i++) {
+      var w = WORDS[i];
+      if (w.cat !== catId || isHidden(w)) continue;
+      kinds[wordKind(w)] = 1;
+      if (!src) src = wordSrc(w);
+    }
+    if (!src) return;
+    var kind = kinds[state.kind] ? state.kind : (kinds.word ? 'word' : (kinds.expression ? 'expression' : 'all'));
+    state.src = src;
+    state.kind = kind;
+    state.cat = catId;
+    state.sub = '';
+    state.daily = null;
+    save();
+    var sheet = $id('searchSheet');
+    if (sheet) sheet.hidden = true;
+    switchTab('cards');
+    renderDecks();
+    renderSubdecks();
+    renderCards();
+    renderStreak();
+    toast('فتحنا قسم «' + catLabel(catId) + '»');
   }
 
   function jumpTo(w) {
@@ -2921,6 +2973,8 @@ function mergeStates(local, remote) {
       if (w.cat !== state.cat || !w.sub || seen[w.sub]) continue;
       seen[w.sub] = 1; out.push(w.sub);
     }
+    /* one sub that carries the section's own name adds nothing */
+    if (out.length === 1 && out[0] === catLabel(state.cat)) return [];
     return out;
   }
 
@@ -3197,16 +3251,150 @@ function mergeStates(local, remote) {
 
   var lastCardPaint = 0;
 
+  /* ------------------------------------------------------------------
+     the day starts with review: older cards first, then he decides
+     whether he wants new ones. a new card carries one button: حفظتها.
+  ------------------------------------------------------------------ */
+  function todayGate() {
+    var key = todayKey();
+    var g = state.gate;
+    if (!g || g.date !== key || !Array.isArray(g.ids)) {
+      var pool = reviewPool();
+      g = {date: key, phase: pool.length ? 'review' : 'new', ids: pool.slice(0, 40), idx: 0, revealed: false};
+      state.gate = g;
+      save();
+    }
+    return g;
+  }
+
+  function gateGrade(mode) {
+    var g = todayGate();
+    if (g.phase !== 'review' || g.idx >= g.ids.length) return;
+    srsGrade(g.ids[g.idx], mode === 'hard' ? 'hard' : (mode === 'easy' ? 'easy' : 'good'));
+    bumpStreak();
+    g.idx++;
+    g.revealed = false;
+    save();
+    renderCards();
+    renderStreak();
+  }
+
+  function markKnown() {
+    var d = ensureDaily();
+    if (d.idx >= d.ids.length) return;
+    var key = d.ids[d.idx];
+    state.known[key] = true;
+    srsGrade(key, 'good');
+    bumpStreak();
+    d.idx = Math.min(d.idx + 1, d.ids.length);
+    d.revealed = false;
+    var finished = d.idx >= d.ids.length;
+    var more = finished ? startNextDailyBatch() : false;
+    save();
+    renderCards();
+    renderStreak();
+    if (finished) {
+      var near = more ? null : nearestSection();
+      toast(more ? 'اللي حفظته بقى في المراجعة، وجبنالك دفعة جديدة'
+                 : near ? 'خلصت كروت القسم ده، وفيه قسم قريب فيه ' + num(near.fresh) + ' كارت جديد'
+                 : 'خلصت كل الكروت المتاحة، راجعهم من قسم المراجعة');
+    }
+  }
+
+  function modeBanner(phase) {
+    var b = el('div', 'mode-banner' + (phase === 'new' ? ' new' : ''));
+    b.appendChild(el('span', '', phase === 'new' ? 'كلمات جديدة' : 'مراجعة كروت قديمة'));
+    return b;
+  }
+
+  function paintHints(phase) {
+    var box = $id('kbdHints');
+    if (!box) return;
+    if (phase === 'new') {
+      box.innerHTML = '<span><b>Space</b> يقلب الكارت</span><span><b>حفظتها</b> توديه للمراجعة</span>';
+    } else {
+      box.innerHTML = '<span><b>Space</b> يقلب الكارت</span><span><b>1 2 3</b> صعب · تمام · سهل</span><span><b>&larr; &rarr;</b> تتنقل بين الكروت</span>';
+    }
+  }
+
+  function gatePanel(g) {
+    var box = el('div', 'done');
+    var ic = '<div class="done-ic"><svg class="i"><use href="#i-check"></use></svg></div>';
+    if (g.phase === 'wait') {
+      box.innerHTML = ic + '<h3>تمام، مستنيينك</h3><p>المراجعة خلصت. لما تحب نبدأ كلمات جديدة اضغط الزرار.</p>';
+      var row = el('div', 'actions');
+      var go = el('button', 'btn btn-primary');
+      go.type = 'button';
+      go.textContent = 'هات الجديد';
+      go.addEventListener('click', function () { g.phase = 'new'; save(); renderCards(); });
+      row.appendChild(go);
+      box.appendChild(row);
+      return box;
+    }
+    box.innerHTML = ic + '<h3>خلصت مراجعة النهاردة</h3>'
+      + '<p>راجعت ' + num(g.ids.length) + ' كارت من اللي حفظتهم قبل كده. تحب نبدأ كلمات جديدة؟</p>';
+    var acts = el('div', 'actions');
+    var yes = el('button', 'btn btn-primary');
+    yes.type = 'button';
+    yes.innerHTML = 'جاهز للجديد <svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"></use></svg>';
+    yes.addEventListener('click', function () {
+      g.phase = 'new';
+      save();
+      renderCards();
+      toast('يلا بينا، كلمات جديدة');
+    });
+    var later = el('button', 'btn btn-ghost');
+    later.type = 'button';
+    later.textContent = 'مش دلوقتي';
+    later.addEventListener('click', function () { g.phase = 'wait'; save(); renderCards(); });
+    acts.appendChild(yes);
+    acts.appendChild(later);
+    box.appendChild(acts);
+    return box;
+  }
+
   function renderCards() {
     var d = ensureDaily();
-    var total = d.ids.length;
+    var g = todayGate();
+    if (g.phase === 'review' && g.idx >= g.ids.length) { g.phase = 'ask'; g.revealed = false; save(); }
+
+    var inReview = g.phase === 'review';
+    var total = inReview ? g.ids.length : d.ids.length;
     var knownCount = d.ids.filter(function (en) { return state.known[en]; }).length;
 
     todayLabel.textContent = dateLine();
-    todayMeta.textContent = num(knownCount) + ' من ' + num(total) + ' حفظتها';
-    bar.style.width = (total ? Math.round((knownCount / total) * 100) : 0) + '%';
+    if (g.phase === 'ask' || g.phase === 'wait') {
+      todayMeta.textContent = 'خلصت مراجعة النهاردة';
+      bar.style.width = '100%';
+    } else if (inReview) {
+      todayMeta.textContent = 'مراجعة · ' + num(Math.min(g.idx + 1, total)) + ' من ' + num(total);
+      bar.style.width = (total ? Math.round((g.idx / total) * 100) : 0) + '%';
+    } else {
+      todayMeta.textContent = num(knownCount) + ' من ' + num(total) + ' حفظتها';
+      bar.style.width = (total ? Math.round((knownCount / total) * 100) : 0) + '%';
+    }
 
     cardArea.innerHTML = '';
+    paintHints(g.phase);
+
+    if (g.phase === 'ask' || g.phase === 'wait') {
+      cardArea.appendChild(gatePanel(g));
+      lastCardPaint = Date.now();
+      return;
+    }
+
+    if (inReview) {
+      while (g.idx < g.ids.length && !wordByKey(g.ids[g.idx])) { g.ids.splice(g.idx, 1); }
+      total = g.ids.length;
+      if (g.idx >= total) {
+        g.phase = 'ask';
+        g.revealed = false;
+        save();
+        cardArea.appendChild(gatePanel(g));
+        lastCardPaint = Date.now();
+        return;
+      }
+    }
 
     if (!total) {
       cardArea.appendChild(el('div', 'empty', state.src === 'mine'
@@ -3215,21 +3403,28 @@ function mergeStates(local, remote) {
       return;
     }
 
-    if (d.idx >= total) {
+    if (!inReview && d.idx >= total) {
       cardArea.appendChild(donePanel(knownCount, total));
       return;
     }
 
-    var found = wordByKey(d.ids[d.idx]);
-    if (!found) { d.idx = total; save(); cardArea.appendChild(donePanel(knownCount, total)); return; }
+    var key = inReview ? g.ids[g.idx] : d.ids[d.idx];
+    var revealed = inReview ? g.revealed : d.revealed;
+    var found = wordByKey(key);
+    if (!found) {
+      if (inReview) { g.ids.splice(g.idx, 1); save(); renderCards(); return; }
+      d.idx = total; save(); cardArea.appendChild(donePanel(knownCount, total)); return;
+    }
     var w = found.w;
 
-    var card = el('div', 'card' + (d.revealed ? ' flip' : ''));
+    cardArea.appendChild(modeBanner(g.phase));
+
+    var card = el('div', 'card' + (revealed ? ' flip' : ''));
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
-    card.setAttribute('aria-label', d.revealed ? 'الترجمة، اضغط للرجوع' : 'الكلمة بالعربي، اضغط لعرض الترجمة');
+    card.setAttribute('aria-label', revealed ? 'الترجمة، اضغط للرجوع' : 'الكلمة بالعربي، اضغط لعرض الترجمة');
 
-    if (!d.revealed) {
+    if (!revealed) {
       card.innerHTML =
         (w.kind === 'expression' ? '<span class="kind-chip">مصطلح</span>' : '') +
         '<span class="eyebrow">' + esc((catLabel(w.cat) ? catLabel(w.cat) + ' · ' : '') + (wordKind(w) === 'expression' ? 'المصطلح بالعربي' : 'الكلمة بالعربي')) + '</span>' +
@@ -3272,12 +3467,13 @@ function mergeStates(local, remote) {
       /* a click that belongs to the previous screen (the finger was still on
          the old layout) must not flip the card that just appeared */
       if (Date.now() - lastCardPaint < 320) return;
-      d.revealed = !d.revealed;
+      if (inReview) { g.revealed = !g.revealed; } else { d.revealed = !d.revealed; }
       save();
       renderCards();
-      if (d.revealed && state.autoSpeak) speak(w.en, 'en-US');
+      var nowRevealed = inReview ? g.revealed : d.revealed;
+      if (nowRevealed && state.autoSpeak) speak(w.en, 'en-US');
     }
-    if (d.revealed) {
+    if (revealed) {
       var mblock = mediaBlock(w);
       if (mblock) card.insertBefore(mblock, card.firstChild);
     }
@@ -3292,33 +3488,42 @@ function mergeStates(local, remote) {
     speakBtn.type = 'button';
     speakBtn.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg> النطق';
     speakBtn.addEventListener('click', function () { speak(w.en, 'en-US', speakBtn); });
-
-    var hardBtn = el('button', 'btn btn-ghost grade grade-hard');
-    hardBtn.type = 'button';
-    hardBtn.innerHTML = '<span>صعب</span><i class="nb">' + srsHint(w.en, 'hard') + '</i>';
-    hardBtn.setAttribute('aria-label', 'صعب، ترجع ' + srsHint(w.en, 'hard'));
-    hardBtn.addEventListener('click', function () { advance('hard'); });
-
-    var goodBtn = el('button', 'btn btn-primary grade grade-good');
-    goodBtn.type = 'button';
-    goodBtn.innerHTML = '<span>تمام</span><i class="nb">' + srsHint(w.en, 'good') + '</i>';
-    goodBtn.setAttribute('aria-label', 'تمام، ترجع ' + srsHint(w.en, 'good'));
-    goodBtn.addEventListener('click', function () { advance('good'); });
-
-    var easyBtn = el('button', 'btn btn-ghost grade grade-easy');
-    easyBtn.type = 'button';
-    easyBtn.innerHTML = '<span>سهل</span><i class="nb">' + srsHint(w.en, 'easy') + '</i>';
-    easyBtn.setAttribute('aria-label', 'سهل، ترجع ' + srsHint(w.en, 'easy'));
-    easyBtn.addEventListener('click', function () { advance('easy'); });
-
     speakBtn.className = 'btn btn-ghost speak-only';
     speakBtn.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg>';
     speakBtn.setAttribute('aria-label', 'نطق الكلمة');
 
-    actions.appendChild(speakBtn);
-    actions.appendChild(hardBtn);
-    actions.appendChild(goodBtn);
-    actions.appendChild(easyBtn);
+    if (inReview) {
+      var hardBtn = el('button', 'btn btn-ghost grade grade-hard');
+      hardBtn.type = 'button';
+      hardBtn.innerHTML = '<span>صعب</span><i class="nb">' + srsHint(w.en, 'hard') + '</i>';
+      hardBtn.setAttribute('aria-label', 'صعب، ترجع ' + srsHint(w.en, 'hard'));
+      hardBtn.addEventListener('click', function () { gateGrade('hard'); });
+
+      var goodBtn = el('button', 'btn btn-primary grade grade-good');
+      goodBtn.type = 'button';
+      goodBtn.innerHTML = '<span>تمام</span><i class="nb">' + srsHint(w.en, 'good') + '</i>';
+      goodBtn.setAttribute('aria-label', 'تمام، ترجع ' + srsHint(w.en, 'good'));
+      goodBtn.addEventListener('click', function () { gateGrade('good'); });
+
+      var easyBtn = el('button', 'btn btn-ghost grade grade-easy');
+      easyBtn.type = 'button';
+      easyBtn.innerHTML = '<span>سهل</span><i class="nb">' + srsHint(w.en, 'easy') + '</i>';
+      easyBtn.setAttribute('aria-label', 'سهل، ترجع ' + srsHint(w.en, 'easy'));
+      easyBtn.addEventListener('click', function () { gateGrade('easy'); });
+
+      actions.appendChild(speakBtn);
+      actions.appendChild(hardBtn);
+      actions.appendChild(goodBtn);
+      actions.appendChild(easyBtn);
+    } else {
+      var knownBtn = el('button', 'btn btn-primary');
+      knownBtn.type = 'button';
+      knownBtn.innerHTML = '<svg class="i"><use href="#i-check"></use></svg> حفظتها';
+      knownBtn.setAttribute('aria-label', 'حفظتها');
+      knownBtn.addEventListener('click', function () { markKnown(); });
+      actions.appendChild(speakBtn);
+      actions.appendChild(knownBtn);
+    }
     cardArea.appendChild(actions);
     cardArea.appendChild(buildMic(w));
 
@@ -3337,29 +3542,31 @@ function mergeStates(local, remote) {
       cardArea.appendChild(tools);
     }
 
-    var nav = el('div', 'nav');
-    var prev = el('button', 'nav-btn');
-    prev.type = 'button';
-    prev.innerHTML = '<svg class="i"><use href="#i-chev"></use></svg> السابق';
-    prev.disabled = d.idx === 0;
-    prev.addEventListener('click', function () {
-      if (d.idx > 0) { d.idx--; d.revealed = false; save(); renderCards(); }
-    });
+    if (!inReview) {
+      var nav = el('div', 'nav');
+      var prev = el('button', 'nav-btn');
+      prev.type = 'button';
+      prev.innerHTML = '<svg class="i"><use href="#i-chev"></use></svg> السابق';
+      prev.disabled = d.idx === 0;
+      prev.addEventListener('click', function () {
+        if (d.idx > 0) { d.idx--; d.revealed = false; save(); renderCards(); }
+      });
 
-    var counter = el('div', 'counter', 'الكارت ' + num(d.idx + 1) + ' من ' + num(total));
+      var counter = el('div', 'counter', 'الكارت ' + num(d.idx + 1) + ' من ' + num(total));
 
-    var next = el('button', 'nav-btn');
-    next.type = 'button';
-    next.innerHTML = 'التالي <svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"></use></svg>';
-    next.disabled = d.idx >= total - 1;
-    next.addEventListener('click', function () {
-      if (d.idx < total - 1) { d.idx++; d.revealed = false; save(); renderCards(); }
-    });
+      var next = el('button', 'nav-btn');
+      next.type = 'button';
+      next.innerHTML = 'التالي <svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"></use></svg>';
+      next.disabled = d.idx >= total - 1;
+      next.addEventListener('click', function () {
+        if (d.idx < total - 1) { d.idx++; d.revealed = false; save(); renderCards(); }
+      });
 
-    nav.appendChild(prev);
-    nav.appendChild(counter);
-    nav.appendChild(next);
-    cardArea.appendChild(nav);
+      nav.appendChild(prev);
+      nav.appendChild(counter);
+      nav.appendChild(next);
+      cardArea.appendChild(nav);
+    }
     lastCardPaint = Date.now();
   }
 
