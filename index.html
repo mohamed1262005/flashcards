@@ -208,7 +208,7 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .card::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold))}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
 .eyebrow{font-size:12px;color:var(--muted);font-weight:500}
-.word-ar{font-size:48px;line-height:1.28;font-weight:600;letter-spacing:-.4px}
+.word-ar{font-size:48px;line-height:1.28;font-weight:600;letter-spacing:0;overflow-wrap:anywhere;max-width:100%}
 .word-en{font-size:40px;line-height:1.25;font-weight:600;color:var(--accent);direction:ltr;unicode-bidi:isolate}
 .ex-en{display:block;margin:0;direction:ltr;unicode-bidi:isolate;font-size:15px;line-height:1.6;color:var(--ink);opacity:.82}
 .ex-ar{display:block;margin:0;font-size:14px;line-height:1.7;color:var(--muted)}
@@ -497,7 +497,7 @@ html[data-theme=dark] .deck[aria-selected=true]{background:linear-gradient(160de
 .eyebrow{font-size:11.5px;letter-spacing:.6px;opacity:.85}
 .kind-chip{position:absolute;top:14px;inset-inline-start:14px;font-size:10.5px;font-weight:700;letter-spacing:.4px;padding:4px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);border:1px solid rgba(13,122,99,.14)}
 html[data-theme=dark] .kind-chip{border-color:rgba(78,207,174,.22)}
-.word-ar{font-size:50px;font-weight:700;letter-spacing:-.6px;line-height:1.22}
+.word-ar{font-size:50px;font-weight:700;letter-spacing:0;line-height:1.22;overflow-wrap:anywhere;max-width:100%}
 .word-en{font-size:38px;font-weight:700;letter-spacing:-.6px;line-height:1.2}
 .say{border-radius:99px;padding:11px 18px}
 .btn{border-radius:16px;letter-spacing:.1px}
@@ -739,6 +739,14 @@ html,body{max-width:100%;overflow-x:clip}
 
 .lib-secs-link{align-self:flex-start;margin:2px 2px 0;padding:6px 2px;border:0;background:none;color:var(--accent);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .review-start{display:flex;gap:8px;flex-wrap:wrap}
+
+/* a long term gets a smaller face so it can never run into the line under it */
+.card.long .word-ar{font-size:40px;line-height:1.3}
+@media (min-width:700px){.card.long .word-ar{font-size:52px}}
+@media (min-width:1024px){.card.long .word-ar{font-size:62px}}
+.card.tight .word-ar{font-size:32px}
+@media (min-width:700px){.card.tight .word-ar{font-size:44px}}
+@media (min-width:1024px){.card.tight .word-ar{font-size:52px}}
 </style>
 </head>
 <body>
@@ -4741,7 +4749,7 @@ function mergeGate(a, b) {
     var w = found.w;
 
 
-    var card = el('div', 'card' + (revealed ? ' flip' : ''));
+    var card = el('div', 'card' + (revealed ? ' flip' : '') + (w.ar && w.ar.length > 24 ? ' tight' : (w.ar && w.ar.length > 15 ? ' long' : '')));
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
     card.setAttribute('aria-label', revealed ? 'الترجمة، اضغط للرجوع' : 'الكلمة بالعربي، اضغط لعرض الترجمة');
@@ -5420,7 +5428,7 @@ function mergeGate(a, b) {
     }
     var w = found.w;
 
-    var card = el('div', 'card' + (r.revealed ? ' flip' : ''));
+    var card = el('div', 'card' + (r.revealed ? ' flip' : '') + (w.ar && w.ar.length > 24 ? ' tight' : (w.ar && w.ar.length > 15 ? ' long' : '')));
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
     card.setAttribute('aria-label', r.revealed ? 'الترجمة، اضغط للرجوع للكلمة' : 'الكلمة بالعربي، اضغط لعرض الترجمة');
@@ -5536,7 +5544,7 @@ function mergeGate(a, b) {
     var acts = el('div', 'actions');
     var again = el('button', 'btn btn-ghost');
     again.type = 'button';
-    again.innerHTML = '<svg class="i"><use href="#i-refresh"></use></svg> راجعهم تاني';
+    again.innerHTML = '<svg class="i"><use href="#i-refresh"></use></svg> ' + gx('راجع تاني', 'Review again');
     again.addEventListener('click', function () {
       var r = ensureReview();
       r.idx = 0;
@@ -5545,21 +5553,7 @@ function mergeGate(a, b) {
       renderReview();
     });
 
-    var other = el('button', 'btn btn-primary');
-    other.type = 'button';
-    other.textContent = 'عدد تاني';
-    other.addEventListener('click', function () {
-      var r = ensureReview();
-      r.ids = [];
-      r.size = 0;
-      r.idx = 0;
-      r.revealed = false;
-      save();
-      renderReview();
-    });
-
     acts.appendChild(again);
-    acts.appendChild(other);
     box.appendChild(acts);
     return box;
   }
