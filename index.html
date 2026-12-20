@@ -3712,6 +3712,8 @@ function mergeGate(a, b) {
     var m = Math.max(0, Math.round(minutes || 0));
     var h = Math.floor(m / 60), r = m % 60;
     if (LANG === 'en') return h ? (h + 'h' + (r ? ' ' + r + 'm' : '')) : (r + 'm');
+    /* fall through to the Arabic wording below */
+    if (!h && !r) return num(0) + ' دقيقة';
     var hh = h ? arUnit(h, 'ساعة', 'ساعتين', 'ساعات', 'ساعة') : '';
     var mm = r ? arUnit(r, 'دقيقة', 'دقيقتين', 'دقايق', 'دقيقة') : '';
     if (hh && mm) return hh + ' و' + mm;
