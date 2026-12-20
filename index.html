@@ -2113,6 +2113,10 @@ function mergeGate(a, b) {
     return null;
   }
 
+  /* every node keeps the Arabic it was written with, so the switch goes
+     back as well as forward */
+  var AR_ATTRS = ['placeholder', 'aria-label', 'title'];
+
   function translateTree(root) {
     if (!root) return;
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
@@ -2127,17 +2131,41 @@ function mergeGate(a, b) {
       if (!t || !/[\u0600-\u06FF]/.test(t)) continue;
       var en = trEn(t);
       if (!en) continue;
+      n.__ar = raw;
       n.nodeValue = raw.replace(t, en);
     }
     var els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[aria-label],[title]') : [];
     for (var i = 0; i < els.length; i++) {
-      for (var a = 0; a < 3; a++) {
-        var attr = ['placeholder', 'aria-label', 'title'][a];
+      for (var a = 0; a < AR_ATTRS.length; a++) {
+        var attr = AR_ATTRS[a];
         var v = els[i].getAttribute(attr);
         if (!v) continue;
         var e = trEn(String(v).trim());
-        if (e) els[i].setAttribute(attr, e);
+        if (!e) continue;
+        if (!els[i].__arAttrs) els[i].__arAttrs = {};
+        els[i].__arAttrs[attr] = v;
+        els[i].setAttribute(attr, e);
       }
+    }
+  }
+
+  /* back to Arabic: put every remembered word back where it came from */
+  function untranslateTree(root) {
+    if (!root) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = w.nextNode())) {
+      if (typeof n.__ar === 'string') { n.nodeValue = n.__ar; n.__ar = null; }
+    }
+    var els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[aria-label],[title]') : [];
+    for (var i = 0; i < els.length; i++) {
+      var m = els[i].__arAttrs;
+      if (!m) continue;
+      for (var a = 0; a < AR_ATTRS.length; a++) {
+        var attr = AR_ATTRS[a];
+        if (typeof m[attr] === 'string') els[i].setAttribute(attr, m[attr]);
+      }
+      els[i].__arAttrs = null;
     }
   }
 
@@ -2162,6 +2190,7 @@ function mergeGate(a, b) {
       btn.title = LANG === 'en' ? 'Switch to Arabic' : 'Switch to English';
     }
     if (LANG === 'en') { try { translateTree(document.body); } catch (e) {} }
+    else { try { untranslateTree(document.body); } catch (e) {} }
   }
 
   function setLang(next) {
@@ -2179,11 +2208,13 @@ function mergeGate(a, b) {
     try { applyLang(); } catch (e) {}
   }
 
+  var langObserver = null;
   function langWatch() {
-    if (LANG !== 'en' || typeof MutationObserver !== 'function') return;
+    if (typeof MutationObserver !== 'function') return;
+    if (langObserver) return;   /* one watcher for the life of the page */
     try {
-      var mo = new MutationObserver(function () { scheduleLang(); });
-      mo.observe(document.body, {childList: true, subtree: true, characterData: true});
+      langObserver = new MutationObserver(function () { if (LANG === 'en') scheduleLang(); });
+      langObserver.observe(document.body, {childList: true, subtree: true, characterData: true});
     } catch (e) {}
   }
 
