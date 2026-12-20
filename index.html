@@ -525,10 +525,15 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   .brand-mark{width:46px;height:46px;border-radius:14px}
   .icon-btn{width:46px;height:46px}
 
-  /* --- daily cards: card on the right, rail on the left --- */
-  #paneCards:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 330px;column-gap:30px;align-items:start}
-  #paneCards > #cardArea{grid-column:1;grid-row:1 / span 9}
-  #paneCards > *:not(#cardArea){grid-column:2}
+  /* --- daily cards: one card on the right, one tidy rail on the left --- */
+  #paneCards:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 318px;column-gap:30px;align-items:start}
+  #paneCards > #cardArea{grid-column:1;grid-row:1}
+  #paneCards > .rail{grid-column:2;grid-row:1;align-self:start;display:flex;flex-direction:column;gap:11px;
+    background:linear-gradient(160deg,var(--surface),var(--surface-2));border:1px solid var(--line);
+    border-radius:22px;padding:15px;box-shadow:var(--shadow)}
+  #paneCards > .rail > *{margin:0}
+  #paneCards > .rail .row-head{margin:0}
+  #paneCards > .rail .kbd-hints{margin:0}
 
   #paneCards .coll{margin-bottom:14px}
   #paneCards .coll-card{background:linear-gradient(160deg,var(--surface),var(--surface-2))}
@@ -700,6 +705,7 @@ html[dir=ltr] .lang-btn{font-size:12px}
 
   <!-- ============ daily word cards ============ -->
   <section class="pane" id="paneCards" role="tabpanel" aria-labelledby="tabCards">
+   <div class="rail">
     <div class="coll" id="decks"></div>
     <div class="sync-chip" id="syncChip" hidden></div>
     <div class="streak" id="streakLine"></div>
@@ -744,6 +750,7 @@ html[dir=ltr] .lang-btn{font-size:12px}
         <button class="btn btn-ghost btn-sm" type="button" id="wordCancel">إلغاء</button>
       </div>
     </form>
+   </div>
 
     <div id="cardArea"></div>
   </section>
@@ -1080,8 +1087,12 @@ html[dir=ltr] .lang-btn{font-size:12px}
     return s;
   }
 
-  function save() {
+  function saveQuiet() {
     try { localStorage.setItem(DATA_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function save() {
+    saveQuiet();
     if (signedIn()) markDirty();
   }
 
@@ -1223,9 +1234,9 @@ function mergeDaily(a, b) {
   var lose = win === a ? b : a;
   var out = {};
   for (var k in win) if (win.hasOwnProperty(k)) out[k] = win[k];
-  /* the face the card is showing is his, not the merge's: a sync must never
-     turn the card over on its own */
-  out.revealed = !!(win.revealed || lose.revealed);
+  /* which side of the card is showing belongs to the screen he is looking
+     at, never to the account: a sync must not turn the card over */
+  out.revealed = !!a.revealed;
   return out;
 }
 
@@ -1239,10 +1250,9 @@ function mergeGate(a, b) {
   if (ra !== rb) return ra > rb ? a : b;
   if (a.phase === 'review') {
     var win = (a.idx || 0) >= (b.idx || 0) ? a : b;
-    var lose = win === a ? b : a;
     var out = {};
     for (var k in win) if (win.hasOwnProperty(k)) out[k] = win[k];
-    out.revealed = !!(win.revealed || lose.revealed);
+    out.revealed = !!a.revealed;
     return out;
   }
   return a;
@@ -1259,7 +1269,7 @@ function mergeGate(a, b) {
   var SYNC_KEY = 'sb_publishable_tbxMZO85_4E_Ce7ao2fs4g_hPpM2arx';
   var AUTH_KEY = 'flashcards:auth';
   var auth = loadAuth();
-  var syncInfo = {busy: false, last: 0, error: '', dirty: false, phase: '', autoClose: false};
+  var syncInfo = {busy: false, last: 0, error: '', dirty: false, phase: '', autoClose: false, fails: 0};
   var syncTimer = null;
   var syncPromise = null;   /* the sync in flight, so a second call joins it */
   var authBusy = false;     /* signing in or up, kept apart from syncing */
@@ -1439,8 +1449,12 @@ function mergeGate(a, b) {
         if (state.terms && state.terms.length) merged.terms = state.terms;
         else if (row.state.terms && row.state.terms.length) merged.terms = row.state.terms;
         state = merged;
-        save();
-        refreshScreens();
+        /* quiet: writing the merge back must not queue another sync, and it
+           must never redraw the card he is looking at */
+        saveQuiet();
+        try { renderDecks(); } catch (e) {}
+        try { renderStreak(); } catch (e) {}
+        try { renderGoal(); } catch (e) {}
       }
       return true;
     });
@@ -1452,8 +1466,11 @@ function mergeGate(a, b) {
       syncInfo.busy = false;
       syncInfo.phase = '';
       syncInfo.dirty = false;
+      syncInfo.fails = 0;
       syncInfo.last = Date.now();
+      renderSyncChip();
       renderAccount();
+      try { if (document.getElementById('paneCards') && !document.getElementById('paneCards').hidden) {} } catch (e) {}
       try { renderSheet(); } catch (e) {}
       if (syncInfo.autoClose) finishSyncAndGo();
       return true;
@@ -1461,7 +1478,9 @@ function mergeGate(a, b) {
       syncInfo.busy = false;
       syncInfo.phase = '';
       syncInfo.dirty = true;
+      syncInfo.fails = (syncInfo.fails || 0) + 1;
       syncInfo.error = friendly(err);
+      renderSyncChip();
       renderAccount();
       try { renderSheet(); } catch (e) {}
       if (syncInfo.autoClose) { syncInfo.autoClose = false; openAccount(); }
@@ -3652,22 +3671,28 @@ function mergeGate(a, b) {
     return b;
   }
 
+  /* saving is silent. the only thing he ever sees is one plain line, and
+     only after a save has really failed twice in a row */
   function renderSyncChip() {
     var box = $id('syncChip');
     if (!box) return;
-    if (!signedIn()) { box.hidden = true; box.innerHTML = ''; return; }
-    var msg = '', bad = false;
-    if (syncInfo.error) { msg = 'مش قادر يحفظ على حسابك · جرّب تاني'; bad = true; }
-    else if (syncInfo.busy) msg = 'بيحفظ على حسابك...';
-    else if (syncInfo.dirty) msg = 'فيه تغييرات لسه متنزلتش على حسابك';
-    if (!msg) { box.hidden = true; box.innerHTML = ''; return; }
+    if (!signedIn() || !syncInfo.error || (syncInfo.fails || 0) < 2) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
     box.hidden = false;
-    box.className = 'sync-chip' + (bad ? ' err' : '');
+    box.className = 'sync-chip err';
     box.innerHTML = '';
     var b = document.createElement('button');
     b.type = 'button';
-    b.textContent = msg;
-    b.addEventListener('click', function () { openAccount(); });
+    b.textContent = gx('مش قادر يحفظ على حسابك', 'Could not save to your account');
+    b.addEventListener('click', function () {
+      syncInfo.fails = 0;
+      syncInfo.error = '';
+      renderSyncChip();
+      syncNow(false);
+    });
     box.appendChild(b);
   }
 
@@ -3958,7 +3983,12 @@ function mergeGate(a, b) {
       if (Date.now() - lastTouch > PRACTICE_IDLE * 1000) return;
       addPracticeSec(PRACTICE_TICK);
       tick++;
-      if (tick % 3 === 0) save();
+      if (tick % 3 === 0) {
+        saveQuiet();
+        /* the clock alone is not worth waking the network for: it goes up
+           with the next thing he actually does, or every five minutes */
+        if (tick % 15 === 0 && signedIn()) markDirty();
+      }
       var pane = document.getElementById('paneGoal');
       if (pane && !pane.hidden) renderGoal();
     }
@@ -4432,11 +4462,14 @@ function mergeGate(a, b) {
       /* a click that belongs to the previous screen (the finger was still on
          the old layout) must not flip the card that just appeared */
       if (Date.now() - lastCardPaint < 320) return;
-      if (inReview) { g.revealed = !g.revealed; } else { d.revealed = !d.revealed; }
+      /* always the live state: a save may have swapped it since this card
+         was painted, and flipping a stale copy would do nothing */
+      var live = inReview ? todayGate() : ensureDaily();
+      live.revealed = !live.revealed;
       save();
       renderCards();
-      var nowRevealed = inReview ? g.revealed : d.revealed;
-      if (nowRevealed && state.autoSpeak) speak(w.en, 'en-US');
+      var after = inReview ? todayGate() : ensureDaily();
+      if (after.revealed && state.autoSpeak) speak(w.en, 'en-US');
     }
     if (revealed) {
       var mblock = mediaBlock(w);
