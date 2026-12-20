@@ -581,6 +581,8 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
 .sync-chip{display:flex;justify-content:center;margin:0 0 10px}
 .sync-chip button{font-family:inherit;font-size:12.5px;font-weight:700;border-radius:999px;padding:8px 14px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
 .sync-chip.err button{color:#a3231b;border-color:#f0c4c0;background:#fdf1f0}
+.lang-btn{font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:.02em}
+html[dir=ltr] .lang-btn{font-size:12px}
 </style>
 </head>
 <body>
@@ -619,6 +621,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
         <p>كلمة كل يوم، ومصطلحاتك في مكان واحد</p>
       </div>
     </div>
+    <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Switch to English">EN</button>
     <button class="icon-btn" id="themeBtn" aria-label="تغيير المظهر">
       <svg class="i" id="themeIcon"><use href="#i-moon"></use></svg>
     </button>
@@ -1744,7 +1747,380 @@ function mergeGate(a, b) {
   ------------------------------------------------------------------ */
   var AR_NUM = new Intl.NumberFormat('ar-EG');
 
-  function num(n) { return AR_NUM.format(n); }
+  function num(n) { return LANG === 'en' ? String(n) : AR_NUM.format(n); }
+
+  /* ------------------------------------------------------------------
+     two languages: the interface itself, not the cards
+  ------------------------------------------------------------------ */
+  var LANG_KEY = 'flashcards:lang';
+  var LANG = (function () {
+    try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ar'; } catch (e) { return 'ar'; }
+  })();
+
+  var EN = {
+    'فلاش كاردز': 'Flashcards',
+    'كلمة كل يوم، ومصطلحاتك في مكان واحد': 'A word a day, and your own terms in one place',
+    'تغيير المظهر': 'Change theme',
+    'أقسام التطبيق': 'App sections',
+    'الكروت اليومية': 'Today',
+    'كلماتي': 'My words',
+    'تمارين': 'Practice',
+    'المراجعة': 'Review',
+    'محادثة': 'Chat',
+    'إضافة كلمة': 'Add a word',
+    'الكلمة بالعربي': 'The word in Arabic',
+    'المعنى بالعربي': 'Meaning in Arabic',
+    'الكلمة بالإنجليزي': 'The word in English',
+    'المصطلح بالعربي': 'The term in Arabic',
+    'المصطلح بالإنجليزي': 'The term in English',
+    'قلها بالإنجليزي، وبعدين اضغط لعرض الإجابة': 'Say it in English, then tap to see the answer',
+    'قولها بالإنجليزي، وبعدين اضغط لعرض الإجابة': 'Say it in English, then tap to see the answer',
+    'الكلمة بالعربي، اضغط لعرض الترجمة': 'The word in Arabic, tap to see the translation',
+    'حفظتها': 'Got it',
+    'النطق': 'Say it',
+    'نطق الكلمة': 'Say the word',
+    'صعب': 'Hard',
+    'تمام': 'Good',
+    'سهل': 'Easy',
+    'صعب، ترجع يوم': 'Hard, back tomorrow',
+    'تمام، ترجع ٣ أيام': 'Good, back in 3 days',
+    'سهل، ترجع أسبوع': 'Easy, back in a week',
+    'تعديل الكلمة': 'Edit word',
+    'حذف': 'Delete',
+    'السابق': 'Back',
+    'التالي': 'Next',
+    'انطقها وأنا أصحح': 'Say it, I will check',
+    'انطق الجملة': 'Say the sentence',
+    'انطق الجملة وأنا أصحح': 'Say the sentence, I will check',
+    'اسمع الجملة': 'Hear the sentence',
+    'مراجعة كروت قديمة': 'Reviewing older cards',
+    'كلمات جديدة': 'New words',
+    'مفيش كروت في القسم ده.': 'No cards in this section.',
+    'رجّعني لكل الكلمات': 'Take me back to all words',
+    'خلصت مراجعة النهاردة': 'Today\u2019s review is done',
+    'جاهز للجديد': 'Ready for new words',
+    'مش دلوقتي': 'Not now',
+    'تمام، مستنيينك': 'Waiting for you',
+    'هات الجديد': 'Bring new words',
+    'خلصت كروت القسم ده': 'You finished this section',
+    'خلصت كل الكروت المتاحة': 'You finished every card',
+    'ابدأ مراجعة': 'Start review',
+    'المكتبة': 'Library',
+    'المصطلحات والجمل': 'Terms and sentences',
+    'كل الجمل والتعبيرات في التطبيق': 'Every sentence and expression in the app',
+    'إحصائياتي': 'My stats',
+    'حفظت كام، والسلسلة، وآخر ٧ أيام': 'How much you learned, your streak, the last 7 days',
+    'بحث في كل الكلمات': 'Search all words',
+    'أي كلمة بالعربي أو بالإنجليزي': 'Any word, Arabic or English',
+    'أهم 5000 كلمة': 'Top 5000 words',
+    'شفرة أمريكا': 'Shifra America',
+    'كلمات ومصطلحات من الفيديو': 'Words and terms from the video',
+    'الكلمات اللي ضفتها بنفسك': 'Words you added yourself',
+    'تذكير المراجعة': 'Review reminder',
+    'تنبيه الساعة ٢٠ لو فيه كروت مستحقة': 'A reminder at 20:00 when cards are due',
+    'الحساب والمزامنة': 'Account and sync',
+    'سجّل دخولك وتقدمك يمشي معاك على كل جهاز': 'Sign in and your progress follows you on every device',
+    'النطق التلقائي': 'Auto speak',
+    'ينطق الكلمة أول ما تكشف الكارت': 'Speaks the word as soon as you reveal the card',
+    'إغلاق': 'Close',
+    'رجوع': 'Back',
+    'كل الكلمات في كل الأقسام': 'All words in every section',
+    'كورس طليق — إبراهيم عادل': 'Taleek course — Ibrahim Adel',
+    'المصطلحات': 'Terms',
+    'الكلمات': 'Words',
+    'جمل وتعبيرات كاملة بتتقال في الكلام': 'Full sentences and expressions people really say',
+    'كلمات مفردة ومعناها': 'Single words and what they mean',
+    'كل المصطلحات': 'All terms',
+    'كل الكلمات': 'All words',
+    'كل الأنواع': 'All kinds',
+    'أقسام داخل المجموعة': 'Sections in this deck',
+    'بحث': 'Search',
+    'بحث في المصطلحات': 'Search terms',
+    'اكتب كلمة بالعربي أو بالإنجليزي': 'Type a word in Arabic or English',
+    'اكتب حرفين على الأقل': 'Type at least two letters',
+    'مفيش نتائج': 'No results',
+    'قسم': 'Section',
+    'ابحث بالعربي أو بالإنجليزي': 'Search in Arabic or English',
+    'اكتب الكلمة': 'Type the word',
+    'آخر ٧ أيام': 'Last 7 days',
+    'هدف اليوم': 'Today\u2019s goal',
+    'كارت في اليوم': 'cards a day',
+    'مستحق للمراجعة': 'due for review',
+    'يوم متواصل': 'day streak',
+    'تسجيل الدخول': 'Sign in',
+    'إنشاء حساب': 'Create account',
+    'الإيميل': 'Email',
+    'كلمة السر': 'Password',
+    '٦ حروف على الأقل': 'At least 6 characters',
+    'مزامنة الآن': 'Sync now',
+    'جرّب المزامنة تاني': 'Try syncing again',
+    'بيزامن...': 'Syncing...',
+    'تسجيل الخروج': 'Sign out',
+    'بنسجّل الدخول...': 'Signing in...',
+    'بنجيب اللي في حسابك...': 'Fetching your account...',
+    'بنرفع اللي على الجهاز...': 'Uploading from this device...',
+    'لسه مزامنش من أول ما فتحت': 'Not synced since you opened the app',
+    'مسجل دخول، ولسه مزامنش': 'Signed in, not synced yet',
+    'اختار إيميل وكلمة سر، وخلي تقدمك معاك على كل جهاز': 'Pick an email and a password, and keep your progress on every device',
+    'تقدمك محفوظ في حسابك وعلى الجهاز': 'Your progress is saved in your account and on this device',
+    'مش قادر يحفظ على حسابك · جرّب تاني': 'Cannot save to your account · try again',
+    'فيه تغييرات لسه متنزلتش على حسابك': 'Some changes have not reached your account yet',
+    'بيحفظ على حسابك...': 'Saving to your account...',
+    'نوع التمرين': 'Exercise type',
+    'اتجاه السؤال': 'Question direction',
+    'إنجليزي ← عربي': 'English → Arabic',
+    'عربي ← إنجليزي': 'Arabic → English',
+    'اسمع واكتب': 'Listen and write',
+    'أكمل الجملة': 'Complete the sentence',
+    'ترجمة المثال': 'Translate the example',
+    'اختيار من متعدد': 'Multiple choice',
+    'ابعت': 'Send',
+    'تأكيد': 'Confirm',
+    'إلغاء': 'Cancel',
+    'إضافة مصطلح': 'Add term',
+    'استيراد': 'Import',
+    'ملف CSV': 'CSV file',
+    'نسخة JSON': 'JSON backup',
+    'ابدأ محادثة جديدة': 'Start a new chat',
+    'اكتب هنا، أو اضغط الميك واتكلم': 'Type here, or tap the mic and speak',
+    'لغة الميك: عربي': 'Mic language: Arabic',
+    'لغة الميك: English': 'Mic language: English',
+    'عربي': 'Arabic',
+    'اتكلم': 'Speak',
+    'حذف الكلمة': 'Delete word',
+    'صورة': 'Photo',
+    'تسجيل صوت': 'Voice note',
+    'مسح الصورة والصوت': 'Clear the photo and the audio',
+    'مفيش صورة أو تسجيل للكلمة دي': 'No photo or recording for this word',
+    'كلماتك وتقدّمك محفوظة على جهازك': 'Your words and progress are saved on this device',
+    'ترجمة المثال (اختياري)': 'Example translation (optional)',
+    'جملة مثال بالإنجليزي': 'Example sentence in English',
+    'جملة مثال بالإنجليزي (اختياري)': 'Example sentence in English (optional)',
+    'التعديل بيتحفظ على جهازك، والكلمة الأصلية زي ما هي': 'Your edit is saved on this device; the original word stays as it is',
+    'مفيش مصطلح بالاسم ده': 'No term with that name',
+    'لسه مفيش مصطلحات، اضغط إضافة مصطلح': 'No terms yet, tap add term',
+    'حفظ': 'Save',
+    'كمّل': 'Continue',
+    'اخرج': 'Sign out',
+    'ضفت': 'added',
+    'صح': 'right',
+    'أساسيات': 'Basics',
+    'الدين': 'Religion',
+    'الموسيقى': 'Music',
+    'السفر والمطار': 'Travel and airport',
+    'البيت والسكن': 'Home and housing',
+    'الحي والخدمات': 'Neighbourhood and services',
+    'التسوق أونلاين': 'Shopping online',
+    'الدراسة والمدرسة': 'School and study',
+    'الشغل والوظيفة': 'Work and job',
+    'الطبيعة والحدائق': 'Nature and gardens',
+    'الحياة اليومية': 'Daily life',
+    'التكنولوجيا': 'Technology',
+    'الأكل والمطعم': 'Food and restaurants',
+    'حوار الأديان': 'Interfaith dialogue',
+    'الهوايات وأوقات الفراغ': 'Hobbies and free time',
+    'تتنقل بين الكروت': 'Move between cards',
+    'يقلب الكارت': 'Flip the card',
+    'صعب · تمام · سهل': 'Hard · Good · Easy',
+    'كام كارت تحب تراجع النهارده؟': 'How many cards would you like to review today?',
+    'كل قسم لوحده، وجوّه كل قسم بتختار المصطلحات أو الكلمات.': 'Each section on its own, and inside it you pick terms or words.',
+    'الكتابة': 'Writing',
+    'اكتب، وصحّح، واتعلّم': 'Write, get corrected, learn',
+    'بالكلمات اللي حفظتها': 'with the words you already learned',
+    'ابدأ تمرين من 10 أسئلة': 'Start a 10-question exercise',
+    'حفظت كام، والسلسلة، وآخر 7 أيام': 'How much you learned, your streak, the last 7 days',
+    'نطق المصطلح بالإنجليزي': 'Say the term in English',
+    'نطق المعنى بالعربي': 'Say the meaning in Arabic',
+    'ينطق الكلمة أول ما تكشف الكارت': 'Speaks the word as soon as you reveal the card',
+    'الاسترجاع من نسخة JSON بيستبدل اللي على الجهاز باللي في الملف': 'Restoring a JSON backup replaces what is on this device with the file',
+    'الكلمات الجديدة لقسم «كلماتي» من غير ما يلمس اللي عندك.': 'New words go into «My words» without touching what you already have.',
+    'بتحفظ كل حاجة على جهازك: كلماتك، تقدمك، جدول المراجعة، والوضع الليلي.': 'Everything is saved on your device: your words, your progress, the review schedule and dark mode.',
+    'بيسألك بالكلمات اللي حفظتها، ويصحح المكتوب، ويسمعك لما تنطق.': 'Asks you with the words you learned, corrects what you write, and reads it out.',
+    'بيفتح في Excel أو Google Sheets وفيه كل الكلمات مع تقدمك، و': 'Opens in Excel or Google Sheets with every word and your progress, and',
+    'أول ما تسجل دخول، الكلمات والتقدم اللي على الجهاز بيتضم لحسابك ومش بيتشال. ولو سجلت من جهاز تاني هتلاقي نفس الكلمات والتقدم.': 'As soon as you sign in, the words and progress on this device join your account and are never removed. Sign in on another device and you get the same words and progress.',
+    'اختار إيميل وكلمة سر، وخلي تقدمك معاك على كل جهاز': 'Pick an email and a password, and keep your progress on every device',
+    'التنبيهات مرفوضة من إعدادات المتصفح': 'Notifications are blocked in the browser settings',
+    'اختار عدد الكروت من فوق، وهنراجعهم بترتيب عشوائي.': 'Pick how many cards above and we will go through them in a random order.',
+    'مفيش كروت مستحقة للمراجعة دلوقتي. الكارت بيرجع هنا بعد المدة اللي اخترتها (يوم أو 3 أيام أو أسبوع)، مش في نفس اليوم.': 'Nothing is due for review right now. A card comes back here after the gap you picked (a day, 3 days or a week), not the same day.',
+    'مفيش كروت': 'No cards',
+    'لسه مفيش كروت مستحقة': 'Nothing due yet',
+    '، فاعمل نسخة الأول لو مش متأكد.': ', so make a backup first if you are not sure.',
+    'استيراده بيضيف': 'Importing it adds',
+    'حفظت 0٪ من القسم': 'Learned 0% of this section'
+  };
+
+  /* sentences the app builds at run time: the numbers inside them are
+     already in the right digits by the time they reach the page */
+  function sec(name) { return EN[name] || name; }
+
+  var EN_RULES = [
+    [/^حفظت (.+) من (.+)$/, function (m) { return 'Learned ' + m[1] + ' of ' + m[2]; }],
+    [/^(.+) من (.+) حفظتها$/, function (m) { return m[1] + ' of ' + m[2] + ' learned'; }],
+    [/^(.+) كلمة · حفظت (.+)$/, function (m) { return m[1] + ' words · ' + m[2] + ' learned'; }],
+    [/^(.+) مصطلح · حفظت (.+)$/, function (m) { return m[1] + ' terms · ' + m[2] + ' learned'; }],
+    [/^(.+) كلمة · (.+) قسم$/, function (m) { return m[1] + ' words · ' + m[2] + ' sections'; }],
+    [/^(.+) كلمة في (.+) أقسام$/, function (m) { return m[1] + ' words in ' + m[2] + ' decks'; }],
+    [/^(.+) كلمة · اختار النوع$/, function (m) { return m[1] + ' words · choose the kind'; }],
+    [/^مراجعة · (.+) من (.+)$/, function (m) { return 'Review · ' + m[1] + ' of ' + m[2]; }],
+    [/^(.+) كلمة$/, function (m) { return m[1] + ' words'; }],
+    [/^(.+) مصطلح$/, function (m) { return m[1] + ' terms'; }],
+    [/^(.+) كارت$/, function (m) { return m[1] + ' cards'; }],
+    [/^قسم · (.+) كلمة · اضغط تفتحه$/, function (m) { return 'Section · ' + m[1] + ' words · tap to open'; }],
+    [/^إجمالي اللي حفظته \((.+) من (.+)\)$/, function (m) { return 'Learned in total (' + m[1] + ' of ' + m[2] + ')'; }],
+    [/^كارت النهاردة · الهدف (.+)$/, function (m) { return 'Today · goal ' + m[1]; }],
+    [/^(.+) كارت متاح · (.+) مستحق النهاردة$/, function (m) { return m[1] + ' cards available · ' + m[2] + ' due today'; }],
+    [/^(.+) كارت متاح$/, function (m) { return m[1] + ' cards available'; }],
+    [/^الكارت (.+) من (.+)$/, function (m) { return 'Card ' + m[1] + ' of ' + m[2]; }],
+    [/^حفظت (.+)٪ من (.+)$/, function (m) { return 'Learned ' + m[1] + '% of ' + sec(m[2]); }],
+    [/^حفظت (.+)٪ من القسم$/, function (m) { return 'Learned ' + m[1] + '% of this section'; }],
+    [/^🔥 (.+) يوم متواصل$/, function (m) { return '🔥 ' + m[1] + ' day streak'; }],
+    [/^(.+) أيام$/, function (m) { return m[1] + ' days'; }],
+    [/^(.+) يوم$/, function (m) { return m[1] + ' day'; }],
+    [/^(.+)، ترجع (.+) أيام$/, function (m) { return m[1] + ', back in ' + m[2] + ' days'; }],
+    [/^(.+)، ترجع (.+) يوم$/, function (m) { return m[1] + ', back tomorrow'; }],
+    [/^ترجع (.+) أيام$/, function (m) { return 'back in ' + m[1] + ' days'; }],
+    [/^ترجع (.+) يوم$/, function (m) { return 'back tomorrow'; }],
+    [/^يوم$/, function () { return 'day'; }],
+    [/^النهاردة (.+) كارت$/, function (m) { return m[1] + ' cards today'; }],
+    [/^(.+) مستحق للمراجعة$/, function (m) { return m[1] + ' due for review'; }],
+    [/^متزامن · آخر مزامنة (.+)$/, function (m) { return 'Synced · last sync ' + m[1]; }],
+    [/^متزامن · آخر مزامنة (.+) · فيه تغييرات هتطلع لوحدها$/, function (m) { return 'Synced · last sync ' + m[1] + ' · changes will follow'; }],
+    [/^متزامن مع (.+)$/, function (m) { return 'Synced with ' + m[1]; }],
+    [/^(.+) · الكلمة بالعربي$/, function (m) { return sec(m[1]) + ' · the word in Arabic'; }],
+    [/^(.+) · المصطلح بالعربي$/, function (m) { return sec(m[1]) + ' · the term in Arabic'; }],
+    [/^(.+) · الكلمة بالإنجليزي$/, function (m) { return sec(m[1]) + ' · the word in English'; }],
+    [/^(.+) · المصطلح بالإنجليزي$/, function (m) { return sec(m[1]) + ' · the term in English'; }],
+    [/^حذف (.+)$/, function (m) { return 'Delete ' + m[1]; }],
+    [/^نطق (.+) بالإنجليزي$/, function (m) { return 'Say ' + m[1] + ' in English'; }],
+    [/^نطق معنى (.+) بالعربي$/, function (m) { return 'Say the meaning of ' + m[1] + ' in Arabic'; }],
+    [/^نطق (.+) بالعربي$/, function (m) { return 'Say ' + m[1] + ' in Arabic'; }],
+    [/^راجعت (.+) كارت من اللي حفظتهم قبل كده\. تحب نبدأ كلمات جديدة؟$/, function (m) { return 'You reviewed ' + m[1] + ' cards you already knew. Shall we start new words?'; }],
+    [/^فيه قسم قريب فيه (.+) كارت جديد$/, function (m) { return 'a nearby section has ' + m[1] + ' new cards'; }],
+    [/^القسم ده فيه (.+) كارت جاهزين للتمرين\. اختار نوع التمرين من فوق واضغط ابدأ\.$/, function (m) {
+      return 'This deck has ' + m[1] + ' cards ready to practise. Pick an exercise type above and press start.';
+    }],
+    [/^(.+) · (.+)$/, function (m) {
+      var parts = m[0].split(' · ');
+      var out = [];
+      for (var i = 0; i < parts.length; i++) {
+        var e = trEn(parts[i]);
+        if (!e) return null;
+        out.push(e);
+      }
+      return out.join(' · ');
+    }]
+  ];
+
+  function langIsEN() { return LANG === 'en'; }
+
+  var AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+  function normDigits(s) {
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      var at = AR_DIGITS.indexOf(c);
+      out += at >= 0 ? String(at) : c;
+    }
+    return out.replace(/٫/g, '.');
+  }
+
+  var EN_DIGITS = null;
+  function enLookup(key) {
+    if (!EN_DIGITS) {
+      EN_DIGITS = {};
+      for (var k in EN) if (EN.hasOwnProperty(k)) EN_DIGITS[normDigits(k)] = EN[k];
+    }
+    return EN_DIGITS[key] || EN[key] || null;
+  }
+
+  function trEn(s) {
+    if (!s) return null;
+    var key = normDigits(s);
+    var hit = enLookup(key);
+    if (hit) return hit;
+    for (var i = 0; i < EN_RULES.length; i++) {
+      var m = EN_RULES[i][0].exec(key);
+      if (!m) continue;
+      var out = EN_RULES[i][1](m);
+      if (out) return out;
+    }
+    if (/^[0-9]+$/.test(key)) return key;
+    return null;
+  }
+
+  function translateTree(root) {
+    if (!root) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode;
+      if (!p || !p.nodeName) continue;
+      if (p.nodeName === 'SCRIPT' || p.nodeName === 'STYLE' || p.nodeName === 'TEXTAREA') continue;
+      if (p.id === 'langBtn') continue;
+      var raw = n.nodeValue || '';
+      var t = raw.trim();
+      if (!t || !/[\u0600-\u06FF]/.test(t)) continue;
+      var en = trEn(t);
+      if (!en) continue;
+      n.nodeValue = raw.replace(t, en);
+    }
+    var els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[aria-label],[title]') : [];
+    for (var i = 0; i < els.length; i++) {
+      for (var a = 0; a < 3; a++) {
+        var attr = ['placeholder', 'aria-label', 'title'][a];
+        var v = els[i].getAttribute(attr);
+        if (!v) continue;
+        var e = trEn(String(v).trim());
+        if (e) els[i].setAttribute(attr, e);
+      }
+    }
+  }
+
+  var langTimer = null;
+  function scheduleLang() {
+    if (LANG !== 'en') return;
+    if (langTimer) return;
+    langTimer = setTimeout(function () {
+      langTimer = null;
+      try { translateTree(document.body); } catch (e) {}
+    }, 30);
+  }
+
+  function applyLang() {
+    var html = document.documentElement;
+    html.lang = LANG === 'en' ? 'en' : 'ar';
+    html.dir = LANG === 'en' ? 'ltr' : 'rtl';
+    var btn = $id('langBtn');
+    if (btn) {
+      btn.textContent = LANG === 'en' ? 'ع' : 'EN';
+      btn.setAttribute('aria-label', LANG === 'en' ? 'Switch to Arabic' : 'Switch to English');
+      btn.title = LANG === 'en' ? 'Switch to Arabic' : 'Switch to English';
+    }
+    if (LANG === 'en') { try { translateTree(document.body); } catch (e) {} }
+  }
+
+  function setLang(next) {
+    LANG = next === 'en' ? 'en' : 'ar';
+    try { localStorage.setItem(LANG_KEY, LANG); } catch (e) {}
+    applyLang();
+    try { refreshScreens(); } catch (e) {}
+    try { renderCards(); } catch (e) {}
+    try { renderReview(); } catch (e) {}
+    try { renderTerms(); } catch (e) {}
+    try { renderChat(); } catch (e) {}
+    try { renderStats(); } catch (e) {}
+    try { renderDecks(); } catch (e) {}
+    try { renderSubdecks(); } catch (e) {}
+    try { applyLang(); } catch (e) {}
+  }
+
+  function langWatch() {
+    if (LANG !== 'en' || typeof MutationObserver !== 'function') return;
+    try {
+      var mo = new MutationObserver(function () { scheduleLang(); });
+      mo.observe(document.body, {childList: true, subtree: true, characterData: true});
+    } catch (e) {}
+  }
 
   function wordByKey(key) {
     for (var i = 0; i < WORDS.length; i++) if (WORDS[i].en === key) return {w: WORDS[i], custom: false};
@@ -2781,6 +3157,9 @@ function mergeGate(a, b) {
   /* ------------------------------------------------------------------
      theme
   ------------------------------------------------------------------ */
+  var langBtn = document.getElementById('langBtn');
+  if (langBtn) langBtn.addEventListener('click', function () { setLang(LANG === 'en' ? 'ar' : 'en'); });
+
   var themeBtn = document.getElementById('themeBtn');
   var themeIcon = document.getElementById('themeIcon');
 
@@ -3422,9 +3801,9 @@ function mergeGate(a, b) {
 
   function dateLine() {
     try {
-      return new Intl.DateTimeFormat('ar-EG', {weekday: 'long', day: 'numeric', month: 'long'}).format(new Date());
+      return new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'ar-EG', {weekday: 'long', day: 'numeric', month: 'long'}).format(new Date());
     } catch (e) {
-      return 'كروت اليوم';
+      return LANG === 'en' ? 'Today' : 'كروت اليوم';
     }
   }
 
@@ -5141,6 +5520,8 @@ function mergeGate(a, b) {
   /* ------------------------------------------------------------------
      boot
   ------------------------------------------------------------------ */
+  applyLang();
+  langWatch();
   loadCards();
   renderDecks();
   renderStreak();
