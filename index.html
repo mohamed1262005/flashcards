@@ -4787,6 +4787,19 @@ function mergeStates(local, remote) {
     chatNotice('err', /failed to fetch|networkerror|load failed|abort/i.test(msg) ? 'مفيش نت دلوقتي، جرّب تاني.' : friendly(err));
   }
 
+  /* a failed turn goes back into the input, so he presses send again and nothing is retyped */
+  function chatRestoreLast() {
+    var msgs = chatStore.msgs;
+    var last = msgs.length ? msgs[msgs.length - 1] : null;
+    if (!last || last.role !== 'me') return;
+    msgs.pop();
+    saveChatStore();
+    if (chatInputEl && !String(chatInputEl.value || '').trim()) {
+      chatInputEl.value = last.text;
+      try { chatInputEl.focus(); } catch (e) {}
+    }
+  }
+
   function chatAsk(opening) {
     if (chatBusy) return Promise.resolve(false);
     if (!signedIn()) { chatFail({status: 401}); return Promise.resolve(false); }
@@ -4798,7 +4811,9 @@ function mergeStates(local, remote) {
       opening: !!opening,
       context: chatContext(),
       messages: chatStore.msgs.slice(-14).map(function (m) {
-        return {role: m.role === 'me' ? 'user' : 'assistant', text: m.text};
+        var row = {role: m.role === 'me' ? 'user' : 'assistant', text: m.text};
+        if (m.role !== 'me' && m.say) row.say = m.say;
+        return row;
       })
     };
     return freshToken().then(function (tok) {
@@ -4811,6 +4826,7 @@ function mergeStates(local, remote) {
       return true;
     }).catch(function (err) {
       chatBusy = false;
+      if (!opening) chatRestoreLast();
       renderChat();
       chatFail(err);
       return false;
@@ -5228,10 +5244,22 @@ function mergeStates(local, remote) {
 
   <script>
     (function () {
+      function shutAccount() {
+        var sheet = document.getElementById('acctSheet');
+        if (sheet) sheet.hidden = true;
+      }
       document.addEventListener('click', function (ev) {
         var t = ev.target;
         if (!t || !t.closest) return;
-        if (t.closest('#acctClose') || t.closest('#acctBack')) closeAccount();
+        if (t.closest('#acctClose') || t.closest('#acctBack')) {
+          ev.preventDefault();
+          shutAccount();
+        }
+      });
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Escape') return;
+        var sheet = document.getElementById('acctSheet');
+        if (sheet && !sheet.hidden) shutAccount();
       });
     })();
   </script>
