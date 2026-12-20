@@ -727,6 +727,9 @@ html,body{max-width:100%;overflow-x:clip}
 .lib-part.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .lib-part b{font-size:11px;font-weight:800;color:var(--accent)}
 .lib-part[disabled]{opacity:.45;cursor:default}
+
+.card{animation:cardIn .26s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(6px) scale(.995)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -1960,8 +1963,10 @@ function mergeGate(a, b) {
     d.round = round;
     d.ids = picked.map(function (c) { return c.key; });
     d.idx = 0;
-    d.hist = [];
-    d.hpos = 0;
+    d.cur = null;
+    d.walk = [];
+    d.wpos = -1;
+    d.done = false;
     d.revealed = false;
     save();
     return true;
@@ -1971,7 +1976,7 @@ function mergeGate(a, b) {
     var key = todayKey();
     var d = state.daily;
     if (!d || d.date !== key || d.src !== state.src || d.kind !== state.kind || d.cat !== state.cat || (d.sub || '') !== (state.sub || '') || !Array.isArray(d.ids) || !d.ids.length) {
-      state.daily = {date: key, src: state.src, kind: state.kind, cat: state.cat, sub: state.sub || '', ids: buildDaily(key, 0), idx: 0, revealed: false, round: 0, hist: [], hpos: 0};
+      state.daily = {date: key, src: state.src, kind: state.kind, cat: state.cat, sub: state.sub || '', ids: buildDaily(key, 0), idx: 0, cur: null, walk: [], wpos: -1, revealed: false, round: 0, done: false};
       save();
     }
     return state.daily;
@@ -4408,26 +4413,63 @@ function mergeGate(a, b) {
 
   function markKnown() {
     var d = ensureDaily();
-    if (d.idx >= d.ids.length) return;
-    var key = d.ids[d.idx];
-    state.known[key] = true;
-    srsGrade(key, 'good');
+    if (!d.cur || d.ids.indexOf(d.cur) < 0) return;
+    state.known[d.cur] = true;
+    srsGrade(d.cur, 'good');
     bumpStreak();
-    d.idx = Math.min(d.idx + 1, d.ids.length);
-    d.hpos = (Array.isArray(d.hist) ? d.hist.length : 0);
+    stepCard(1);
+  }
+
+  /* one tap moves one card. the card on screen is the reference, so a tap can
+     never land on the card he is already looking at */
+  function stepCard(dir) {
+    var d = ensureDaily();
+    if (dir > 0) {
+      var pos = d.ids.indexOf(d.cur);
+      if (pos < 0) pos = d.idx;
+      if (pos < d.ids.length - 1) {
+        d.cur = d.ids[pos + 1];
+        d.idx = pos + 1;
+      } else if (startNextDailyBatch()) {
+        /* the batch ran out: the next one loads silently and its first card
+           is already on screen */
+        d.cur = d.ids[0];
+        d.idx = 0;
+      } else {
+        d.done = true;
+        d.revealed = false;
+        save(); renderCards();
+        return false;
+      }
+      d.walk = (Array.isArray(d.walk) ? d.walk : []).slice(0, (typeof d.wpos === 'number' ? d.wpos + 1 : 0));
+      d.walk.push(d.cur);
+      d.wpos = d.walk.length - 1;
+    } else {
+      if (!(d.wpos > 0)) return false;
+      d.wpos--;
+      d.cur = d.walk[d.wpos];
+      var at = d.ids.indexOf(d.cur);
+      if (at >= 0) d.idx = at;
+    }
     d.revealed = false;
-    var finished = d.idx >= d.ids.length;
-    var more = finished ? startNextDailyBatch() : false;
     save();
     renderCards();
     renderStreak();
     try { renderGoal(); } catch (e) {}
-    if (finished) {
-      var near = more ? null : nearestSection();
-      toast(more ? 'اللي حفظته بقى في المراجعة، وجبنالك دفعة جديدة'
-                 : near ? 'خلصت كروت القسم ده، وفيه قسم قريب فيه ' + num(near.fresh) + ' كارت جديد'
-                 : 'خلصت كل الكروت المتاحة، راجعهم من قسم المراجعة');
+    return true;
+  }
+
+  function moreAhead() {
+    var d = state.daily;
+    if (!d || !Array.isArray(d.ids) || !d.ids.length) return false;
+    if (d.done) return false;
+    var pos = d.ids.indexOf(d.cur);
+    if (pos >= 0 && pos < d.ids.length - 1) return true;
+    var all = allCards();
+    for (var i = 0; i < all.length; i++) {
+      if (!state.known[all[i].key] && d.ids.indexOf(all[i].key) < 0) return true;
     }
+    return false;
   }
 
   function modeBanner(phase) {
@@ -4558,21 +4600,30 @@ function mergeGate(a, b) {
       return;
     }
 
-    /* position: he moves forward and back through the cards he has actually
-       been on. السابق walks that walk backwards and stops on the first card;
-       it can never pull a card out from behind him */
+    /* the card on screen is a key, not a position: every tap moves from the
+       card he is actually looking at, so التالي and حفظتها always land on the
+       next card, never on the same one */
     if (!inReview) {
-      if (!Array.isArray(d.hist)) d.hist = [];
-      if (typeof d.hpos !== 'number' || d.hpos < 0 || d.hpos > d.hist.length) d.hpos = d.hist.length;
-      if (d.hpos >= d.hist.length) {
-        var nk = d.ids[d.idx];
-        if (nk) { d.hist.push(nk); d.hpos = d.hist.length - 1; }
+      if (d.done) {
+        cardArea.appendChild(donePanel(knownCount, total));
+        lastCardPaint = Date.now();
+        return;
+      }
+      if (!Array.isArray(d.walk)) d.walk = [];
+      if (typeof d.wpos !== 'number') d.wpos = -1;
+      if (!d.cur || d.ids.indexOf(d.cur) < 0) {
+        if (!(d.idx >= 0 && d.idx < d.ids.length)) d.idx = 0;
+        d.cur = d.ids[d.idx] || d.ids[0] || null;
       } else {
-        var at = d.ids.indexOf(d.hist[d.hpos]);
-        if (at >= 0) d.idx = at;
+        d.idx = d.ids.indexOf(d.cur);
+      }
+      if (d.wpos < 0 || d.walk[d.wpos] !== d.cur) {
+        d.walk = d.walk.slice(0, d.wpos + 1);
+        d.walk.push(d.cur);
+        d.wpos = d.walk.length - 1;
       }
     }
-    var key = inReview ? g.ids[g.idx] : (d.hist[d.hpos] || d.ids[d.idx]);
+    var key = inReview ? g.ids[g.idx] : d.cur;
     /* the answer belongs to one card: a flag left over from another card,
        another day or another device must never open it for him */
     var flagHolder = inReview ? g : d;
@@ -4581,12 +4632,10 @@ function mergeGate(a, b) {
     var found = wordByKey(key);
     if (!found) {
       if (inReview) { g.ids.splice(g.idx, 1); save(); renderCards(); return; }
-      if (d.hist && d.hist.length > 1) {
-        d.hist.splice(d.hpos, 1);
-        if (d.hpos > d.hist.length - 1) d.hpos = d.hist.length - 1;
-        save(); renderCards(); return;
-      }
-      d.idx = total; save(); cardArea.appendChild(donePanel(knownCount, total)); return;
+      d.ids = d.ids.filter(function (k) { return k !== key; });
+      d.cur = null;
+      if (!d.ids.length) { d.done = true; save(); renderCards(); return; }
+      save(); renderCards(); return;
     }
     var w = found.w;
 
@@ -4725,21 +4774,16 @@ function mergeGate(a, b) {
       var prev = el('button', 'nav-btn');
       prev.type = 'button';
       prev.innerHTML = '<svg class="i"><use href="#i-chev"></use></svg> السابق';
-      prev.disabled = !(d.hpos > 0);
-      prev.addEventListener('click', function () {
-        if (d.hpos > 0) { d.hpos--; d.revealed = false; save(); renderCards(); }
-      });
+      prev.disabled = !(d.wpos > 0);
+      prev.addEventListener('click', function () { stepCard(-1); });
 
       var counter = el('div', 'counter', 'الكارت ' + num(d.idx + 1) + ' من ' + num(total));
 
       var next = el('button', 'nav-btn');
       next.type = 'button';
       next.innerHTML = 'التالي <svg class="i" style="transform:scaleX(-1)"><use href="#i-chev"></use></svg>';
-      next.disabled = (d.hpos >= d.hist.length - 1) && (d.idx >= total - 1);
-      next.addEventListener('click', function () {
-        if (d.hpos < d.hist.length - 1) { d.hpos++; d.revealed = false; save(); renderCards(); }
-        else if (d.idx < total - 1) { d.idx++; d.hpos = d.hist.length; d.revealed = false; save(); renderCards(); }
-      });
+      next.disabled = !moreAhead();
+      next.addEventListener('click', function () { stepCard(1); });
 
       nav.appendChild(prev);
       nav.appendChild(counter);
@@ -4751,27 +4795,11 @@ function mergeGate(a, b) {
 
   function advance(mode) {
     var d = ensureDaily();
-    if (d.idx >= d.ids.length) return;
-    var key = d.ids[d.idx];
+    if (!d.cur || d.ids.indexOf(d.cur) < 0) return;
     var grade = (mode === 'hard' || mode === 'easy') ? mode : 'good';
-    srsGrade(key, grade);
+    srsGrade(d.cur, grade);
     bumpStreak();
-    d.idx = Math.min(d.idx + 1, d.ids.length);
-    d.hpos = (Array.isArray(d.hist) ? d.hist.length : 0);
-    d.revealed = false;
-    var finished = d.idx >= d.ids.length;
-    var more = false;
-    if (finished) more = startNextDailyBatch();
-    save();
-    renderCards();
-    renderStreak();
-    try { renderGoal(); } catch (e) {}
-    if (finished) {
-      var near = more ? null : nearestSection();
-      toast(more ? 'اللي خلصته بقى في المراجعة، وجبنالك دفعة جديدة'
-                 : near ? 'خلصت كروت القسم ده، وفيه قسم قريب فيه ' + num(near.fresh) + ' كارت جديد'
-                 : 'خلصت كل الكروت المتاحة، راجعهم من قسم المراجعة');
-    }
+    stepCard(1);
   }
 
   /* a small section runs out fast: point him at the nearest section of the
