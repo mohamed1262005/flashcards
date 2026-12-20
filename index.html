@@ -294,7 +294,7 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .foot{text-align:center;color:var(--muted);font-size:11.5px;padding:26px 10px 6px;line-height:1.9}
 
 /* toast */
-.toast{position:fixed;inset-inline:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:13px 16px;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:50}
+.toast{position:fixed;inset-inline:16px;bottom:calc(env(safe-area-inset-bottom) + 16px);max-width:560px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:13px 16px;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .2s ease,transform .2s ease;z-index:90}
 .toast.show{opacity:1;transform:none;pointer-events:auto}
 .toast span{flex:1;min-width:0}
 .toast button{background:transparent;border:0;color:var(--gold);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:4px 2px;white-space:nowrap}
