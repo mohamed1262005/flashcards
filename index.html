@@ -898,7 +898,7 @@ html,body{max-width:100%;overflow-x:clip}
         <svg class="i"><use href="#i-up"></use></svg> استيراد
       </button>
     </div>
-    <p class="backup-note"><b>نسخة JSON</b> بتحفظ كل حاجة على جهازك: كلماتك، تقدمك، جدول المراجعة، والوضع الليلي. <b>الاسترجاع من نسخة JSON بيستبدل اللي على الجهاز باللي في الملف</b>، فاعمل نسخة الأول لو مش متأكد.<br><b>ملف CSV</b> بيفتح في Excel أو Google Sheets وفيه كل الكلمات مع تقدمك، و<b>استيراده بيضيف</b> الكلمات الجديدة لقسم «كلماتي» من غير ما يلمس اللي عندك.</p>
+    <p class="backup-note" id="backupNote"><b>نسخة JSON</b> بتحفظ كل حاجة على جهازك: كلماتك، تقدمك، جدول المراجعة، والوضع الليلي. <b>الاسترجاع من نسخة JSON بيستبدل اللي على الجهاز باللي في الملف</b>، فاعمل نسخة الأول لو مش متأكد.<br><b>ملف CSV</b> بيفتح في Excel أو Google Sheets وفيه كل الكلمات مع تقدمك، و<b>استيراده بيضيف</b> الكلمات الجديدة لقسم «كلماتي» من غير ما يلمس اللي عندك.</p>
 
     <form class="add-panel" id="addPanel" autocomplete="off">
       <div class="field">
@@ -1089,8 +1089,17 @@ html,body{max-width:100%;overflow-x:clip}
       if (!ok) state.cat = 'all';
     }
     if (changed) {
+      /* a new word list must not throw away where he is in the day: only
+         cards that no longer exist leave the batch */
       var d = state.daily;
-      if (!d || (d.idx === 0 && !d.revealed)) { state.daily = null; save(); }
+      if (d && Array.isArray(d.ids)) {
+        d.ids = d.ids.filter(function (k) { return !!wordByKey(k); });
+        if (!d.ids.length) { state.daily = null; save(); return changed; }
+        if (!d.cur || d.ids.indexOf(d.cur) < 0) d.cur = d.ids[0];
+        d.idx = d.ids.indexOf(d.cur);
+        if (d.idx < 0) d.idx = 0;
+      }
+      save();
     }
     return changed;
   }
@@ -1115,7 +1124,16 @@ html,body{max-width:100%;overflow-x:clip}
       renderDecks();
       renderSubdecks();
       renderCards();
-    }).catch(function () {});
+    }).catch(function () {
+      if (WORDS.length) return;
+      var area = document.getElementById('cardArea');
+      if (!area) return;
+      area.innerHTML = '';
+      var box = el('div', 'empty');
+      box.innerHTML = '<strong>' + gx('مفيش نت ومفيش كروت محفوظة', 'No connection and no saved cards') + '</strong><br>'
+        + gx('افتح النت مرة واحدة وهنحمّل الكروت ويفضلوا على جهازك بعد كده.', 'Connect once and the cards will download and stay on your device.');
+      area.appendChild(box);
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -1723,7 +1741,8 @@ function mergeGate(a, b) {
         });
       });
       body.appendChild(outBtn);
-      body.appendChild(el('p', 'acct-note', 'البرنامج شغال عادي من غير نت، وأول ما النت يرجع بيطلّع اللي اتغير. وتسجيل الدخول على جهاز تاني بيجيب نفس الكلمات والتقدم.'));
+      body.appendChild(el('p', 'acct-note', gx('البرنامج شغال عادي من غير نت، وأول ما النت يرجع بيطلّع اللي اتغير. وتسجيل الدخول على جهاز تاني بيجيب نفس الكلمات والتقدم.',
+        'The app works with no connection, and pushes what changed as soon as the network is back. Signing in on another device brings the same words and progress.')));
       return;
     }
 
@@ -2258,9 +2277,9 @@ function mergeGate(a, b) {
     [/^(.+) كلمة في (.+) أقسام$/, function (m) { return m[1] + ' words in ' + m[2] + ' decks'; }],
     [/^(.+) كلمة · اختار النوع$/, function (m) { return m[1] + ' words · choose the kind'; }],
     [/^مراجعة · (.+) من (.+)$/, function (m) { return 'Review · ' + m[1] + ' of ' + m[2]; }],
-    [/^(.+) كلمة$/, function (m) { return m[1] + ' words'; }],
-    [/^(.+) مصطلح$/, function (m) { return m[1] + ' terms'; }],
-    [/^(.+) كارت$/, function (m) { return m[1] + ' cards'; }],
+    [/^(.+) كلمة$/, function (m) { return m[1] + (m[1] === '1' ? ' word' : ' words'); }],
+    [/^(.+) مصطلح$/, function (m) { return m[1] + (m[1] === '1' ? ' term' : ' terms'); }],
+    [/^(.+) كارت$/, function (m) { return m[1] + (m[1] === '1' ? ' card' : ' cards'); }],
     [/^قسم · (.+) كلمة · اضغط تفتحه$/, function (m) { return 'Section · ' + m[1] + ' words · tap to open'; }],
     [/^إجمالي اللي حفظته \((.+) من (.+)\)$/, function (m) { return 'Learned in total (' + m[1] + ' of ' + m[2] + ')'; }],
     [/^كارت النهاردة · الهدف (.+)$/, function (m) { return 'Today · goal ' + m[1]; }],
@@ -2271,7 +2290,7 @@ function mergeGate(a, b) {
     [/^حفظت (.+)٪ من القسم$/, function (m) { return 'Learned ' + m[1] + '% of this section'; }],
     [/^🔥 (.+) يوم متواصل$/, function (m) { return '🔥 ' + m[1] + ' day streak'; }],
     [/^(.+) أيام$/, function (m) { return m[1] + ' days'; }],
-    [/^(.+) يوم$/, function (m) { return m[1] + ' day'; }],
+    [/^(.+) يوم$/, function (m) { return m[1] + (m[1] === '1' ? ' day' : ' days'); }],
     [/^(.+)، ترجع (.+) أيام$/, function (m) { return m[1] + ', back in ' + m[2] + ' days'; }],
     [/^(.+)، ترجع (.+) يوم$/, function (m) { return m[1] + ', back tomorrow'; }],
     [/^ترجع (.+) أيام$/, function (m) { return 'back in ' + m[1] + ' days'; }],
@@ -2413,6 +2432,7 @@ function mergeGate(a, b) {
 
   function applyLang() {
     var html = document.documentElement;
+    try { paintBackupNote(); } catch (e) {}
     html.lang = LANG === 'en' ? 'en' : 'ar';
     html.dir = LANG === 'en' ? 'ltr' : 'rtl';
     var btn = $id('langBtn');
@@ -2442,6 +2462,8 @@ function mergeGate(a, b) {
     try { renderTerms(); } catch (e) {}
     try { renderChat(); } catch (e) {}
     try { renderStats(); } catch (e) {}
+    try { renderPractice(); } catch (e) {}
+    try { paintBackupNote(); } catch (e) {}
     try { renderDecks(); } catch (e) {}
     try { renderSubdecks(); } catch (e) {}
     try { renderGoal(); } catch (e) {}
@@ -2578,6 +2600,14 @@ function mergeGate(a, b) {
     } catch (e) {
       return false;
     }
+  }
+
+  function paintBackupNote() {
+    var p = document.getElementById('backupNote');
+    if (!p) return;
+    p.innerHTML = LANG === 'en'
+      ? '<b>JSON backup</b> saves everything on your device: your words, your progress, the review schedule and dark mode. <b>Restoring a JSON backup replaces what is on the device with the file</b>, so take a backup first if you are not sure.<br><b>CSV file</b> opens in Excel or Google Sheets and holds every word with your progress, and <b>importing it adds</b> the new words to «My words» without touching what you already have.'
+      : '<b>نسخة JSON</b> بتحفظ كل حاجة على جهازك: كلماتك، تقدمك، جدول المراجعة، والوضع الليلي. <b>الاسترجاع من نسخة JSON بيستبدل اللي على الجهاز باللي في الملف</b>، فاعمل نسخة الأول لو مش متأكد.<br><b>ملف CSV</b> بيفتح في Excel أو Google Sheets وفيه كل الكلمات مع تقدمك، و<b>استيراده بيضيف</b> الكلمات الجديدة لقسم «كلماتي» من غير ما يلمس اللي عندك.';
   }
 
   function doExport() {
@@ -2968,7 +2998,9 @@ function mergeGate(a, b) {
     var secs = [];
     for (i = 0; i < CATS.length; i++) {
       var c = CATS[i];
-      if (!c || c.id === 'all' || String(c.ar || '').toLowerCase().indexOf(query) < 0) continue;
+      if (!c || c.id === 'all') continue;
+      var enName = String(sec(c.ar) || '').toLowerCase();
+      if (String(c.ar || '').toLowerCase().indexOf(query) < 0 && enName.indexOf(query) < 0) continue;
       var n = 0;
       for (var wi = 0; wi < WORDS.length; wi++) if (WORDS[wi].cat === c.id && !isHidden(WORDS[wi])) n++;
       if (n) secs.push({id: c.id, ar: c.ar, n: n});
@@ -3060,7 +3092,7 @@ function mergeGate(a, b) {
     acct.type = 'button';
     acct.setAttribute('data-toggle', 'account');
     acct.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-user"></use></svg></span>'
-      + '<span class="src-txt"><strong>الحساب والمزامنة</strong><em>' + (signedIn() ? 'متزامن مع ' + esc(auth.email || 'حسابك') : 'سجّل دخولك وتقدمك يمشي معاك على كل جهاز') + '</em></span>'
+      + '<span class="src-txt"><strong>' + gx('الحساب والمزامنة', 'Account and sync') + '</strong><em>' + (signedIn() ? gx('متزامن مع ', 'Synced with ') + esc(auth.email || gx('حسابك', 'your account')) : gx('سجّل دخولك وتقدمك يمشي معاك على كل جهاز', 'Sign in and your progress follows you to every device')) + '</em></span>'
       + '<span class="switch' + (signedIn() ? ' on' : '') + '"></span>';
     box.appendChild(acct);
 
@@ -3077,7 +3109,7 @@ function mergeGate(a, b) {
     rw.type = 'button';
     rw.setAttribute('data-src', 'weak');
     rw.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-list"></use></svg></span>'
-      + '<span class="src-txt"><strong>الكلمات الصعبة</strong><em>اللي بتغلط فيها أكتر من مرة</em></span>'
+      + '<span class="src-txt"><strong>' + gx('الكلمات الصعبة', 'Hard words') + '</strong><em>' + gx('اللي بتغلط فيها أكتر من مرة', 'the ones you keep getting wrong') + '</em></span>'
       + '<span class="src-n">' + num(weak.length) + '</span>';
     box.appendChild(rw);
   }
@@ -3108,14 +3140,15 @@ function mergeGate(a, b) {
     var due = dueCount();
     var weak = weakList().length;
     var seen = Object.keys(state.srs).length;
-    if (sub) sub.textContent = 'حفظت ' + num(masteryPct(src)) + '٪ من ' + (srcLabel(src) || 'القسم');
+    if (sub) sub.textContent = gx('حفظت ' + num(masteryPct(src)) + '٪ من ' + (srcLabel(src) || 'القسم'),
+      'Learned ' + num(masteryPct(src)) + '% of ' + (sec(srcLabel(src)) || 'this book'));
     var html = '<div class="st-grid">'
-      + '<div class="st-card"><b>' + num(all.pct) + '٪</b><span>إجمالي اللي حفظته (' + num(all.known) + ' من ' + num(all.n) + ')</span><div class="st-bar"><i style="width:' + all.pct + '%"></i></div></div>'
-      + '<div class="st-card"><b>' + num(s.count || 0) + '</b><span>يوم متواصل · أحسن ' + num(s.best || s.count || 0) + '</span></div>'
-      + '<div class="st-card"><b>' + num(today) + '</b><span>كارت النهاردة · الهدف ' + num(goalCount()) + '</span></div>'
-      + '<div class="st-card"><b>' + num(due) + '</b><span>مستحق للمراجعة</span></div>'
-      + '<div class="st-card"><b>' + num(seen) + '</b><span>كلمة في جدول المراجعة</span></div>'
-      + '<div class="st-card"><b>' + num(weak) + '</b><span>كلمة في الصعبة</span></div>'
+      + '<div class="st-card"><b>' + num(all.pct) + gx('٪', '%') + '</b><span>' + gx('إجمالي اللي حفظته (' + num(all.known) + ' من ' + num(all.n) + ')', 'Learned in total (' + num(all.known) + ' of ' + num(all.n) + ')') + '</span><div class="st-bar"><i style="width:' + all.pct + '%"></i></div></div>'
+      + '<div class="st-card"><b>' + num(s.count || 0) + '</b><span>' + gx('يوم متواصل · أحسن ' + num(s.best || s.count || 0), 'day streak · best ' + num(s.best || s.count || 0)) + '</span></div>'
+      + '<div class="st-card"><b>' + num(today) + '</b><span>' + gx('كارت النهاردة · الهدف ' + num(goalCount()), 'cards today · goal ' + num(goalCount())) + '</span></div>'
+      + '<div class="st-card"><b>' + num(due) + '</b><span>' + gx('مستحق للمراجعة', 'due for review') + '</span></div>'
+      + '<div class="st-card"><b>' + num(seen) + '</b><span>' + gx('كلمة في جدول المراجعة', 'cards in the review schedule') + '</span></div>'
+      + '<div class="st-card"><b>' + num(weak) + '</b><span>' + gx('كلمة في الصعبة', 'cards in hard words') + '</span></div>'
       + '</div>'
       + '<div class="st-h">آخر ٧ أيام</div><div class="st-chart" id="stChart"></div>'
       + '<div class="st-h">هدف اليوم</div>'
@@ -3124,7 +3157,9 @@ function mergeGate(a, b) {
 
     var chart = $id('stChart');
     if (!chart) return;
-    var names = ['أحد', 'اتنين', 'تلات', 'أربع', 'خميس', 'جمعة', 'سبت'];
+    var names = LANG === 'en'
+      ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+      : ['أحد', 'اتنين', 'تلات', 'أربع', 'خميس', 'جمعة', 'سبت'];
     var days = [], max = 1, i, d, k, n;
     for (i = 6; i >= 0; i--) {
       d = new Date();
@@ -4643,7 +4678,7 @@ function mergeGate(a, b) {
 
     if (!total) {
       cardArea.appendChild(el('div', 'empty', state.src === 'mine'
-        ? 'لسه مضفتش كلمات من عندك. اضغط «إضافة كلمة» واكتب الكلمة ومعناها، وهتلاقيها هنا.'
+        ? gx('لسه مضفتش كلمات من عندك. اضغط «إضافة كلمة» واكتب الكلمة ومعناها، وهتلاقيها هنا.', 'You have not added a word yet. Tap «Add a word», write the word and its meaning, and it will show up here.')
         : 'مفيش كروت في القسم ده.'));
       if (state.src !== 'mine') {
         var backRow = el('div', 'actions');
