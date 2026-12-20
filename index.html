@@ -286,6 +286,7 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .chip:active{transform:scale(.96)}
 .chip[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .chip:disabled{opacity:.45;cursor:default}
+
 /* chat:css:start */
 /* محادثة */
 .chat-thread{display:flex;flex-direction:column;gap:10px;padding:2px 0 10px}
@@ -309,6 +310,9 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .chat-mic svg.i{width:21px;height:21px}
 .chat-mic.rec{background:var(--danger);border-color:var(--danger);color:#fff}
 .chat-send{flex:none;border:0;background:var(--accent);color:var(--accent-ink);font-family:inherit;font-weight:600;font-size:14px;padding:13px 18px;border-radius:15px;cursor:pointer}
+.chat-lang{border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:13px;padding:11px 8px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;flex:none;min-width:54px}
+.chat-lang.en{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.chat-en{margin-top:9px;padding:9px 11px;border-radius:11px;background:var(--accent-soft);color:var(--ink);font-size:14.5px;font-weight:600;text-align:left;line-height:1.5}
 .chat-note{font-size:12.5px;color:var(--muted);line-height:1.9;padding:12px 2px 4px}
 .chat-note .mini{white-space:nowrap;margin-top:10px;display:inline-block}
 .chat-state{border:1px dashed var(--line);border-radius:15px;padding:13px 15px;font-size:13px;color:var(--muted);background:var(--surface-2);line-height:1.8;margin-bottom:12px}
@@ -793,6 +797,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     <div class="chat-note" id="chatNote">بيسألك بالكلمات اللي حفظتها، ويصحح المكتوب، ويسمعك لما تنطق.</div>
     <div class="chat-thread" id="chatThread"></div>
     <div class="chat-compose">
+      <button class="chat-lang" id="chatLang" type="button" aria-label="لغة الميك: عربي">عربي</button>
       <button class="chat-mic" id="chatMic" type="button" aria-label="اتكلم">
         <svg class="i"><use href="#i-mic"></use></svg>
       </button>
@@ -4597,6 +4602,7 @@ function mergeStates(local, remote) {
   var chatInputEl = document.getElementById('chatInput');
   var chatSendEl = document.getElementById('chatSend');
   var chatMicEl = document.getElementById('chatMic');
+  var chatLangEl = document.getElementById('chatLang');
   var chatNoticeEl = document.getElementById('chatNotice');
   var chatNoteEl = document.getElementById('chatNote');
 
@@ -4605,6 +4611,9 @@ function mergeStates(local, remote) {
   var chatListenCb = null;
   var chatPendingMic = '';
   var chatScroll = false;
+  var CHAT_LANG_KEY = 'flashcards:chat:lang';
+  var chatLang = 'ar-EG';
+  try { var savedLang = localStorage.getItem(CHAT_LANG_KEY); if (savedLang === 'en-US' || savedLang === 'ar-EG') chatLang = savedLang; } catch (e) {}
 
   function loadChatStore() {
     var c = null;
@@ -4720,7 +4729,7 @@ function mergeStates(local, remote) {
       chatBusy = false;
       if (!d || !d.reply) throw new Error('رد فاضي');
       chatPush('ai', d.reply, {ar: d.reply_ar, corrections: d.corrections, say: d.say});
-      if (state.autoSpeak) { try { speak(d.reply, 'en-US'); } catch (e) {} }
+      if (state.autoSpeak) { try { if (d.say) speak(d.say, 'en-US'); } catch (e) {} }
       return true;
     }).catch(function (err) {
       chatBusy = false;
@@ -4759,7 +4768,7 @@ function mergeStates(local, remote) {
     chatMicEl.classList.add('rec');
     var host = window.AndroidHost;
     if (host && typeof host.listen === 'function') {
-      try { host.listen('en-US'); } catch (e) { chatMicDone(null); }
+      try { host.listen(chatLang); } catch (e) { chatMicDone(null); }
       return;
     }
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -4770,7 +4779,7 @@ function mergeStates(local, remote) {
     }
     try {
       var rec = new SR();
-      rec.lang = 'en-US';
+      rec.lang = chatLang;
       rec.interimResults = false;
       rec.maxAlternatives = 1;
       rec.onresult = function (ev) {
@@ -4802,9 +4811,11 @@ function mergeStates(local, remote) {
 
   function chatSpeakBox(msg) {
     var box = el('div', 'msg-actions');
+    var spoken = msg.say || msg.text;
+    var spokenLang = msg.say ? 'en-US' : (/[\u0600-\u06FF]/.test(spoken) ? 'ar-EG' : 'en-US');
     var b1 = el('button', 'mini', '<svg class="i"><use href="#i-sound"></use></svg> اسمعها');
     b1.type = 'button';
-    b1.addEventListener('click', function () { chatSay(msg.text, b1); });
+    b1.addEventListener('click', function () { try { speak(spoken, spokenLang, b1); } catch (e) {} });
     box.appendChild(b1);
     if (msg.say) {
       var b2 = el('button', 'mini', '<svg class="i"><use href="#i-mic"></use></svg> انطقها');
@@ -4850,6 +4861,12 @@ function mergeStates(local, remote) {
         ar.textContent = m.ar;
         bubble.appendChild(ar);
       }
+      if (m.say) {
+        var en = el('div', 'chat-en');
+        en.setAttribute('dir', 'ltr');
+        en.textContent = m.say;
+        bubble.appendChild(en);
+      }
       if (m.corrections && m.corrections.length) {
         var c = el('div', 'corr');
         for (var j = 0; j < m.corrections.length; j++) {
@@ -4891,7 +4908,21 @@ function mergeStates(local, remote) {
     chatSend();
   }
 
+  function chatCleanNames() {
+    var changed = false;
+    for (var i = 0; i < chatStore.msgs.length; i++) {
+      var m = chatStore.msgs[i];
+      if (!m || m.role === 'me' || !m.text) continue;
+      var fixed = String(m.text).replace(/^((?:hey|hi|hello)[\s,!]+)([A-Z][A-Za-z'\u2019-]{1,20})([,!])/i, function (whole, greet, name) {
+        return name.toLowerCase() === 'mohamed' ? whole : greet.replace(/[,!]\s*$/, '') + '!';
+      });
+      if (fixed !== m.text) { m.text = fixed; changed = true; }
+    }
+    if (changed) saveChatStore();
+  }
+
   function chatOnOpen() {
+    chatCleanNames();
     renderChat();
     if (!signedIn()) { chatFail({status: 401}); return; }
     var tk = todayKey();
@@ -4903,6 +4934,20 @@ function mergeStates(local, remote) {
     }
   }
 
+  function chatPaintLang() {
+    if (!chatLangEl) return;
+    chatLangEl.textContent = chatLang === 'ar-EG' ? 'عربي' : 'English';
+    chatLangEl.setAttribute('aria-label', 'لغة الميك: ' + (chatLang === 'ar-EG' ? 'عربي' : 'إنجليزي'));
+    chatLangEl.classList.toggle('en', chatLang === 'en-US');
+  }
+  if (chatLangEl) {
+    chatLangEl.addEventListener('click', function () {
+      chatLang = chatLang === 'ar-EG' ? 'en-US' : 'ar-EG';
+      try { localStorage.setItem(CHAT_LANG_KEY, chatLang); } catch (e) {}
+      chatPaintLang();
+    });
+    chatPaintLang();
+  }
   if (chatSendEl) chatSendEl.addEventListener('click', chatSend);
   if (chatMicEl) chatMicEl.addEventListener('click', function () { chatMicStart(chatMicFill); });
   if (chatInputEl) chatInputEl.addEventListener('keydown', function (ev) {
