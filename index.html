@@ -5340,6 +5340,10 @@ function mergeGate(a, b) {
     var pool = reviewPool();
     var ahead = bucketKeys('twenty');
     reviewBuckets.innerHTML = '';
+    var startWrap = document.getElementById('reviewStart');
+    var inSession = !!(r.ids.length && r.idx < r.ids.length);
+    if (startWrap) startWrap.hidden = inSession;
+    if (inSession) return;   /* he is reviewing: nothing sits above his card */
 
     if (r.ids.length) {
       var again = el('button', 'btn btn-ghost btn-sm');
@@ -5400,7 +5404,7 @@ function mergeGate(a, b) {
     var i;
     var dueNow = dueCount();
     reviewMeta.textContent = r.ids.length
-      ? (gx(num(r.ids.length) + ' كارت في الجلسة', num(r.ids.length) + ' cards in this set'))
+      ? (num(Math.min(r.idx + 1, r.ids.length)) + ' من ' + num(r.ids.length))
       : (pool.length ? (num(pool.length) + ' كارت متاح' + (dueNow ? ' · ' + num(dueNow) + ' مستحق النهاردة' : '')) : 'مفيش كروت');
     renderBuckets();
 
