@@ -1,7 +1,7 @@
 {
- "version": 64,
+ "version": 65,
  "updated": "2026-12-20",
- "count": 830,
+ "count": 858,
  "categories": [
   {
    "id": "basics",
@@ -66,6 +66,10 @@
   {
    "id": "food",
    "ar": "الأكل والمطعم"
+  },
+  {
+   "id": "hobbies",
+   "ar": "الهوايات وأوقات الفراغ"
   }
  ],
  "words": [
@@ -8758,6 +8762,286 @@
    "exAr": "بفضل الدفع عند الاستلام.",
    "cat": "shopping",
    "sub": "التسوق أونلاين",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "hobby",
+   "ar": "هواية",
+   "exEn": "My hobby is reading.",
+   "exAr": "هوايتي هي القراءة.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "free time",
+   "ar": "وقت الفراغ",
+   "exEn": "I read in my free time.",
+   "exAr": "بقرا في وقت فراغي.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "leisure",
+   "ar": "وقت الترفيه والراحة",
+   "exEn": "Reading is my favorite leisure activity.",
+   "exAr": "القراءة هي نشاط الراحة المفضل عندي.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "relax",
+   "ar": "يسترخي ويرتاح",
+   "exEn": "I relax at home on Friday.",
+   "exAr": "برتاح في البيت يوم الجمعة.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "activity",
+   "ar": "نشاط",
+   "exEn": "Gardening is a fun activity.",
+   "exAr": "البستنة نشاط ممتع.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "collect",
+   "ar": "يجمع (حاجات هواية)",
+   "exEn": "I collect old coins.",
+   "exAr": "بجمع عملات قديمة.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "draw",
+   "ar": "يرسم بالقلم",
+   "exEn": "She draws faces with a pencil.",
+   "exAr": "بترسم وشوش بالقلم.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "paint",
+   "ar": "يرسم بالألوان أو يدهن",
+   "exEn": "He paints the wall with a brush.",
+   "exAr": "بيدهن الحيطة بالفرشة.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "sing",
+   "ar": "يغني",
+   "exEn": "We sing together on Sundays.",
+   "exAr": "بنغني مع بعض يوم الأحد.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "dance",
+   "ar": "يرقص",
+   "exEn": "They dance at the party.",
+   "exAr": "بيرقصوا في الحفلة.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "play chess",
+   "ar": "يلعب شطرنج",
+   "exEn": "My father taught me to play chess.",
+   "exAr": "أبويا علمني ألعب شطرنج.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "play cards",
+   "ar": "يلعب ورق",
+   "exEn": "We play cards after dinner.",
+   "exAr": "بنلعب ورق بعد العشا.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "gardening",
+   "ar": "البستنة والعناية بالزرع",
+   "exEn": "Gardening makes me feel calm.",
+   "exAr": "البستنة بتخليني هادي.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "cooking",
+   "ar": "الطبخ",
+   "exEn": "Cooking is my favorite hobby.",
+   "exAr": "الطبخ هوايتي المفضلة.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "baking",
+   "ar": "عمل الحلويات والخبز في الفرن",
+   "exEn": "She is baking a cake for us.",
+   "exAr": "بتعمل تورتة لينا في الفرن.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "photography",
+   "ar": "التصوير",
+   "exEn": "Photography takes a good eye.",
+   "exAr": "التصوير عايز عين شاطرة.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "reading",
+   "ar": "القراءة",
+   "exEn": "Reading before bed helps me sleep.",
+   "exAr": "القراءة قبل النوم بتساعدني أنام.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "writing",
+   "ar": "الكتابة",
+   "exEn": "Writing in a notebook clears my head.",
+   "exAr": "الكتابة في نوتة بتفضي دماغي.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "travel",
+   "ar": "السفر",
+   "exEn": "I love travel and new places.",
+   "exAr": "بحب السفر والأماكن الجديدة.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "camping",
+   "ar": "التخييم",
+   "exEn": "We go camping in the desert.",
+   "exAr": "بنروح نخيم في الصحرا.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "fishing",
+   "ar": "صيد السمك",
+   "exEn": "Fishing needs a lot of patience.",
+   "exAr": "صيد السمك عايز صبر كتير.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "cycling",
+   "ar": "ركوب الدراجة",
+   "exEn": "Cycling every morning keeps me fit.",
+   "exAr": "ركوب الدراجة كل صبح بيخليني رشيق.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "shopping",
+   "ar": "التسوق",
+   "exEn": "Shopping is her way to relax.",
+   "exAr": "التسوق هو طريقتها إنها ترتاح.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "knitting",
+   "ar": "التريكو والحياكة",
+   "exEn": "My grandmother is knitting a scarf.",
+   "exAr": "تيتا بتعمل شال تريكو.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "gaming",
+   "ar": "الألعاب الإلكترونية",
+   "exEn": "Gaming late at night is tiring.",
+   "exAr": "الألعاب بالليل متأخر بتتعب.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "puzzles",
+   "ar": "ألغاز وبازل",
+   "exEn": "We solve a puzzle on rainy days.",
+   "exAr": "بنحل بازل في أيام المطر.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "picnic",
+   "ar": "نزهة في الهوا الطلق",
+   "exEn": "We had a picnic in the park.",
+   "exAr": "عملنا نزهة في الحديقة.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "recharge your batteries",
+   "ar": "تشحن طاقتك وتستعيد نشاطك بعد التعب",
+   "exEn": "I rest on the weekend to recharge my batteries.",
+   "exAr": "برتاح في الويك إند عشان أشحن طاقتي.",
+   "cat": "hobbies",
+   "sub": "الهوايات وأوقات الفراغ",
    "kind": "expression",
    "src": "taleek"
   }
