@@ -1084,7 +1084,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v13-2026-12-21';
+  var APP_BUILD = 'v14-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -4483,7 +4483,7 @@ function mergeGate(a, b) {
         var sid = SOURCES[s].id;
         var list = srcWordList(sid);
         totalAll += list.length;
-        var leftAll = leftIn(list);
+        var leftAll = sheetMode === 'practice' ? prLearned(list) : leftIn(list);
         leftTotal += leftAll;
         var row = el('button', 'src-row', '');
         row.type = 'button';
@@ -4495,15 +4495,20 @@ function mergeGate(a, b) {
         grid.appendChild(row);
       }
 
-      if (subEl) subEl.textContent = gx('فاضل ' + num(leftTotal) + ' من ' + num(totalAll) + ' كلمة في ' + num(SOURCES.length) + ' كتب',
-                                        leftTotal + ' left of ' + totalAll + ' words in ' + SOURCES.length + ' books');
+      if (subEl) subEl.textContent = sheetMode === 'practice'
+        ? gx(num(leftTotal) + ' كارت محفوظ للتمرين في ' + num(SOURCES.length) + ' كتب', num(leftTotal) + ' learned cards to practise in ' + SOURCES.length + ' books')
+        : gx('فاضل ' + num(leftTotal) + ' من ' + num(totalAll) + ' كلمة في ' + num(SOURCES.length) + ' كتب',
+             leftTotal + ' left of ' + totalAll + ' words in ' + SOURCES.length + ' books');
       if (noteEl) noteEl.textContent = '';
     } else if (sheetStep === 'kind') {
       if (backBtn) backBtn.hidden = false;
       if (titleEl) titleEl.textContent = srcLabel(sheetSrc) || 'الأقسام';
       var kc = kindCounts(sheetSrc);
       var rows = [];
-      var kcLeft = {expression: leftIn(srcWordList(sheetSrc, 'expression')), word: leftIn(srcWordList(sheetSrc, 'word'))};
+      var kcLeft = {
+        expression: sheetMode === 'practice' ? prLearned(srcWordList(sheetSrc, 'expression')) : leftIn(srcWordList(sheetSrc, 'expression')),
+        word: sheetMode === 'practice' ? prLearned(srcWordList(sheetSrc, 'word')) : leftIn(srcWordList(sheetSrc, 'word'))
+      };
       if (kc.expression) rows.push({k: 'expression', t: 'المصطلحات', d: 'جمل وتعبيرات كاملة بتتقال في الكلام', n: kcLeft.expression});
       if (kc.word) rows.push({k: 'word', t: 'الكلمات', d: 'كلمات مفردة ومعناها', n: kcLeft.word});
       for (var r = 0; r < rows.length; r++) {
@@ -4516,8 +4521,10 @@ function mergeGate(a, b) {
           + '<span class="kn">' + num(rows[r].n) + '</span>';
         grid.appendChild(kr);
       }
-      if (subEl) subEl.textContent = gx('فاضل ' + num(kcLeft.expression + kcLeft.word) + ' من ' + num(kc.expression + kc.word) + ' كلمة · اختار النوع',
-                                        (kcLeft.expression + kcLeft.word) + ' left of ' + (kc.expression + kc.word) + ' · pick a part');
+      if (subEl) subEl.textContent = sheetMode === 'practice'
+        ? gx(num(kcLeft.expression + kcLeft.word) + ' كارت محفوظ للتمرين · اختار النوع', (kcLeft.expression + kcLeft.word) + ' learned cards to practise · pick a part')
+        : gx('فاضل ' + num(kcLeft.expression + kcLeft.word) + ' من ' + num(kc.expression + kc.word) + ' كلمة · اختار النوع',
+             (kcLeft.expression + kcLeft.word) + ' left of ' + (kc.expression + kc.word) + ' · pick a part');
       if (noteEl) noteEl.textContent = '';
     } else {
       if (backBtn) backBtn.hidden = false;
@@ -4528,6 +4535,15 @@ function mergeGate(a, b) {
       var tiles = [{id: 'all', ar: 'كل ' + (kindLabel(sheetKind) || srcLabel(sheetSrc) || 'الكلمات')}].concat(secs);
       for (var i2 = 0; i2 < tiles.length; i2++) {
         var t = tiles[i2], n = catCount(t.id, sheetSrc, sheetKind), kn = catKnown(t.id, sheetSrc, sheetKind);
+        if (sheetMode === 'practice') {
+          var plist2 = srcWordList(sheetSrc, sheetKind), pn2 = 0;
+          for (var pk = 0; pk < plist2.length; pk++) {
+            if (t.id !== 'all' && plist2[pk].cat !== t.id) continue;
+            if (state.known[keyOf(plist2[pk])]) pn2++;
+          }
+          n = plist2.filter(function (w2) { return t.id === 'all' || w2.cat === t.id; }).length;
+          kn = pn2;
+        }
         var pct = n ? Math.round((kn / n) * 100) : 0;
         var b = el('button', 'cat-tile', '');
         b.type = 'button';
@@ -4539,7 +4555,10 @@ function mergeGate(a, b) {
         grid.appendChild(b);
       }
       var sheetAll = catCount('all', sheetSrc, sheetKind), sheetLeft = sheetAll - catKnown('all', sheetSrc, sheetKind);
-      if (subEl) subEl.textContent = gx('فاضل ' + num(sheetLeft) + ' من ' + num(sheetAll), sheetLeft + ' left of ' + sheetAll)
+      if (sheetMode === 'practice') sheetLeft = prLearned(srcWordList(sheetSrc, sheetKind));
+      if (subEl) subEl.textContent = (sheetMode === 'practice'
+          ? gx(num(sheetLeft) + ' كارت محفوظ للتمرين', sheetLeft + ' learned cards to practise')
+          : gx('فاضل ' + num(sheetLeft) + ' من ' + num(sheetAll), sheetLeft + ' left of ' + sheetAll))
         + (sheetKind === 'expression' ? ' مصطلح · ' : ' كلمة · ') + num(secs.length) + ' قسم';
       if (noteEl) noteEl.textContent = '';
     }
@@ -5767,17 +5786,26 @@ function mergeGate(a, b) {
   var prStartBtn = document.getElementById('prStart');
   var prArea = document.getElementById('prArea');
 
+  /* practice asks only about cards he has marked as learned: a word he has
+     not learned is never a question, and never fills a choice either */
   function prPool() {
     var out = [];
     var src = pr.src || 'taleek';
     var pool = srcWordList(src, pr.kind || 'all');
     for (var i = 0; i < pool.length; i++) {
       var w = pool[i];
+      if (!state.known[keyOf(w)]) continue;
       if (pr.cat !== 'all' && w.cat !== pr.cat) continue;
       if (pr.sub && w.sub !== pr.sub) continue;
       out.push(w);
     }
     return out;
+  }
+
+  function prLearned(list) {
+    var n = 0;
+    for (var i = 0; i < list.length; i++) if (state.known[keyOf(list[i])]) n++;
+    return n;
   }
 
   function prBlank(w) {
@@ -5816,6 +5844,9 @@ function mergeGate(a, b) {
     var poolBlank = [], k;
     for (k = 0; k < pool.length; k++) if (prBlank(pool[k])) poolBlank.push(pool[k]);
     var types = pr.mode === 'mix' ? ['choice', 'spell', 'listen', 'blank'] : [pr.mode];
+    /* a choice needs a second learned card to be a choice */
+    if (pool.length < 2) types = types.filter(function (t) { return t !== 'choice'; });
+    if (!types.length) types = ['spell'];
     var picked = prShuffle(pool.slice());
     var qs = [], i = 0;
     for (i = 0; i < count; i++) {
@@ -5828,7 +5859,7 @@ function mergeGate(a, b) {
       if (!w) w = picked[i % picked.length];
       var q = {w: w, type: t, dir: dir};
       if (t === 'choice') {
-        var others = prPick(pool, 3, w);
+        var others = prPick(pool, Math.min(3, pool.length - 1), w);
         var opts = others.slice();
         opts.push(w);
         q.opts = prShuffle(opts);
@@ -5847,9 +5878,13 @@ function mergeGate(a, b) {
     var title = srcLabel(src) || 'المكتبة';
     if (kind !== 'all' && src !== 'terms') title += ' · ' + kindLabel(kind);
     if (id !== 'all' && catLabel(id)) title += ' › ' + catLabel(id);
-    var meta = id === 'all'
-      ? num(n) + (kind === 'expression' ? ' مصطلح · ' : ' كلمة · ') + num(srcSections(src, kind).length) + ' قسم'
-      : num(n) + (kind === 'expression' ? ' مصطلح' : ' كلمة') + (pr.sub ? ' · ' + pr.sub : '');
+    var learned = prLearned(srcWordList(src, kind).filter(function (w) {
+      if (id !== 'all' && w.cat !== id) return false;
+      if (pr.sub && w.sub !== pr.sub) return false;
+      return true;
+    }));
+    var meta = gx(num(learned) + ' كارت محفوظ للتمرين', num(learned) + ' learned to practise')
+      + (id === 'all' ? ' · ' + num(srcSections(src, kind).length) + ' قسم' : '');
     practiceDecks.innerHTML = '';
     var b = collCard(title, meta, 'prCollBtn');
     b.addEventListener('click', function () { openSheet('practice'); });
@@ -5878,7 +5913,7 @@ function mergeGate(a, b) {
     practiceSubs.appendChild(all);
     for (i = 0; i < subs.length; i++) {
       var n = 0, k;
-      for (k = 0; k < plist.length; k++) if (plist[k].cat === pr.cat && plist[k].sub === subs[i]) n++;
+      for (k = 0; k < plist.length; k++) if (plist[k].cat === pr.cat && plist[k].sub === subs[i] && state.known[keyOf(plist[k])]) n++;
       var b = el('button', 'deck', esc(subs[i]) + '<span class="n">' + num(n) + '</span>');
       b.type = 'button';
       b.setAttribute('data-psub', subs[i]);
@@ -5892,7 +5927,19 @@ function mergeGate(a, b) {
 
   function prStart() {
     var pool = prPool();
-    if (pool.length < 4) { toast('محتاج ٤ كروت على الأقل في القسم ده'); return; }
+    var wantsChoice = pr.mode === 'choice' || pr.mode === 'mix';
+    if (!pool.length) {
+      pr.active = false;
+      renderPractice();
+      toast('مفيش كروت حفظتها في القسم ده لسه');
+      return;
+    }
+    if (wantsChoice && pr.mode === 'choice' && pool.length < 2) {
+      pr.active = false;
+      renderPractice();
+      toast('اختيار من متعدد محتاج كارتين محفوظين على الأقل');
+      return;
+    }
     pr.qs = prBuild(Math.min(10, pool.length));
     pr.i = 0; pr.score = 0; pr.active = true; pr.typing = false;
     renderPractice();
@@ -5931,8 +5978,11 @@ function mergeGate(a, b) {
     if (!pr.active) {
       var pool = prPool();
       prArea.appendChild(el('div', 'pr-empty',
-        pool.length ? ('القسم ده فيه ' + num(pool.length) + ' كارت جاهزين للتمرين. اختار نوع التمرين من فوق واضغط ابدأ.')
-                    : 'مفيش كروت في القسم ده.'));
+        pool.length
+          ? gx('التمارين بتجيب الكروت اللي حفظتها بس · ' + num(pool.length) + ' كارت محفوظ في القسم ده. اختار نوع التمرين واضغط ابدأ.',
+               'Practice only uses the cards you have learned · ' + num(pool.length) + ' learned here. Pick a type and start.')
+          : gx('التمارين بتجيب الكروت اللي حفظتها بس، ومفيش كارت محفوظ في القسم ده لسه. احفظ كروت من الكتاب الأول وهتلاقيها هنا.',
+               'Practice only uses the cards you have learned, and none are learned in this section yet. Learn a few cards in the book first.')));
       return;
     }
     if (pr.i >= pr.qs.length) { prArea.appendChild(prResult()); return; }
