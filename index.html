@@ -1196,7 +1196,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v25-2026-12-21';
+  var APP_BUILD = 'v26-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -1304,7 +1304,10 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     if (lr && typeof lr === 'object') {
       for (var day in lr) if (Object.prototype.hasOwnProperty.call(lr, day)) state.learned[day] = ownMap(lr[day]);
     }
-    if (state.practice && typeof state.practice === 'object') state.practice.days = ownMap(state.practice.days);
+    if (state.practice && typeof state.practice === 'object') {
+      state.practice.days = ownMap(state.practice.days);
+      state.practice.sched = ownMap(state.practice.sched);
+    }
   }
 
   function defaults() {
@@ -1388,6 +1391,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     if (!s.practice.days || typeof s.practice.days !== 'object') s.practice.days = {};
     if (typeof s.practice.sec !== 'number' || s.practice.sec < 0) s.practice.sec = 0;
     if (typeof s.practice.count !== 'number') s.practice.count = 10;
+    if (!s.practice.sched || typeof s.practice.sched !== 'object') s.practice.sched = {};
     if (s.review && typeof s.review !== 'object') s.review = null;
     if (!Array.isArray(s.terms) || !s.terms.length) s.terms = defaults().terms;
     return s;
@@ -4405,6 +4409,7 @@ function mergeGate(a, b) {
     if (!state.practice.days || typeof state.practice.days !== 'object') state.practice.days = {};
     if (typeof state.practice.sec !== 'number' || state.practice.sec < 0) state.practice.sec = 0;
     if (typeof state.practice.count !== 'number') state.practice.count = 10;
+    if (!state.practice.sched || typeof state.practice.sched !== 'object') state.practice.sched = {};
     return state.practice;
   }
 
@@ -6066,11 +6071,55 @@ function mergeGate(a, b) {
   var prStartBtn = document.getElementById('prStart');
   var prArea = document.getElementById('prArea');
 
+  /* practice keeps its own distance per word, the same shape as review but a
+     separate record: a word he nails here never pulls its review date, and a
+     review never pushes a practice word away. one day, three, a week, two
+     weeks, a month, and the month is the end of the road. */
+  var PR_LADDER = [1, 3, 7, 14, 30];
+
+  function prSched() {
+    var p = practiceState();
+    if (!p.sched || typeof p.sched !== 'object') p.sched = {};
+    return p.sched;
+  }
+
+  function prEntry(w) {
+    var bag = prSched(), k = keyOf(w);
+    var e = has(bag, k) ? bag[k] : null;
+    if (!e || typeof e !== 'object') e = bag[k] = {step: 0, due: '', last: ''};
+    if (typeof e.step !== 'number' || e.step < 0) e.step = 0;
+    if (typeof e.due !== 'string') e.due = '';
+    if (typeof e.last !== 'string') e.last = '';
+    return e;
+  }
+
+  /* a right answer walks one rung up, a wrong one puts the word back to
+     tomorrow and starts the climb again */
+  function prBump(w, right) {
+    var e = prEntry(w), t = todayKey();
+    if (!right) {
+      e.step = 0;
+      e.due = addDaysKey(1);
+      e.last = t;
+      return e;
+    }
+    e.step = Math.min(e.step + 1, PR_LADDER.length);
+    e.due = addDaysKey(PR_LADDER[e.step - 1]);
+    e.last = t;
+    return e;
+  }
+
+  function prDueOn(w) {
+    var bag = prSched(), k = keyOf(w);
+    var e = has(bag, k) ? bag[k] : null;
+    return (e && typeof e.due === 'string') ? e.due : '';
+  }
+
   /* practice asks only about cards he has marked as learned: a word he has
      not learned is never a question, and never fills a choice either */
-  function prPool() {
+  function prBasePool() {
     var out = [];
-    var src = pr.src || 'taleek';
+    var src = pr.src || 'all';
     var pool = srcWordList(src, pr.kind || 'all');
     for (var i = 0; i < pool.length; i++) {
       var w = pool[i];
@@ -6080,6 +6129,26 @@ function mergeGate(a, b) {
       out.push(w);
     }
     return out;
+  }
+
+  /* what has come round again today */
+  function prPool() {
+    var base = prBasePool(), out = [], t = todayKey(), i;
+    for (i = 0; i < base.length; i++) if (prDueOn(base[i]) <= t) out.push(base[i]);
+    return out;
+  }
+
+  /* nothing due is not a dead end: the nearest words come up instead */
+  function prSoonest() {
+    var base = prBasePool();
+    base.sort(function (a, b) {
+      var da = prDueOn(a) || '', db = prDueOn(b) || '';
+      if (da === db) return 0;
+      if (!da) return -1;
+      if (!db) return 1;
+      return da < db ? -1 : 1;
+    });
+    return base;
   }
 
   function prLearned(list) {
@@ -6179,6 +6248,7 @@ function mergeGate(a, b) {
   function prStartLabel() {
     var pool = prPool();
     var n = prCountN();
+    if (!pool.length) pool = prSoonest();
     if (!pool.length) return gx('ابدأ التمرين', 'Start the set');
     var room = pr.mode === 'blank' ? prBlankPool(pool).length : pool.length;
     if (n === 0) return gx('ابدأ التمرين · كل اللي حفظته (' + num(room) + ')', 'Start the set · all ' + room);
@@ -6282,7 +6352,11 @@ function mergeGate(a, b) {
       if (pr.sub && w.sub !== pr.sub) return false;
       return true;
     }));
-    var meta = gx(num(learned) + ' كارت محفوظ للتمرين', num(learned) + ' learned to practise')
+    var due = prPool().length;
+    var meta = (due < learned
+        ? gx(num(due) + ' مستحق للتمرين النهاردة · ' + num(learned) + ' كارت محفوظ',
+             num(due) + ' due to practise today · ' + learned + ' learned')
+        : gx(num(learned) + ' كارت محفوظ للتمرين', num(learned) + ' learned to practise'))
       + (id === 'all' ? ' · ' + num(srcSections(src, kind).length) + ' قسم' : '');
     practiceDecks.innerHTML = '';
     var b = collCard(title, meta, 'prCollBtn');
@@ -6326,6 +6400,11 @@ function mergeGate(a, b) {
 
   function prStart(poolArg) {
     var pool = (poolArg && poolArg.length) ? poolArg : prPool();
+    var ahead = false;
+    if (!pool.length && !poolArg) {
+      pool = prSoonest();
+      ahead = pool.length > 0;
+    }
     var wantsChoice = pr.mode === 'choice' || pr.mode === 'mix';
     if (!pool.length) {
       pr.active = false;
@@ -6345,6 +6424,7 @@ function mergeGate(a, b) {
     if (!size) size = Math.min(want > 0 ? want : room, pool.length);
     pr.qs = prBuild(size, pool);
     pr.i = 0; pr.score = 0; pr.active = true; pr.typing = false;
+    if (ahead) toast(gx('مفيش حاجة مستحقة النهاردة، جبتلك أقرب الكلمات', 'nothing is due today, so the nearest words came up'));
     renderPractice();
     if (prArea) prArea.scrollIntoView({block: 'start', behavior: 'smooth'});
   }
@@ -6515,12 +6595,15 @@ function mergeGate(a, b) {
             if (right) {
               b.className += ' ok';
               showAnswer(true, answerText(opt));
+              prBump(w, true);
+              save();
               advanceSoon(true);
               return;
             }
             b.className += ' bad';
             missed = true;
             noteWrong(keyOf(w));
+            prBump(w, false);
             save();
             for (var y = 0; y < btns.length; y++) if (q.opts[y] === w) btns[y].className += ' ok';
             showAnswer(false, answerText(opt));
@@ -6569,6 +6652,7 @@ function mergeGate(a, b) {
       var val = input.value;
       if (!normAnswer(val)) { toast(gx('اكتب إجابتك الأول', 'Type your answer first')); return; }
       if (normAnswer(val) === answerNorm) {
+        if (!missed) { prBump(w, true); save(); }
         showAnswer(true, val);
         check.style.display = 'none';
         skip.style.display = 'none';
@@ -6580,6 +6664,7 @@ function mergeGate(a, b) {
       }
       missed = true;
       noteWrong(keyOf(w));
+      prBump(w, false);
       save();
       showAnswer(false, val);
       enterHold();
@@ -6615,6 +6700,7 @@ function mergeGate(a, b) {
       if (holding) return;
       missed = true;
       noteWrong(keyOf(w));
+      prBump(w, false);
       save();
       showAnswer(false, '');
       enterHold();
