@@ -1087,7 +1087,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v15-2026-12-21';
+  var APP_BUILD = 'v16-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -5525,8 +5525,11 @@ function mergeGate(a, b) {
     reviewBuckets.innerHTML = '';
     var startWrap = document.getElementById('reviewStart');
     var inSession = !!(r.ids.length && r.idx < r.ids.length);
-    if (startWrap) startWrap.hidden = inSession;
-    if (inSession) return;   /* he is reviewing: nothing sits above his card */
+    /* a finished set carries its own way back in, so the panel above stays
+       out of the way then too: one way back in, never two */
+    var finished = !!(r.ids.length && r.idx >= r.ids.length);
+    if (startWrap) startWrap.hidden = inSession || finished;
+    if (inSession || finished) return;   /* nothing sits above his card */
 
     if (r.ids.length) {
       var again = el('button', 'btn btn-ghost btn-sm');
@@ -5581,6 +5584,30 @@ function mergeGate(a, b) {
     renderReview();
   }
 
+  /* a set that runs out is topped up, never ended: first the learned cards he
+     has not met in this set, then new cards from the book he is working in */
+  function growReview() {
+    var r = ensureReview();
+    var seen = Object.create(null), i, k;
+    for (i = 0; i < r.ids.length; i++) seen[r.ids[i]] = 1;
+    var more = reviewPool().filter(function (x) { return !seen[x]; });
+    if (!more.length) {
+      var all = allCards();
+      var fresh = [];
+      for (i = 0; i < all.length; i++) {
+        k = all[i].key;
+        if (seen[k] || state.known[k]) continue;
+        fresh.push(k);
+      }
+      more = seededShuffle(fresh, hashSeed(todayKey() + '#' + r.ids.length)).slice(0, 20);
+    }
+    if (!more.length) return false;
+    r.ids = r.ids.concat(more);
+    r.size = r.ids.length;
+    save();
+    return true;
+  }
+
   function renderReview() {
     var pool = reviewPool();
     var r = ensureReview();
@@ -5604,7 +5631,13 @@ function mergeGate(a, b) {
       }
       return;
     }
-    if (r.idx >= total) { reviewArea.appendChild(reviewDone(total)); return; }
+    if (r.idx >= total) {
+      /* the set ran out: top it up and carry on, so the review never ends
+         while there is still something to learn */
+      if (growReview()) { renderReview(); return; }
+      reviewArea.appendChild(reviewDone(total));
+      return;
+    }
 
     var found = wordByKey(r.ids[r.idx]);
     if (!found) {
