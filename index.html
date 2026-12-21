@@ -1103,7 +1103,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v17-2026-12-21';
+  var APP_BUILD = 'v18-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -5634,17 +5634,32 @@ function mergeGate(a, b) {
   function paintReviewStats() {
     var box = document.getElementById('reviewStats');
     if (!box) return;
-    var t = todayKey();
-    var n = (state.rv && state.rv[t]) ? state.rv[t] : 0;
+    var n = reviewedToday();
     box.innerHTML = '<span><b>' + num(learnedTotal()) + '</b> ' + gx('كارت حفظته', 'learned') + '</span>'
       + '<span><b>' + num(n) + '</b> ' + gx('كارت راجعته النهاردة', 'reviewed today') + '</span>';
+  }
+
+  /* how many he has reviewed today. the counter arrived after he had already
+     been reviewing, so the first time it is asked for it starts from where
+     today's set already stands instead of from zero */
+  function reviewedToday() {
+    var t = todayKey();
+    if (state.rv && typeof state.rv[t] === 'number') return state.rv[t];
+    var r = state.review;
+    if (r && r.date === t && Array.isArray(r.ids) && r.idx > 0) {
+      if (!state.rv || typeof state.rv !== 'object') state.rv = {};
+      state.rv[t] = Math.min(r.idx, r.ids.length);
+      save();
+      return state.rv[t];
+    }
+    return 0;
   }
 
   /* one card reviewed, counted once, on the day it happened */
   function noteReviewed() {
     var t = todayKey();
     if (!state.rv || typeof state.rv !== 'object') state.rv = {};
-    state.rv[t] = (state.rv[t] || 0) + 1;
+    state.rv[t] = reviewedToday() + 1;
     var ks = Object.keys(state.rv).sort();
     while (ks.length > 90) { delete state.rv[ks.shift()]; }
   }
