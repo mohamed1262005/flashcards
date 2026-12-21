@@ -247,6 +247,9 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .nav-btn:disabled{opacity:.35;cursor:default}
 .nav-btn svg.i{width:17px;height:17px}
 .counter{font-size:13px;color:var(--muted)}
+.rv-stats{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:12.5px;margin:-2px 2px 10px}
+.rv-stats b{color:var(--ink);font-weight:700;font-size:13px}
+.nav .rv-stop{font-size:12.5px;padding:6px 12px;min-height:34px}
 
 /* done panel */
 .done{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:34px 22px;text-align:center;margin-bottom:14px}
@@ -721,6 +724,8 @@ html,body{max-width:100%;overflow-x:clip}
   .books{grid-template-columns:1fr 1fr}
 }
 @media (min-width:1200px){
+  /* a slightly wider rail keeps two book cards per row readable */
+  #paneCards:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(280px,360px)}
   .tabs{min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
   .tab{padding:10px 12px;font-size:12.5px}
   .books{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -734,6 +739,16 @@ html,body{max-width:100%;overflow-x:clip}
 .lib-card .book{min-height:42px;padding:8px 11px;border-radius:13px;box-shadow:none;background:var(--surface)}
 .lib-card .book-name{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .lib-card .book-n{font-size:11.5px;flex:none}
+/* on a laptop the library is a grid of books, not one long column of them:
+   the book he is in takes a full row with its two parts under it, and the
+   rest sit two to a row */
+@media (min-width:1024px){
+  .lib-card .books{grid-template-columns:1fr 1fr;gap:7px;align-items:start}
+  .lib-card .book.on{grid-column:1 / -1}
+  .lib-card .lib-parts,.lib-card .lib-secs-link{grid-column:1 / -1}
+  .lib-card .book{min-height:46px}
+  .lib-card .book-name{white-space:normal;line-height:1.25;overflow-wrap:anywhere}
+}
 
 .lib-parts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:-2px 0 4px;padding:0 1px}
 .lib-part{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid var(--line);background:var(--surface-2);border-radius:11px;padding:7px 9px;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s ease,border-color .15s ease}
@@ -974,6 +989,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
       <h2>المراجعة</h2>
       <div class="meta" id="reviewMeta">٠ كارت</div>
     </div>
+    <div class="rv-stats" id="reviewStats"></div>
     <div class="progress"><i id="reviewBar"></i></div>
 
     <div class="pick" id="reviewStart">
@@ -1087,7 +1103,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v16-2026-12-21';
+  var APP_BUILD = 'v17-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -1189,6 +1205,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     state.edits = ownMap(state.edits);
     state.media = ownMap(state.media);
     state.history = ownMap(state.history);
+    state.rv = ownMap(state.rv);
     var lr = state.learned;
     state.learned = Object.create(null);
     if (lr && typeof lr === 'object') {
@@ -1208,6 +1225,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
       srs: {},
       goal: 8,
       history: {},
+      rv: {},
       reminder: {on: false, hour: 20, last: ''},
       edits: {},
       hidden: {},
@@ -1238,6 +1256,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     if (!s.edits || typeof s.edits !== 'object') s.edits = {};
     if (typeof s.goal !== 'number' || s.goal < 5 || s.goal > 50) s.goal = 8;
     if (!s.history || typeof s.history !== 'object') s.history = {};
+    if (!s.rv || typeof s.rv !== 'object') s.rv = {};
     if (!s.reminder || typeof s.reminder !== 'object') s.reminder = {on: false, hour: 20, last: ''};
     if (!s.hidden || typeof s.hidden !== 'object') s.hidden = {};
     if (!s.media || typeof s.media !== 'object') s.media = {};
@@ -1381,6 +1400,11 @@ function mergeStates(local, remote) {
   var hk = Object.create(null);
   [(R.history || {}), (L.history || {})].forEach(function (m) { for (var k in m) if (Object.prototype.hasOwnProperty.call(m, k)) hk[k] = 1; });
   for (var k4 in hk) out.history[k4] = Math.max((L.history && L.history[k4]) || 0, (R.history && R.history[k4]) || 0);
+
+  out.rv = {};
+  var vk = Object.create(null);
+  [(R.rv || {}), (L.rv || {})].forEach(function (m) { for (var k in m) if (Object.prototype.hasOwnProperty.call(m, k)) vk[k] = 1; });
+  for (var k5 in vk) out.rv[k5] = Math.max((L.rv && L.rv[k5]) || 0, (R.rv && R.rv[k5]) || 0);
 
   out.goal = (typeof L.goal === 'number' && L.goal) ? L.goal : (R.goal || 8);
   out.autoSpeak = (typeof L.autoSpeak === 'boolean') ? L.autoSpeak : (typeof R.autoSpeak === 'boolean' ? R.autoSpeak : true);
@@ -5441,9 +5465,19 @@ function mergeGate(a, b) {
   function ensureReview() {
     var key = todayKey();
     var r = state.review;
-    if (!r || r.date !== key || !Array.isArray(r.ids)) {
-      r = {date: key, size: 0, ids: [], idx: 0, revealed: false};
+    if (!r || !Array.isArray(r.ids)) {
+      r = {date: key, size: 0, ids: [], idx: 0, revealed: false, paused: false};
       state.review = r;
+      save();
+    } else if (r.date !== key) {
+      /* a set he has not finished carries on from the card he stopped on,
+         even on another day: only a finished set starts fresh */
+      if (r.idx >= r.ids.length) {
+        r = {date: key, size: 0, ids: [], idx: 0, revealed: false, paused: false};
+        state.review = r;
+      } else {
+        r.date = key;
+      }
       save();
     }
     if (r.ids.length && WORDS.length) {
@@ -5524,12 +5558,23 @@ function mergeGate(a, b) {
     var ahead = bucketKeys('twenty');
     reviewBuckets.innerHTML = '';
     var startWrap = document.getElementById('reviewStart');
-    var inSession = !!(r.ids.length && r.idx < r.ids.length);
+    var hasSet = !!(r.ids.length && r.idx < r.ids.length);
+    var paused = !!(hasSet && r.paused);
     /* a finished set carries its own way back in, so the panel above stays
        out of the way then too: one way back in, never two */
     var finished = !!(r.ids.length && r.idx >= r.ids.length);
-    if (startWrap) startWrap.hidden = inSession || finished;
-    if (inSession || finished) return;   /* nothing sits above his card */
+    if (startWrap) startWrap.hidden = finished || (hasSet && !paused);
+    if (finished || (hasSet && !paused)) return;   /* nothing sits above his card */
+
+    if (paused) {
+      var goOn = el('button', 'btn btn-primary btn-sm');
+      goOn.type = 'button';
+      goOn.setAttribute('data-bucket', 'resume');
+      goOn.innerHTML = gx('كمّل المراجعة · فاضل ' + num(r.ids.length - r.idx) + ' كارت',
+                          'Continue review · ' + num(r.ids.length - r.idx) + ' left');
+      reviewBuckets.appendChild(goOn);
+      return;
+    }
 
     if (r.ids.length) {
       var again = el('button', 'btn btn-ghost btn-sm');
@@ -5584,23 +5629,34 @@ function mergeGate(a, b) {
     renderReview();
   }
 
-  /* a set that runs out is topped up, never ended: first the learned cards he
-     has not met in this set, then new cards from the book he is working in */
+  /* what he has learned, and what he has reviewed today. both are read from
+     what is stored, so a reload never changes the number */
+  function paintReviewStats() {
+    var box = document.getElementById('reviewStats');
+    if (!box) return;
+    var t = todayKey();
+    var n = (state.rv && state.rv[t]) ? state.rv[t] : 0;
+    box.innerHTML = '<span><b>' + num(learnedTotal()) + '</b> ' + gx('كارت حفظته', 'learned') + '</span>'
+      + '<span><b>' + num(n) + '</b> ' + gx('كارت راجعته النهاردة', 'reviewed today') + '</span>';
+  }
+
+  /* one card reviewed, counted once, on the day it happened */
+  function noteReviewed() {
+    var t = todayKey();
+    if (!state.rv || typeof state.rv !== 'object') state.rv = {};
+    state.rv[t] = (state.rv[t] || 0) + 1;
+    var ks = Object.keys(state.rv).sort();
+    while (ks.length > 90) { delete state.rv[ks.shift()]; }
+  }
+
+  /* the review holds the cards he has learned and nothing else. a set only
+     grows by a card he has learned since it was built; it never borrows a
+     word he has not learned yet */
   function growReview() {
     var r = ensureReview();
-    var seen = Object.create(null), i, k;
+    var seen = Object.create(null), i;
     for (i = 0; i < r.ids.length; i++) seen[r.ids[i]] = 1;
     var more = reviewPool().filter(function (x) { return !seen[x]; });
-    if (!more.length) {
-      var all = allCards();
-      var fresh = [];
-      for (i = 0; i < all.length; i++) {
-        k = all[i].key;
-        if (seen[k] || state.known[k]) continue;
-        fresh.push(k);
-      }
-      more = seededShuffle(fresh, hashSeed(todayKey() + '#' + r.ids.length)).slice(0, 20);
-    }
     if (!more.length) return false;
     r.ids = r.ids.concat(more);
     r.size = r.ids.length;
@@ -5616,11 +5672,16 @@ function mergeGate(a, b) {
     reviewMeta.textContent = r.ids.length
       ? (num(Math.min(r.idx + 1, r.ids.length)) + ' من ' + num(r.ids.length))
       : (pool.length ? (num(pool.length) + ' كارت متاح' + (dueNow ? ' · ' + num(dueNow) + ' مستحق النهاردة' : '')) : 'مفيش كروت');
+    paintReviewStats();
     renderBuckets();
 
     reviewArea.innerHTML = '';
     var total = r.ids.length;
     reviewBar.style.width = (total ? Math.round((Math.min(r.idx, total) / total) * 100) : 0) + '%';
+
+    /* stopped: he is not looking at a card, and the panel above carries the
+       one way back in */
+    if (total && r.paused && r.idx < total) return;
 
     /* a set he picked is a set he can review, even when nothing else is due */
     if (!total) {
@@ -5719,6 +5780,7 @@ function mergeGate(a, b) {
     function gradeAndNext(grade) {
       srsGrade(r.ids[r.idx], grade);
       bumpStreak();
+      noteReviewed();
       r.idx = Math.min(r.idx + 1, total);
       r.revealed = false;
       save();
@@ -5750,6 +5812,17 @@ function mergeGate(a, b) {
     var nav = el('div', 'nav');
     var counter = el('div', 'counter', 'الكارت ' + num(r.idx + 1) + ' من ' + num(total));
     nav.appendChild(counter);
+    var stopBtn = el('button', 'btn btn-ghost btn-sm rv-stop');
+    stopBtn.type = 'button';
+    stopBtn.innerHTML = gx('وقف المراجعة', 'Stop review');
+    stopBtn.addEventListener('click', function () {
+      var rr = ensureReview();
+      rr.paused = true;
+      rr.revealed = false;
+      save();
+      renderReview();
+    });
+    nav.appendChild(stopBtn);
     reviewArea.appendChild(nav);
     lastCardPaint = Date.now();
   }
@@ -5796,7 +5869,8 @@ function mergeGate(a, b) {
       var which = b.getAttribute('data-bucket');
       if (which === 'today') { startReview(reviewPool().length || 20); return; }
       if (which === 'ahead') { startBucket('twenty'); return; }
-      if (which === 'restart') { var rr = ensureReview(); rr.idx = 0; rr.revealed = false; save(); renderReview(); return; }
+      if (which === 'restart') { var rr = ensureReview(); rr.idx = 0; rr.revealed = false; rr.paused = false; save(); renderReview(); return; }
+      if (which === 'resume') { var rp = ensureReview(); rp.paused = false; save(); renderReview(); return; }
       startBucket(which);
     });
   }
