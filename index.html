@@ -1139,7 +1139,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v23-2026-12-21';
+  var APP_BUILD = 'v32-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -4915,9 +4915,12 @@ function mergeGate(a, b) {
     try { renderSyncChip(); } catch (e) {}
     var d = ensureDaily();
     var g = todayGate();
-    if (g.phase === 'review' && g.idx >= g.ids.length) { g.phase = 'ask'; g.revealed = false; save(); }
+    /* this tab is for new cards only: the review queue lives in its own tab,
+       so a gate saved in his state must never turn this card into a grade
+       card with صعب/تمام/سهل. a stale gate is simply ignored here. */
+    if (g.phase !== 'new') { g.phase = 'new'; g.revealed = false; }
 
-    var inReview = g.phase === 'review';
+    var inReview = false;
     var total = inReview ? g.ids.length : d.ids.length;
     var knownCount = d.ids.filter(function (en) { return state.known[en]; }).length;
 
