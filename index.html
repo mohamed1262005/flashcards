@@ -526,7 +526,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
 .kbd-hints{display:none}
 @media (min-width:760px){
   .wrap{max-width:660px;padding:20px 20px 0}
-  #paneReview .actions,#paneReview .nav,#paneReview .mic-block{max-width:680px;margin-inline:auto}
+  #paneReview .actions,#paneReview .nav,#paneReview .mic-block{max-width:620px;margin-inline:auto}
   #paneReview .nav .rv-stop{flex:0 0 auto;min-width:210px}
   .card{min-height:340px}
   .word-ar{font-size:56px}
@@ -551,22 +551,23 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   }
 
   .wrap{
-    max-width:1180px;padding:22px 30px 0;
+    max-width:1080px;padding:16px 40px 20px;
     display:grid;grid-template-columns:minmax(0,1fr) auto;
-    column-gap:26px;align-items:center;
+    column-gap:28px;align-items:center;
   }
-  .top{grid-column:1;grid-row:1;padding:0 0 18px}
-  .tabs{grid-column:2;grid-row:1;margin:0 0 18px;padding:6px;box-shadow:var(--shadow)}
-  .tab{padding:11px 18px;font-size:13.5px}
+  .top{grid-column:1;grid-row:1;padding:0 0 14px}
+  .tabs{grid-column:2;grid-row:1;margin:0 0 14px;padding:5px;box-shadow:var(--shadow)}
+  .tab{padding:9px 15px;font-size:13px}
   .tabs{min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
   .pane,.foot{grid-column:1 / -1}
-  .brand h1{font-size:23px}
-  .brand p{font-size:13px}
-  .brand-mark{width:46px;height:46px;border-radius:14px}
-  .icon-btn{width:46px;height:46px}
+  .brand h1{font-size:22px}
+  /* on a laptop the name is enough: the tagline would run under the icons */
+  .brand p{display:none}
+  .brand-mark{width:44px;height:44px;border-radius:14px}
+  .icon-btn{width:42px;height:42px;border-radius:13px}
 
   /* --- daily cards: one card on the right, one tidy rail on the left --- */
-  #paneCards:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,318px);column-gap:24px;align-items:start}
+  #paneCards:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,330px);column-gap:28px;align-items:start}
   #paneCards > #cardArea{grid-column:1;grid-row:1}
   #paneCards > .books{grid-column:1;grid-row:2}
   #paneCards > .rail{grid-column:2;grid-row:1;align-self:start;display:flex;flex-direction:column;gap:11px;
@@ -590,7 +591,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   .row-head h2{font-size:17px;position:relative;padding-inline-start:15px}
   .row-head h2::before{content:"";position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:99px;background:linear-gradient(160deg,var(--accent),var(--gold))}
   .row-head .meta{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:12px}
-  .progress{height:8px;margin:0 2px 18px}
+  .progress{height:7px;margin:0 2px 16px}
 
   .kbd-hints{display:flex;flex-direction:column;gap:7px;margin:2px 0 4px;
     border:1px dashed var(--line);border-radius:16px;padding:13px 14px;
@@ -600,7 +601,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
     background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 7px;letter-spacing:.3px}
 
   /* --- the card itself: bigger, calmer, softly lit --- */
-  .card{min-height:430px;padding:46px 36px;border-radius:30px;margin-bottom:16px;
+  .card{min-height:clamp(280px,38vh,420px);padding:38px 34px;border-radius:26px;margin-bottom:14px;
     background-image:radial-gradient(120% 80% at 50% -20%, var(--surface-2) 0%, rgba(0,0,0,0) 62%),
       radial-gradient(56% 46% at 104% 106%, var(--accent-soft) 0%, rgba(0,0,0,0) 72%);
     box-shadow:0 26px 62px rgba(13,122,99,.10),0 2px 8px rgba(19,32,25,.05)}
@@ -630,13 +631,13 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   /* width:100% is what makes these panes wide: inside .wrap's grid an item
      with auto inline margins is sized to its content, which is how the review
      card ended up a phone-sized box on a 1366 screen */
-  #paneReview{width:100%;max-width:840px;margin-inline:auto}
+  #paneReview{width:100%;max-width:720px;margin-inline:auto}
   #panePractice{width:100%;max-width:720px;margin-inline:auto}
   #paneTerms{width:100%;max-width:1000px;margin-inline:auto}
   /* the card may use the room; the grade row under it stays a comfortable
      measure instead of spreading to the edges */
-  #paneReview .actions,#paneReview .nav,#paneReview .mic-block{max-width:680px;margin-inline:auto}
-  #paneReview .card{min-height:380px}
+  #paneReview .actions,#paneReview .nav,#paneReview .mic-block{max-width:620px;margin-inline:auto}
+  #paneReview .card{min-height:clamp(260px,36vh,360px)}
   #paneReview .row-head,#panePractice .row-head{margin-bottom:14px}
   .pr-prompt{font-size:34px}
   .pr-prompt.ltr{font-size:26px}
@@ -658,20 +659,47 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
 
 /* shorter laptop screens: keep the whole day's card in one view */
 @media (min-width:1024px) and (max-height:860px){
-  .top{padding:0 0 12px}
-  .tabs{margin:0 0 12px}
-  #paneCards .coll{margin-bottom:10px}
-  .card{min-height:318px;padding:32px 30px;margin-bottom:12px}
-  .word-ar{font-size:64px}
-  .word-en{font-size:52px}
-  .ex-en{font-size:18px}
-  .ex-ar{font-size:15px}
-  .actions{margin-bottom:10px}
-  .actions .btn{min-height:54px;font-size:15px}
-  .word-tools{margin-top:8px}
-  .word-tools .btn{min-height:42px}
-  .nav-btn{padding:6px}
-  .kbd-hints{padding:10px 12px;gap:6px}
+  .wrap{padding-top:10px;padding-bottom:6px}
+  .foot{padding:10px 10px 0;line-height:1.6}
+  .top{padding:0 0 10px}
+  .tabs{margin:0 0 10px}
+  #paneCards .coll{margin-bottom:8px}
+  .card{min-height:clamp(230px,33vh,300px);padding:26px 28px;margin-bottom:10px;border-radius:24px}
+  .word-ar{font-size:60px}
+  .word-en{font-size:48px}
+  .ex-en{font-size:17px}
+  .ex-ar{font-size:14.5px}
+  .actions{margin-bottom:8px}
+  .actions .btn{min-height:50px;font-size:14.5px}
+  .say{margin-top:0;padding:9px 18px;font-size:14px}
+  .word-tools{margin-top:6px}
+  .word-tools .btn{min-height:40px}
+  .nav-btn{padding:5px}
+  .kbd-hints{padding:9px 11px;gap:5px}
+  .row-head{margin-bottom:8px}
+  .progress{margin-bottom:12px}
+  #paneReview .card{min-height:clamp(210px,30vh,280px)}
+  /* the library rail has to fit the same screen as the card: tighter rows,
+     smaller type, and no wasted padding */
+  #paneCards .lib-card{padding:10px 10px 9px;border-radius:16px}
+  #paneCards .lib-head{margin:0 2px 7px}
+  #paneCards .lib-head strong{font-size:13.5px}
+  #paneCards .lib-head em{font-size:11px}
+  #paneCards .lib-card .books{gap:4px}
+  #paneCards .lib-card .book{min-height:32px;padding:4px 9px;border-radius:10px}
+  #paneCards .lib-card .book-name{font-size:12.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #paneCards .lib-card .book-n{font-size:11px}
+  #paneCards .lib-part{padding:4px 8px;font-size:11.5px}
+  #paneCards > .rail{gap:4px}
+  #paneCards > .rail > *{margin-bottom:4px}
+  #paneCards > .rail .btn{min-height:40px;font-size:14px}
+  #paneCards .lib-card{padding:6px 8px 6px}
+  #paneCards .lib-head{margin:0 2px 5px}
+  .foot{padding:2px 10px 0}
+  .top .icon-btn{width:38px;height:38px;border-radius:12px}
+  .brand-mark{width:40px;height:40px;border-radius:12px}
+  .tab{padding:7px 13px;font-size:12.5px}
+  .brand h1{font-size:20px}
 }
 }
 .mode-banner{display:flex;justify-content:center;margin:0 0 10px}
@@ -716,16 +744,10 @@ html[dir=ltr] .lang-btn{font-size:12px}
 /* fluid: the laptop layout only when there is room for it, and never a
    horizontal scrollbar at any width or zoom */
 html,body{max-width:100%;overflow-x:clip}
-.wrap{max-width:min(1180px,100%)}
+.wrap{max-width:min(1080px,100%)}
 .coll-txt{min-width:0}
 .coll-txt strong,.coll-txt em{white-space:normal;overflow:visible;text-overflow:clip}
 .coll-txt strong{line-height:1.35}
-@media (min-width:1024px) and (max-width:1199px){
-  /* between the tablet and the full laptop the tabs take two rows beside the
-     name instead of running into it */
-  .wrap{grid-template-columns:minmax(0,1fr) minmax(0,560px)}
-  .tab{flex:1 1 calc(33.333% - 6px);padding:10px 12px;font-size:12.5px}
-}
 @media (max-width:1023px){
   /* below the laptop width the page is one column, and the card comes first
      so it is never pushed below the fold by the library */
@@ -741,7 +763,7 @@ html,body{max-width:100%;overflow-x:clip}
 }
 @media (min-width:1200px){
   /* a wider rail keeps two book cards per row readable */
-  #paneCards:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(300px,400px)}
+  #paneCards:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(300px,340px)}
   .tabs{min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
   .tab{padding:10px 12px;font-size:12.5px}
   .books{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -809,7 +831,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
   <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.7-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20.4 4.4v5.4h-5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.8 20c.7-3.7 3.7-5.7 7.2-5.7s6.5 2 7.2 5.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="5.5" y="12" width="3.4" height="6" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="10.8" y="8" width="3.4" height="10" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="16.1" y="4.5" width="3.4" height="13.5" rx="1.1" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
-  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 3.4v2.1M12 18.5v2.1M4.6 12H2.5M21.5 12h-2.1M6.8 6.8 5.3 5.3M18.7 18.7l-1.5-1.5M17.2 6.8l1.5-1.5M5.3 18.7l1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32a.488.488 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.6 10.8 12 15.2l4.4-4.4M5 19.4h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7.6 9.2 12 4.8l4.4 4.4M5 19.4h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -1117,7 +1139,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v20-2026-12-21';
+  var APP_BUILD = 'v22-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -1280,6 +1302,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
        to its own interval, not to today's review */
     if (s.srs) {
       var tk = todayKey();
+      var far = addDaysKey(30);
       for (var rk in s.srs) {
         if (!has(s.srs, rk)) continue;
         var re = s.srs[rk];
@@ -1288,6 +1311,10 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
           var riv = typeof re.iv === 'number' && re.iv > 0 ? re.iv : 1;
           re.due = addDaysKey(Math.max(1, riv));
         }
+        /* nothing is scheduled further out than a month, so a card that was
+           put nine months ahead comes back inside the month instead */
+        if (typeof re.iv === 'number' && re.iv > 30) re.iv = 30;
+        if (re.due > far) re.due = far;
       }
     }
     if (!s.cat) s.cat = 'all';
@@ -1349,6 +1376,12 @@ function mergeSrsEntry(a, b) {
   }
   var al = a.last || '', bl = b.last || '';
   out.last = al > bl ? al : bl;
+  out.lb = (a.lb && b.lb) ? (a.lb < b.lb ? a.lb : b.lb) : (a.lb || b.lb || '');
+  /* the same month cap the ladder keeps, for a schedule that arrives from
+     another device */
+  if (typeof out.iv === 'number' && out.iv > 30) out.iv = 30;
+  var lim = addDaysKey(30);
+  if (out.due && out.due > lim) out.due = lim;
   return out;
 }
 
@@ -3760,7 +3793,8 @@ function mergeGate(a, b) {
     SOURCES = next;
   }
 
-  var SRS_DAYS = [1, 3, 7, 21, 60];
+  var SRS_DAYS = [1, 3, 7, 14, 30];
+  var SRS_STEPS = [1, 3, 5, 8, 12, 18, 24, 30];
 
   /* which book and part this card belongs to, and how much of it is left */
   function sectionStats(w) {
@@ -3849,8 +3883,9 @@ function mergeGate(a, b) {
     return s;
   }
 
-  /* SM-2 style: صعب resets to a day, تمام grows by the ease factor,
-     سهل grows faster and raises the ease. First answers give 1 / 3 / 7 days. */
+  /* the ladder in days. صعب sends the card back tomorrow, تمام climbs one
+     step, سهل climbs two. The top step is a month: a card he meets again in
+     nine months is a card he has already forgotten. */
   function srsPeek(key) {
     var s = state.srs[key] || {};
     var iv = typeof s.iv === 'number' ? s.iv : 0;
@@ -3864,14 +3899,24 @@ function mergeGate(a, b) {
     if (grade === 'hard') {
       ef = Math.max(1.3, ef - 0.2);
       iv = 1;
-    } else if (grade === 'good') {
-      iv = iv ? Math.round(iv * ef) : 3;
     } else {
-      ef = Math.min(3.0, ef + 0.15);
-      iv = iv ? Math.round(iv * ef * 1.3) : 7;
+      if (grade === 'easy') ef = Math.min(3.0, ef + 0.15);
+      if (iv > 30) iv = 30;
+      var at = -1, i;
+      if (iv > 0) {
+        for (i = 0; i < SRS_STEPS.length; i++) {
+          if (SRS_STEPS[i] >= iv) { at = i; break; }
+        }
+      }
+      if (at < 0) {
+        /* a card with no interval yet: first answers are 3 and 7 days */
+        iv = grade === 'easy' ? 7 : 3;
+      } else {
+        iv = SRS_STEPS[Math.min(at + (grade === 'easy' ? 2 : 1), SRS_STEPS.length - 1)];
+      }
     }
     if (iv < 1) iv = 1;
-    if (iv > 365) iv = 365;
+    if (iv > 30) iv = 30;
     return {iv: iv, ef: ef};
   }
 
@@ -3887,8 +3932,13 @@ function mergeGate(a, b) {
       s.lapses = (s.lapses || 0) + 1;
       s.wrong = (s.wrong || 0) + 1;
     } else {
-      state.known[key] = true;
-      noteLearned(key);
+      /* the day a card first became known is the day he learned it; grading
+         the same card again later is review, not a new word */
+      if (!state.known[key]) {
+        state.known[key] = true;
+        s.lb = todayKey();
+        noteLearned(key);
+      }
     }
     return s;
   }
@@ -3910,12 +3960,20 @@ function mergeGate(a, b) {
     var seen = Object.create(null), n = 0, k;
     var d = state.learned && state.learned[t];
     if (d) {
-      for (k in d) if (Object.prototype.hasOwnProperty.call(d, k) && d[k] && !seen[k]) { seen[k] = 1; n++; }
+      for (k in d) {
+        if (!Object.prototype.hasOwnProperty.call(d, k) || !d[k] || seen[k]) continue;
+        /* older builds wrote this ledger on every grade, so a card he already
+           knew and only reviewed today is not a new word */
+        var le = state.srs && state.srs[k];
+        if (le && typeof le.reps === 'number' && le.reps > 1 && le.lb !== t) continue;
+        seen[k] = 1;
+        n++;
+      }
     }
     var srs = state.srs || {};
     for (k in srs) {
       if (!Object.prototype.hasOwnProperty.call(srs, k) || seen[k]) continue;
-      if (!srs[k] || srs[k].last !== t) continue;
+      if (!srs[k] || srs[k].lb !== t) continue;
       if (!state.known || !state.known[k]) continue;
       seen[k] = 1;
       n++;
@@ -3934,10 +3992,9 @@ function mergeGate(a, b) {
     if (n === 2) return 'يومين';
     if (n === 7) return 'أسبوع';
     if (n === 14) return 'أسبوعين';
-    if (n < 7) return num(n) + ' أيام';
-    if (n < 14) return num(n) + ' يوم';
-    if (n < 60) return num(Math.round(n / 7)) + ' أسابيع';
-    return num(Math.round(n / 30)) + ' شهر';
+    if (n >= 28) return 'شهر';
+    if (n <= 10) return num(n) + ' أيام';
+    return num(n) + ' يوم';
   }
 
   function srsHint(key, grade) {
