@@ -1203,7 +1203,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v28-2026-12-21';
+  var APP_BUILD = 'v29-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -1554,6 +1554,30 @@ function mergePractice(a, b) {
   for (k in kb) if (Object.prototype.hasOwnProperty.call(kb, k)) { out.days[k] = Math.max(out.days[k] || 0, kb[k] || 0); }
   for (k in out.days) if (has(out.days, k)) sum += out.days[k] || 0;
   out.sec = Math.max(A.sec || 0, B.sec || 0, sum);
+  /* the size of a set and the spaced schedule of every word are part of his
+     practice: a merge that dropped them wiped the ladder on every sync */
+  out.count = (typeof A.count === 'number' && A.count) ? A.count : ((typeof B.count === 'number' && B.count) ? B.count : 10);
+  out.sched = {};
+  var sa = A.sched || {}, sb = B.sched || {};
+  var keys = {};
+  for (k in sa) if (Object.prototype.hasOwnProperty.call(sa, k)) keys[k] = 1;
+  for (k in sb) if (Object.prototype.hasOwnProperty.call(sb, k)) keys[k] = 1;
+  for (k in keys) {
+    var ea = sa[k] || null, eb = sb[k] || null;
+    var win = ea || eb;
+    if (ea && eb) {
+      var s1 = typeof ea.step === 'number' ? ea.step : 0, s2 = typeof eb.step === 'number' ? eb.step : 0;
+      if (s2 > s1) win = eb;
+      else if (s2 === s1 && String(eb.due || '') > String(ea.due || '')) win = eb;
+    }
+    var e2 = {};
+    for (var kk in win) if (Object.prototype.hasOwnProperty.call(win, kk)) e2[kk] = win[kk];
+    if (typeof e2.step !== 'number') e2.step = 0;
+    if (typeof e2.due !== 'string') e2.due = '';
+    if (typeof e2.last !== 'string') e2.last = '';
+    if (typeof e2.n !== 'number') e2.n = 0;
+    out.sched[k] = e2;
+  }
   return out;
 }
 
@@ -3242,6 +3266,8 @@ function mergeGate(a, b) {
     state.cat = catId;
     state.sub = '';
     state.daily = null;
+    var gsel2 = todayGate();
+    if (gsel2.phase !== 'new') { gsel2.phase = 'new'; gsel2.revealed = false; }
     save();
     var sheet = $id('searchSheet');
     if (sheet) sheet.hidden = true;
@@ -3873,12 +3899,24 @@ function mergeGate(a, b) {
   function sectionStats(w) {
     var src = w ? ((w.id) ? 'mine' : wordSrc(w)) : (state.src || 'taleek');
     var kind = w ? wordKind(w) : ((state.kind === 'expression') ? 'expression' : 'word');
+    /* the card belongs to one section, and the number beside it has to be
+       that section's number: the whole book's count never moved when he
+       learned a card from one of its sections */
+    var cat = (w && w.cat) ? w.cat : 'all';
     var pool = srcWordList(src, kind);
-    var total = pool.length, done = 0;
-    for (var i = 0; i < total; i++) if (state.known[keyOf(pool[i])]) done++;
+    var total = 0, done = 0, i;
+    for (i = 0; i < pool.length; i++) {
+      var x = pool[i];
+      if (cat !== 'all' && x.cat !== cat) continue;
+      total++;
+      if (state.known[keyOf(x)]) done++;
+    }
+    var bookName = srcLabel(src) || '';
+    var partName = cat !== 'all' ? (catLabel(cat) || '') : '';
+    if (!partName || partName === bookName) partName = kind === 'expression' ? gx('مصطلحات', 'terms') : gx('كلمات', 'words');
     return {
-      book: srcLabel(src) || '',
-      part: kind === 'expression' ? gx('مصطلحات', 'terms') : gx('كلمات', 'words'),
+      book: bookName,
+      part: partName,
       total: total,
       done: done,
       left: Math.max(0, total - done)
@@ -4328,7 +4366,8 @@ function mergeGate(a, b) {
     var tr2 = function (x) { return LANG === 'en' ? (EN[x] || x) : x; };
     var where = tr2(srcLabel(src) || '');
     if (kind !== 'all' && src !== 'terms') where += ' · ' + tr2(kindLabel(kind));
-    if (id !== 'all' && catLabel(id)) where += ' · ' + tr2(catLabel(id));
+    /* a section named like its book must not read twice */
+    if (id !== 'all' && catLabel(id) && catLabel(id) !== srcLabel(src)) where += ' · ' + tr2(catLabel(id));
     where += ' · ' + gx('فاضل ' + num(n - catKnown(id, src, kind)) + ' من ' + num(n), (n - catKnown(id, src, kind)) + ' left of ' + n)
       + ' ' + gx(kind === 'expression' ? 'مصطلح' : 'كلمة', kind === 'expression' ? 'terms' : 'words');
     if (state.sub) where += ' · ' + tr2(state.sub);
@@ -4765,6 +4804,10 @@ function mergeGate(a, b) {
     } else {
       state.src = src; state.kind = kind || 'all'; state.cat = cat || 'all'; state.sub = '';
       state.daily = null;
+      /* he asked for this section: the cards tab shows it now, not the
+         review queue that happens to be waiting today */
+      var gsel = todayGate();
+      if (gsel.phase !== 'new') { gsel.phase = 'new'; gsel.revealed = false; }
       save();
       renderDecks(); renderSubdecks(); renderCards(); renderStreak();
     }
