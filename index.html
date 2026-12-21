@@ -424,10 +424,13 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 
 /* ---------- pronunciation practice ---------- */
 /* ---------- practice ---------- */
-.pr-modes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 4px 14px}
-.pr-mode{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;padding:10px 13px;border-radius:13px;cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease}
-.pr-dirs{display:flex;gap:8px;margin:-2px 0 12px}
-.pr-dir{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;padding:9px 8px;border-radius:12px;cursor:pointer}
+.pr-setup{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 4px;margin:0 0 14px;box-shadow:var(--shadow)}
+.pr-setup[hidden]{display:none}
+.pr-modes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.pr-mode{flex:0 0 auto;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;padding:8px 11px;border-radius:11px;cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease}
+.pr-row2{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px}
+.pr-dirs{display:flex;gap:6px;margin:0}
+.pr-dir{flex:0 0 auto;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;padding:8px 11px;border-radius:11px;cursor:pointer;white-space:nowrap}
 .pr-dir[aria-selected=true]{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent)}
 .pr-opt{width:100%;text-align:start;font-family:inherit;font-size:15.5px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:14px 15px;cursor:pointer;margin-bottom:9px;transition:transform .12s ease,background .15s ease,border-color .15s ease}
 .pr-opt:active{transform:scale(.99)}
@@ -436,18 +439,53 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .pr-opt:disabled{cursor:default}
 .pr-opts{margin-top:6px}
 .pr-mode[aria-selected=true]{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
-.pr-start{width:100%;margin:0 0 18px}
-.pr-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:22px 20px;margin-bottom:14px}
+.pr-start{width:100%;margin:2px 0 12px}
+.pr-countbox{display:flex;align-items:center;gap:8px;margin:0;flex-wrap:wrap}
+.pr-count-lbl{font-size:11.5px;color:var(--muted);font-weight:600}
+.pr-count{display:flex;gap:5px;flex-wrap:wrap}
+.pr-num{min-width:40px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:700;padding:8px 10px;border-radius:11px;cursor:pointer;transition:background .15s ease,color .15s ease}
+.pr-num[aria-selected=true]{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.pr-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pr-cmp.one{grid-template-columns:1fr}
+.pr-cmp-col{border-radius:12px;padding:9px 12px;border:1px solid var(--line);background:var(--surface)}
+.pr-cmp-col span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.pr-cmp-col b{font-size:19px;font-weight:750;line-height:1.5;word-break:break-word}
+.pr-cmp-col.bad{border-color:#e9b7ad;background:#fff5f2}
+.pr-cmp-col.bad b{color:#a8352a;text-decoration:line-through;text-decoration-thickness:2px;opacity:.85}
+.pr-cmp-col.ok{border-color:#bfe6cf;background:#f2fbf5}
+.pr-cmp-col.ok b{color:#0d7a63}
+.pr-cmp-col b.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.pr-holdnote{margin:8px 2px 0;font-size:12.5px;font-weight:650;color:#a8352a;text-align:center}
+.pr-holdnote[hidden]{display:none}
+.pr-stoprow{display:flex;justify-content:center;margin:-2px 0 8px}
+.pr-stop{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;padding:8px 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pr-weak{margin:0 0 16px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:14px 14px 12px}
+.pr-weak[hidden]{display:none}
+.pr-weak-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.pr-weak-head span{font-size:13.5px;font-weight:750;color:var(--ink)}
+.pr-weak-head em{font-size:11.5px;color:var(--muted);font-style:normal}
+.pr-weak-list{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.pr-weak-row{display:flex;align-items:center;gap:8px;font-size:13px;padding:7px 10px;border-radius:10px;background:var(--surface-2)}
+.pr-weak-row b{font-size:13.5px;font-weight:700;color:var(--ink)}
+.pr-weak-row b.ltr{direction:ltr;unicode-bidi:isolate}
+.pr-weak-row span{flex:1;color:var(--muted);font-size:12.5px}
+.pr-weak-row i{font-style:normal;font-size:11.5px;font-weight:700;color:#a8352a;background:rgba(179,64,47,.10);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pr-weak-btn{width:100%}
+@media (max-width:560px){.pr-cmp{grid-template-columns:1fr}}
+.pr-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:14px 16px 8px;margin-bottom:14px;display:flex;flex-direction:column;max-height:calc(100dvh - 130px);overflow:hidden}
+.pr-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+.pr-foot{flex:0 0 auto;padding-top:2px}
 .pr-head{font-size:12px;color:var(--muted);margin-bottom:14px}
 .pr-prompt{font-size:26px;font-weight:700;line-height:1.5;text-align:center;margin:6px 0 10px;color:var(--ink)}
 .pr-prompt.ltr{direction:ltr;unicode-bidi:isolate;font-size:20px;font-weight:600;color:var(--accent)}
 .pr-hint{font-size:13px;color:var(--muted);text-align:center;margin-bottom:16px}
 .pr-input{width:100%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:14px;padding:14px 16px;font-family:inherit;font-size:19px;font-weight:600;text-align:center;direction:ltr;outline:none}
 .pr-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.pr-actions{display:flex;gap:10px;margin-top:14px}
-.pr-fb{margin-top:14px;border-radius:14px;padding:12px 14px;border:1px solid #f0c9c1;background:linear-gradient(180deg,#fff4f1,#ffece7);font-size:14px;line-height:1.8}
+.pr-actions{display:flex;gap:10px;margin-top:10px}
+.pr-fb{margin-top:10px;border-radius:14px;padding:10px 12px;border:1px solid #f0c9c1;background:linear-gradient(180deg,#fff4f1,#ffece7);font-size:14px;line-height:1.8}
 .pr-fb.ok{border-color:#bfe6cf;background:linear-gradient(180deg,#f3fbf6,#e9f7ef)}
-.pr-fb .verdict{display:inline-block;font-weight:750;border-radius:999px;padding:3px 12px;font-size:13px;background:#a8352a;color:#fff;margin-inline-end:8px}
+.pr-fb .verdict{display:inline-block;font-weight:750;border-radius:999px;padding:4px 16px;font-size:13.5px;background:#a8352a;color:#fff;line-height:1.2}
+.pr-vrow{display:block;margin:0 0 8px}
 .pr-fb.ok .verdict{background:var(--accent)}
 .pr-opt.ok,.pr-opt.bad{position:relative;padding-inline-end:40px}
 .pr-opt.ok::after,.pr-opt.bad::after{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);font-weight:800;font-size:15px;line-height:1}
@@ -1002,6 +1040,8 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     <div class="coll" id="practiceDecks"></div>
     <div class="decks subs" id="practiceSubs" hidden></div>
 
+    <div id="prSetup">
+    <div class="pr-setup">
     <div class="pr-modes" id="prModes" role="tablist" aria-label="نوع التمرين">
       <button class="pr-mode" data-mode="mix" type="button" aria-selected="true">كل الأنواع</button>
       <button class="pr-mode" data-mode="choice" type="button">اختيار من متعدد</button>
@@ -1010,12 +1050,29 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
       <button class="pr-mode" data-mode="blank" type="button">أكمل الجملة</button>
     </div>
 
+    <div class="pr-row2">
     <div class="pr-dirs" id="prDirs" role="tablist" aria-label="اتجاه السؤال">
       <button class="pr-dir" data-dir="ar2en" type="button" aria-selected="true">عربي ← إنجليزي</button>
       <button class="pr-dir" data-dir="en2ar" type="button">إنجليزي ← عربي</button>
     </div>
 
-    <button class="btn btn-primary pr-start" id="prStart" type="button">ابدأ تمرين من ١٠ أسئلة</button>
+    <div class="pr-countbox">
+      <div class="pr-count-lbl">عدد الأسئلة</div>
+      <div class="pr-count" id="prCount" role="group" aria-label="عدد الأسئلة">
+        <button class="pr-num" data-n="5" type="button" aria-selected="false">٥</button>
+        <button class="pr-num" data-n="10" type="button" aria-selected="true">١٠</button>
+        <button class="pr-num" data-n="20" type="button" aria-selected="false">٢٠</button>
+        <button class="pr-num" data-n="30" type="button" aria-selected="false">٣٠</button>
+        <button class="pr-num" data-n="0" type="button" aria-selected="false">الكل</button>
+      </div>
+    </div>
+    </div>
+
+    </div>
+    <button class="btn btn-primary pr-start" id="prStart" type="button">ابدأ التمرين · ١٠ أسئلة</button>
+
+    <div class="pr-weak" id="prWeak" hidden></div>
+    </div>
 
     <div id="prArea"></div>
   </section>
@@ -1139,7 +1196,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v23-2026-12-21';
+  var APP_BUILD = 'v24-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -1330,6 +1387,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     if (!s.practice || typeof s.practice !== 'object') s.practice = {sec: 0, days: {}};
     if (!s.practice.days || typeof s.practice.days !== 'object') s.practice.days = {};
     if (typeof s.practice.sec !== 'number' || s.practice.sec < 0) s.practice.sec = 0;
+    if (typeof s.practice.count !== 'number') s.practice.count = 10;
     if (s.review && typeof s.review !== 'object') s.review = null;
     if (!Array.isArray(s.terms) || !s.terms.length) s.terms = defaults().terms;
     return s;
@@ -1917,7 +1975,7 @@ function mergeGate(a, b) {
     row.appendChild(inBtn);
     row.appendChild(upBtn);
     body.appendChild(status);
-    body.appendChild(row);
+    box.appendChild(row);
 
     function creds() {
       var e = (email.value || '').trim();
@@ -4346,6 +4404,7 @@ function mergeGate(a, b) {
     if (!state.practice || typeof state.practice !== 'object') state.practice = {sec: 0, days: {}};
     if (!state.practice.days || typeof state.practice.days !== 'object') state.practice.days = {};
     if (typeof state.practice.sec !== 'number' || state.practice.sec < 0) state.practice.sec = 0;
+    if (typeof state.practice.count !== 'number') state.practice.count = 10;
     return state.practice;
   }
 
@@ -6045,8 +6104,97 @@ function mergeGate(a, b) {
     return out;
   }
 
-  function prBuild(count) {
+  /* how much a word deserves to come up: every miss raises it */
+  function prWeight(w) {
+    var s = state.srs[keyOf(w)];
+    var n = (s && s.wrong) || 0;
+    return 1 + Math.min(n, 5) * 3;
+  }
+
+  /* a weighted shuffle: the words he keeps missing land near the front */
+  function prWeighted(list) {
+    var keys = [], idx = [], out = [], i;
+    for (i = 0; i < list.length; i++) {
+      keys.push(Math.pow(Math.random(), 1 / prWeight(list[i])));
+      idx.push(i);
+    }
+    idx.sort(function (a, b) { return keys[b] - keys[a]; });
+    for (i = 0; i < idx.length; i++) out.push(list[idx[i]]);
+    return out;
+  }
+
+  /* the words he misses most, worst first, only the ones he has learned */
+  function prWorst(n) {
+    var out = [], k;
+    for (k in state.srs) {
+      if (!has(state.srs, k)) continue;
+      var st = state.srs[k];
+      if (!st || !(st.wrong > 0)) continue;
+      if (!state.known[k]) continue;
+      var hit = wordByKey(k);
+      if (!hit || !hit.w) continue;
+      out.push({k: k, w: hit.w, n: st.wrong});
+    }
+    out.sort(function (a, b) { return b.n - a.n; });
+    return out.slice(0, n || 50);
+  }
+
+  function prCountN() {
+    var n = practiceState().count;
+    return (n === 0 || n === 5 || n === 10 || n === 20 || n === 30) ? n : 10;
+  }
+
+  function prStartLabel() {
     var pool = prPool();
+    var n = prCountN();
+    if (!pool.length) return gx('ابدأ التمرين', 'Start the set');
+    if (n === 0) return gx('ابدأ التمرين · كل اللي حفظته (' + num(pool.length) + ')', 'Start the set · all ' + pool.length);
+    var total = Math.min(n, pool.length);
+    return gx('ابدأ التمرين · ' + num(total) + (total === 1 ? ' سؤال' : ' أسئلة'), 'Start the set · ' + total + (total === 1 ? ' question' : ' questions'));
+  }
+
+  function prRenderCount() {
+    var box2 = document.getElementById('prCount');
+    var n = prCountN();
+    if (box2) {
+      var all = box2.querySelectorAll('.pr-num');
+      for (var i = 0; i < all.length; i++) {
+        all[i].setAttribute('aria-selected', String(parseInt(all[i].getAttribute('data-n'), 10) === n));
+      }
+    }
+    var st = document.getElementById('prStart');
+    if (st) st.textContent = prStartLabel();
+  }
+
+  function prRenderWeak() {
+    var host = document.getElementById('prWeak');
+    if (!host) return;
+    var list = prWorst(8);
+    /* while a set is running the words step aside for the question */
+    if (pr.active || !list.length) { host.hidden = true; host.innerHTML = ''; return; }
+    host.hidden = false;
+    var html = '<div class="pr-weak-head">'
+      + '<span>' + gx('أكتر الكلمات اللي بتغلط فيها', 'Your most-missed words') + '</span>'
+      + '<em>' + gx('بتزيد في التمارين الجاية', 'weighted up in your next sets') + '</em></div>'
+      + '<div class="pr-weak-list">';
+    for (var i = 0; i < list.length; i++) {
+      html += '<div class="pr-weak-row"><b class="ltr">' + esc(list[i].w.en) + '</b><span>' + esc(list[i].w.ar || '') + '</span>'
+        + '<i>' + gx(num(list[i].n) + ' غلطة', list[i].n + (list[i].n === 1 ? ' miss' : ' misses')) + '</i></div>';
+    }
+    html += '</div>';
+    host.innerHTML = html;
+    var b = el('button', 'btn btn-soft pr-weak-btn', gx('تمرين على الصعبة (' + num(list.length) + ')', 'Practise the hard ones (' + list.length + ')'));
+    b.type = 'button';
+    b.addEventListener('click', function () {
+      var ws = prWorst(50).map(function (x) { return x.w; });
+      if (!ws.length) return;
+      prStart(ws);
+    });
+    host.appendChild(b);
+  }
+
+  function prBuild(count, poolArg) {
+    var pool = (poolArg && poolArg.length) ? poolArg : prPool();
     if (!pool.length) return [];
     var dir = pr.dir === 'en2ar' ? 'en2ar' : 'ar2en';
     var poolBlank = [], k;
@@ -6055,7 +6203,7 @@ function mergeGate(a, b) {
     /* a choice needs a second learned card to be a choice */
     if (pool.length < 2) types = types.filter(function (t) { return t !== 'choice'; });
     if (!types.length) types = ['spell'];
-    var picked = prShuffle(pool.slice());
+    var picked = prWeighted(pool.slice());
     var qs = [], i = 0;
     for (i = 0; i < count; i++) {
       var t = types[i % types.length];
@@ -6133,8 +6281,8 @@ function mergeGate(a, b) {
     }
   }
 
-  function prStart() {
-    var pool = prPool();
+  function prStart(poolArg) {
+    var pool = (poolArg && poolArg.length) ? poolArg : prPool();
     var wantsChoice = pr.mode === 'choice' || pr.mode === 'mix';
     if (!pool.length) {
       pr.active = false;
@@ -6148,7 +6296,9 @@ function mergeGate(a, b) {
       toast('اختيار من متعدد محتاج كارتين محفوظين على الأقل');
       return;
     }
-    pr.qs = prBuild(Math.min(10, pool.length));
+    var want = prCountN();
+    var size = want > 0 ? Math.min(want, pool.length) : pool.length;
+    pr.qs = prBuild(size, pool);
     pr.i = 0; pr.score = 0; pr.active = true; pr.typing = false;
     renderPractice();
     if (prArea) prArea.scrollIntoView({block: 'start', behavior: 'smooth'});
@@ -6177,10 +6327,27 @@ function mergeGate(a, b) {
     return box;
   }
 
+  /* the page furniture steps aside only while a set is on screen */
+  function prChrome() {
+    var on = !!pr.active && !!panePractice && !panePractice.hidden;
+    var pageFoot = document.querySelector('.foot');
+    if (pageFoot) pageFoot.style.display = on ? 'none' : '';
+    var paneHead = panePractice ? panePractice.querySelector('.row-head') : null;
+    if (paneHead) paneHead.style.display = on ? 'none' : '';
+  }
+
   function renderPractice() {
     if (!prArea) return;
     prRenderDecks();
     prRenderSubs();
+    prRenderCount();
+    prRenderWeak();
+    /* while a set runs the question owns the screen: the controls step aside */
+    var setupEl = document.getElementById('prSetup');
+    if (setupEl) setupEl.hidden = !!pr.active;
+    if (practiceDecks) practiceDecks.style.display = pr.active ? 'none' : '';
+    prChrome();
+    if (practiceSubs && pr.active) practiceSubs.hidden = true;
     prArea.innerHTML = '';
 
     if (!pr.active) {
@@ -6198,33 +6365,35 @@ function mergeGate(a, b) {
     var q = pr.qs[pr.i], w = q.w;
     var dir = q.dir === 'en2ar' ? 'en2ar' : 'ar2en';
     var box = el('div', 'pr-card');
+    var body = el('div', 'pr-body');
+    box.appendChild(body);
     var headText = q.type === 'blank' ? gx('أكمل الجملة', 'complete the sentence')
       : q.type === 'choice' ? gx('اختيار من متعدد', 'multiple choice')
       : q.type === 'listen' ? gx('اسمع واكتب', 'listen and write')
       : (dir === 'en2ar' ? gx('اكتب المعنى بالعربي', 'type the meaning in Arabic') : gx('اكتب الكلمة بالإنجليزي', 'type the word in English'));
-    box.appendChild(el('div', 'pr-head', gx('سؤال ' + num(pr.i + 1) + ' من ' + num(pr.qs.length) + ' · ' + headText,
+    body.appendChild(el('div', 'pr-head', gx('سؤال ' + num(pr.i + 1) + ' من ' + num(pr.qs.length) + ' · ' + headText,
                                              'Question ' + num(pr.i + 1) + ' of ' + num(pr.qs.length) + ' · ' + headText)));
 
     if (q.type === 'blank') {
-      box.appendChild(el('div', 'pr-prompt ltr', esc(prBlank(w))));
-      box.appendChild(el('div', 'pr-hint', gx('الكلمة الناقصة معناها: ', 'the missing word means: ') + esc(w.ar)));
+      body.appendChild(el('div', 'pr-prompt ltr', esc(prBlank(w))));
+      body.appendChild(el('div', 'pr-hint', gx('الكلمة الناقصة معناها: ', 'the missing word means: ') + esc(w.ar)));
     } else if (q.type === 'listen') {
-      box.appendChild(el('div', 'pr-prompt', '🔊'));
-      box.appendChild(el('div', 'pr-hint', gx('اضغط تسمع الكلمة، وبعدين اكتبها بالإنجليزي', 'Tap to hear the word, then type it in English')));
+      body.appendChild(el('div', 'pr-prompt', '🔊'));
+      body.appendChild(el('div', 'pr-hint', gx('اضغط تسمع الكلمة، وبعدين اكتبها بالإنجليزي', 'Tap to hear the word, then type it in English')));
       var listenBtn = prSpeakBtn('btn btn-soft pr-say', gx('اسمع الكلمة تاني', 'Hear it again'));
       listenBtn.addEventListener('click', function () {
         var inp = box.querySelector('.pr-input');
         if (inp) { try { inp.focus(); } catch (e) {} }
       });
-      box.appendChild(listenBtn);
+      body.appendChild(listenBtn);
       setTimeout(function () { try { speak(w.en, 'en-US'); } catch (e) {} }, 220);
     } else if (dir === 'en2ar') {
-      box.appendChild(el('div', 'pr-prompt ltr', esc(w.en)));
-      box.appendChild(el('div', 'pr-hint', q.type === 'choice' ? gx('اختار المعنى الصح', 'Pick the right meaning') : gx('اكتب معنى الكلمة بالعربي', 'Type the meaning in Arabic')));
-      box.appendChild(prSpeakBtn('btn btn-soft btn-sm pr-say', gx('اسمع الكلمة', 'Hear the word')));
+      body.appendChild(el('div', 'pr-prompt ltr', esc(w.en)));
+      body.appendChild(el('div', 'pr-hint', q.type === 'choice' ? gx('اختار المعنى الصح', 'Pick the right meaning') : gx('اكتب معنى الكلمة بالعربي', 'Type the meaning in Arabic')));
+      body.appendChild(prSpeakBtn('btn btn-soft btn-sm pr-say', gx('اسمع الكلمة', 'Hear the word')));
     } else {
-      box.appendChild(el('div', 'pr-prompt', esc(w.ar)));
-      box.appendChild(el('div', 'pr-hint', q.type === 'choice' ? gx('اختار الكلمة الصح', 'Pick the right word') : gx('اكتب الكلمة بالإنجليزي', 'Type the word in English')));
+      body.appendChild(el('div', 'pr-prompt', esc(w.ar)));
+      body.appendChild(el('div', 'pr-hint', q.type === 'choice' ? gx('اختار الكلمة الصح', 'Pick the right word') : gx('اكتب الكلمة بالإنجليزي', 'Type the word in English')));
     }
 
     var fb = el('div', 'pr-fb');
@@ -6241,13 +6410,16 @@ function mergeGate(a, b) {
 
     var settled = false;
     var autoTimer = null;
+    var missed = false;    /* he has got this word wrong at least once */
+    var holding = false;   /* he stays on this word until he writes it right */
+
     /* a right answer moves him on by itself: one word, then the next */
-    function advanceSoon() {
-      var at = pr.i;
+    function advanceSoon(scored) {
+      var at = pr.i, sc = scored !== false;
       clearTimeout(autoTimer);
       autoTimer = setTimeout(function () {
         if (!pr.active || pr.i !== at) return;
-        advance(true);
+        advance(sc);
       }, 1100);
     }
     function advance(scored) {
@@ -6257,58 +6429,62 @@ function mergeGate(a, b) {
     }
     function answerText(x) { return dir === 'en2ar' ? x.ar : x.en; }
     function normAnswer(s) { return dir === 'en2ar' ? normAr(s) : normEn(s); }
+    var answerValue = answerText(w);
+    var answerNorm = normAnswer(answerValue);
+
+    /* his own answer next to the right one, side by side and readable */
     function showAnswer(mine, typed) {
       settled = true;
       fb.hidden = false;
       fb.className = 'pr-fb ' + (mine ? 'ok' : 'bad');
-      var said = '';
-      if (!mine && typed) {
-        said = '<div class="pr-said">' + gx('أنت كتبت: ', 'You wrote: ')
-          + '<b class="' + (dir === 'en2ar' ? '' : 'ltr') + '">' + esc(typed) + '</b></div>';
+      var ltr = dir === 'en2ar' ? '' : 'ltr';
+      var cmp;
+      if (mine) {
+        cmp = '<div class="pr-cmp one"><div class="pr-cmp-col ok"><span>' + gx('إجابتك', 'Your answer')
+          + '</span><b class="' + ltr + '">' + esc(typed || answerValue) + '</b></div></div>';
+      } else {
+        cmp = '<div class="pr-cmp">'
+          + '<div class="pr-cmp-col bad"><span>' + gx('أنت كتبت', 'You wrote') + '</span><b class="' + ltr + '">'
+          + (typed ? esc(typed) : gx('مفيش', 'nothing')) + '</b></div>'
+          + '<div class="pr-cmp-col ok"><span>' + gx('الصح', 'Right') + '</span><b class="' + ltr + '">'
+          + esc(answerValue) + '</b></div></div>';
       }
-      fb.innerHTML = '<span class="verdict">' + (mine ? gx('صح', 'Correct') : gx('مش صح', 'Not right')) + '</span>' +
-        said +
-        '<div class="pr-answer">' + gx('الصح: ', 'Right answer: ') + '<b class="' + (dir === 'en2ar' ? '' : 'ltr') + '">' + esc(answerText(w)) + '</b></div>' +
-        (w.exEn ? '<div class="pr-ex ltr">' + esc(w.exEn) + '</div>' : '') +
-        (w.exAr ? '<div class="pr-exar">' + esc(w.exAr) + '</div>' : '');
+      fb.innerHTML = '<span class="pr-vrow"><span class="verdict">' + (mine ? gx('صح', 'Correct') : gx('غلط', 'Wrong')) + '</span></span>'
+        + cmp
+        + (w.exEn ? '<div class="pr-ex ltr">' + esc(w.exEn) + '</div>' : '')
+        + (w.exAr ? '<div class="pr-exar">' + esc(w.exAr) + '</div>' : '');
       fb.appendChild(prSpeakBtn('btn btn-soft btn-sm pr-say', gx('اسمع الكلمة', 'Hear the word')));
     }
 
+    var opts = null, btns = [];
     if (q.type === 'choice') {
-      var opts = el('div', 'pr-opts');
-      var btns = [];
+      opts = el('div', 'pr-opts');
       for (var oi = 0; oi < q.opts.length; oi++) {
-        var opt = q.opts[oi];
-        var b = el('button', 'pr-opt' + (dir === 'en2ar' ? '' : ' ltr'), esc(answerText(opt)));
-        b.type = 'button';
-        (function (btn, o) {
-          btn.addEventListener('click', function () {
+        (function (opt) {
+          var b = el('button', 'pr-opt' + (dir === 'en2ar' ? '' : ' ltr'), esc(answerText(opt)));
+          b.type = 'button';
+          b.addEventListener('click', function () {
             if (settled) return;
-            var right = o === w;
+            var right = opt === w;
             for (var z = 0; z < btns.length; z++) btns[z].disabled = true;
-            btn.className += right ? ' ok' : ' bad';
-            if (!right) {
-              noteWrong(w.en);
-              save();
-              for (var y = 0; y < btns.length; y++) if (q.opts[y] === w) btns[y].className += ' ok';
-            }
-            showAnswer(right);
-            check.style.display = 'none';
-            skip.style.display = 'none';
             if (right) {
-              advanceSoon();
-            } else {
-              var next = el('button', 'btn btn-primary', 'كمّل');
-              next.type = 'button';
-              next.addEventListener('click', function () { advance(false); });
-              row.appendChild(next);
+              b.className += ' ok';
+              showAnswer(true, answerText(opt));
+              advanceSoon(true);
+              return;
             }
+            b.className += ' bad';
+            missed = true;
+            noteWrong(keyOf(w));
+            save();
+            for (var y = 0; y < btns.length; y++) if (q.opts[y] === w) btns[y].className += ' ok';
+            showAnswer(false, answerText(opt));
+            enterHold();
           });
-        })(b, opt);
-        btns.push(b);
-        opts.appendChild(b);
+          btns.push(b);
+          opts.appendChild(b);
+        })(q.opts[oi]);
       }
-      box.appendChild(opts);
     }
 
     var input = el('input', 'pr-input');
@@ -6317,12 +6493,10 @@ function mergeGate(a, b) {
     input.autocomplete = 'off';
     input.spellcheck = false;
     input.placeholder = dir === 'en2ar' ? gx('اكتب المعنى…', 'Type the meaning…') : gx('اكتب هنا…', 'Type here…');
-    if (q.type !== 'choice') {
-      box.appendChild(input);
-      input.addEventListener('focus', function () { pr.typing = true; });
-      if (pr.typing) setTimeout(function () { try { input.focus(); } catch (e) {} }, 40);
-    }
-    box.appendChild(fb);
+    input.addEventListener('focus', function () { pr.typing = true; });
+
+    var holdNote = el('div', 'pr-holdnote', gx('مش هتكمّل غير لما تكتب الكلمة صح', 'You only move on once you write it right'));
+    holdNote.hidden = true;
 
     var row = el('div', 'pr-actions');
     var check = el('button', 'btn btn-primary', 'تحقّق');
@@ -6330,44 +6504,81 @@ function mergeGate(a, b) {
     var skip = el('button', 'btn btn-ghost', 'تخطّي');
     skip.type = 'button';
     row.appendChild(check); row.appendChild(skip);
-    box.appendChild(row);
+
+    /* a wrong answer parks him on the same word: no next question until he
+       writes it right, and the right answer stays in front of him */
+    function enterHold() {
+      holding = true;
+      missed = true;
+      settled = true;
+      check.style.display = '';
+      check.textContent = 'تحقّق';
+      skip.style.display = 'none';
+      holdNote.hidden = false;
+      input.style.display = '';
+      input.value = '';
+      try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) {} }
+    }
 
     function grade() {
       var val = input.value;
-      if (!normAnswer(val)) { toast('اكتب إجابتك الأول'); return; }
-      if (normAnswer(val) === normAnswer(answerText(w))) {
-        /* a typed answer that is right says so, in the same green as a choice,
-           and the next word comes by itself */
-        showAnswer(true);
+      if (!normAnswer(val)) { toast(gx('اكتب إجابتك الأول', 'Type your answer first')); return; }
+      if (normAnswer(val) === answerNorm) {
+        showAnswer(true, val);
         check.style.display = 'none';
         skip.style.display = 'none';
+        holdNote.hidden = true;
+        input.style.display = 'none';
         input.value = '';
-        advanceSoon();
+        advanceSoon(!missed);
         return;
       }
-      noteWrong(w.en);
+      missed = true;
+      noteWrong(keyOf(w));
       save();
       showAnswer(false, val);
-      check.textContent = 'كمّل';
-      check.removeEventListener('click', grade);
-      check.addEventListener('click', function () { advance(false); });
-      skip.style.display = 'none';
-      input.value = '';
-      input.focus();
+      enterHold();
     }
 
-    if (q.type !== 'choice') {
-      check.addEventListener('click', grade);
-      input.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter') { ev.preventDefault(); check.click(); }
-      });
-    } else {
-      check.style.display = 'none';
-    }
-    skip.addEventListener('click', function () { advance(false); });
+    if (opts) body.appendChild(opts);
+    body.appendChild(fb);
+    body.appendChild(input);
+    body.appendChild(holdNote);
+    box.appendChild(row);
+
+    var stopRow = el('div', 'pr-stoprow');
+    var stopBtn = el('button', 'pr-stop', gx('وقّف التمرين', 'Stop the set'));
+    stopBtn.type = 'button';
+    stopBtn.addEventListener('click', function () {
+      clearTimeout(autoTimer);
+      pr.active = false; pr.i = 0; pr.qs = [];
+      renderPractice();
+    });
+    stopRow.appendChild(stopBtn);
+    var foot = el('div', 'pr-foot');
+    box.appendChild(foot);
+    foot.appendChild(row);
+    foot.appendChild(stopRow);
+
+    check.addEventListener('click', grade);
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); grade(); }
+    });
+    if (q.type === 'choice') { input.style.display = 'none'; check.style.display = 'none'; }
+
+    skip.addEventListener('click', function () {
+      if (holding) return;
+      missed = true;
+      noteWrong(keyOf(w));
+      save();
+      showAnswer(false, '');
+      enterHold();
+    });
 
     prArea.appendChild(box);
-    if (q.type !== 'choice') setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
+    if (q.type !== 'choice') setTimeout(function () {
+      try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) {} }
+    }, 60);
   }
 
   if (prModes) {
@@ -6395,6 +6606,31 @@ function mergeGate(a, b) {
     });
   }
   if (prStartBtn) prStartBtn.addEventListener('click', function () { prStart(); });
+  /* Enter is the whole set: submit, then submit again to retry or move on */
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+    if (!pr.active || !prArea || !panePractice || panePractice.hidden) return;
+    var t = ev.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    var again = prArea.querySelector('.pr-result-actions .btn-primary');
+    if (again) { ev.preventDefault(); again.click(); return; }
+    var btn = prArea.querySelector('.pr-actions .btn-primary');
+    if (btn && btn.style.display !== 'none' && !btn.disabled) { ev.preventDefault(); btn.click(); }
+  });
+
+  var prCountBox = document.getElementById('prCount');
+  if (prCountBox) {
+    prCountBox.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.pr-num') : null;
+      if (!b) return;
+      var n = parseInt(b.getAttribute('data-n'), 10);
+      if (isNaN(n)) return;
+      practiceState().count = n;
+      save();
+      pr.active = false;
+      renderPractice();
+    });
+  }
 
   /* ------------------------------------------------------------------
      tabs
@@ -6429,6 +6665,7 @@ function mergeGate(a, b) {
     if (isGoal) renderGoal();
     if (isTerms) renderTerms();
     if (isPractice) renderPractice();
+    try { prChrome(); } catch (e) {}
     if (isReview) renderReview();
     if (isGoal) renderGoal();
     if (LANG === 'en') { try { translateTree(document.body); } catch (e) {} }
