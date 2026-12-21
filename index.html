@@ -1084,7 +1084,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v12-2026-12-21';
+  var APP_BUILD = 'v13-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -3968,6 +3968,14 @@ function mergeGate(a, b) {
     return out;
   }
 
+  /* a book's number is what is LEFT in it: a card he has learned has moved
+     to the review, so it no longer counts against the book */
+  function leftIn(list) {
+    var n = 0;
+    for (var i = 0; i < list.length; i++) if (!state.known[keyOf(list[i])]) n++;
+    return n;
+  }
+
   function kindCounts(id) {
     return {expression: srcWordList(id, 'expression').length, word: srcWordList(id, 'word').length};
   }
@@ -4096,7 +4104,7 @@ function mergeGate(a, b) {
     box.innerHTML = '';
     for (var i = 0; i < SOURCES.length; i++) {
       var src = SOURCES[i];
-      var n = srcWordList(src.id).length;
+      var n = leftIn(srcWordList(src.id));
       var b = el('button', 'book' + (src.id === cur ? ' on' : ''));
       b.type = 'button';
       b.setAttribute('data-book', src.id);
@@ -4109,12 +4117,13 @@ function mergeGate(a, b) {
       if (src.id === cur) {
         var wrap2 = el('div', 'lib-parts');
         [['word', 'كلمات'], ['expression', 'مصطلحات']].forEach(function (pair) {
-          var pn = srcWordList(src.id, pair[0]).length;
+          var pAll = srcWordList(src.id, pair[0]).length;
+          var pn = leftIn(srcWordList(src.id, pair[0]));
           var pb = el('button', 'lib-part' + ((state.kind === pair[0]) ? ' on' : ''));
           pb.type = 'button';
           pb.setAttribute('data-part', pair[0]);
           pb.setAttribute('aria-pressed', state.kind === pair[0] ? 'true' : 'false');
-          if (!pn) pb.disabled = true;
+          if (!pAll) pb.disabled = true;
           pb.innerHTML = '<span>' + esc(gx(pair[1], pair[0] === 'word' ? 'Words' : 'Terms')) + '</span>'
             + '<b>' + num(pn) + '</b>';
           wrap2.appendChild(pb);
@@ -4141,7 +4150,8 @@ function mergeGate(a, b) {
     var where = tr2(srcLabel(src) || '');
     if (kind !== 'all' && src !== 'terms') where += ' · ' + tr2(kindLabel(kind));
     if (id !== 'all' && catLabel(id)) where += ' · ' + tr2(catLabel(id));
-    where += ' · ' + num(n) + ' ' + gx(kind === 'expression' ? 'مصطلح' : 'كلمة', kind === 'expression' ? 'terms' : 'words');
+    where += ' · ' + gx('فاضل ' + num(n - catKnown(id, src, kind)) + ' من ' + num(n), (n - catKnown(id, src, kind)) + ' left of ' + n)
+      + ' ' + gx(kind === 'expression' ? 'مصطلح' : 'كلمة', kind === 'expression' ? 'terms' : 'words');
     if (state.sub) where += ' · ' + tr2(state.sub);
     var tEl = document.getElementById('libTitle');
     if (tEl) tEl.textContent = gx('المكتبة', 'Library');
@@ -4467,31 +4477,35 @@ function mergeGate(a, b) {
     if (sheetStep === 'src') {
       if (backBtn) backBtn.hidden = true;
       if (titleEl) titleEl.textContent = 'المكتبة';
-      var totalAll = 0, s, i;
+      var totalAll = 0, leftTotal = 0, s, i;
       /* the books come first, one under the other, nothing above them */
       for (s = 0; s < SOURCES.length; s++) {
         var sid = SOURCES[s].id;
         var list = srcWordList(sid);
         totalAll += list.length;
+        var leftAll = leftIn(list);
+        leftTotal += leftAll;
         var row = el('button', 'src-row', '');
         row.type = 'button';
         row.setAttribute('data-src', sid);
         row.setAttribute('aria-selected', cur.src === sid ? 'true' : 'false');
         row.innerHTML = '<span class="src-ico"><svg class="i"><use href="#' + (sid === 'mine' ? 'i-pen' : 'i-cards') + '"></use></svg></span>'
           + '<span class="src-txt"><strong>' + esc(SOURCES[s].ar) + '</strong><em>' + esc(SOURCES[s].note) + '</em></span>'
-          + '<span class="src-n">' + num(list.length) + '</span>';
+          + '<span class="src-n">' + num(leftAll) + '</span>';
         grid.appendChild(row);
       }
 
-      if (subEl) subEl.textContent = num(totalAll) + ' كلمة في ' + num(SOURCES.length) + ' كتب';
+      if (subEl) subEl.textContent = gx('فاضل ' + num(leftTotal) + ' من ' + num(totalAll) + ' كلمة في ' + num(SOURCES.length) + ' كتب',
+                                        leftTotal + ' left of ' + totalAll + ' words in ' + SOURCES.length + ' books');
       if (noteEl) noteEl.textContent = '';
     } else if (sheetStep === 'kind') {
       if (backBtn) backBtn.hidden = false;
       if (titleEl) titleEl.textContent = srcLabel(sheetSrc) || 'الأقسام';
       var kc = kindCounts(sheetSrc);
       var rows = [];
-      if (kc.expression) rows.push({k: 'expression', t: 'المصطلحات', d: 'جمل وتعبيرات كاملة بتتقال في الكلام', n: kc.expression});
-      if (kc.word) rows.push({k: 'word', t: 'الكلمات', d: 'كلمات مفردة ومعناها', n: kc.word});
+      var kcLeft = {expression: leftIn(srcWordList(sheetSrc, 'expression')), word: leftIn(srcWordList(sheetSrc, 'word'))};
+      if (kc.expression) rows.push({k: 'expression', t: 'المصطلحات', d: 'جمل وتعبيرات كاملة بتتقال في الكلام', n: kcLeft.expression});
+      if (kc.word) rows.push({k: 'word', t: 'الكلمات', d: 'كلمات مفردة ومعناها', n: kcLeft.word});
       for (var r = 0; r < rows.length; r++) {
         var kr = el('button', 'kind-row' + (rows[r].k === 'expression' ? ' terms' : ''), '');
         kr.type = 'button';
@@ -4502,7 +4516,8 @@ function mergeGate(a, b) {
           + '<span class="kn">' + num(rows[r].n) + '</span>';
         grid.appendChild(kr);
       }
-      if (subEl) subEl.textContent = num(kc.expression + kc.word) + ' كلمة · اختار النوع';
+      if (subEl) subEl.textContent = gx('فاضل ' + num(kcLeft.expression + kcLeft.word) + ' من ' + num(kc.expression + kc.word) + ' كلمة · اختار النوع',
+                                        (kcLeft.expression + kcLeft.word) + ' left of ' + (kc.expression + kc.word) + ' · pick a part');
       if (noteEl) noteEl.textContent = '';
     } else {
       if (backBtn) backBtn.hidden = false;
@@ -4519,11 +4534,13 @@ function mergeGate(a, b) {
         b.setAttribute('data-cid', t.id);
         b.setAttribute('aria-selected', (cur.src === sheetSrc && cur.kind === sheetKind && (cur.cat || 'all') === t.id) ? 'true' : 'false');
         b.innerHTML = '<span class="ct">' + esc(t.ar) + '</span>'
-          + '<span class="cn">' + num(n) + (sheetKind === 'expression' ? ' مصطلح · ' : ' كلمة · ') + 'حفظت ' + num(kn) + '</span>'
+          + '<span class="cn">' + gx('فاضل ' + num(n - kn), (n - kn) + ' left') + (sheetKind === 'expression' ? ' مصطلح · ' : ' كلمة · ') + 'حفظت ' + num(kn) + '</span>'
           + '<span class="cbar"><i style="width:' + pct + '%"></i></span>';
         grid.appendChild(b);
       }
-      if (subEl) subEl.textContent = num(catCount('all', sheetSrc, sheetKind)) + (sheetKind === 'expression' ? ' مصطلح · ' : ' كلمة · ') + num(secs.length) + ' قسم';
+      var sheetAll = catCount('all', sheetSrc, sheetKind), sheetLeft = sheetAll - catKnown('all', sheetSrc, sheetKind);
+      if (subEl) subEl.textContent = gx('فاضل ' + num(sheetLeft) + ' من ' + num(sheetAll), sheetLeft + ' left of ' + sheetAll)
+        + (sheetKind === 'expression' ? ' مصطلح · ' : ' كلمة · ') + num(secs.length) + ' قسم';
       if (noteEl) noteEl.textContent = '';
     }
   }
@@ -4655,6 +4672,12 @@ function mergeGate(a, b) {
     srsGrade(d.cur, 'good');
     bumpStreak();
     stepCard(1);
+    /* the card has left its book for the review: every number on the page
+       drops with it */
+    try { renderBooks(); } catch (e) {}
+    try { renderDecks(); } catch (e) {}
+    try { renderSubdecks(); } catch (e) {}
+    try { renderStreak(); } catch (e) {}
   }
 
   /* one tap moves one card. the card on screen is the reference, so a tap can
@@ -5370,20 +5393,27 @@ function mergeGate(a, b) {
 
   function reviewPool() {
     var seen = Object.create(null);
-    var out = [];
-    function add(key) {
+    var due = [], rest = [];
+    function add(list, key) {
       if (!key || seen[key] || !wordByKey(key)) return;
       seen[key] = 1;
-      out.push(key);
+      list.push(key);
     }
-    var i, j;
+    var i, j, k;
+    /* every card he has learned stays in the review and keeps coming back;
+       the ones whose interval has passed come first */
     for (i = 0; i < WORDS.length; i++) {
-      if (!isHidden(WORDS[i]) && isDue(WORDS[i].en)) add(WORDS[i].en);
+      if (isHidden(WORDS[i])) continue;
+      k = WORDS[i].en;
+      if (isDue(k)) add(due, k);
+      else if (state.known[k]) add(rest, k);
     }
     for (j = 0; j < state.words.length; j++) {
-      if (isDue(state.words[j].id)) add(state.words[j].id);
+      k = state.words[j].id;
+      if (isDue(k)) add(due, k);
+      else if (state.known[k]) add(rest, k);
     }
-    return out;
+    return due.concat(rest);
   }
 
   function ensureReview() {
