@@ -526,6 +526,8 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
 .kbd-hints{display:none}
 @media (min-width:760px){
   .wrap{max-width:660px;padding:20px 20px 0}
+  #paneReview .actions,#paneReview .nav,#paneReview .mic-block{max-width:680px;margin-inline:auto}
+  #paneReview .nav .rv-stop{flex:0 0 auto;min-width:210px}
   .card{min-height:340px}
   .word-ar{font-size:56px}
   .word-en{font-size:44px}
@@ -556,6 +558,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   .top{grid-column:1;grid-row:1;padding:0 0 18px}
   .tabs{grid-column:2;grid-row:1;margin:0 0 18px;padding:6px;box-shadow:var(--shadow)}
   .tab{padding:11px 18px;font-size:13.5px}
+  .tabs{min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
   .pane,.foot{grid-column:1 / -1}
   .brand h1{font-size:23px}
   .brand p{font-size:13px}
@@ -624,9 +627,16 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   .done p{font-size:15px}
 
   /* --- other panes: comfortable measure --- */
-  #paneReview{max-width:840px;margin-inline:auto}
-  #panePractice{max-width:720px;margin-inline:auto}
-  #paneTerms{max-width:1000px;margin-inline:auto}
+  /* width:100% is what makes these panes wide: inside .wrap's grid an item
+     with auto inline margins is sized to its content, which is how the review
+     card ended up a phone-sized box on a 1366 screen */
+  #paneReview{width:100%;max-width:840px;margin-inline:auto}
+  #panePractice{width:100%;max-width:720px;margin-inline:auto}
+  #paneTerms{width:100%;max-width:1000px;margin-inline:auto}
+  /* the card may use the room; the grade row under it stays a comfortable
+     measure instead of spreading to the edges */
+  #paneReview .actions,#paneReview .nav,#paneReview .mic-block{max-width:680px;margin-inline:auto}
+  #paneReview .card{min-height:380px}
   #paneReview .row-head,#panePractice .row-head{margin-bottom:14px}
   .pr-prompt{font-size:34px}
   .pr-prompt.ltr{font-size:26px}
@@ -710,11 +720,17 @@ html,body{max-width:100%;overflow-x:clip}
 .coll-txt{min-width:0}
 .coll-txt strong,.coll-txt em{white-space:normal;overflow:visible;text-overflow:clip}
 .coll-txt strong{line-height:1.35}
-@media (max-width:1199px){
+@media (min-width:1024px) and (max-width:1199px){
+  /* between the tablet and the full laptop the tabs take two rows beside the
+     name instead of running into it */
+  .wrap{grid-template-columns:minmax(0,1fr) minmax(0,560px)}
+  .tab{flex:1 1 calc(33.333% - 6px);padding:10px 12px;font-size:12.5px}
+}
+@media (max-width:1023px){
   /* below the laptop width the page is one column, and the card comes first
      so it is never pushed below the fold by the library */
   .wrap{display:block}
-  #paneCards:not([hidden]){display:flex;flex-direction:column}
+  #paneCards:not([hidden]){display:flex;flex-direction:column;align-items:stretch}
   #paneCards > #cardArea{order:1}
   #paneCards > .rail{order:2;margin-top:14px}
   .tabs{flex-wrap:wrap}
@@ -724,8 +740,8 @@ html,body{max-width:100%;overflow-x:clip}
   .books{grid-template-columns:1fr 1fr}
 }
 @media (min-width:1200px){
-  /* a slightly wider rail keeps two book cards per row readable */
-  #paneCards:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(280px,360px)}
+  /* a wider rail keeps two book cards per row readable */
+  #paneCards:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(300px,400px)}
   .tabs{min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
   .tab{padding:10px 12px;font-size:12.5px}
   .books{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -740,11 +756,9 @@ html,body{max-width:100%;overflow-x:clip}
 .lib-card .book-name{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .lib-card .book-n{font-size:11.5px;flex:none}
 /* on a laptop the library is a grid of books, not one long column of them:
-   the book he is in takes a full row with its two parts under it, and the
-   rest sit two to a row */
-@media (min-width:1024px){
+   two to a row from 900px, and his book's two parts sit under the grid */
+@media (min-width:900px){
   .lib-card .books{grid-template-columns:1fr 1fr;gap:7px;align-items:start}
-  .lib-card .book.on{grid-column:1 / -1}
   .lib-card .lib-parts,.lib-card .lib-secs-link{grid-column:1 / -1}
   .lib-card .book{min-height:46px}
   .lib-card .book-name{white-space:normal;line-height:1.25;overflow-wrap:anywhere}
@@ -1103,7 +1117,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v18-2026-12-21';
+  var APP_BUILD = 'v20-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -4129,6 +4143,7 @@ function mergeGate(a, b) {
     if (!box) return;
     var cur = state.src || 'taleek';
     box.innerHTML = '';
+    var tailParts = null, tailSecs = null;
     for (var i = 0; i < SOURCES.length; i++) {
       var src = SOURCES[i];
       var n = leftIn(srcWordList(src.id));
@@ -4140,7 +4155,8 @@ function mergeGate(a, b) {
         + '<span class="book-n">' + num(n) + '</span>';
       box.appendChild(b);
       /* a book is two parts: words and terms. he picks one; he is never
-         dropped straight into a part */
+         dropped straight into a part. they sit under the whole grid, so the
+         books themselves stay an even grid with no gap where his book was */
       if (src.id === cur) {
         var wrap2 = el('div', 'lib-parts');
         [['word', 'كلمات'], ['expression', 'مصطلحات']].forEach(function (pair) {
@@ -4155,14 +4171,16 @@ function mergeGate(a, b) {
             + '<b>' + num(pn) + '</b>';
           wrap2.appendChild(pb);
         });
-        box.appendChild(wrap2);
+        tailParts = wrap2;
         var secsBtn = el('button', 'lib-secs-link');
         secsBtn.type = 'button';
         secsBtn.setAttribute('data-secs', '1');
         secsBtn.textContent = gx('تصفّح الأقسام', 'Browse sections');
-        box.appendChild(secsBtn);
+        tailSecs = secsBtn;
       }
     }
+    if (tailParts) box.appendChild(tailParts);
+    if (tailSecs) box.appendChild(tailSecs);
   }
 
   function renderDecks() {
