@@ -1203,7 +1203,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v33-2026-12-21';
+  var APP_BUILD = 'v34-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -3741,14 +3741,36 @@ function mergeGate(a, b) {
     try {
       var rec = new SR();
       rec.lang = 'en-US';
-      rec.interimResults = false;
+      /* his words land on the screen while he speaks, not after */
+      rec.interimResults = true;
       rec.maxAlternatives = 3;
       micFallback = rec;
+      var micSettled = false;
       rec.onresult = function (ev) {
-        var alts = [];
-        var res = ev.results && ev.results[0];
-        if (res) for (var i = 0; i < res.length; i++) alts.push(res[i].transcript);
+        var alts = [], interim = '', final = false, r, i;
+        if (ev && ev.results) {
+          for (r = 0; r < ev.results.length; r++) {
+            var one = ev.results[r];
+            if (!one) continue;
+            if (one.isFinal) {
+              final = true;
+              for (i = 0; i < one.length; i++) if (one[i] && one[i].transcript) alts.push(one[i].transcript);
+            } else if (one[0] && one[0].transcript) {
+              interim += one[0].transcript;
+            }
+          }
+        }
+        if (!final) {
+          if (interim) micSay('wait', 'بسمعك… ' + esc(interim));
+          return;
+        }
+        micSettled = true;
+        micSay('wait', gx('سمعتك… لحظة', 'Heard you… one moment'));
         micFinish(alts.join('|'));
+      };
+      /* the speech ended before a final result arrived: say we are on it */
+      rec.onend = function () {
+        if (!micSettled) micSay('wait', gx('سمعتك… لحظة', 'Heard you… one moment'));
       };
       rec.onerror = function (ev) {
         micSay('warn', ev && ev.error === 'not-allowed'
