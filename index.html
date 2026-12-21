@@ -451,6 +451,9 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .pr-opt.ok::after{content:"✓";color:var(--accent)}
 .pr-opt.bad::after{content:"✕";color:var(--danger)}
 .pr-fb .pr-answer{margin-top:6px}
+.pr-fb .pr-said{margin-top:4px;font-size:14px}
+.pr-fb .pr-said b{font-size:15px;text-decoration:line-through;opacity:.9}
+.pr-say{display:inline-flex;align-items:center;gap:7px}
 .pr-fb .pr-answer b{font-size:17px}
 .pr-fb .pr-ex{margin-top:6px;color:var(--ink);opacity:.85;direction:ltr;unicode-bidi:isolate;font-size:13.5px}
 .pr-fb .pr-exar{color:var(--muted);font-size:13px}
@@ -1084,7 +1087,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v14-2026-12-21';
+  var APP_BUILD = 'v15-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -6003,10 +6006,8 @@ function mergeGate(a, b) {
     } else if (q.type === 'listen') {
       box.appendChild(el('div', 'pr-prompt', '🔊'));
       box.appendChild(el('div', 'pr-hint', gx('اضغط تسمع الكلمة، وبعدين اكتبها بالإنجليزي', 'Tap to hear the word, then type it in English')));
-      var listenBtn = el('button', 'btn btn-soft btn-sm', gx('اسمع الكلمة', 'Hear the word'));
-      listenBtn.type = 'button';
+      var listenBtn = prSpeakBtn('btn btn-soft pr-say', gx('اسمع الكلمة تاني', 'Hear it again'));
       listenBtn.addEventListener('click', function () {
-        speak(w.en, 'en-US', listenBtn);
         var inp = box.querySelector('.pr-input');
         if (inp) { try { inp.focus(); } catch (e) {} }
       });
@@ -6015,6 +6016,7 @@ function mergeGate(a, b) {
     } else if (dir === 'en2ar') {
       box.appendChild(el('div', 'pr-prompt ltr', esc(w.en)));
       box.appendChild(el('div', 'pr-hint', q.type === 'choice' ? gx('اختار المعنى الصح', 'Pick the right meaning') : gx('اكتب معنى الكلمة بالعربي', 'Type the meaning in Arabic')));
+      box.appendChild(prSpeakBtn('btn btn-soft btn-sm pr-say', gx('اسمع الكلمة', 'Hear the word')));
     } else {
       box.appendChild(el('div', 'pr-prompt', esc(w.ar)));
       box.appendChild(el('div', 'pr-hint', q.type === 'choice' ? gx('اختار الكلمة الصح', 'Pick the right word') : gx('اكتب الكلمة بالإنجليزي', 'Type the word in English')));
@@ -6023,7 +6025,26 @@ function mergeGate(a, b) {
     var fb = el('div', 'pr-fb');
     fb.hidden = true;
 
+    function prSpeakBtn(cls, label) {
+      var b = el('button', cls);
+      b.type = 'button';
+      b.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg> ' + esc(label);
+      b.setAttribute('aria-label', gx('اسمع الكلمة', 'Hear the word'));
+      b.addEventListener('click', function () { speak(w.en, 'en-US', b); });
+      return b;
+    }
+
     var settled = false;
+    var autoTimer = null;
+    /* a right answer moves him on by itself: one word, then the next */
+    function advanceSoon() {
+      var at = pr.i;
+      clearTimeout(autoTimer);
+      autoTimer = setTimeout(function () {
+        if (!pr.active || pr.i !== at) return;
+        advance(true);
+      }, 1100);
+    }
     function advance(scored) {
       if (scored) pr.score++;
       pr.i++;
@@ -6031,14 +6052,21 @@ function mergeGate(a, b) {
     }
     function answerText(x) { return dir === 'en2ar' ? x.ar : x.en; }
     function normAnswer(s) { return dir === 'en2ar' ? normAr(s) : normEn(s); }
-    function showAnswer(mine) {
+    function showAnswer(mine, typed) {
       settled = true;
       fb.hidden = false;
       fb.className = 'pr-fb ' + (mine ? 'ok' : 'bad');
+      var said = '';
+      if (!mine && typed) {
+        said = '<div class="pr-said">' + gx('أنت كتبت: ', 'You wrote: ')
+          + '<b class="' + (dir === 'en2ar' ? '' : 'ltr') + '">' + esc(typed) + '</b></div>';
+      }
       fb.innerHTML = '<span class="verdict">' + (mine ? gx('صح', 'Correct') : gx('مش صح', 'Not right')) + '</span>' +
+        said +
         '<div class="pr-answer">' + gx('الصح: ', 'Right answer: ') + '<b class="' + (dir === 'en2ar' ? '' : 'ltr') + '">' + esc(answerText(w)) + '</b></div>' +
         (w.exEn ? '<div class="pr-ex ltr">' + esc(w.exEn) + '</div>' : '') +
         (w.exAr ? '<div class="pr-exar">' + esc(w.exAr) + '</div>' : '');
+      fb.appendChild(prSpeakBtn('btn btn-soft btn-sm pr-say', gx('اسمع الكلمة', 'Hear the word')));
     }
 
     if (q.type === 'choice') {
@@ -6060,12 +6088,16 @@ function mergeGate(a, b) {
               for (var y = 0; y < btns.length; y++) if (q.opts[y] === w) btns[y].className += ' ok';
             }
             showAnswer(right);
-            var next = el('button', 'btn btn-primary', 'كمّل');
-            next.type = 'button';
-            next.addEventListener('click', function () { advance(right); });
-            row.appendChild(next);
             check.style.display = 'none';
             skip.style.display = 'none';
+            if (right) {
+              advanceSoon();
+            } else {
+              var next = el('button', 'btn btn-primary', 'كمّل');
+              next.type = 'button';
+              next.addEventListener('click', function () { advance(false); });
+              row.appendChild(next);
+            }
           });
         })(b, opt);
         btns.push(b);
@@ -6099,22 +6131,22 @@ function mergeGate(a, b) {
       var val = input.value;
       if (!normAnswer(val)) { toast('اكتب إجابتك الأول'); return; }
       if (normAnswer(val) === normAnswer(answerText(w))) {
-        /* a typed answer that is right says so, in the same green as a choice */
+        /* a typed answer that is right says so, in the same green as a choice,
+           and the next word comes by itself */
         showAnswer(true);
-        check.textContent = 'كمّل';
-        check.removeEventListener('click', grade);
-        check.addEventListener('click', function () { advance(true); });
-        skip.textContent = 'تخطّي';
+        check.style.display = 'none';
+        skip.style.display = 'none';
         input.value = '';
+        advanceSoon();
         return;
       }
       noteWrong(w.en);
       save();
-      showAnswer(false);
+      showAnswer(false, val);
       check.textContent = 'كمّل';
       check.removeEventListener('click', grade);
       check.addEventListener('click', function () { advance(false); });
-      skip.textContent = 'تخطّي';
+      skip.style.display = 'none';
       input.value = '';
       input.focus();
     }
