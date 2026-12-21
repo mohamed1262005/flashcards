@@ -741,7 +741,7 @@ html,body{max-width:100%;overflow-x:clip}
 .card:not(.flip){animation:cardIn .26s ease both}
 @keyframes cardIn{from{opacity:0;transform:translateY(6px) scale(.995)}to{opacity:1;transform:none}}
 
-.learn-count{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:14px 0 2px;color:var(--muted);font-size:12.5px}
+.learn-count{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:14px 0 14px;color:var(--muted);font-size:12.5px;position:relative;z-index:2}
 .learn-count b{color:var(--ink);font-size:13.5px;font-weight:700}
 
 .lib-secs-link{align-self:flex-start;margin:2px 2px 0;padding:6px 2px;border:0;background:none;color:var(--accent);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
@@ -1084,7 +1084,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v11-2026-12-21';
+  var APP_BUILD = 'v12-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -3708,6 +3708,7 @@ function mergeGate(a, b) {
     for (i = 0; i < BUILTIN_SOURCES.length; i++) {
       if (BUILTIN_SOURCES[i].id !== 'mine') add(BUILTIN_SOURCES[i].id, BUILTIN_SOURCES[i].ar, BUILTIN_SOURCES[i].note);
     }
+    /* the file decides the order; this only fills a book it forgot */
     if (typeof WORDS !== 'undefined' && WORDS && WORDS.length) {
       for (i = 0; i < WORDS.length; i++) {
         var k = wordSrc(WORDS[i]);
