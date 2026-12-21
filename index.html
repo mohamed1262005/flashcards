@@ -424,10 +424,13 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 
 /* ---------- pronunciation practice ---------- */
 /* ---------- practice ---------- */
-.pr-modes{display:flex;flex-wrap:wrap;gap:8px;margin:4px 4px 14px}
-.pr-mode{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;padding:10px 13px;border-radius:13px;cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease}
-.pr-dirs{display:flex;gap:8px;margin:-2px 0 12px}
-.pr-dir{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;padding:9px 8px;border-radius:12px;cursor:pointer}
+.pr-setup{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 4px;margin:0 0 14px;box-shadow:var(--shadow)}
+.pr-setup[hidden]{display:none}
+.pr-modes{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.pr-mode{flex:0 0 auto;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;padding:8px 11px;border-radius:11px;cursor:pointer;white-space:nowrap;transition:background .15s ease,color .15s ease}
+.pr-row2{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 12px}
+.pr-dirs{display:flex;gap:6px;margin:0}
+.pr-dir{flex:0 0 auto;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-family:inherit;font-size:12px;font-weight:600;padding:8px 11px;border-radius:11px;cursor:pointer;white-space:nowrap}
 .pr-dir[aria-selected=true]{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent)}
 .pr-opt{width:100%;text-align:start;font-family:inherit;font-size:15.5px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:14px 15px;cursor:pointer;margin-bottom:9px;transition:transform .12s ease,background .15s ease,border-color .15s ease}
 .pr-opt:active{transform:scale(.99)}
@@ -436,18 +439,59 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .pr-opt:disabled{cursor:default}
 .pr-opts{margin-top:6px}
 .pr-mode[aria-selected=true]{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
-.pr-start{width:100%;margin:0 0 18px}
-.pr-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:22px 20px;margin-bottom:14px}
+.pr-start{width:100%;margin:2px 0 12px}
+.pr-countbox{display:flex;align-items:center;gap:8px;margin:0;flex-wrap:wrap}
+.pr-count-lbl{font-size:11.5px;color:var(--muted);font-weight:600}
+.pr-count{display:flex;gap:5px;flex-wrap:wrap}
+.pr-num{min-width:40px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:700;padding:8px 10px;border-radius:11px;cursor:pointer;transition:background .15s ease,color .15s ease}
+.pr-num[aria-selected=true]{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.pr-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.pr-cmp.one{grid-template-columns:1fr}
+.pr-cmp-col{border-radius:12px;padding:9px 12px;border:1px solid var(--line);background:var(--surface)}
+.pr-cmp-col span{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.pr-cmp-col b{font-size:19px;font-weight:750;line-height:1.5;word-break:break-word}
+.pr-cmp-col.bad{border-color:#e9b7ad;background:#fff5f2}
+.pr-cmp-col.bad b{color:#a8352a;text-decoration:line-through;text-decoration-thickness:2px;opacity:.85}
+.pr-cmp-col.ok{border-color:#bfe6cf;background:#f2fbf5}
+.pr-cmp-col.ok b{color:#0d7a63}
+.pr-cmp-col b.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.pr-holdnote{margin:8px 2px 0;font-size:12.5px;font-weight:650;color:#a8352a;text-align:center}
+.pr-holdnote[hidden]{display:none}
+.pr-stoprow{display:flex;justify-content:center;margin:-2px 0 8px}
+.pr-stop{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;padding:8px 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pr-weak{margin:0 0 16px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:14px 14px 12px}
+.pr-weak[hidden]{display:none}
+.pr-weak-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.pr-weak-head span{font-size:13.5px;font-weight:750;color:var(--ink)}
+.pr-weak-head em{font-size:11.5px;color:var(--muted);font-style:normal}
+.pr-weak-list{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.pr-weak-row{display:flex;align-items:center;gap:8px;font-size:13px;padding:7px 10px;border-radius:10px;background:var(--surface-2)}
+.pr-weak-row b{font-size:13.5px;font-weight:700;color:var(--ink)}
+.pr-weak-row b.ltr{direction:ltr;unicode-bidi:isolate}
+.pr-weak-row span{flex:1;color:var(--muted);font-size:12.5px}
+.pr-weak-row i{font-style:normal;font-size:11.5px;font-weight:700;color:#a8352a;background:rgba(179,64,47,.10);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.pr-weak-btn{width:100%}
+.pr-prog-nums{display:flex;gap:8px;margin:0 0 10px}
+.pr-prog-n{flex:1;min-width:0;background:var(--surface-2);border-radius:12px;padding:9px 6px;text-align:center}
+.pr-prog-n b{display:block;font-size:17px;font-weight:750;color:var(--ink);line-height:1.2}
+.pr-prog-n span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.pr-prog-bar{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin:0 0 12px}
+.pr-prog-bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .25s ease}
+@media (max-width:560px){.pr-cmp{grid-template-columns:1fr}}
+.pr-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:14px 16px 8px;margin-bottom:14px;display:flex;flex-direction:column;max-height:calc(100dvh - 130px);overflow:hidden}
+.pr-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
+.pr-foot{flex:0 0 auto;padding-top:2px}
 .pr-head{font-size:12px;color:var(--muted);margin-bottom:14px}
 .pr-prompt{font-size:26px;font-weight:700;line-height:1.5;text-align:center;margin:6px 0 10px;color:var(--ink)}
 .pr-prompt.ltr{direction:ltr;unicode-bidi:isolate;font-size:20px;font-weight:600;color:var(--accent)}
 .pr-hint{font-size:13px;color:var(--muted);text-align:center;margin-bottom:16px}
 .pr-input{width:100%;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:14px;padding:14px 16px;font-family:inherit;font-size:19px;font-weight:600;text-align:center;direction:ltr;outline:none}
 .pr-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.pr-actions{display:flex;gap:10px;margin-top:14px}
-.pr-fb{margin-top:14px;border-radius:14px;padding:12px 14px;border:1px solid #f0c9c1;background:linear-gradient(180deg,#fff4f1,#ffece7);font-size:14px;line-height:1.8}
+.pr-actions{display:flex;gap:10px;margin-top:10px}
+.pr-fb{margin-top:10px;border-radius:14px;padding:10px 12px;border:1px solid #f0c9c1;background:linear-gradient(180deg,#fff4f1,#ffece7);font-size:14px;line-height:1.8}
 .pr-fb.ok{border-color:#bfe6cf;background:linear-gradient(180deg,#f3fbf6,#e9f7ef)}
-.pr-fb .verdict{display:inline-block;font-weight:750;border-radius:999px;padding:3px 12px;font-size:13px;background:#a8352a;color:#fff;margin-inline-end:8px}
+.pr-fb .verdict{display:inline-block;font-weight:750;border-radius:999px;padding:4px 16px;font-size:13.5px;background:#a8352a;color:#fff;line-height:1.2}
+.pr-vrow{display:block;margin:0 0 8px}
 .pr-fb.ok .verdict{background:var(--accent)}
 .pr-opt.ok,.pr-opt.bad{position:relative;padding-inline-end:40px}
 .pr-opt.ok::after,.pr-opt.bad::after{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);font-weight:800;font-size:15px;line-height:1}
@@ -1002,6 +1046,8 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     <div class="coll" id="practiceDecks"></div>
     <div class="decks subs" id="practiceSubs" hidden></div>
 
+    <div id="prSetup">
+    <div class="pr-setup">
     <div class="pr-modes" id="prModes" role="tablist" aria-label="نوع التمرين">
       <button class="pr-mode" data-mode="mix" type="button" aria-selected="true">كل الأنواع</button>
       <button class="pr-mode" data-mode="choice" type="button">اختيار من متعدد</button>
@@ -1010,12 +1056,30 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
       <button class="pr-mode" data-mode="blank" type="button">أكمل الجملة</button>
     </div>
 
+    <div class="pr-row2">
     <div class="pr-dirs" id="prDirs" role="tablist" aria-label="اتجاه السؤال">
       <button class="pr-dir" data-dir="ar2en" type="button" aria-selected="true">عربي ← إنجليزي</button>
       <button class="pr-dir" data-dir="en2ar" type="button">إنجليزي ← عربي</button>
     </div>
 
-    <button class="btn btn-primary pr-start" id="prStart" type="button">ابدأ تمرين من ١٠ أسئلة</button>
+    <div class="pr-countbox">
+      <div class="pr-count-lbl">عدد الأسئلة</div>
+      <div class="pr-count" id="prCount" role="group" aria-label="عدد الأسئلة">
+        <button class="pr-num" data-n="5" type="button" aria-selected="false">٥</button>
+        <button class="pr-num" data-n="10" type="button" aria-selected="true">١٠</button>
+        <button class="pr-num" data-n="20" type="button" aria-selected="false">٢٠</button>
+        <button class="pr-num" data-n="30" type="button" aria-selected="false">٣٠</button>
+        <button class="pr-num" data-n="0" type="button" aria-selected="false">الكل</button>
+      </div>
+    </div>
+    </div>
+
+    </div>
+    <button class="btn btn-primary pr-start" id="prStart" type="button">ابدأ التمرين · ١٠ أسئلة</button>
+
+    <div class="pr-weak" id="prProg" hidden></div>
+    <div class="pr-weak" id="prWeak" hidden></div>
+    </div>
 
     <div id="prArea"></div>
   </section>
@@ -1139,7 +1203,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v32-2026-12-21';
+  var APP_BUILD = 'v33-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -1154,6 +1218,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     var changed = cardsSignature(list) !== cardsSignature(WORDS);
     WORDS = list;
     mergeSources(sources);
+    try { migrateWordKeys(); } catch (e) {}
     if (cats && cats.length) {
       var next = [{id: 'all', ar: 'الكل'}];
       for (var c = 0; c < cats.length; c++) {
@@ -1247,7 +1312,10 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     if (lr && typeof lr === 'object') {
       for (var day in lr) if (Object.prototype.hasOwnProperty.call(lr, day)) state.learned[day] = ownMap(lr[day]);
     }
-    if (state.practice && typeof state.practice === 'object') state.practice.days = ownMap(state.practice.days);
+    if (state.practice && typeof state.practice === 'object') {
+      state.practice.days = ownMap(state.practice.days);
+      state.practice.sched = ownMap(state.practice.sched);
+    }
   }
 
   function defaults() {
@@ -1330,10 +1398,18 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     if (!s.practice || typeof s.practice !== 'object') s.practice = {sec: 0, days: {}};
     if (!s.practice.days || typeof s.practice.days !== 'object') s.practice.days = {};
     if (typeof s.practice.sec !== 'number' || s.practice.sec < 0) s.practice.sec = 0;
+    if (typeof s.practice.count !== 'number') s.practice.count = 10;
+    if (!s.practice.sched || typeof s.practice.sched !== 'object') s.practice.sched = {};
     if (s.review && typeof s.review !== 'object') s.review = null;
     if (!Array.isArray(s.terms) || !s.terms.length) s.terms = defaults().terms;
     return s;
   }
+
+  try {
+    window.addEventListener('error', function () {
+      try { if (document.getElementById('paneCards') && !document.getElementById('paneCards').hidden) recoverView(''); } catch (e) {}
+    });
+  } catch (e) {}
 
   function saveQuiet() {
     try { localStorage.setItem(DATA_KEY, JSON.stringify(state)); } catch (e) {}
@@ -1459,12 +1535,12 @@ function mergeStates(local, remote) {
   /* the section and its sub-topic travel together. taking cat from one
      device and sub from the other can point at a section that does not
      hold that sub any more, which leaves him on an empty deck */
-  var selL = (L.cat && L.cat !== 'all') || L.sub;
-  var sel = selL ? L : (((R.cat && R.cat !== 'all') || R.sub) ? R : L);
-  out.src = sel.src || L.src || R.src || 'taleek';
-  out.kind = sel.kind || 'all';
-  out.cat = sel.cat || 'all';
-  out.sub = (sel.cat && sel.cat !== 'all') ? (sel.sub || '') : '';
+  /* the section on screen is this device's business, not the account's: a
+     merge must never move him to another book mid-card */
+  out.src = L.src || R.src || 'taleek';
+  out.kind = L.kind || 'all';
+  out.cat = L.cat || 'all';
+  out.sub = (L.cat && L.cat !== 'all') ? (L.sub || '') : '';
   out.daily = mergeDaily(L.daily, R.daily);
   out.gate = mergeGate(L.gate, R.gate);
   out.review = null;
@@ -1485,6 +1561,30 @@ function mergePractice(a, b) {
   for (k in kb) if (Object.prototype.hasOwnProperty.call(kb, k)) { out.days[k] = Math.max(out.days[k] || 0, kb[k] || 0); }
   for (k in out.days) if (has(out.days, k)) sum += out.days[k] || 0;
   out.sec = Math.max(A.sec || 0, B.sec || 0, sum);
+  /* the size of a set and the spaced schedule of every word are part of his
+     practice: a merge that dropped them wiped the ladder on every sync */
+  out.count = (typeof A.count === 'number' && A.count) ? A.count : ((typeof B.count === 'number' && B.count) ? B.count : 10);
+  out.sched = {};
+  var sa = A.sched || {}, sb = B.sched || {};
+  var keys = {};
+  for (k in sa) if (Object.prototype.hasOwnProperty.call(sa, k)) keys[k] = 1;
+  for (k in sb) if (Object.prototype.hasOwnProperty.call(sb, k)) keys[k] = 1;
+  for (k in keys) {
+    var ea = sa[k] || null, eb = sb[k] || null;
+    var win = ea || eb;
+    if (ea && eb) {
+      var s1 = typeof ea.step === 'number' ? ea.step : 0, s2 = typeof eb.step === 'number' ? eb.step : 0;
+      if (s2 > s1) win = eb;
+      else if (s2 === s1 && String(eb.due || '') > String(ea.due || '')) win = eb;
+    }
+    var e2 = {};
+    for (var kk in win) if (Object.prototype.hasOwnProperty.call(win, kk)) e2[kk] = win[kk];
+    if (typeof e2.step !== 'number') e2.step = 0;
+    if (typeof e2.due !== 'string') e2.due = '';
+    if (typeof e2.last !== 'string') e2.last = '';
+    if (typeof e2.n !== 'number') e2.n = 0;
+    out.sched[k] = e2;
+  }
   return out;
 }
 
@@ -1496,6 +1596,14 @@ function mergeDaily(a, b) {
   if (!b) return a;
   var ad = a.date || '', bd = b.date || '';
   if (ad !== bd) return ad > bd ? a : b;
+  /* the batch belongs to the section he is looking at on this device: a copy
+     from another book must never replace it, however far along it is */
+  var cs = state || {};
+  function mine(x) {
+    return x && x.src === cs.src && x.kind === cs.kind && (x.cat || 'all') === (cs.cat || 'all') && (x.sub || '') === (cs.sub || '');
+  }
+  var am = mine(a), bm = mine(b);
+  if (am !== bm) return am ? a : b;
   var win = (a.idx || 0) >= (b.idx || 0) ? a : b;
   var lose = win === a ? b : a;
   var out = {};
@@ -1917,7 +2025,7 @@ function mergeGate(a, b) {
     row.appendChild(inBtn);
     row.appendChild(upBtn);
     body.appendChild(status);
-    body.appendChild(row);
+    box.appendChild(row);
 
     function creds() {
       var e = (email.value || '').trim();
@@ -2139,6 +2247,25 @@ function mergeGate(a, b) {
     d.done = false;
     d.revealed = false;
     save();
+    return true;
+  }
+
+  /* the screen must never sit on one card: if the day's view state gets into a
+     shape the renderer cannot move, rebuild the view and leave everything he
+     learned exactly as it is */
+  var lastRecover = 0;
+  function recoverView(why) {
+    var now = Date.now();
+    if (now - lastRecover < 4000) return false;
+    lastRecover = now;
+    try { state.daily = null; } catch (e) {}
+    try { if (state.gate) { state.gate.phase = 'new'; state.gate.revealed = false; state.gate.revKey = ''; } } catch (e) {}
+    try { if (state.review) { state.review.ids = []; state.review.idx = 0; state.review.revealed = false; state.review.revKey = ''; state.review.paused = false; } } catch (e) {}
+    saveQuiet();
+    try { renderDecks(); } catch (e) {}
+    try { renderCards(); } catch (e) {}
+    try { renderStreak(); } catch (e) {}
+    if (why) { try { toast(why); } catch (e) {} }
     return true;
   }
 
@@ -2611,7 +2738,10 @@ function mergeGate(a, b) {
   }
 
   function wordByKey(key) {
-    for (var i = 0; i < WORDS.length; i++) if (WORDS[i].en === key) return {w: WORDS[i], custom: false};
+    if (!key) return null;
+    for (var i = 0; i < WORDS.length; i++) if (keyOf(WORDS[i]) === key) return {w: WORDS[i], custom: false};
+    /* a key saved before the books were told apart still finds its card */
+    for (var i2 = 0; i2 < WORDS.length; i2++) if (WORDS[i2].en === key) return {w: WORDS[i2], custom: false};
     for (var j = 0; j < state.words.length; j++) if (state.words[j].id === key) return {w: state.words[j], custom: true};
     return null;
   }
@@ -2763,13 +2893,13 @@ function mergeGate(a, b) {
       w = WORDS[i];
       s = state.srs[w.en] || {};
       rows.push([w.en, w.ar, w.exEn || '', w.exAr || '', wordSrc(w), catLabel(w.cat), w.sub || '', wordKind(w),
-        state.known[w.en] ? '1' : '0', s.iv || '', s.ef || '', s.due || '', s.reps || '', s.lapses || '']);
+        state.known[keyOf(w)] ? '1' : '0', s.iv || '', s.ef || '', s.due || '', s.reps || '', s.lapses || '']);
     }
     for (i = 0; i < state.words.length; i++) {
       w = state.words[i];
       s = state.srs[w.id] || {};
       rows.push([w.en, w.ar, w.exEn || '', w.exAr || '', 'mine', '', '', wordKind(w),
-        state.known[w.id] ? '1' : '0', s.iv || '', s.ef || '', s.due || '', s.reps || '', s.lapses || '']);
+        state.known[keyOf(w)] ? '1' : '0', s.iv || '', s.ef || '', s.due || '', s.reps || '', s.lapses || '']);
     }
     var lines = [head.join(',')];
     for (i = 0; i < rows.length; i++) lines.push(rows[i].map(csvEscape).join(','));
@@ -3173,6 +3303,8 @@ function mergeGate(a, b) {
     state.cat = catId;
     state.sub = '';
     state.daily = null;
+    var gsel2 = todayGate();
+    if (gsel2.phase !== 'new') { gsel2.phase = 'new'; gsel2.revealed = false; }
     save();
     var sheet = $id('searchSheet');
     if (sheet) sheet.hidden = true;
@@ -3804,12 +3936,24 @@ function mergeGate(a, b) {
   function sectionStats(w) {
     var src = w ? ((w.id) ? 'mine' : wordSrc(w)) : (state.src || 'taleek');
     var kind = w ? wordKind(w) : ((state.kind === 'expression') ? 'expression' : 'word');
+    /* the card belongs to one section, and the number beside it has to be
+       that section's number: the whole book's count never moved when he
+       learned a card from one of its sections */
+    var cat = (w && w.cat) ? w.cat : 'all';
     var pool = srcWordList(src, kind);
-    var total = pool.length, done = 0;
-    for (var i = 0; i < total; i++) if (state.known[keyOf(pool[i])]) done++;
+    var total = 0, done = 0, i;
+    for (i = 0; i < pool.length; i++) {
+      var x = pool[i];
+      if (cat !== 'all' && x.cat !== cat) continue;
+      total++;
+      if (state.known[keyOf(x)]) done++;
+    }
+    var bookName = srcLabel(src) || '';
+    var partName = cat !== 'all' ? (catLabel(cat) || '') : '';
+    if (!partName || partName === bookName) partName = kind === 'expression' ? gx('مصطلحات', 'terms') : gx('كلمات', 'words');
     return {
-      book: srcLabel(src) || '',
-      part: kind === 'expression' ? gx('مصطلحات', 'terms') : gx('كلمات', 'words'),
+      book: bookName,
+      part: partName,
       total: total,
       done: done,
       left: Math.max(0, total - done)
@@ -3832,9 +3976,60 @@ function mergeGate(a, b) {
     return '';
   }
 
+  /* a card is identified by its book and its word together: the same english
+     word lives in more than one book, and learning it in one must not tick
+     it off in the other */
   function keyOf(w) {
     if (!w) return '';
-    return w.id ? w.id : w.en;
+    if (w.id) return w.id;
+    var s = wordSrc(w) || '';
+    return s ? (s + '|' + w.en) : String(w.en);
+  }
+
+  /* his saved state keys cards by the bare english word: move every map onto
+     the new keys once, keeping every entry, instead of dropping progress */
+  var KEYV = 2;
+  function migrateWordKeys() {
+    if (state.keyv === KEYV) return;
+    var map = Object.create(null), i, k;
+    for (i = 0; i < WORDS.length; i++) {
+      var w = WORDS[i];
+      if (!w || w.id || !w.en) continue;
+      if (map[w.en]) continue;
+      map[w.en] = keyOf(w);
+    }
+    function ren(m) {
+      var out = {};
+      if (!m || typeof m !== 'object') return out;
+      for (var kk in m) {
+        if (!Object.prototype.hasOwnProperty.call(m, kk)) continue;
+        out[map[kk] || kk] = m[kk];
+      }
+      return out;
+    }
+    function renList(a) {
+      if (!Array.isArray(a)) return a;
+      return a.map(function (x) { return map[x] || x; });
+    }
+    state.known = ren(state.known);
+    state.srs = ren(state.srs);
+    state.rv = ren(state.rv);
+    state.media = ren(state.media);
+    state.edits = ren(state.edits);
+    state.hidden = ren(state.hidden);
+    if (state.learned && typeof state.learned === 'object') {
+      for (k in state.learned) if (Object.prototype.hasOwnProperty.call(state.learned, k)) state.learned[k] = ren(state.learned[k]);
+    }
+    if (state.practice && state.practice.sched) state.practice.sched = ren(state.practice.sched);
+    if (state.daily) {
+      state.daily.ids = renList(state.daily.ids) || [];
+      if (state.daily.cur) state.daily.cur = map[state.daily.cur] || state.daily.cur;
+      if (state.daily.revKey) state.daily.revKey = map[state.daily.revKey] || state.daily.revKey;
+    }
+    if (state.gate) state.gate.ids = renList(state.gate.ids) || [];
+    if (state.review) state.review.ids = renList(state.review.ids) || [];
+    state.keyv = KEYV;
+    save();
   }
 
   function applyEdits() {
@@ -4097,7 +4292,7 @@ function mergeGate(a, b) {
     for (var k = 0; k < list.length; k++) {
       var w = list[k];
       if (id !== 'all' && w.cat !== id) continue;
-      if (state.known[w.en] || state.known[w.id]) n++;
+      if (state.known[keyOf(w)]) n++;
     }
     return n;
   }
@@ -4137,7 +4332,7 @@ function mergeGate(a, b) {
     var list = srcWordList(src || 'all'), n = 0, known = 0;
     for (var i = 0; i < list.length; i++) {
       n++;
-      if (state.known[list[i].en] || state.known[list[i].id]) known++;
+      if (state.known[keyOf(list[i])]) known++;
     }
     return n ? Math.round((known / n) * 100) : 0;
   }
@@ -4147,7 +4342,7 @@ function mergeGate(a, b) {
     for (i = 0; i < list.length; i++) {
       if (isHidden(list[i])) continue;
       n++;
-      if (state.known[list[i].en] || state.known[list[i].id]) known++;
+      if (state.known[keyOf(list[i])]) known++;
     }
     return {n: n, known: known, pct: n ? Math.round((known / n) * 100) : 0};
   }
@@ -4259,7 +4454,8 @@ function mergeGate(a, b) {
     var tr2 = function (x) { return LANG === 'en' ? (EN[x] || x) : x; };
     var where = tr2(srcLabel(src) || '');
     if (kind !== 'all' && src !== 'terms') where += ' · ' + tr2(kindLabel(kind));
-    if (id !== 'all' && catLabel(id)) where += ' · ' + tr2(catLabel(id));
+    /* a section named like its book must not read twice */
+    if (id !== 'all' && catLabel(id) && catLabel(id) !== srcLabel(src)) where += ' · ' + tr2(catLabel(id));
     where += ' · ' + gx('فاضل ' + num(n - catKnown(id, src, kind)) + ' من ' + num(n), (n - catKnown(id, src, kind)) + ' left of ' + n)
       + ' ' + gx(kind === 'expression' ? 'مصطلح' : 'كلمة', kind === 'expression' ? 'terms' : 'words');
     if (state.sub) where += ' · ' + tr2(state.sub);
@@ -4346,6 +4542,8 @@ function mergeGate(a, b) {
     if (!state.practice || typeof state.practice !== 'object') state.practice = {sec: 0, days: {}};
     if (!state.practice.days || typeof state.practice.days !== 'object') state.practice.days = {};
     if (typeof state.practice.sec !== 'number' || state.practice.sec < 0) state.practice.sec = 0;
+    if (typeof state.practice.count !== 'number') state.practice.count = 10;
+    if (!state.practice.sched || typeof state.practice.sched !== 'object') state.practice.sched = {};
     return state.practice;
   }
 
@@ -4588,6 +4786,19 @@ function mergeGate(a, b) {
       if (backBtn) backBtn.hidden = true;
       if (titleEl) titleEl.textContent = 'المكتبة';
       var totalAll = 0, leftTotal = 0, s, i;
+      /* practice can take every book at once, and that is where it starts */
+      if (sheetMode === 'practice') {
+        var allList = srcWordList('all');
+        var allRow = el('button', 'src-row', '');
+        allRow.type = 'button';
+        allRow.setAttribute('data-src', 'all');
+        allRow.setAttribute('aria-selected', cur.src === 'all' ? 'true' : 'false');
+        allRow.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-cards"></use></svg></span>'
+          + '<span class="src-txt"><strong>' + gx('كل الكلمات', 'Every word') + '</strong><em>'
+          + gx('كل اللي حفظته في كل الكتب', 'everything you have learned, in every book') + '</em></span>'
+          + '<span class="src-n">' + num(prLearned(allList)) + '</span>';
+        grid.appendChild(allRow);
+      }
       /* the books come first, one under the other, nothing above them */
       for (s = 0; s < SOURCES.length; s++) {
         var sid = SOURCES[s].id;
@@ -4681,6 +4892,10 @@ function mergeGate(a, b) {
     } else {
       state.src = src; state.kind = kind || 'all'; state.cat = cat || 'all'; state.sub = '';
       state.daily = null;
+      /* he asked for this section: the cards tab shows it now, not the
+         review queue that happens to be waiting today */
+      var gsel = todayGate();
+      if (gsel.phase !== 'new') { gsel.phase = 'new'; gsel.revealed = false; }
       save();
       renderDecks(); renderSubdecks(); renderCards(); renderStreak();
     }
@@ -4796,7 +5011,14 @@ function mergeGate(a, b) {
 
   function markKnown() {
     var d = ensureDaily();
-    if (!d.cur || d.ids.indexOf(d.cur) < 0) return;
+    /* a sync or a rebuild can move the batch under his finger: land the tap on
+       the card that is on screen instead of swallowing it */
+    if (!d.cur || d.ids.indexOf(d.cur) < 0) {
+      if (!d.ids.length) { recoverView('رجّعت الكروت، جرّب تاني'); return; }
+      if (!(d.idx >= 0 && d.idx < d.ids.length)) d.idx = 0;
+      d.cur = d.ids[d.idx] || d.ids[0];
+      if (!d.cur) { recoverView('رجّعت الكروت، جرّب تاني'); return; }
+    }
     state.known[d.cur] = true;
     srsGrade(d.cur, 'good');
     bumpStreak();
@@ -4811,6 +5033,7 @@ function mergeGate(a, b) {
 
   /* one tap moves one card. the card on screen is the reference, so a tap can
      never land on the card he is already looking at */
+  var stuckKey = '', stuckHits = 0;
   function stepCard(dir) {
     var d = ensureDaily();
     var pos = d.ids.indexOf(d.cur);
@@ -4842,6 +5065,12 @@ function mergeGate(a, b) {
     renderCards();
     renderStreak();
     try { renderGoal(); } catch (e) {}
+    /* the same card coming back again and again means the view is wedged:
+       rebuild it instead of leaving him on one word */
+    var nowKey = d.cur || '';
+    if (nowKey && nowKey === stuckKey) stuckHits++;
+    else { stuckKey = nowKey; stuckHits = 0; }
+    if (stuckHits >= 2) { stuckKey = ''; stuckHits = 0; recoverView('رجّعت الكروت، جرّب تاني'); }
     return true;
   }
 
@@ -5210,7 +5439,7 @@ function mergeGate(a, b) {
       if (!w.cat || w.cat === curCat) continue;
       if (!byCat[w.cat]) byCat[w.cat] = {cat: w.cat, fresh: 0, total: 0};
       byCat[w.cat].total++;
-      if (!state.known[w.en] && !state.known[w.id]) byCat[w.cat].fresh++;
+      if (!state.known[keyOf(w)]) byCat[w.cat].fresh++;
     }
     var best = null;
     for (var k in byCat) {
@@ -5222,7 +5451,7 @@ function mergeGate(a, b) {
     if (best) return {cat: best.cat, label: catLabel(best.cat) || best.cat, fresh: best.fresh};
     if (curCat !== 'all') {
       var fresh = 0;
-      for (i = 0; i < pool.length; i++) if (!state.known[pool[i].en] && !state.known[pool[i].id]) fresh++;
+      for (i = 0; i < pool.length; i++) if (!state.known[keyOf(pool[i])]) fresh++;
       if (fresh) return {cat: 'all', label: 'كل كلمات القسم', fresh: fresh};
     }
     return null;
@@ -5536,7 +5765,7 @@ function mergeGate(a, b) {
        the ones whose interval has passed come first */
     for (i = 0; i < WORDS.length; i++) {
       if (isHidden(WORDS[i])) continue;
-      k = WORDS[i].en;
+      k = keyOf(WORDS[i]);
       if (isDue(k)) add(due, k);
       else if (state.known[k]) add(rest, k);
     }
@@ -5979,7 +6208,7 @@ function mergeGate(a, b) {
   /* ------------------------------------------------------------------
      practice (تمارين)
   ------------------------------------------------------------------ */
-  var pr = {active: false, qs: [], i: 0, score: 0, mode: 'mix', dir: 'ar2en', src: 'taleek', kind: 'all', cat: 'all', sub: '', typing: false};
+  var pr = {active: false, qs: [], i: 0, score: 0, mode: 'mix', dir: 'ar2en', src: 'all', kind: 'all', cat: 'all', sub: '', typing: false};
 
   function normAr(s) {
     return String(s == null ? '' : s)
@@ -5997,11 +6226,57 @@ function mergeGate(a, b) {
   var prStartBtn = document.getElementById('prStart');
   var prArea = document.getElementById('prArea');
 
+  /* practice keeps its own distance per word, the same shape as review but a
+     separate record: a word he nails here never pulls its review date, and a
+     review never pushes a practice word away. one day, three, a week, two
+     weeks, a month, and the month is the end of the road. */
+  var PR_LADDER = [1, 3, 7, 14, 30];
+
+  function prSched() {
+    var p = practiceState();
+    if (!p.sched || typeof p.sched !== 'object') p.sched = {};
+    return p.sched;
+  }
+
+  function prEntry(w) {
+    var bag = prSched(), k = keyOf(w);
+    var e = has(bag, k) ? bag[k] : null;
+    if (!e || typeof e !== 'object') e = bag[k] = {step: 0, due: '', last: '', n: 0};
+    if (typeof e.step !== 'number' || e.step < 0) e.step = 0;
+    if (typeof e.due !== 'string') e.due = '';
+    if (typeof e.last !== 'string') e.last = '';
+    if (typeof e.n !== 'number' || e.n < 0) e.n = e.last ? 1 : 0;
+    return e;
+  }
+
+  /* a right answer walks one rung up, a wrong one puts the word back to
+     tomorrow and starts the climb again */
+  function prBump(w, right, noCount) {
+    var e = prEntry(w), t = todayKey();
+    if (!noCount) e.n = (e.n || 0) + 1;
+    if (!right) {
+      e.step = 0;
+      e.due = addDaysKey(1);
+      e.last = t;
+      return e;
+    }
+    e.step = Math.min(e.step + 1, PR_LADDER.length);
+    e.due = addDaysKey(PR_LADDER[e.step - 1]);
+    e.last = t;
+    return e;
+  }
+
+  function prDueOn(w) {
+    var bag = prSched(), k = keyOf(w);
+    var e = has(bag, k) ? bag[k] : null;
+    return (e && typeof e.due === 'string') ? e.due : '';
+  }
+
   /* practice asks only about cards he has marked as learned: a word he has
      not learned is never a question, and never fills a choice either */
-  function prPool() {
+  function prBasePool() {
     var out = [];
-    var src = pr.src || 'taleek';
+    var src = pr.src || 'all';
     var pool = srcWordList(src, pr.kind || 'all');
     for (var i = 0; i < pool.length; i++) {
       var w = pool[i];
@@ -6013,17 +6288,75 @@ function mergeGate(a, b) {
     return out;
   }
 
+  /* what has come round again today */
+  function prPool() {
+    var base = prBasePool(), out = [], t = todayKey(), i;
+    for (i = 0; i < base.length; i++) if (prDueOn(base[i]) <= t) out.push(base[i]);
+    return out;
+  }
+
+  /* nothing due is not a dead end: the nearest words come up instead */
+  function prSoonest() {
+    var base = prBasePool();
+    base.sort(function (a, b) {
+      var da = prDueOn(a) || '', db = prDueOn(b) || '';
+      if (da === db) return 0;
+      if (!da) return -1;
+      if (!db) return 1;
+      return da < db ? -1 : 1;
+    });
+    return base;
+  }
+
   function prLearned(list) {
     var n = 0;
     for (var i = 0; i < list.length; i++) if (state.known[keyOf(list[i])]) n++;
     return n;
   }
 
+  /* has this card been through a question here, right or wrong? skipping past
+     it does not count: the count is about what he actually answered */
+  function prTried(w) {
+    var bag = prSched(), k = keyOf(w);
+    var e = has(bag, k) ? bag[k] : null;
+    return !!(e && typeof e === 'object' && (e.n || 0) > 0);
+  }
+
+  /* practised vs still untouched, read from the stored schedule so it holds
+     across a reload and across days */
+  function prProgress(list) {
+    var done = 0, left = [], i;
+    for (i = 0; i < list.length; i++) {
+      if (prTried(list[i])) done++;
+      else left.push(list[i]);
+    }
+    return {done: done, left: left, total: list.length};
+  }
+
+  /* the sentence belongs to the card even when the word inside it is bent
+     (apply -> applied, cancel -> cancelled, catch -> caught is out of reach),
+     so the blank accepts the shapes the word actually takes */
+  function prInflect(token) {
+    var t = String(token).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var forms = [t + 's', t + 'es', t + 'ed', t + 'd', t + 'ing'];
+    var low = String(token).toLowerCase();
+    if (/[^aeiou]y$/.test(low)) forms.push(t.slice(0, -1) + 'ies', t.slice(0, -1) + 'ied');
+    if (/e$/.test(low)) forms.push(t.slice(0, -1) + 'ing');
+    if (/[^aeiou][aeiou][^aeiou]$/.test(low)) {
+      var last = t.slice(-1);
+      forms.push(t + last + 'ed', t + last + 'ing');
+    }
+    return '(?:' + t + '|' + forms.join('|') + ')';
+  }
+
   function prBlank(w) {
     var s = String(w.exEn || '');
-    if (!s) return '';
-    var esc2 = String(w.en).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    var re = new RegExp('(^|[^A-Za-z])(' + esc2 + ')([^A-Za-z]|$)', 'i');
+    if (!s.trim()) return '';
+    var toks = String(w.en || '').trim().split(/\s+/);
+    if (!toks.length || !toks[0]) return '';
+    var parts = [], i;
+    for (i = 0; i < toks.length; i++) parts.push(prInflect(toks[i]));
+    var re = new RegExp('(^|[^A-Za-z])(' + parts.join('[\\s,]+') + ')([^A-Za-z]|$)', 'i');
     if (!re.test(s)) return '';
     return s.replace(re, function (m, a, b, c) { return a + '_____' + c; });
   }
@@ -6048,8 +6381,142 @@ function mergeGate(a, b) {
     return out;
   }
 
-  function prBuild(count) {
+  /* how much a word deserves to come up: every miss raises it */
+  function prWeight(w) {
+    var s = state.srs[keyOf(w)];
+    var n = (s && s.wrong) || 0;
+    return 1 + Math.min(n, 5) * 3;
+  }
+
+  /* a weighted shuffle: the words he keeps missing land near the front */
+  function prWeighted(list) {
+    var keys = [], idx = [], out = [], i;
+    for (i = 0; i < list.length; i++) {
+      keys.push(Math.pow(Math.random(), 1 / prWeight(list[i])));
+      idx.push(i);
+    }
+    idx.sort(function (a, b) { return keys[b] - keys[a]; });
+    for (i = 0; i < idx.length; i++) out.push(list[idx[i]]);
+    return out;
+  }
+
+  /* the words he misses most, worst first, only the ones he has learned */
+  function prWorst(n) {
+    var out = [], k;
+    for (k in state.srs) {
+      if (!has(state.srs, k)) continue;
+      var st = state.srs[k];
+      if (!st || !(st.wrong > 0)) continue;
+      if (!state.known[k]) continue;
+      var hit = wordByKey(k);
+      if (!hit || !hit.w) continue;
+      out.push({k: k, w: hit.w, n: st.wrong});
+    }
+    out.sort(function (a, b) { return b.n - a.n; });
+    return out.slice(0, n || 50);
+  }
+
+  function prCountN() {
+    var n = practiceState().count;
+    return (n === 0 || n === 5 || n === 10 || n === 20 || n === 30) ? n : 10;
+  }
+
+  function prStartLabel() {
     var pool = prPool();
+    var n = prCountN();
+    if (!pool.length) pool = prSoonest();
+    if (!pool.length) return gx('ابدأ التمرين', 'Start the set');
+    var room = pr.mode === 'blank' ? prBlankPool(pool).length : pool.length;
+    if (n === 0) return gx('ابدأ التمرين · كل اللي حفظته (' + num(room) + ')', 'Start the set · all ' + room);
+    var total = Math.min(n, room);
+    return gx('ابدأ التمرين · ' + num(total) + (total === 1 ? ' سؤال' : ' أسئلة'), 'Start the set · ' + total + (total === 1 ? ' question' : ' questions'));
+  }
+
+  function prRenderCount() {
+    var box2 = document.getElementById('prCount');
+    var n = prCountN();
+    if (box2) {
+      var all = box2.querySelectorAll('.pr-num');
+      for (var i = 0; i < all.length; i++) {
+        all[i].setAttribute('aria-selected', String(parseInt(all[i].getAttribute('data-n'), 10) === n));
+      }
+    }
+    var st = document.getElementById('prStart');
+    if (st) st.textContent = prStartLabel();
+  }
+
+  function prRenderWeak() {
+    var host = document.getElementById('prWeak');
+    if (!host) return;
+    var allWeak = prWorst(50);
+    var list = allWeak.slice(0, 8);
+    /* while a set is running the words step aside for the question */
+    if (pr.active || !list.length) { host.hidden = true; host.innerHTML = ''; return; }
+    host.hidden = false;
+    var html = '<div class="pr-weak-head">'
+      + '<span>' + gx('أكتر الكلمات اللي بتغلط فيها', 'Your most-missed words') + '</span>'
+      + '<em>' + gx('بتزيد في التمارين الجاية', 'weighted up in your next sets') + '</em></div>'
+      + '<div class="pr-weak-list">';
+    for (var i = 0; i < list.length; i++) {
+      html += '<div class="pr-weak-row"><b class="ltr">' + esc(list[i].w.en) + '</b><span>' + esc(list[i].w.ar || '') + '</span>'
+        + '<i>' + gx(num(list[i].n) + ' غلطة', list[i].n + (list[i].n === 1 ? ' miss' : ' misses')) + '</i></div>';
+    }
+    html += '</div>';
+    host.innerHTML = html;
+    var b = el('button', 'btn btn-soft pr-weak-btn', gx('تمرين على الصعبة (' + num(allWeak.length) + ')', 'Practise the hard ones (' + allWeak.length + ')'));
+    b.type = 'button';
+    b.addEventListener('click', function () {
+      var ws = allWeak.map(function (x) { return x.w; });
+      if (!ws.length) return;
+      prStart(ws);
+    });
+    host.appendChild(b);
+  }
+
+  /* what he has taken through practice and what is still untouched, in the
+     same plain rows as the hard-words panel so he can go straight at them */
+  function prRenderProg() {
+    var host = document.getElementById('prProg');
+    if (!host) return;
+    var st = prScopeStats();
+    if (pr.active || !st.learned) { host.hidden = true; host.innerHTML = ''; return; }
+    host.hidden = false;
+    var html = '<div class="pr-weak-head">'
+      + '<span>' + gx('اللي اتمرنت عليه', 'What you have practised') + '</span>'
+      + '<em>' + esc(st.name) + '</em></div>'
+      + '<div class="pr-prog-nums">'
+      + '<div class="pr-prog-n"><b>' + num(st.done) + ' من ' + num(st.learned) + '</b><span>' + gx('متمرّن عليهم', 'practised') + '</span></div>'
+      + '<div class="pr-prog-n"><b>' + num(st.left.length) + '</b><span>' + gx('لسه ما اتمرنتش', 'not yet') + '</span></div>'
+      + '<div class="pr-prog-n"><b>' + num(st.pct) + '٪</b><span>' + gx('خلصت', 'done') + '</span></div>'
+      + '</div>'
+      + '<div class="pr-prog-bar"><i style="width:' + st.pct + '%"></i></div>';
+    if (st.left.length) {
+      html += '<div class="pr-weak-list">';
+      for (var i = 0; i < Math.min(8, st.left.length); i++) {
+        html += '<div class="pr-weak-row"><b class="ltr">' + esc(st.left[i].en) + '</b><span>' + esc(st.left[i].ar || '') + '</span></div>';
+      }
+      html += '</div>';
+    }
+    host.innerHTML = html;
+    if (st.left.length) {
+      var b = el('button', 'btn btn-soft pr-weak-btn',
+        gx('تمرين على اللي لسه (' + num(st.left.length) + ')', 'Practise the ones left (' + st.left.length + ')'));
+      b.type = 'button';
+      b.addEventListener('click', function () { prStart(st.left.slice()); });
+      host.appendChild(b);
+    }
+  }
+
+  /* the cards that can carry a sentence question at all */
+  function prBlankPool(poolArg) {
+    var pool = (poolArg && poolArg.length) ? poolArg : prPool();
+    var out = [], i;
+    for (i = 0; i < pool.length; i++) if (prBlank(pool[i])) out.push(pool[i]);
+    return out;
+  }
+
+  function prBuild(count, poolArg) {
+    var pool = (poolArg && poolArg.length) ? poolArg : prPool();
     if (!pool.length) return [];
     var dir = pr.dir === 'en2ar' ? 'en2ar' : 'ar2en';
     var poolBlank = [], k;
@@ -6058,7 +6525,8 @@ function mergeGate(a, b) {
     /* a choice needs a second learned card to be a choice */
     if (pool.length < 2) types = types.filter(function (t) { return t !== 'choice'; });
     if (!types.length) types = ['spell'];
-    var picked = prShuffle(pool.slice());
+    var picked = prWeighted(pool.slice());
+    poolBlank = prWeighted(poolBlank);
     var qs = [], i = 0;
     for (i = 0; i < count; i++) {
       var t = types[i % types.length];
@@ -6080,26 +6548,54 @@ function mergeGate(a, b) {
     return prShuffle(qs).slice(0, count);
   }
 
-    function prRenderDecks() {
+  /* one place that names the scope and counts it, so the deck card, the panel
+     and the bar can never show him different numbers for the same words */
+  function prScopeName() {
+    var src = pr.src || 'taleek', kind = pr.kind || 'all', id = pr.cat || 'all';
+    var title = src === 'all' ? 'كل الكلمات' : (srcLabel(src) || 'المكتبة');
+    if (kind !== 'all' && src !== 'terms') title += ' · ' + kindLabel(kind);
+    if (id !== 'all' && catLabel(id)) title += ' › ' + catLabel(id);
+    return title;
+  }
+
+  function prScopeStats() {
+    var base = prBasePool();
+    var prog = prProgress(base);
+    return {
+      name: prScopeName(),
+      learned: base.length,
+      done: prog.done,
+      left: prog.left,
+      due: prPool().length,
+      pct: base.length ? Math.round(prog.done * 100 / base.length) : 0
+    };
+  }
+
+  function prRenderDecks() {
     if (!practiceDecks) return;
     var src = pr.src || 'taleek';
     var kind = pr.kind || 'all';
     var id = pr.cat || 'all';
     var n = catCount(id, src, kind);
-    var title = srcLabel(src) || 'المكتبة';
+    var title = src === 'all' ? 'كل الكلمات' : (srcLabel(src) || 'المكتبة');
     if (kind !== 'all' && src !== 'terms') title += ' · ' + kindLabel(kind);
     if (id !== 'all' && catLabel(id)) title += ' › ' + catLabel(id);
-    var learned = prLearned(srcWordList(src, kind).filter(function (w) {
-      if (id !== 'all' && w.cat !== id) return false;
-      if (pr.sub && w.sub !== pr.sub) return false;
-      return true;
-    }));
-    var meta = gx(num(learned) + ' كارت محفوظ للتمرين', num(learned) + ' learned to practise')
+    var st = prScopeStats();
+    var bits = [];
+    if (!st.learned) {
+      bits.push(gx('مفيش كارت محفوظ لسه', 'nothing learned yet'));
+    } else {
+      if (st.due > 0) bits.push(gx(num(st.due) + ' مستحق النهاردة', num(st.due) + ' due today'));
+      bits.push(gx(num(st.done) + ' من ' + num(st.learned) + ' اتمرنت عليهم',
+                   num(st.done) + ' of ' + num(st.learned) + ' practised'));
+    }
+    var meta = bits.join(' · ')
       + (id === 'all' ? ' · ' + num(srcSections(src, kind).length) + ' قسم' : '');
     practiceDecks.innerHTML = '';
     var b = collCard(title, meta, 'prCollBtn');
     b.addEventListener('click', function () { openSheet('practice'); });
     practiceDecks.appendChild(b);
+    prRenderProg();
   }
 
 
@@ -6136,8 +6632,13 @@ function mergeGate(a, b) {
     }
   }
 
-  function prStart() {
-    var pool = prPool();
+  function prStart(poolArg) {
+    var pool = (poolArg && poolArg.length) ? poolArg : prPool();
+    var ahead = false;
+    if (!pool.length && !poolArg) {
+      pool = prSoonest();
+      ahead = pool.length > 0;
+    }
     var wantsChoice = pr.mode === 'choice' || pr.mode === 'mix';
     if (!pool.length) {
       pr.active = false;
@@ -6151,8 +6652,13 @@ function mergeGate(a, b) {
       toast('اختيار من متعدد محتاج كارتين محفوظين على الأقل');
       return;
     }
-    pr.qs = prBuild(Math.min(10, pool.length));
+    var want = prCountN();
+    var room = pr.mode === 'blank' ? prBlankPool(pool).length : pool.length;
+    var size = want > 0 ? Math.min(want, room) : room;
+    if (!size) size = Math.min(want > 0 ? want : room, pool.length);
+    pr.qs = prBuild(size, pool);
     pr.i = 0; pr.score = 0; pr.active = true; pr.typing = false;
+    if (ahead) toast(gx('مفيش حاجة مستحقة النهاردة، جبتلك أقرب الكلمات', 'nothing is due today, so the nearest words came up'));
     renderPractice();
     if (prArea) prArea.scrollIntoView({block: 'start', behavior: 'smooth'});
   }
@@ -6180,18 +6686,39 @@ function mergeGate(a, b) {
     return box;
   }
 
+  /* the page furniture steps aside only while a set is on screen */
+  function prChrome() {
+    var on = !!pr.active && !!panePractice && !panePractice.hidden;
+    var pageFoot = document.querySelector('.foot');
+    if (pageFoot) pageFoot.style.display = on ? 'none' : '';
+    var paneHead = panePractice ? panePractice.querySelector('.row-head') : null;
+    if (paneHead) paneHead.style.display = on ? 'none' : '';
+  }
+
   function renderPractice() {
     if (!prArea) return;
     prRenderDecks();
     prRenderSubs();
+    prRenderCount();
+    prRenderProg();
+    prRenderWeak();
+    /* while a set runs the question owns the screen: the controls step aside */
+    var setupEl = document.getElementById('prSetup');
+    if (setupEl) setupEl.hidden = !!pr.active;
+    if (practiceDecks) practiceDecks.style.display = pr.active ? 'none' : '';
+    prChrome();
+    if (practiceSubs && pr.active) practiceSubs.hidden = true;
     prArea.innerHTML = '';
 
     if (!pr.active) {
-      var pool = prPool();
+      var st0 = prScopeStats();
       prArea.appendChild(el('div', 'pr-empty',
-        pool.length
-          ? gx('التمارين بتجيب الكروت اللي حفظتها بس · ' + num(pool.length) + ' كارت محفوظ في القسم ده. اختار نوع التمرين واضغط ابدأ.',
-               'Practice only uses the cards you have learned · ' + num(pool.length) + ' learned here. Pick a type and start.')
+        st0.learned
+          ? (st0.due > 0
+              ? gx('التمارين بتجيب الكروت اللي حفظتها بس · ' + num(st0.learned) + ' كارت محفوظ في القسم ده، ' + num(st0.due) + ' منهم مستحق النهاردة. اختار نوع التمرين واضغط ابدأ.',
+                   'Practice only uses the cards you have learned · ' + num(st0.learned) + ' learned here, ' + num(st0.due) + ' due today. Pick a type and start.')
+              : gx('التمارين بتجيب الكروت اللي حفظتها بس · ' + num(st0.learned) + ' كارت محفوظ، ومفيش حاجة مستحقة النهاردة فالأقرب هي اللي هتيجي. اختار نوع التمرين واضغط ابدأ.',
+                   'Practice only uses the cards you have learned · ' + num(st0.learned) + ' learned, nothing due today so the nearest come up. Pick a type and start.'))
           : gx('التمارين بتجيب الكروت اللي حفظتها بس، ومفيش كارت محفوظ في القسم ده لسه. احفظ كروت من الكتاب الأول وهتلاقيها هنا.',
                'Practice only uses the cards you have learned, and none are learned in this section yet. Learn a few cards in the book first.')));
       return;
@@ -6201,33 +6728,35 @@ function mergeGate(a, b) {
     var q = pr.qs[pr.i], w = q.w;
     var dir = q.dir === 'en2ar' ? 'en2ar' : 'ar2en';
     var box = el('div', 'pr-card');
+    var body = el('div', 'pr-body');
+    box.appendChild(body);
     var headText = q.type === 'blank' ? gx('أكمل الجملة', 'complete the sentence')
       : q.type === 'choice' ? gx('اختيار من متعدد', 'multiple choice')
       : q.type === 'listen' ? gx('اسمع واكتب', 'listen and write')
       : (dir === 'en2ar' ? gx('اكتب المعنى بالعربي', 'type the meaning in Arabic') : gx('اكتب الكلمة بالإنجليزي', 'type the word in English'));
-    box.appendChild(el('div', 'pr-head', gx('سؤال ' + num(pr.i + 1) + ' من ' + num(pr.qs.length) + ' · ' + headText,
+    body.appendChild(el('div', 'pr-head', gx('سؤال ' + num(pr.i + 1) + ' من ' + num(pr.qs.length) + ' · ' + headText,
                                              'Question ' + num(pr.i + 1) + ' of ' + num(pr.qs.length) + ' · ' + headText)));
 
     if (q.type === 'blank') {
-      box.appendChild(el('div', 'pr-prompt ltr', esc(prBlank(w))));
-      box.appendChild(el('div', 'pr-hint', gx('الكلمة الناقصة معناها: ', 'the missing word means: ') + esc(w.ar)));
+      body.appendChild(el('div', 'pr-prompt ltr', esc(prBlank(w))));
+      body.appendChild(el('div', 'pr-hint', gx('الكلمة الناقصة معناها: ', 'the missing word means: ') + esc(w.ar)));
     } else if (q.type === 'listen') {
-      box.appendChild(el('div', 'pr-prompt', '🔊'));
-      box.appendChild(el('div', 'pr-hint', gx('اضغط تسمع الكلمة، وبعدين اكتبها بالإنجليزي', 'Tap to hear the word, then type it in English')));
+      body.appendChild(el('div', 'pr-prompt', '🔊'));
+      body.appendChild(el('div', 'pr-hint', gx('اضغط تسمع الكلمة، وبعدين اكتبها بالإنجليزي', 'Tap to hear the word, then type it in English')));
       var listenBtn = prSpeakBtn('btn btn-soft pr-say', gx('اسمع الكلمة تاني', 'Hear it again'));
       listenBtn.addEventListener('click', function () {
         var inp = box.querySelector('.pr-input');
         if (inp) { try { inp.focus(); } catch (e) {} }
       });
-      box.appendChild(listenBtn);
+      body.appendChild(listenBtn);
       setTimeout(function () { try { speak(w.en, 'en-US'); } catch (e) {} }, 220);
     } else if (dir === 'en2ar') {
-      box.appendChild(el('div', 'pr-prompt ltr', esc(w.en)));
-      box.appendChild(el('div', 'pr-hint', q.type === 'choice' ? gx('اختار المعنى الصح', 'Pick the right meaning') : gx('اكتب معنى الكلمة بالعربي', 'Type the meaning in Arabic')));
-      box.appendChild(prSpeakBtn('btn btn-soft btn-sm pr-say', gx('اسمع الكلمة', 'Hear the word')));
+      body.appendChild(el('div', 'pr-prompt ltr', esc(w.en)));
+      body.appendChild(el('div', 'pr-hint', q.type === 'choice' ? gx('اختار المعنى الصح', 'Pick the right meaning') : gx('اكتب معنى الكلمة بالعربي', 'Type the meaning in Arabic')));
+      body.appendChild(prSpeakBtn('btn btn-soft btn-sm pr-say', gx('اسمع الكلمة', 'Hear the word')));
     } else {
-      box.appendChild(el('div', 'pr-prompt', esc(w.ar)));
-      box.appendChild(el('div', 'pr-hint', q.type === 'choice' ? gx('اختار الكلمة الصح', 'Pick the right word') : gx('اكتب الكلمة بالإنجليزي', 'Type the word in English')));
+      body.appendChild(el('div', 'pr-prompt', esc(w.ar)));
+      body.appendChild(el('div', 'pr-hint', q.type === 'choice' ? gx('اختار الكلمة الصح', 'Pick the right word') : gx('اكتب الكلمة بالإنجليزي', 'Type the word in English')));
     }
 
     var fb = el('div', 'pr-fb');
@@ -6244,13 +6773,16 @@ function mergeGate(a, b) {
 
     var settled = false;
     var autoTimer = null;
+    var missed = false;    /* he has got this word wrong at least once */
+    var holding = false;   /* he stays on this word until he writes it right */
+
     /* a right answer moves him on by itself: one word, then the next */
-    function advanceSoon() {
-      var at = pr.i;
+    function advanceSoon(scored) {
+      var at = pr.i, sc = scored !== false;
       clearTimeout(autoTimer);
       autoTimer = setTimeout(function () {
         if (!pr.active || pr.i !== at) return;
-        advance(true);
+        advance(sc);
       }, 1100);
     }
     function advance(scored) {
@@ -6260,58 +6792,65 @@ function mergeGate(a, b) {
     }
     function answerText(x) { return dir === 'en2ar' ? x.ar : x.en; }
     function normAnswer(s) { return dir === 'en2ar' ? normAr(s) : normEn(s); }
+    var answerValue = answerText(w);
+    var answerNorm = normAnswer(answerValue);
+
+    /* his own answer next to the right one, side by side and readable */
     function showAnswer(mine, typed) {
       settled = true;
       fb.hidden = false;
       fb.className = 'pr-fb ' + (mine ? 'ok' : 'bad');
-      var said = '';
-      if (!mine && typed) {
-        said = '<div class="pr-said">' + gx('أنت كتبت: ', 'You wrote: ')
-          + '<b class="' + (dir === 'en2ar' ? '' : 'ltr') + '">' + esc(typed) + '</b></div>';
+      var ltr = dir === 'en2ar' ? '' : 'ltr';
+      var cmp;
+      if (mine) {
+        cmp = '<div class="pr-cmp one"><div class="pr-cmp-col ok"><span>' + gx('إجابتك', 'Your answer')
+          + '</span><b class="' + ltr + '">' + esc(typed || answerValue) + '</b></div></div>';
+      } else {
+        cmp = '<div class="pr-cmp">'
+          + '<div class="pr-cmp-col bad"><span>' + gx('أنت كتبت', 'You wrote') + '</span><b class="' + ltr + '">'
+          + (typed ? esc(typed) : gx('مفيش', 'nothing')) + '</b></div>'
+          + '<div class="pr-cmp-col ok"><span>' + gx('الصح', 'Right') + '</span><b class="' + ltr + '">'
+          + esc(answerValue) + '</b></div></div>';
       }
-      fb.innerHTML = '<span class="verdict">' + (mine ? gx('صح', 'Correct') : gx('مش صح', 'Not right')) + '</span>' +
-        said +
-        '<div class="pr-answer">' + gx('الصح: ', 'Right answer: ') + '<b class="' + (dir === 'en2ar' ? '' : 'ltr') + '">' + esc(answerText(w)) + '</b></div>' +
-        (w.exEn ? '<div class="pr-ex ltr">' + esc(w.exEn) + '</div>' : '') +
-        (w.exAr ? '<div class="pr-exar">' + esc(w.exAr) + '</div>' : '');
+      fb.innerHTML = '<span class="pr-vrow"><span class="verdict">' + (mine ? gx('صح', 'Correct') : gx('غلط', 'Wrong')) + '</span></span>'
+        + cmp
+        + (w.exEn ? '<div class="pr-ex ltr">' + esc(w.exEn) + '</div>' : '')
+        + (w.exAr ? '<div class="pr-exar">' + esc(w.exAr) + '</div>' : '');
       fb.appendChild(prSpeakBtn('btn btn-soft btn-sm pr-say', gx('اسمع الكلمة', 'Hear the word')));
     }
 
+    var opts = null, btns = [];
     if (q.type === 'choice') {
-      var opts = el('div', 'pr-opts');
-      var btns = [];
+      opts = el('div', 'pr-opts');
       for (var oi = 0; oi < q.opts.length; oi++) {
-        var opt = q.opts[oi];
-        var b = el('button', 'pr-opt' + (dir === 'en2ar' ? '' : ' ltr'), esc(answerText(opt)));
-        b.type = 'button';
-        (function (btn, o) {
-          btn.addEventListener('click', function () {
+        (function (opt) {
+          var b = el('button', 'pr-opt' + (dir === 'en2ar' ? '' : ' ltr'), esc(answerText(opt)));
+          b.type = 'button';
+          b.addEventListener('click', function () {
             if (settled) return;
-            var right = o === w;
+            var right = opt === w;
             for (var z = 0; z < btns.length; z++) btns[z].disabled = true;
-            btn.className += right ? ' ok' : ' bad';
-            if (!right) {
-              noteWrong(w.en);
-              save();
-              for (var y = 0; y < btns.length; y++) if (q.opts[y] === w) btns[y].className += ' ok';
-            }
-            showAnswer(right);
-            check.style.display = 'none';
-            skip.style.display = 'none';
             if (right) {
-              advanceSoon();
-            } else {
-              var next = el('button', 'btn btn-primary', 'كمّل');
-              next.type = 'button';
-              next.addEventListener('click', function () { advance(false); });
-              row.appendChild(next);
+              b.className += ' ok';
+              showAnswer(true, answerText(opt));
+              prBump(w, true);
+              save();
+              advanceSoon(true);
+              return;
             }
+            b.className += ' bad';
+            missed = true;
+            noteWrong(keyOf(w));
+            prBump(w, false);
+            save();
+            for (var y = 0; y < btns.length; y++) if (q.opts[y] === w) btns[y].className += ' ok';
+            showAnswer(false, answerText(opt));
+            enterHold();
           });
-        })(b, opt);
-        btns.push(b);
-        opts.appendChild(b);
+          btns.push(b);
+          opts.appendChild(b);
+        })(q.opts[oi]);
       }
-      box.appendChild(opts);
     }
 
     var input = el('input', 'pr-input');
@@ -6320,12 +6859,10 @@ function mergeGate(a, b) {
     input.autocomplete = 'off';
     input.spellcheck = false;
     input.placeholder = dir === 'en2ar' ? gx('اكتب المعنى…', 'Type the meaning…') : gx('اكتب هنا…', 'Type here…');
-    if (q.type !== 'choice') {
-      box.appendChild(input);
-      input.addEventListener('focus', function () { pr.typing = true; });
-      if (pr.typing) setTimeout(function () { try { input.focus(); } catch (e) {} }, 40);
-    }
-    box.appendChild(fb);
+    input.addEventListener('focus', function () { pr.typing = true; });
+
+    var holdNote = el('div', 'pr-holdnote', gx('مش هتكمّل غير لما تكتب الكلمة صح', 'You only move on once you write it right'));
+    holdNote.hidden = true;
 
     var row = el('div', 'pr-actions');
     var check = el('button', 'btn btn-primary', 'تحقّق');
@@ -6333,44 +6870,84 @@ function mergeGate(a, b) {
     var skip = el('button', 'btn btn-ghost', 'تخطّي');
     skip.type = 'button';
     row.appendChild(check); row.appendChild(skip);
-    box.appendChild(row);
+
+    /* a wrong answer parks him on the same word: no next question until he
+       writes it right, and the right answer stays in front of him */
+    function enterHold() {
+      holding = true;
+      missed = true;
+      settled = true;
+      check.style.display = '';
+      check.textContent = 'تحقّق';
+      skip.style.display = 'none';
+      holdNote.hidden = false;
+      input.style.display = '';
+      input.value = '';
+      try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) {} }
+    }
 
     function grade() {
       var val = input.value;
-      if (!normAnswer(val)) { toast('اكتب إجابتك الأول'); return; }
-      if (normAnswer(val) === normAnswer(answerText(w))) {
-        /* a typed answer that is right says so, in the same green as a choice,
-           and the next word comes by itself */
-        showAnswer(true);
+      if (!normAnswer(val)) { toast(gx('اكتب إجابتك الأول', 'Type your answer first')); return; }
+      if (normAnswer(val) === answerNorm) {
+        if (!missed) { prBump(w, true); save(); }
+        showAnswer(true, val);
         check.style.display = 'none';
         skip.style.display = 'none';
+        holdNote.hidden = true;
+        input.style.display = 'none';
         input.value = '';
-        advanceSoon();
+        advanceSoon(!missed);
         return;
       }
-      noteWrong(w.en);
+      missed = true;
+      noteWrong(keyOf(w));
+      prBump(w, false);
       save();
       showAnswer(false, val);
-      check.textContent = 'كمّل';
-      check.removeEventListener('click', grade);
-      check.addEventListener('click', function () { advance(false); });
-      skip.style.display = 'none';
-      input.value = '';
-      input.focus();
+      enterHold();
     }
 
-    if (q.type !== 'choice') {
-      check.addEventListener('click', grade);
-      input.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter') { ev.preventDefault(); check.click(); }
-      });
-    } else {
-      check.style.display = 'none';
-    }
-    skip.addEventListener('click', function () { advance(false); });
+    if (opts) body.appendChild(opts);
+    body.appendChild(fb);
+    body.appendChild(input);
+    body.appendChild(holdNote);
+    box.appendChild(row);
+
+    var stopRow = el('div', 'pr-stoprow');
+    var stopBtn = el('button', 'pr-stop', gx('وقّف التمرين', 'Stop the set'));
+    stopBtn.type = 'button';
+    stopBtn.addEventListener('click', function () {
+      clearTimeout(autoTimer);
+      pr.active = false; pr.i = 0; pr.qs = [];
+      renderPractice();
+    });
+    stopRow.appendChild(stopBtn);
+    var foot = el('div', 'pr-foot');
+    box.appendChild(foot);
+    foot.appendChild(row);
+    foot.appendChild(stopRow);
+
+    check.addEventListener('click', grade);
+    input.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter') { ev.preventDefault(); grade(); }
+    });
+    if (q.type === 'choice') { input.style.display = 'none'; check.style.display = 'none'; }
+
+    skip.addEventListener('click', function () {
+      if (holding) return;
+      missed = true;
+      noteWrong(keyOf(w));
+      prBump(w, false, true);
+      save();
+      showAnswer(false, '');
+      enterHold();
+    });
 
     prArea.appendChild(box);
-    if (q.type !== 'choice') setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
+    if (q.type !== 'choice') setTimeout(function () {
+      try { input.focus({ preventScroll: true }); } catch (e) { try { input.focus(); } catch (e2) {} }
+    }, 60);
   }
 
   if (prModes) {
@@ -6398,6 +6975,31 @@ function mergeGate(a, b) {
     });
   }
   if (prStartBtn) prStartBtn.addEventListener('click', function () { prStart(); });
+  /* Enter is the whole set: submit, then submit again to retry or move on */
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Enter' || ev.ctrlKey || ev.altKey || ev.metaKey) return;
+    if (!pr.active || !prArea || !panePractice || panePractice.hidden) return;
+    var t = ev.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    var again = prArea.querySelector('.pr-result-actions .btn-primary');
+    if (again) { ev.preventDefault(); again.click(); return; }
+    var btn = prArea.querySelector('.pr-actions .btn-primary');
+    if (btn && btn.style.display !== 'none' && !btn.disabled) { ev.preventDefault(); btn.click(); }
+  });
+
+  var prCountBox = document.getElementById('prCount');
+  if (prCountBox) {
+    prCountBox.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.pr-num') : null;
+      if (!b) return;
+      var n = parseInt(b.getAttribute('data-n'), 10);
+      if (isNaN(n)) return;
+      practiceState().count = n;
+      save();
+      pr.active = false;
+      renderPractice();
+    });
+  }
 
   /* ------------------------------------------------------------------
      tabs
@@ -6432,6 +7034,7 @@ function mergeGate(a, b) {
     if (isGoal) renderGoal();
     if (isTerms) renderTerms();
     if (isPractice) renderPractice();
+    try { prChrome(); } catch (e) {}
     if (isReview) renderReview();
     if (isGoal) renderGoal();
     if (LANG === 'en') { try { translateTree(document.body); } catch (e) {} }
@@ -6463,6 +7066,10 @@ function mergeGate(a, b) {
       var part = t.getAttribute('data-part');
       state.kind = part; state.cat = 'all'; state.sub = '';
       state.daily = null;
+      /* he picked this book and this part: show its cards, not the review
+         queue that happens to be waiting today */
+      var gp = todayGate();
+      if (gp.phase !== 'new') { gp.phase = 'new'; gp.revealed = false; }
       save();
       renderDecks(); renderSubdecks(); renderCards(); renderStreak(); renderBooks();
       return;
@@ -6475,6 +7082,9 @@ function mergeGate(a, b) {
     var same = (state.src === id);
     state.src = id; state.kind = 'all'; state.cat = 'all'; state.sub = '';
     if (!same) state.daily = null;
+    /* tapping a book is a request for its cards, not for the review queue */
+    var gb = todayGate();
+    if (gb.phase !== 'new') { gb.phase = 'new'; gb.revealed = false; }
     save();
     renderDecks(); renderSubdecks(); renderCards(); renderStreak(); renderBooks();
   });
