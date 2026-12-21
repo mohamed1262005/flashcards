@@ -1084,6 +1084,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
+  var APP_BUILD = 'v11-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -1093,10 +1094,11 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     return out;
   }
 
-  function applyCards(list, cats) {
+  function applyCards(list, cats, sources) {
     if (!list || !list.length) return false;
     var changed = cardsSignature(list) !== cardsSignature(WORDS);
     WORDS = list;
+    mergeSources(sources);
     if (cats && cats.length) {
       var next = [{id: 'all', ar: 'الكل'}];
       for (var c = 0; c < cats.length; c++) {
@@ -1126,7 +1128,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
   function loadCards() {
     var cached = null;
     try { cached = JSON.parse(localStorage.getItem(CARDS_KEY) || 'null'); } catch (e) { cached = null; }
-    if (cached && cached.words && cached.words.length) { applyCards(cached.words, cached.categories); applyEdits(); try { renderBooks(); } catch (e) {} }
+    if (cached && cached.words && cached.words.length) { applyCards(cached.words, cached.categories, cached.sources); applyEdits(); try { renderBooks(); } catch (e) {} }
 
     if (typeof fetch !== 'function') return;
     fetch(CARDS_URL, {cache: 'no-store'}).then(function (res) {
@@ -1135,9 +1137,9 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     }).then(function (data) {
       if (!data || !data.words || !data.words.length) return;
       try {
-        localStorage.setItem(CARDS_KEY, JSON.stringify({version: data.version || 0, words: data.words, categories: data.categories || []}));
+        localStorage.setItem(CARDS_KEY, JSON.stringify({version: data.version || 0, words: data.words, categories: data.categories || [], sources: data.sources || []}));
       } catch (e) {}
-      applyCards(data.words, data.categories);
+      applyCards(data.words, data.categories, data.sources);
       applyEdits();
       try { renderBooks(); } catch (e) {}
       renderDecks();
@@ -3676,12 +3678,45 @@ function mergeGate(a, b) {
   ------------------------------------------------------------------ */
   var decksEl = document.getElementById('decks');
 
-  var SOURCES = [
+  var BUILTIN_SOURCES = [
     {id: 'taleek', ar: 'أهم 5000 كلمة', note: 'كورس طليق — إبراهيم عادل'},
     {id: 'dialogue', ar: 'حوار الأديان', note: 'كلمات ومصطلحات الحوار'},
     {id: 'shifra', ar: 'شفرة أمريكا', note: 'كلمات ومصطلحات من الفيديو'},
     {id: 'mine', ar: 'كلماتي', note: 'الكلمات اللي ضفتها بنفسك'}
   ];
+  var SOURCES = BUILTIN_SOURCES.slice();
+
+  /* the books are the ones in cards.json, so a book added there shows up on
+     the next load with nothing to change here; a book no word belongs to is
+     not drawn, and no word is left without a book to live in */
+  function mergeSources(list) {
+    var next = [], seen = Object.create(null), i;
+    function add(id, ar, note) {
+      if (!id || seen[id]) return;
+      seen[id] = 1;
+      next.push({id: id, ar: ar || id, note: note || ''});
+    }
+    if (list && list.length) {
+      for (i = 0; i < list.length; i++) {
+        if (list[i] && list[i].id) add(list[i].id, list[i].ar, list[i].note);
+      }
+    } else {
+      for (i = 0; i < BUILTIN_SOURCES.length; i++) {
+        if (BUILTIN_SOURCES[i].id !== 'mine') add(BUILTIN_SOURCES[i].id, BUILTIN_SOURCES[i].ar, BUILTIN_SOURCES[i].note);
+      }
+    }
+    for (i = 0; i < BUILTIN_SOURCES.length; i++) {
+      if (BUILTIN_SOURCES[i].id !== 'mine') add(BUILTIN_SOURCES[i].id, BUILTIN_SOURCES[i].ar, BUILTIN_SOURCES[i].note);
+    }
+    if (typeof WORDS !== 'undefined' && WORDS && WORDS.length) {
+      for (i = 0; i < WORDS.length; i++) {
+        var k = wordSrc(WORDS[i]);
+        if (k && k !== 'mine') add(k, null, null);
+      }
+    }
+    add('mine', 'كلماتي', 'الكلمات اللي ضفتها بنفسك');
+    SOURCES = next;
+  }
 
   var SRS_DAYS = [1, 3, 7, 21, 60];
 
@@ -6580,10 +6615,57 @@ function mergeGate(a, b) {
   renderTerms();
   try { renderGoal(); } catch (e) {}
 
+  /* this page must never be the old one for longer than one visit: if the
+     file on the site is newer than the code running here, drop the caches,
+     let go of the worker and take the new page once */
+  function checkBuild() {
+    if (typeof fetch !== 'function') return;
+    fetch('index.html?probe=' + Date.now(), {cache: 'no-store'}).then(function (r) {
+      return r && r.ok ? r.text() : '';
+    }).then(function (t) {
+      var m = /APP_BUILD\s*=\s*'([^']+)'/.exec(t || '');
+      if (!m || !m[1] || m[1] === APP_BUILD) return;
+      var took = false;
+      try { took = sessionStorage.getItem('fc:build') === m[1]; } catch (e) {}
+      if (took) return;
+      try { sessionStorage.setItem('fc:build', m[1]); } catch (e) {}
+      try {
+        if (window.caches && caches.keys) caches.keys().then(function (ks) {
+          return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+        }).catch(function () {});
+      } catch (e) {}
+      try {
+        if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+          navigator.serviceWorker.getRegistrations().then(function (rs) {
+            rs.forEach(function (r) { try { r.unregister(); } catch (e) {} });
+          }).catch(function () {});
+        }
+      } catch (e) {}
+      location.replace(location.pathname + '?v=' + encodeURIComponent(m[1]));
+    }).catch(function () {});
+  }
+
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
+      /* the version in the URL is the escape hatch: a worker left over from
+         an older visit has never seen this address, so it goes to the site */
+      navigator.serviceWorker.register('sw.js?v=11').then(function (reg) {
+        try { reg.update(); } catch (e) {}
+      }).catch(function () {});
+      var swapped = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (swapped) return;
+        swapped = true;
+        try {
+          if (sessionStorage.getItem('fc:swapped')) return;
+          sessionStorage.setItem('fc:swapped', '1');
+        } catch (e) {}
+        location.reload();
+      });
+      setTimeout(checkBuild, 2500);
     });
+  } else {
+    setTimeout(checkBuild, 2500);
   }
 })();
 </script>

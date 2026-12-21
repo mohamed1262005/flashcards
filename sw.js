@@ -2,7 +2,7 @@
    The shell is served from the cache first and refreshed in the background;
    the word list tries the network first so a new version lands, and falls
    back to the cached copy when there is none. */
-var CACHE = 'flashcards-v10';
+var CACHE = 'flashcards-v11';
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 var DATA = ['./cards.json'];
 
@@ -35,6 +35,13 @@ self.addEventListener('fetch', function (e) {
   var url;
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== location.origin) return;
+
+  /* the worker itself and the page are always asked for fresh: a deploy has
+     to reach him on the next load, not on the one after a cache window */
+  if (url.pathname.slice(-6) === 'sw.js') {
+    e.respondWith(fetch(req, {cache: 'no-store'}).catch(function () { return caches.match(req); }));
+    return;
+  }
 
   var isDoc = req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') >= 0;
   if (isDoc) {
