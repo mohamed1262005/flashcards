@@ -1,5 +1,5 @@
 {
- "version": 67,
+ "version": 68,
  "updated": "2026-12-21",
  "count": 1257,
  "categories": [
@@ -10118,10 +10118,10 @@
    "src": "python"
   },
   {
-   "en": "constructor",
-   "ar": "دالة الإنشاء",
-   "exEn": "The constructor runs when you make the object.",
-   "exAr": "دالة الإنشاء بتشتغل وقت ما تعمل الكائن.",
+   "en": "class constructor",
+   "ar": "دالة إنشاء الكلاس",
+   "exEn": "The class constructor runs when you make the object.",
+   "exAr": "دالة إنشاء الكلاس بتشتغل لما تعمل الكائن.",
    "cat": "python",
    "sub": "الكائنات",
    "kind": "word",
