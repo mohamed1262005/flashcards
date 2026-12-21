@@ -1203,7 +1203,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v27-2026-12-21';
+  var APP_BUILD = 'v28-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -6330,32 +6330,31 @@ function mergeGate(a, b) {
   function prRenderProg() {
     var host = document.getElementById('prProg');
     if (!host) return;
-    var base = prBasePool(), prog = prProgress(base);
-    if (pr.active || !base.length) { host.hidden = true; host.innerHTML = ''; return; }
+    var st = prScopeStats();
+    if (pr.active || !st.learned) { host.hidden = true; host.innerHTML = ''; return; }
     host.hidden = false;
-    var pct = base.length ? Math.round(prog.done * 100 / base.length) : 0;
     var html = '<div class="pr-weak-head">'
       + '<span>' + gx('اللي اتمرنت عليه', 'What you have practised') + '</span>'
-      + '<em>' + gx('محفوظ على الجهاز', 'kept on this device') + '</em></div>'
+      + '<em>' + esc(st.name) + '</em></div>'
       + '<div class="pr-prog-nums">'
-      + '<div class="pr-prog-n"><b>' + num(prog.done) + '</b><span>' + gx('متمرّن', 'practised') + '</span></div>'
-      + '<div class="pr-prog-n"><b>' + num(prog.left.length) + '</b><span>' + gx('لسه ما اتمرنتش', 'not yet') + '</span></div>'
-      + '<div class="pr-prog-n"><b>' + num(pct) + '٪</b><span>' + gx('خلصت', 'done') + '</span></div>'
+      + '<div class="pr-prog-n"><b>' + num(st.done) + ' من ' + num(st.learned) + '</b><span>' + gx('متمرّن عليهم', 'practised') + '</span></div>'
+      + '<div class="pr-prog-n"><b>' + num(st.left.length) + '</b><span>' + gx('لسه ما اتمرنتش', 'not yet') + '</span></div>'
+      + '<div class="pr-prog-n"><b>' + num(st.pct) + '٪</b><span>' + gx('خلصت', 'done') + '</span></div>'
       + '</div>'
-      + '<div class="pr-prog-bar"><i style="width:' + pct + '%"></i></div>';
-    if (prog.left.length) {
+      + '<div class="pr-prog-bar"><i style="width:' + st.pct + '%"></i></div>';
+    if (st.left.length) {
       html += '<div class="pr-weak-list">';
-      for (var i = 0; i < Math.min(8, prog.left.length); i++) {
-        html += '<div class="pr-weak-row"><b class="ltr">' + esc(prog.left[i].en) + '</b><span>' + esc(prog.left[i].ar || '') + '</span></div>';
+      for (var i = 0; i < Math.min(8, st.left.length); i++) {
+        html += '<div class="pr-weak-row"><b class="ltr">' + esc(st.left[i].en) + '</b><span>' + esc(st.left[i].ar || '') + '</span></div>';
       }
       html += '</div>';
     }
     host.innerHTML = html;
-    if (prog.left.length) {
+    if (st.left.length) {
       var b = el('button', 'btn btn-soft pr-weak-btn',
-        gx('تمرين على اللي لسه (' + num(prog.left.length) + ')', 'Practise the ones left (' + prog.left.length + ')'));
+        gx('تمرين على اللي لسه (' + num(st.left.length) + ')', 'Practise the ones left (' + st.left.length + ')'));
       b.type = 'button';
-      b.addEventListener('click', function () { prStart(prog.left.slice()); });
+      b.addEventListener('click', function () { prStart(st.left.slice()); });
       host.appendChild(b);
     }
   }
@@ -6401,7 +6400,30 @@ function mergeGate(a, b) {
     return prShuffle(qs).slice(0, count);
   }
 
-    function prRenderDecks() {
+  /* one place that names the scope and counts it, so the deck card, the panel
+     and the bar can never show him different numbers for the same words */
+  function prScopeName() {
+    var src = pr.src || 'taleek', kind = pr.kind || 'all', id = pr.cat || 'all';
+    var title = src === 'all' ? 'كل الكلمات' : (srcLabel(src) || 'المكتبة');
+    if (kind !== 'all' && src !== 'terms') title += ' · ' + kindLabel(kind);
+    if (id !== 'all' && catLabel(id)) title += ' › ' + catLabel(id);
+    return title;
+  }
+
+  function prScopeStats() {
+    var base = prBasePool();
+    var prog = prProgress(base);
+    return {
+      name: prScopeName(),
+      learned: base.length,
+      done: prog.done,
+      left: prog.left,
+      due: prPool().length,
+      pct: base.length ? Math.round(prog.done * 100 / base.length) : 0
+    };
+  }
+
+  function prRenderDecks() {
     if (!practiceDecks) return;
     var src = pr.src || 'taleek';
     var kind = pr.kind || 'all';
@@ -6410,22 +6432,22 @@ function mergeGate(a, b) {
     var title = src === 'all' ? 'كل الكلمات' : (srcLabel(src) || 'المكتبة');
     if (kind !== 'all' && src !== 'terms') title += ' · ' + kindLabel(kind);
     if (id !== 'all' && catLabel(id)) title += ' › ' + catLabel(id);
-    var base = prBasePool();
-    var learned = base.length;
-    var due = prPool().length;
-    var prog = prProgress(base);
+    var st = prScopeStats();
     var bits = [];
-    bits.push(due > 0
-      ? gx(num(due) + ' مستحق النهاردة', num(due) + ' due today')
-      : gx(num(learned) + ' كارت محفوظ', num(learned) + ' learned'));
-    bits.push(gx(num(prog.done) + ' متمرّن', num(prog.done) + ' practised'));
-    bits.push(gx(num(prog.left.length) + ' لسه', num(prog.left.length) + ' to go'));
+    if (!st.learned) {
+      bits.push(gx('مفيش كارت محفوظ لسه', 'nothing learned yet'));
+    } else {
+      if (st.due > 0) bits.push(gx(num(st.due) + ' مستحق النهاردة', num(st.due) + ' due today'));
+      bits.push(gx(num(st.done) + ' من ' + num(st.learned) + ' اتمرنت عليهم',
+                   num(st.done) + ' of ' + num(st.learned) + ' practised'));
+    }
     var meta = bits.join(' · ')
       + (id === 'all' ? ' · ' + num(srcSections(src, kind).length) + ' قسم' : '');
     practiceDecks.innerHTML = '';
     var b = collCard(title, meta, 'prCollBtn');
     b.addEventListener('click', function () { openSheet('practice'); });
     practiceDecks.appendChild(b);
+    prRenderProg();
   }
 
 
@@ -6541,11 +6563,14 @@ function mergeGate(a, b) {
     prArea.innerHTML = '';
 
     if (!pr.active) {
-      var pool = prPool();
+      var st0 = prScopeStats();
       prArea.appendChild(el('div', 'pr-empty',
-        pool.length
-          ? gx('التمارين بتجيب الكروت اللي حفظتها بس · ' + num(pool.length) + ' كارت محفوظ في القسم ده. اختار نوع التمرين واضغط ابدأ.',
-               'Practice only uses the cards you have learned · ' + num(pool.length) + ' learned here. Pick a type and start.')
+        st0.learned
+          ? (st0.due > 0
+              ? gx('التمارين بتجيب الكروت اللي حفظتها بس · ' + num(st0.learned) + ' كارت محفوظ في القسم ده، ' + num(st0.due) + ' منهم مستحق النهاردة. اختار نوع التمرين واضغط ابدأ.',
+                   'Practice only uses the cards you have learned · ' + num(st0.learned) + ' learned here, ' + num(st0.due) + ' due today. Pick a type and start.')
+              : gx('التمارين بتجيب الكروت اللي حفظتها بس · ' + num(st0.learned) + ' كارت محفوظ، ومفيش حاجة مستحقة النهاردة فالأقرب هي اللي هتيجي. اختار نوع التمرين واضغط ابدأ.',
+                   'Practice only uses the cards you have learned · ' + num(st0.learned) + ' learned, nothing due today so the nearest come up. Pick a type and start.'))
           : gx('التمارين بتجيب الكروت اللي حفظتها بس، ومفيش كارت محفوظ في القسم ده لسه. احفظ كروت من الكتاب الأول وهتلاقيها هنا.',
                'Practice only uses the cards you have learned, and none are learned in this section yet. Learn a few cards in the book first.')));
       return;
