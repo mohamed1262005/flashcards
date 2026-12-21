@@ -1,7 +1,7 @@
 {
- "version": 69,
+ "version": 70,
  "updated": "2026-12-21",
- "count": 1612,
+ "count": 1634,
  "categories": [
   {
    "id": "basics",
@@ -98,6 +98,10 @@
   {
    "id": "everyday",
    "ar": "جمل كل يوم"
+  },
+  {
+   "id": "books",
+   "ar": "الكتب والقراءة"
   }
  ],
  "words": [
@@ -17024,6 +17028,226 @@
    "sub": "مجاملة وكلام قصير",
    "kind": "expression",
    "src": "everyday"
+  },
+  {
+   "en": "novel",
+   "ar": "رواية",
+   "exEn": "I read a novel about a lost city.",
+   "exAr": "قريت رواية عن مدينة ضايعة.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "story",
+   "ar": "قصة",
+   "exEn": "She told her son a story before bed.",
+   "exAr": "حكت لابنها قصة قبل ما ينام.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "short story",
+   "ar": "قصة قصيرة",
+   "exEn": "He writes a short story every week.",
+   "exAr": "بيكتب قصة قصيرة كل أسبوع.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "author",
+   "ar": "مؤلف",
+   "exEn": "The author signed my copy of the book.",
+   "exAr": "المؤلف وقّع على نسختي من الكتاب.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "writer",
+   "ar": "كاتب",
+   "exEn": "She is a writer for a magazine.",
+   "exAr": "هي كاتبة في مجلة.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "poet",
+   "ar": "شاعر",
+   "exEn": "The poet wrote about his home town.",
+   "exAr": "الشاعر كتب عن بلده.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "poem",
+   "ar": "قصيدة",
+   "exEn": "He read a short poem at the wedding.",
+   "exAr": "قرا قصيدة قصيرة في الفرح.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "chapter",
+   "ar": "فصل",
+   "exEn": "I read two chapters last night.",
+   "exAr": "قريت فصلين امبارح بالليل.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "cover",
+   "ar": "غلاف",
+   "exEn": "The cover of the book is blue.",
+   "exAr": "غلاف الكتاب أزرق.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "magazine",
+   "ar": "مجلة",
+   "exEn": "I bought a magazine at the airport.",
+   "exAr": "اشتريت مجلة في المطار.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "newspaper",
+   "ar": "صحيفة",
+   "exEn": "My father reads the newspaper every morning.",
+   "exAr": "بابا بيقرا الجرنال كل صباح.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "headline",
+   "ar": "عنوان رئيسي في الجريدة",
+   "exEn": "The headline was on the front page.",
+   "exAr": "العنوان الرئيسي كان في الصفحة الأولى.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "plot",
+   "ar": "حبكة",
+   "exEn": "The plot of the film was easy to follow.",
+   "exAr": "حبكة الفيلم كانت سهلة المتابعة.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "title",
+   "ar": "عنوان",
+   "exEn": "What is the title of the book?",
+   "exAr": "إيه عنوان الكتاب؟",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "fiction",
+   "ar": "خيال",
+   "exEn": "I prefer fiction to real stories.",
+   "exAr": "بفضّل الخيال عن القصص الحقيقية.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "non-fiction",
+   "ar": "غير خيالي",
+   "exEn": "He only reads non-fiction about history.",
+   "exAr": "بيقرا كتب غير خيالية عن التاريخ بس.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "biography",
+   "ar": "سيرة ذاتية",
+   "exEn": "I read a biography of a famous doctor.",
+   "exAr": "قريت سيرة ذاتية لدكتور مشهور.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "fantasy",
+   "ar": "فانتازيا وخيال علمي",
+   "exEn": "Fantasy books are her favourite.",
+   "exAr": "كتب الفانتازيا هي المفضلة عندها.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "mystery",
+   "ar": "غموض",
+   "exEn": "I love mystery novels.",
+   "exAr": "بحب روايات الغموض.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "reader",
+   "ar": "قارئ",
+   "exEn": "He is a fast reader.",
+   "exAr": "هو قارئ سريع.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "lend",
+   "ar": "يُسلف",
+   "exEn": "Can you lend me your book for a week?",
+   "exAr": "تقدر تسلفني كتابك أسبوع؟",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "Don't judge a book by its cover.",
+   "ar": "ما تحكمش على الكتاب من غلافه",
+   "exEn": "Don't judge a book by its cover; the old shop is better than it looks.",
+   "exAr": "ما تحكمش على الكتاب من غلافه، المحل القديم أحسن من شكله.",
+   "cat": "books",
+   "sub": "الكتب والقراءة",
+   "kind": "expression",
+   "src": "taleek"
   }
  ],
  "sources": [
@@ -17079,3 +17303,4 @@
   }
  ]
 }
+
