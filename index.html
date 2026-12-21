@@ -1203,7 +1203,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v34-2026-12-21';
+  var APP_BUILD = 'v35-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -1218,6 +1218,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     var changed = cardsSignature(list) !== cardsSignature(WORDS);
     WORDS = list;
     mergeSources(sources);
+    wordKeyMapCache = null;
     try { migrateWordKeys(); } catch (e) {}
     if (cats && cats.length) {
       var next = [{id: 'all', ar: 'الكل'}];
@@ -1463,6 +1464,11 @@ function mergeSrsEntry(a, b) {
 
 function mergeStates(local, remote) {
   var L = local || {}, R = remote || {};
+  /* an account copy written before the books were told apart still carries
+     plain-english keys: move it onto the book+word keys first, or the union
+     would count every card twice */
+  try { if (R && R.keyv !== KEYV) migrateStateKeys(R); } catch (e) {}
+  try { if (L && L.keyv !== KEYV) migrateStateKeys(L); } catch (e) {}
   var out = {};
 
   out.known = {};
@@ -1545,6 +1551,7 @@ function mergeStates(local, remote) {
   out.gate = mergeGate(L.gate, R.gate);
   out.review = null;
   out.practice = mergePractice(L.practice, R.practice);
+  out.keyv = KEYV;
   out.v = 1;
   return out;
 }
@@ -4011,15 +4018,24 @@ function mergeGate(a, b) {
   /* his saved state keys cards by the bare english word: move every map onto
      the new keys once, keeping every entry, instead of dropping progress */
   var KEYV = 2;
-  function migrateWordKeys() {
-    if (state.keyv === KEYV) return;
-    var map = Object.create(null), i, k;
+  var wordKeyMapCache = null;
+  function wordKeyMap() {
+    if (wordKeyMapCache) return wordKeyMapCache;
+    var map = Object.create(null), i;
     for (i = 0; i < WORDS.length; i++) {
       var w = WORDS[i];
       if (!w || w.id || !w.en) continue;
       if (map[w.en]) continue;
       map[w.en] = keyOf(w);
     }
+    wordKeyMapCache = map;
+    return map;
+  }
+
+  /* move every map in a state onto the book+word keys, keeping every entry */
+  function migrateStateKeys(st) {
+    if (!st || typeof st !== 'object') return st;
+    var map = wordKeyMap(), k;
     function ren(m) {
       var out = {};
       if (!m || typeof m !== 'object') return out;
@@ -4033,24 +4049,30 @@ function mergeGate(a, b) {
       if (!Array.isArray(a)) return a;
       return a.map(function (x) { return map[x] || x; });
     }
-    state.known = ren(state.known);
-    state.srs = ren(state.srs);
-    state.rv = ren(state.rv);
-    state.media = ren(state.media);
-    state.edits = ren(state.edits);
-    state.hidden = ren(state.hidden);
-    if (state.learned && typeof state.learned === 'object') {
-      for (k in state.learned) if (Object.prototype.hasOwnProperty.call(state.learned, k)) state.learned[k] = ren(state.learned[k]);
+    st.known = ren(st.known);
+    st.srs = ren(st.srs);
+    st.rv = ren(st.rv);
+    st.media = ren(st.media);
+    st.edits = ren(st.edits);
+    st.hidden = ren(st.hidden);
+    if (st.learned && typeof st.learned === 'object') {
+      for (k in st.learned) if (Object.prototype.hasOwnProperty.call(st.learned, k)) st.learned[k] = ren(st.learned[k]);
     }
-    if (state.practice && state.practice.sched) state.practice.sched = ren(state.practice.sched);
-    if (state.daily) {
-      state.daily.ids = renList(state.daily.ids) || [];
-      if (state.daily.cur) state.daily.cur = map[state.daily.cur] || state.daily.cur;
-      if (state.daily.revKey) state.daily.revKey = map[state.daily.revKey] || state.daily.revKey;
+    if (st.practice && st.practice.sched) st.practice.sched = ren(st.practice.sched);
+    if (st.daily) {
+      st.daily.ids = renList(st.daily.ids) || [];
+      if (st.daily.cur) st.daily.cur = map[st.daily.cur] || st.daily.cur;
+      if (st.daily.revKey) st.daily.revKey = map[st.daily.revKey] || st.daily.revKey;
     }
-    if (state.gate) state.gate.ids = renList(state.gate.ids) || [];
-    if (state.review) state.review.ids = renList(state.review.ids) || [];
-    state.keyv = KEYV;
+    if (st.gate) st.gate.ids = renList(st.gate.ids) || [];
+    if (st.review) st.review.ids = renList(st.review.ids) || [];
+    st.keyv = KEYV;
+    return st;
+  }
+
+  function migrateWordKeys() {
+    if (state.keyv === KEYV) return;
+    migrateStateKeys(state);
     save();
   }
 
