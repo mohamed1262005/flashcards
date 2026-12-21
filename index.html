@@ -1203,7 +1203,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v29-2026-12-21';
+  var APP_BUILD = 'v31-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -1218,6 +1218,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     var changed = cardsSignature(list) !== cardsSignature(WORDS);
     WORDS = list;
     mergeSources(sources);
+    try { migrateWordKeys(); } catch (e) {}
     if (cats && cats.length) {
       var next = [{id: 'all', ar: 'الكل'}];
       for (var c = 0; c < cats.length; c++) {
@@ -1404,6 +1405,12 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     return s;
   }
 
+  try {
+    window.addEventListener('error', function () {
+      try { if (document.getElementById('paneCards') && !document.getElementById('paneCards').hidden) recoverView(''); } catch (e) {}
+    });
+  } catch (e) {}
+
   function saveQuiet() {
     try { localStorage.setItem(DATA_KEY, JSON.stringify(state)); } catch (e) {}
   }
@@ -1528,12 +1535,12 @@ function mergeStates(local, remote) {
   /* the section and its sub-topic travel together. taking cat from one
      device and sub from the other can point at a section that does not
      hold that sub any more, which leaves him on an empty deck */
-  var selL = (L.cat && L.cat !== 'all') || L.sub;
-  var sel = selL ? L : (((R.cat && R.cat !== 'all') || R.sub) ? R : L);
-  out.src = sel.src || L.src || R.src || 'taleek';
-  out.kind = sel.kind || 'all';
-  out.cat = sel.cat || 'all';
-  out.sub = (sel.cat && sel.cat !== 'all') ? (sel.sub || '') : '';
+  /* the section on screen is this device's business, not the account's: a
+     merge must never move him to another book mid-card */
+  out.src = L.src || R.src || 'taleek';
+  out.kind = L.kind || 'all';
+  out.cat = L.cat || 'all';
+  out.sub = (L.cat && L.cat !== 'all') ? (L.sub || '') : '';
   out.daily = mergeDaily(L.daily, R.daily);
   out.gate = mergeGate(L.gate, R.gate);
   out.review = null;
@@ -1589,6 +1596,14 @@ function mergeDaily(a, b) {
   if (!b) return a;
   var ad = a.date || '', bd = b.date || '';
   if (ad !== bd) return ad > bd ? a : b;
+  /* the batch belongs to the section he is looking at on this device: a copy
+     from another book must never replace it, however far along it is */
+  var cs = state || {};
+  function mine(x) {
+    return x && x.src === cs.src && x.kind === cs.kind && (x.cat || 'all') === (cs.cat || 'all') && (x.sub || '') === (cs.sub || '');
+  }
+  var am = mine(a), bm = mine(b);
+  if (am !== bm) return am ? a : b;
   var win = (a.idx || 0) >= (b.idx || 0) ? a : b;
   var lose = win === a ? b : a;
   var out = {};
@@ -2235,6 +2250,25 @@ function mergeGate(a, b) {
     return true;
   }
 
+  /* the screen must never sit on one card: if the day's view state gets into a
+     shape the renderer cannot move, rebuild the view and leave everything he
+     learned exactly as it is */
+  var lastRecover = 0;
+  function recoverView(why) {
+    var now = Date.now();
+    if (now - lastRecover < 4000) return false;
+    lastRecover = now;
+    try { state.daily = null; } catch (e) {}
+    try { if (state.gate) { state.gate.phase = 'new'; state.gate.revealed = false; state.gate.revKey = ''; } } catch (e) {}
+    try { if (state.review) { state.review.ids = []; state.review.idx = 0; state.review.revealed = false; state.review.revKey = ''; state.review.paused = false; } } catch (e) {}
+    saveQuiet();
+    try { renderDecks(); } catch (e) {}
+    try { renderCards(); } catch (e) {}
+    try { renderStreak(); } catch (e) {}
+    if (why) { try { toast(why); } catch (e) {} }
+    return true;
+  }
+
   function ensureDaily() {
     var key = todayKey();
     var d = state.daily;
@@ -2704,7 +2738,10 @@ function mergeGate(a, b) {
   }
 
   function wordByKey(key) {
-    for (var i = 0; i < WORDS.length; i++) if (WORDS[i].en === key) return {w: WORDS[i], custom: false};
+    if (!key) return null;
+    for (var i = 0; i < WORDS.length; i++) if (keyOf(WORDS[i]) === key) return {w: WORDS[i], custom: false};
+    /* a key saved before the books were told apart still finds its card */
+    for (var i2 = 0; i2 < WORDS.length; i2++) if (WORDS[i2].en === key) return {w: WORDS[i2], custom: false};
     for (var j = 0; j < state.words.length; j++) if (state.words[j].id === key) return {w: state.words[j], custom: true};
     return null;
   }
@@ -2856,13 +2893,13 @@ function mergeGate(a, b) {
       w = WORDS[i];
       s = state.srs[w.en] || {};
       rows.push([w.en, w.ar, w.exEn || '', w.exAr || '', wordSrc(w), catLabel(w.cat), w.sub || '', wordKind(w),
-        state.known[w.en] ? '1' : '0', s.iv || '', s.ef || '', s.due || '', s.reps || '', s.lapses || '']);
+        state.known[keyOf(w)] ? '1' : '0', s.iv || '', s.ef || '', s.due || '', s.reps || '', s.lapses || '']);
     }
     for (i = 0; i < state.words.length; i++) {
       w = state.words[i];
       s = state.srs[w.id] || {};
       rows.push([w.en, w.ar, w.exEn || '', w.exAr || '', 'mine', '', '', wordKind(w),
-        state.known[w.id] ? '1' : '0', s.iv || '', s.ef || '', s.due || '', s.reps || '', s.lapses || '']);
+        state.known[keyOf(w)] ? '1' : '0', s.iv || '', s.ef || '', s.due || '', s.reps || '', s.lapses || '']);
     }
     var lines = [head.join(',')];
     for (i = 0; i < rows.length; i++) lines.push(rows[i].map(csvEscape).join(','));
@@ -3939,9 +3976,60 @@ function mergeGate(a, b) {
     return '';
   }
 
+  /* a card is identified by its book and its word together: the same english
+     word lives in more than one book, and learning it in one must not tick
+     it off in the other */
   function keyOf(w) {
     if (!w) return '';
-    return w.id ? w.id : w.en;
+    if (w.id) return w.id;
+    var s = wordSrc(w) || '';
+    return s ? (s + '|' + w.en) : String(w.en);
+  }
+
+  /* his saved state keys cards by the bare english word: move every map onto
+     the new keys once, keeping every entry, instead of dropping progress */
+  var KEYV = 2;
+  function migrateWordKeys() {
+    if (state.keyv === KEYV) return;
+    var map = Object.create(null), i, k;
+    for (i = 0; i < WORDS.length; i++) {
+      var w = WORDS[i];
+      if (!w || w.id || !w.en) continue;
+      if (map[w.en]) continue;
+      map[w.en] = keyOf(w);
+    }
+    function ren(m) {
+      var out = {};
+      if (!m || typeof m !== 'object') return out;
+      for (var kk in m) {
+        if (!Object.prototype.hasOwnProperty.call(m, kk)) continue;
+        out[map[kk] || kk] = m[kk];
+      }
+      return out;
+    }
+    function renList(a) {
+      if (!Array.isArray(a)) return a;
+      return a.map(function (x) { return map[x] || x; });
+    }
+    state.known = ren(state.known);
+    state.srs = ren(state.srs);
+    state.rv = ren(state.rv);
+    state.media = ren(state.media);
+    state.edits = ren(state.edits);
+    state.hidden = ren(state.hidden);
+    if (state.learned && typeof state.learned === 'object') {
+      for (k in state.learned) if (Object.prototype.hasOwnProperty.call(state.learned, k)) state.learned[k] = ren(state.learned[k]);
+    }
+    if (state.practice && state.practice.sched) state.practice.sched = ren(state.practice.sched);
+    if (state.daily) {
+      state.daily.ids = renList(state.daily.ids) || [];
+      if (state.daily.cur) state.daily.cur = map[state.daily.cur] || state.daily.cur;
+      if (state.daily.revKey) state.daily.revKey = map[state.daily.revKey] || state.daily.revKey;
+    }
+    if (state.gate) state.gate.ids = renList(state.gate.ids) || [];
+    if (state.review) state.review.ids = renList(state.review.ids) || [];
+    state.keyv = KEYV;
+    save();
   }
 
   function applyEdits() {
@@ -4204,7 +4292,7 @@ function mergeGate(a, b) {
     for (var k = 0; k < list.length; k++) {
       var w = list[k];
       if (id !== 'all' && w.cat !== id) continue;
-      if (state.known[w.en] || state.known[w.id]) n++;
+      if (state.known[keyOf(w)]) n++;
     }
     return n;
   }
@@ -4244,7 +4332,7 @@ function mergeGate(a, b) {
     var list = srcWordList(src || 'all'), n = 0, known = 0;
     for (var i = 0; i < list.length; i++) {
       n++;
-      if (state.known[list[i].en] || state.known[list[i].id]) known++;
+      if (state.known[keyOf(list[i])]) known++;
     }
     return n ? Math.round((known / n) * 100) : 0;
   }
@@ -4254,7 +4342,7 @@ function mergeGate(a, b) {
     for (i = 0; i < list.length; i++) {
       if (isHidden(list[i])) continue;
       n++;
-      if (state.known[list[i].en] || state.known[list[i].id]) known++;
+      if (state.known[keyOf(list[i])]) known++;
     }
     return {n: n, known: known, pct: n ? Math.round((known / n) * 100) : 0};
   }
@@ -4923,7 +5011,14 @@ function mergeGate(a, b) {
 
   function markKnown() {
     var d = ensureDaily();
-    if (!d.cur || d.ids.indexOf(d.cur) < 0) return;
+    /* a sync or a rebuild can move the batch under his finger: land the tap on
+       the card that is on screen instead of swallowing it */
+    if (!d.cur || d.ids.indexOf(d.cur) < 0) {
+      if (!d.ids.length) { recoverView('رجّعت الكروت، جرّب تاني'); return; }
+      if (!(d.idx >= 0 && d.idx < d.ids.length)) d.idx = 0;
+      d.cur = d.ids[d.idx] || d.ids[0];
+      if (!d.cur) { recoverView('رجّعت الكروت، جرّب تاني'); return; }
+    }
     state.known[d.cur] = true;
     srsGrade(d.cur, 'good');
     bumpStreak();
@@ -4938,6 +5033,7 @@ function mergeGate(a, b) {
 
   /* one tap moves one card. the card on screen is the reference, so a tap can
      never land on the card he is already looking at */
+  var stuckKey = '', stuckHits = 0;
   function stepCard(dir) {
     var d = ensureDaily();
     var pos = d.ids.indexOf(d.cur);
@@ -4969,6 +5065,12 @@ function mergeGate(a, b) {
     renderCards();
     renderStreak();
     try { renderGoal(); } catch (e) {}
+    /* the same card coming back again and again means the view is wedged:
+       rebuild it instead of leaving him on one word */
+    var nowKey = d.cur || '';
+    if (nowKey && nowKey === stuckKey) stuckHits++;
+    else { stuckKey = nowKey; stuckHits = 0; }
+    if (stuckHits >= 2) { stuckKey = ''; stuckHits = 0; recoverView('رجّعت الكروت، جرّب تاني'); }
     return true;
   }
 
@@ -5334,7 +5436,7 @@ function mergeGate(a, b) {
       if (!w.cat || w.cat === curCat) continue;
       if (!byCat[w.cat]) byCat[w.cat] = {cat: w.cat, fresh: 0, total: 0};
       byCat[w.cat].total++;
-      if (!state.known[w.en] && !state.known[w.id]) byCat[w.cat].fresh++;
+      if (!state.known[keyOf(w)]) byCat[w.cat].fresh++;
     }
     var best = null;
     for (var k in byCat) {
@@ -5346,7 +5448,7 @@ function mergeGate(a, b) {
     if (best) return {cat: best.cat, label: catLabel(best.cat) || best.cat, fresh: best.fresh};
     if (curCat !== 'all') {
       var fresh = 0;
-      for (i = 0; i < pool.length; i++) if (!state.known[pool[i].en] && !state.known[pool[i].id]) fresh++;
+      for (i = 0; i < pool.length; i++) if (!state.known[keyOf(pool[i])]) fresh++;
       if (fresh) return {cat: 'all', label: 'كل كلمات القسم', fresh: fresh};
     }
     return null;
@@ -5660,7 +5762,7 @@ function mergeGate(a, b) {
        the ones whose interval has passed come first */
     for (i = 0; i < WORDS.length; i++) {
       if (isHidden(WORDS[i])) continue;
-      k = WORDS[i].en;
+      k = keyOf(WORDS[i]);
       if (isDue(k)) add(due, k);
       else if (state.known[k]) add(rest, k);
     }
@@ -6961,6 +7063,10 @@ function mergeGate(a, b) {
       var part = t.getAttribute('data-part');
       state.kind = part; state.cat = 'all'; state.sub = '';
       state.daily = null;
+      /* he picked this book and this part: show its cards, not the review
+         queue that happens to be waiting today */
+      var gp = todayGate();
+      if (gp.phase !== 'new') { gp.phase = 'new'; gp.revealed = false; }
       save();
       renderDecks(); renderSubdecks(); renderCards(); renderStreak(); renderBooks();
       return;
@@ -6973,6 +7079,9 @@ function mergeGate(a, b) {
     var same = (state.src === id);
     state.src = id; state.kind = 'all'; state.cat = 'all'; state.sub = '';
     if (!same) state.daily = null;
+    /* tapping a book is a request for its cards, not for the review queue */
+    var gb = todayGate();
+    if (gb.phase !== 'new') { gb.phase = 'new'; gb.revealed = false; }
     save();
     renderDecks(); renderSubdecks(); renderCards(); renderStreak(); renderBooks();
   });
