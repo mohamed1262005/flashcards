@@ -471,6 +471,12 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .pr-weak-row span{flex:1;color:var(--muted);font-size:12.5px}
 .pr-weak-row i{font-style:normal;font-size:11.5px;font-weight:700;color:#a8352a;background:rgba(179,64,47,.10);border-radius:999px;padding:3px 9px;white-space:nowrap}
 .pr-weak-btn{width:100%}
+.pr-prog-nums{display:flex;gap:8px;margin:0 0 10px}
+.pr-prog-n{flex:1;min-width:0;background:var(--surface-2);border-radius:12px;padding:9px 6px;text-align:center}
+.pr-prog-n b{display:block;font-size:17px;font-weight:750;color:var(--ink);line-height:1.2}
+.pr-prog-n span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.pr-prog-bar{height:6px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin:0 0 12px}
+.pr-prog-bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .25s ease}
 @media (max-width:560px){.pr-cmp{grid-template-columns:1fr}}
 .pr-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:14px 16px 8px;margin-bottom:14px;display:flex;flex-direction:column;max-height:calc(100dvh - 130px);overflow:hidden}
 .pr-body{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain}
@@ -1071,6 +1077,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     </div>
     <button class="btn btn-primary pr-start" id="prStart" type="button">ابدأ التمرين · ١٠ أسئلة</button>
 
+    <div class="pr-weak" id="prProg" hidden></div>
     <div class="pr-weak" id="prWeak" hidden></div>
     </div>
 
@@ -1196,7 +1203,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v26-2026-12-21';
+  var APP_BUILD = 'v27-2026-12-21';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -6086,17 +6093,19 @@ function mergeGate(a, b) {
   function prEntry(w) {
     var bag = prSched(), k = keyOf(w);
     var e = has(bag, k) ? bag[k] : null;
-    if (!e || typeof e !== 'object') e = bag[k] = {step: 0, due: '', last: ''};
+    if (!e || typeof e !== 'object') e = bag[k] = {step: 0, due: '', last: '', n: 0};
     if (typeof e.step !== 'number' || e.step < 0) e.step = 0;
     if (typeof e.due !== 'string') e.due = '';
     if (typeof e.last !== 'string') e.last = '';
+    if (typeof e.n !== 'number' || e.n < 0) e.n = e.last ? 1 : 0;
     return e;
   }
 
   /* a right answer walks one rung up, a wrong one puts the word back to
      tomorrow and starts the climb again */
-  function prBump(w, right) {
+  function prBump(w, right, noCount) {
     var e = prEntry(w), t = todayKey();
+    if (!noCount) e.n = (e.n || 0) + 1;
     if (!right) {
       e.step = 0;
       e.due = addDaysKey(1);
@@ -6155,6 +6164,25 @@ function mergeGate(a, b) {
     var n = 0;
     for (var i = 0; i < list.length; i++) if (state.known[keyOf(list[i])]) n++;
     return n;
+  }
+
+  /* has this card been through a question here, right or wrong? skipping past
+     it does not count: the count is about what he actually answered */
+  function prTried(w) {
+    var bag = prSched(), k = keyOf(w);
+    var e = has(bag, k) ? bag[k] : null;
+    return !!(e && typeof e === 'object' && (e.n || 0) > 0);
+  }
+
+  /* practised vs still untouched, read from the stored schedule so it holds
+     across a reload and across days */
+  function prProgress(list) {
+    var done = 0, left = [], i;
+    for (i = 0; i < list.length; i++) {
+      if (prTried(list[i])) done++;
+      else left.push(list[i]);
+    }
+    return {done: done, left: left, total: list.length};
   }
 
   /* the sentence belongs to the card even when the word inside it is bent
@@ -6297,6 +6325,41 @@ function mergeGate(a, b) {
     host.appendChild(b);
   }
 
+  /* what he has taken through practice and what is still untouched, in the
+     same plain rows as the hard-words panel so he can go straight at them */
+  function prRenderProg() {
+    var host = document.getElementById('prProg');
+    if (!host) return;
+    var base = prBasePool(), prog = prProgress(base);
+    if (pr.active || !base.length) { host.hidden = true; host.innerHTML = ''; return; }
+    host.hidden = false;
+    var pct = base.length ? Math.round(prog.done * 100 / base.length) : 0;
+    var html = '<div class="pr-weak-head">'
+      + '<span>' + gx('اللي اتمرنت عليه', 'What you have practised') + '</span>'
+      + '<em>' + gx('محفوظ على الجهاز', 'kept on this device') + '</em></div>'
+      + '<div class="pr-prog-nums">'
+      + '<div class="pr-prog-n"><b>' + num(prog.done) + '</b><span>' + gx('متمرّن', 'practised') + '</span></div>'
+      + '<div class="pr-prog-n"><b>' + num(prog.left.length) + '</b><span>' + gx('لسه ما اتمرنتش', 'not yet') + '</span></div>'
+      + '<div class="pr-prog-n"><b>' + num(pct) + '٪</b><span>' + gx('خلصت', 'done') + '</span></div>'
+      + '</div>'
+      + '<div class="pr-prog-bar"><i style="width:' + pct + '%"></i></div>';
+    if (prog.left.length) {
+      html += '<div class="pr-weak-list">';
+      for (var i = 0; i < Math.min(8, prog.left.length); i++) {
+        html += '<div class="pr-weak-row"><b class="ltr">' + esc(prog.left[i].en) + '</b><span>' + esc(prog.left[i].ar || '') + '</span></div>';
+      }
+      html += '</div>';
+    }
+    host.innerHTML = html;
+    if (prog.left.length) {
+      var b = el('button', 'btn btn-soft pr-weak-btn',
+        gx('تمرين على اللي لسه (' + num(prog.left.length) + ')', 'Practise the ones left (' + prog.left.length + ')'));
+      b.type = 'button';
+      b.addEventListener('click', function () { prStart(prog.left.slice()); });
+      host.appendChild(b);
+    }
+  }
+
   /* the cards that can carry a sentence question at all */
   function prBlankPool(poolArg) {
     var pool = (poolArg && poolArg.length) ? poolArg : prPool();
@@ -6347,16 +6410,17 @@ function mergeGate(a, b) {
     var title = src === 'all' ? 'كل الكلمات' : (srcLabel(src) || 'المكتبة');
     if (kind !== 'all' && src !== 'terms') title += ' · ' + kindLabel(kind);
     if (id !== 'all' && catLabel(id)) title += ' › ' + catLabel(id);
-    var learned = prLearned(srcWordList(src, kind).filter(function (w) {
-      if (id !== 'all' && w.cat !== id) return false;
-      if (pr.sub && w.sub !== pr.sub) return false;
-      return true;
-    }));
+    var base = prBasePool();
+    var learned = base.length;
     var due = prPool().length;
-    var meta = (due < learned
-        ? gx(num(due) + ' مستحق للتمرين النهاردة · ' + num(learned) + ' كارت محفوظ',
-             num(due) + ' due to practise today · ' + learned + ' learned')
-        : gx(num(learned) + ' كارت محفوظ للتمرين', num(learned) + ' learned to practise'))
+    var prog = prProgress(base);
+    var bits = [];
+    bits.push(due > 0
+      ? gx(num(due) + ' مستحق النهاردة', num(due) + ' due today')
+      : gx(num(learned) + ' كارت محفوظ', num(learned) + ' learned'));
+    bits.push(gx(num(prog.done) + ' متمرّن', num(prog.done) + ' practised'));
+    bits.push(gx(num(prog.left.length) + ' لسه', num(prog.left.length) + ' to go'));
+    var meta = bits.join(' · ')
       + (id === 'all' ? ' · ' + num(srcSections(src, kind).length) + ' قسم' : '');
     practiceDecks.innerHTML = '';
     var b = collCard(title, meta, 'prCollBtn');
@@ -6466,6 +6530,7 @@ function mergeGate(a, b) {
     prRenderDecks();
     prRenderSubs();
     prRenderCount();
+    prRenderProg();
     prRenderWeak();
     /* while a set runs the question owns the screen: the controls step aside */
     var setupEl = document.getElementById('prSetup');
@@ -6700,7 +6765,7 @@ function mergeGate(a, b) {
       if (holding) return;
       missed = true;
       noteWrong(keyOf(w));
-      prBump(w, false);
+      prBump(w, false, true);
       save();
       showAnswer(false, '');
       enterHold();
