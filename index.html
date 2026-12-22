@@ -1203,7 +1203,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v39-2026-12-22';
+  var APP_BUILD = 'v40-2026-12-22';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -3359,8 +3359,77 @@ function mergeGate(a, b) {
     toast('فتحنا قسم «' + catLabel(catId) + '»');
   }
 
+  /* the tab he is standing on, so a card opened from search can put him back */
+  function activeTab() {
+    var names = ['cards', 'terms', 'practice', 'review', 'goal'];
+    for (var i = 0; i < names.length; i++) {
+      var p = document.getElementById('pane' + names[i].charAt(0).toUpperCase() + names[i].slice(1));
+      if (p && !p.hidden) return names[i];
+    }
+    return 'cards';
+  }
+
+  /* the way out of a card he opened from a search result: back on the exact
+     card he was on, and if that place is gone, on the book this word belongs
+     to. never into the daily batch he did not ask for */
+  function exitJump() {
+    var jb = state.jumpBack || null;
+    state.jumpBack = null;
+    /* nothing remembered (a second tap on a card that is already gone): stay
+       where he is instead of opening anything else on him */
+    if (!jb) return;
+    var d = jb.daily;
+    if (d && Array.isArray(d.ids) && d.ids.length) {
+      var kept = d.ids.filter(function (x) { return !!wordByKey(x); });
+      if (kept.length) {
+        d.ids = kept;
+        if (!(d.idx >= 0 && d.idx < kept.length)) d.idx = 0;
+        if (!d.cur || kept.indexOf(d.cur) < 0) d.cur = kept[d.idx] || kept[0];
+        state.daily = d;
+        state.src = jb.src;
+        state.kind = jb.kind;
+        state.cat = jb.cat;
+        state.sub = jb.sub;
+        save();
+        switchTab(jb.tab || 'cards');
+        renderDecks();
+        renderSubdecks();
+        renderCards();
+        renderStreak();
+        return;
+      }
+    }
+    var found = (jb && jb.key) ? wordByKey(jb.key) : null;
+    if (found) {
+      var w = found.w;
+      state.src = w.id ? 'mine' : wordSrc(w);
+      state.kind = wordKind(w);
+      state.cat = w.cat || 'all';
+      state.sub = w.sub || '';
+    }
+    state.daily = null;
+    save();
+    switchTab('cards');
+    renderDecks();
+    renderSubdecks();
+    renderCards();
+    renderStreak();
+  }
+
   function jumpTo(w) {
     var k = keyOf(w);
+    /* the search is a detour, not a new place: keep the card he was on */
+    var was = state.daily;
+    state.jumpBack = {
+      key: k,
+      tab: activeTab(),
+      src: state.src, kind: state.kind, cat: state.cat, sub: state.sub,
+      daily: (was && Array.isArray(was.ids)) ? {
+        date: was.date, src: was.src, kind: was.kind, cat: was.cat, sub: was.sub,
+        ids: was.ids.slice(), idx: was.idx || 0, cur: was.cur || null,
+        revealed: !!was.revealed, revKey: was.revKey || '', done: !!was.done, round: was.round || 0
+      } : null
+    };
     state.src = w.id ? 'mine' : wordSrc(w);
     state.kind = wordKind(w);
     state.cat = w.cat || 'all';
@@ -5329,6 +5398,9 @@ function mergeGate(a, b) {
       }
     }
     var key = inReview ? g.ids[g.idx] : d.cur;
+    /* only the card he opened from search carries a way back: any other card
+       drops the remembered place instead of leaving a stale exit on screen */
+    if (state.jumpBack && state.jumpBack.key !== key) { state.jumpBack = null; save(); }
     /* the answer belongs to one card: a flag left over from another card,
        another day or another device must never open it for him */
     var flagHolder = inReview ? g : d;
@@ -5390,6 +5462,23 @@ function mergeGate(a, b) {
         card.appendChild(sayOut);
       }
     }
+    /* the card he opened from search carries its own close, in the same
+       style as every other close in the app */
+    if (state.jumpBack && state.jumpBack.key === key) {
+      var exitBtn = el('button', 'icon-btn');
+      exitBtn.type = 'button';
+      exitBtn.setAttribute('aria-label', 'رجوع للكلمات');
+      exitBtn.setAttribute('title', 'رجوع للكلمات');
+      exitBtn.style.cssText = 'position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;border-radius:12px;z-index:2';
+      exitBtn.innerHTML = '<svg class="i"><use href="#i-close"></use></svg>';
+      exitBtn.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        if (ev.preventDefault) ev.preventDefault();
+        exitJump();
+      });
+      card.appendChild(exitBtn);
+    }
+
     function toggleCard() {
       /* a click that belongs to the previous screen (the finger was still on
          the old layout) must not flip the card that just appeared */
