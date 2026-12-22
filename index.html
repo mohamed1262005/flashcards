@@ -1203,7 +1203,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v36-2026-12-22';
+  var APP_BUILD = 'v37-2026-12-22';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -5800,27 +5800,26 @@ function mergeGate(a, b) {
 
   function reviewPool() {
     var seen = Object.create(null);
-    var due = [], rest = [];
-    function add(list, key) {
+    var due = [];
+    function add(key) {
       if (!key || seen[key] || !wordByKey(key)) return;
       seen[key] = 1;
-      list.push(key);
+      due.push(key);
     }
     var i, j, k;
-    /* every card he has learned stays in the review and keeps coming back;
-       the ones whose interval has passed come first */
+    /* the queue is what is due today and nothing else: a card resting on a
+       future date stays out of it until that date arrives, so a review never
+       opens with every card he ever learned */
     for (i = 0; i < WORDS.length; i++) {
       if (isHidden(WORDS[i])) continue;
       k = keyOf(WORDS[i]);
-      if (isDue(k)) add(due, k);
-      else if (state.known[k]) add(rest, k);
+      if (isDue(k)) add(k);
     }
     for (j = 0; j < state.words.length; j++) {
       k = state.words[j].id;
-      if (isDue(k)) add(due, k);
-      else if (state.known[k]) add(rest, k);
+      if (isDue(k)) add(k);
     }
-    return due.concat(rest);
+    return due;
   }
 
   function ensureReview() {
@@ -5846,6 +5845,24 @@ function mergeGate(a, b) {
       if (kept.length !== r.ids.length) {
         r.ids = kept;
         if (r.idx > r.ids.length) r.idx = r.ids.length;
+        save();
+      }
+    }
+    /* a set saved before the queue knew about due dates carries every card he
+       ever learned: the part he has not reached yet is only what is due today,
+       so that set shrinks to the real queue instead of opening with all of it */
+    if (!r.bucket && r.ids.length && r.idx < r.ids.length) {
+      var live = reviewPool(), liveSeen = Object.create(null), q, kk;
+      for (q = 0; q < live.length; q++) liveSeen[live[q]] = 1;
+      var head = r.ids.slice(0, r.idx), tail = [], seenHead = Object.create(null);
+      for (q = 0; q < head.length; q++) seenHead[head[q]] = 1;
+      for (q = r.idx; q < r.ids.length; q++) {
+        kk = r.ids[q];
+        if (liveSeen[kk] && !seenHead[kk]) { seenHead[kk] = 1; tail.push(kk); }
+      }
+      if (tail.length !== r.ids.length - r.idx) {
+        r.ids = head.concat(tail);
+        r.size = r.ids.length;
         save();
       }
     }
@@ -6044,10 +6061,9 @@ function mergeGate(a, b) {
     var pool = reviewPool();
     var r = ensureReview();
     var i;
-    var dueNow = dueCount();
     reviewMeta.textContent = r.ids.length
       ? (num(Math.min(r.idx + 1, r.ids.length)) + ' من ' + num(r.ids.length))
-      : (pool.length ? (num(pool.length) + ' كارت متاح' + (dueNow ? ' · ' + num(dueNow) + ' مستحق النهاردة' : '')) : 'مفيش كروت');
+      : (pool.length ? (num(pool.length) + ' كارت مستحق النهاردة') : 'مفيش كروت مستحقة النهاردة');
     paintReviewStats();
     renderBuckets();
 
@@ -6166,17 +6182,18 @@ function mergeGate(a, b) {
     speakBtn.className = 'btn btn-ghost speak-only';
     speakBtn.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg>';
     speakBtn.setAttribute('aria-label', 'نطق الكلمة');
+    var curKey = r.ids[r.idx];
     var hb = el('button', 'btn btn-ghost grade grade-hard');
     hb.type = 'button';
-    hb.innerHTML = '<span>صعب</span><i class="nb">' + srsHint(w.en, 'hard') + '</i>';
+    hb.innerHTML = '<span>صعب</span><i class="nb">' + srsHint(curKey, 'hard') + '</i>';
     hb.addEventListener('click', function () { gradeAndNext('hard'); });
     var gb = el('button', 'btn btn-primary grade grade-good');
     gb.type = 'button';
-    gb.innerHTML = '<span>تمام</span><i class="nb">' + srsHint(w.en, 'good') + '</i>';
+    gb.innerHTML = '<span>تمام</span><i class="nb">' + srsHint(curKey, 'good') + '</i>';
     gb.addEventListener('click', function () { gradeAndNext('good'); });
     var eb = el('button', 'btn btn-ghost grade grade-easy');
     eb.type = 'button';
-    eb.innerHTML = '<span>سهل</span><i class="nb">' + srsHint(w.en, 'easy') + '</i>';
+    eb.innerHTML = '<span>سهل</span><i class="nb">' + srsHint(curKey, 'easy') + '</i>';
     eb.addEventListener('click', function () { gradeAndNext('easy'); });
     actions.appendChild(speakBtn);
     actions.appendChild(hb);
