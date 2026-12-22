@@ -1203,7 +1203,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v37-2026-12-22';
+  var APP_BUILD = 'v38-2026-12-22';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -5979,6 +5979,9 @@ function mergeGate(a, b) {
       early.innerHTML = gx('راجع قبل ميعادها · ' + num(ahead.length) + ' كارت', 'Review ahead · ' + num(ahead.length) + ' cards');
       reviewBuckets.appendChild(early);
     }
+    /* nothing to offer: an empty panel reads as a blank card, so it goes and
+       the line under it says the review is finished for now */
+    if (startWrap && !reviewBuckets.children.length) startWrap.hidden = true;
   }
 
   function startBucket(id) {
