@@ -1203,7 +1203,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v40-2026-12-22';
+  var APP_BUILD = 'v41-2026-12-22';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -3566,6 +3566,9 @@ function mergeGate(a, b) {
     save();
     renderStats();
     renderStreak();
+    /* the line at the top of the cards is the day's plan: it moves with the
+       goal the moment he changes it, not on the next repaint */
+    renderCards();
     toast('هدف اليوم بقى ' + num(g) + ' كارت، وبيتطبق من الدفعة الجاية');
   }
 
@@ -5312,8 +5315,13 @@ function mergeGate(a, b) {
       todayMeta.textContent = 'مراجعة · ' + num(Math.min(g.idx + 1, total)) + ' من ' + num(total);
       bar.style.width = (total ? Math.round((g.idx / total) * 100) : 0) + '%';
     } else {
-      todayMeta.textContent = num(knownCount) + ' من ' + num(total) + ' حفظتها';
-      bar.style.width = (total ? Math.round((knownCount / total) * 100) : 0) + '%';
+      /* the day's plan belongs to the day, not to one batch of eight: it counts
+         what he has actually marked today, so picking another section or coming
+         back to the tab never sends it to zero */
+      var goalN = goalCount();
+      var doneToday = learnedToday();
+      todayMeta.textContent = num(doneToday) + ' من ' + num(goalN) + ' حفظتها';
+      bar.style.width = (goalN ? Math.min(100, Math.round((doneToday / goalN) * 100)) : 0) + '%';
     }
 
     cardArea.innerHTML = '';
