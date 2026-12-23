@@ -1307,7 +1307,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v59-2026-12-23';
+  var APP_BUILD = 'v60-2026-12-23';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
@@ -5691,20 +5691,25 @@ function mergeGate(a, b) {
     return box;
   }
 
-  /* «ذاكرهم»: the cards he saved today, one at a time, in the same card he
-     already knows. it is a visit, not a review: nothing is graded, the review
-     queue and the daily card keep their place, and closing it puts him back
-     where he was */
-  var todaySession = {active: false, keys: [], idx: 0, revealed: false, key: ''};
+  /* «ذاكرهم»: a short quiz over the cards he saved today. he types the
+     English, the app tells him right or wrong, and it moves on by itself.
+     nothing is graded and nothing is written to his schedule: the review
+     queue and the daily card keep their place */
+  var todaySession = {active: false, keys: [], idx: 0, right: 0, wrong: 0, answered: false, ok: false, typed: '', done: false, timer: null};
   var todaySessionStale = false;
 
   function todaySessionReset() {
     todaySessionStale = false;
+    if (todaySession.timer) { clearTimeout(todaySession.timer); todaySession.timer = null; }
     todaySession.active = false;
     todaySession.keys = [];
     todaySession.idx = 0;
-    todaySession.revealed = false;
-    todaySession.key = '';
+    todaySession.right = 0;
+    todaySession.wrong = 0;
+    todaySession.answered = false;
+    todaySession.ok = false;
+    todaySession.typed = '';
+    todaySession.done = false;
   }
 
   function startTodaySession(words) {
@@ -5716,92 +5721,130 @@ function mergeGate(a, b) {
     if (!keys.length) return;
     var gs = $id('goalSheet');
     if (gs) gs.hidden = true;
+    todaySessionReset();
     todaySession.active = true;
     todaySession.keys = keys;
-    todaySession.idx = 0;
-    todaySession.revealed = false;
-    todaySession.key = keys[0];
     switchTab('cards');
     renderCards();
   }
 
-  function endTodaySession(doneN) {
+  function endTodaySession() {
     todaySessionReset();
     renderCards();
-    if (doneN) toast(gx('خلصت ' + num(doneN) + ' كارت من اللي حفظتهم النهاردة', 'went through ' + num(doneN) + ' cards you saved today'));
+  }
+
+  /* the next card comes by itself: half a second after a right answer, a
+     little longer after a wrong one so he can read the right word */
+  function todayAdvanceIn(ms) {
+    if (todaySession.timer) clearTimeout(todaySession.timer);
+    var at = todaySession.idx;
+    todaySession.timer = setTimeout(function () {
+      todaySession.timer = null;
+      if (!todaySession.active || todaySession.idx !== at) return;
+      todaySession.idx++;
+      todaySession.answered = false;
+      todaySession.ok = false;
+      todaySession.typed = '';
+      if (todaySession.idx >= todaySession.keys.length) todaySession.done = true;
+      renderCards();
+    }, ms);
+  }
+
+  function submitTodayAnswer(value) {
+    var s = todaySession;
+    if (!s.active || s.answered || s.done) return;
+    var found = wordByKey(s.keys[s.idx]);
+    if (!found) return;
+    var w = found.w;
+    var mine = normEn(value || '');
+    var want = normEn(w.en);
+    var ok = !!mine && (mine === want || (want.length > 4 && lev(mine, want) <= 1 && mine.charAt(0) === want.charAt(0)));
+    s.answered = true;
+    s.ok = ok;
+    s.typed = String(value || '');
+    if (ok) s.right++; else s.wrong++;
+    renderCards();
+    todayAdvanceIn(ok ? 560 : 1700);
   }
 
   function paintTodaySession() {
     var s = todaySession;
     while (s.idx < s.keys.length && !wordByKey(s.keys[s.idx])) s.keys.splice(s.idx, 1);
     var total = s.keys.length;
-    if (!total) { endTodaySession(0); return; }
-    if (s.idx >= total) { endTodaySession(total); return; }
-    var key = s.keys[s.idx];
-    if (s.key !== key) { s.key = key; s.revealed = false; }
-    var w = wordByKey(key).w;
+    if (!total) { endTodaySession(); return; }
+    if (s.idx >= total) s.done = true;
 
     todayLabel.textContent = gx('ذاكرهم', 'Review them');
-    todayMeta.textContent = num(Math.min(s.idx + 1, total)) + ' من ' + num(total);
-    bar.style.width = (total ? Math.round((s.idx / total) * 100) : 0) + '%';
     cardArea.innerHTML = '';
 
-    var card = el('div', 'card' + (s.revealed ? ' flip' : '') + (w.ar && w.ar.length > 24 ? ' tight' : (w.ar && w.ar.length > 15 ? ' long' : '')));
-    card.setAttribute('role', 'button');
-    card.setAttribute('tabindex', '0');
-    card.setAttribute('aria-label', s.revealed ? 'الترجمة، اضغط للرجوع' : 'الكلمة بالعربي، اضغط لعرض الترجمة');
-
-    if (!s.revealed) {
-      card.innerHTML =
-        (w.kind === 'expression' ? '<span class="kind-chip">مصطلح</span>' : '') +
-        '<span class="eyebrow">' + esc(cardMeta(w)) + '</span>' +
-        '<span class="word-ar">' + esc(w.ar) + '</span>' +
-        '<span class="hint">قولها بالإنجليزي، وبعدين اضغط لعرض الإجابة</span>';
-    } else {
-      card.innerHTML =
-        '<span class="eyebrow">بالإنجليزي</span>' +
-        '<span class="word-en">' + esc(w.en) + '</span>' +
-        (w.exEn ? '<span class="ex-en">' + esc(w.exEn) + '</span>' : '') +
-        (w.exAr ? '<span class="ex-ar">' + esc(w.exAr) + '</span>' : '');
-      if (w.exEn) {
-        var say = el('button', 'say');
-        say.type = 'button';
-        say.setAttribute('aria-label', 'نطق الجملة بالإنجليزي');
-        say.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg> اسمع الجملة';
-        say.addEventListener('click', function (ev) {
-          ev.stopPropagation();
-          speak(w.exEn, 'en-US', say);
-        });
-        var sayRow = el('div', 'say-row');
-        sayRow.appendChild(say);
-        card.appendChild(sayRow);
+    if (s.done) {
+      todayMeta.textContent = num(total) + ' من ' + num(total);
+      bar.style.width = '100%';
+      var box = el('div', 'pr-score');
+      box.innerHTML = '<div class="big">' + num(s.right) + ' / ' + num(total) + '</div>'
+        + '<p>' + gx('صح ' + num(s.right) + ' من ' + num(total), 'right ' + num(s.right) + ' of ' + num(total)) + '</p>';
+      cardArea.appendChild(box);
+      var acts = el('div', 'pr-result-actions');
+      var backBtn = el('button', 'btn btn-primary');
+      backBtn.type = 'button';
+      backBtn.textContent = gx('رجوع', 'Back');
+      backBtn.addEventListener('click', function () { endTodaySession(); });
+      acts.appendChild(backBtn);
+      cardArea.appendChild(acts);
+      if (!s.timer) {
+        s.timer = setTimeout(function () {
+          s.timer = null;
+          if (s.active && s.done) endTodaySession();
+        }, 6000);
       }
+      return;
     }
 
-    function toggleTodayCard() {
-      if (Date.now() - lastCardPaint < 320) return;
-      s.revealed = !s.revealed;
-      renderCards();
-      if (s.revealed && state.autoSpeak) speak(w.en, 'en-US');
-    }
-    card.addEventListener('click', toggleTodayCard);
-    card.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleTodayCard(); }
-    });
+    var key = s.keys[s.idx];
+    var w = wordByKey(key).w;
+    todayMeta.textContent = num(s.idx + 1) + ' من ' + num(total);
+    bar.style.width = (total ? Math.round((s.idx / total) * 100) : 0) + '%';
+
+    var card = el('div', 'card' + (w.ar && w.ar.length > 24 ? ' tight' : (w.ar && w.ar.length > 15 ? ' long' : '')));
+    card.innerHTML =
+      (w.kind === 'expression' ? '<span class="kind-chip">مصطلح</span>' : '') +
+      '<span class="eyebrow">' + esc(cardMeta(w)) + '</span>' +
+      '<span class="word-ar">' + esc(w.ar) + '</span>' +
+      '<span class="hint">' + gx('اكتب الكلمة بالإنجليزي', 'Type the word in English') + '</span>';
 
     var picB = pictureBlock(w);
     if (picB) card.insertBefore(picB, card.firstChild);
-    if (s.revealed) {
-      var mblock = mediaBlock(w);
-      if (mblock) card.insertBefore(mblock, card.firstChild);
-    }
     var picWrapEl = card.querySelector('.card-pic-wrap');
     var cardBody = el('div', 'card-body');
     var kids = Array.prototype.slice.call(card.childNodes);
     for (var ki = 0; ki < kids.length; ki++) if (!picWrapEl || kids[ki] !== picWrapEl) cardBody.appendChild(kids[ki]);
+
+    var input = el('input', 'pr-input');
+    input.type = 'text';
+    input.setAttribute('dir', 'ltr');
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('autocapitalize', 'off');
+    input.setAttribute('spellcheck', 'false');
+    input.setAttribute('placeholder', 'type in English');
+    input.setAttribute('aria-label', gx('اكتب الكلمة بالإنجليزي', 'Type the word in English'));
+    if (s.answered) { input.value = s.typed; input.disabled = true; }
+    cardBody.appendChild(input);
+
+    var fb = el('div', 'pr-fb');
+    fb.hidden = true;
+    if (s.answered) {
+      fb.hidden = false;
+      fb.className = 'pr-fb ' + (s.ok ? 'ok' : 'bad');
+      fb.innerHTML = '<span class="pr-vrow"><span class="verdict">' + (s.ok ? gx('صح', 'Correct') : gx('غلط', 'Wrong')) + '</span></span>'
+        + (s.ok
+          ? '<div class="pr-cmp one"><div class="pr-cmp-col ok"><span>' + gx('إجابتك', 'Your answer') + '</span><b class="ltr">' + esc(w.en) + '</b></div></div>'
+          : '<div class="pr-cmp"><div class="pr-cmp-col bad"><span>' + gx('أنت كتبت', 'You wrote') + '</span><b class="ltr">' + (s.typed ? esc(s.typed) : gx('مفيش', 'nothing')) + '</b></div>'
+            + '<div class="pr-cmp-col ok"><span>' + gx('الصح', 'Right') + '</span><b class="ltr">' + esc(w.en) + '</b></div></div>')
+        + (w.exEn ? '<div class="pr-ex ltr">' + esc(w.exEn) + '</div>' : '');
+    }
+    cardBody.appendChild(fb);
     card.appendChild(cardBody);
     cardArea.appendChild(card);
-    lastCardPaint = Date.now();
 
     var actions = el('div', 'actions');
     var speakBtn = el('button', 'btn btn-ghost speak-only');
@@ -5811,31 +5854,26 @@ function mergeGate(a, b) {
     speakBtn.addEventListener('click', function () { speak(w.en, 'en-US', speakBtn); });
     actions.appendChild(speakBtn);
 
-    var nextBtn = el('button', 'btn btn-primary');
-    nextBtn.type = 'button';
-    nextBtn.textContent = s.revealed ? 'التالي' : 'شوف الإجابة';
-    nextBtn.addEventListener('click', function () {
-      if (!s.revealed) {
-        s.revealed = true;
-        renderCards();
-        if (state.autoSpeak) speak(w.en, 'en-US');
-        return;
-      }
-      s.idx++;
-      s.revealed = false;
-      renderCards();
-    });
-    actions.appendChild(nextBtn);
-
-    var doneBtn = el('button', 'btn btn-soft');
-    doneBtn.type = 'button';
-    doneBtn.textContent = 'خلصت';
-    doneBtn.addEventListener('click', function () { endTodaySession(0); });
-    actions.appendChild(doneBtn);
+    if (!s.answered) {
+      var check = el('button', 'btn btn-primary');
+      check.type = 'button';
+      check.textContent = gx('تحقق', 'Check');
+      check.addEventListener('click', function () { submitTodayAnswer(input.value); });
+      actions.appendChild(check);
+      input.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); submitTodayAnswer(input.value); }
+      });
+    }
+    var quit = el('button', 'btn btn-soft');
+    quit.type = 'button';
+    quit.textContent = gx('خلصت', 'Done');
+    quit.addEventListener('click', function () { endTodaySession(); });
+    actions.appendChild(quit);
     cardArea.appendChild(actions);
 
-    var micRow = buildMic(w);
-    if (micRow) cardArea.appendChild(micRow);
+    if (!s.answered) {
+      try { input.focus({preventScroll: true}); } catch (e) { try { input.focus(); } catch (e2) {} }
+    }
   }
 
   function renderCards() {
