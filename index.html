@@ -841,6 +841,16 @@ html,body{max-width:100%;overflow-x:clip}
 
 .learn-count{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin:14px 0 14px;color:var(--muted);font-size:12.5px;position:relative;z-index:2}
 .learn-count b{color:var(--ink);font-size:13.5px;font-weight:700}
+.goal-rows{display:flex;flex-direction:column;gap:9px;margin:2px 2px 14px}
+.goal-row{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
+.goal-row .gr-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.goal-row .gr-name{font-weight:600;color:var(--ink);font-size:12.5px}
+.goal-row .gr-num{white-space:nowrap}
+.goal-row .gr-tag{font-style:normal;font-size:11px;font-weight:600;color:var(--gold);margin-inline-start:6px}
+.goal-row .gr-bar{display:block;height:4px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.goal-row .gr-bar b{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .25s ease}
+.goal-row.hit .gr-num{color:var(--accent);font-weight:600}
+.goal-row.hit .gr-bar b{background:var(--gold)}
 
 .lib-secs-link{align-self:flex-start;margin:2px 2px 0;padding:6px 2px;border:0;background:none;color:var(--accent);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .review-start{display:flex;gap:8px;flex-wrap:wrap}
@@ -952,6 +962,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
       <div class="meta" id="todayMeta">٠ من ٨ حفظتها</div>
     </div>
     <div class="progress"><i id="bar"></i></div>
+    <div class="goal-rows" id="goalRows"></div>
 
     <div class="actions">
       <button class="btn btn-soft btn-sm" id="wordToggle" type="button">
@@ -1194,6 +1205,53 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     if (g > 50) g = 50;
     return g;
   }
+
+  /* he counts three things apart: words, terms and sentences, each with its
+     own number for the day. every card is exactly one of the three: a card in
+     «جمل كل يوم» is a sentence, any other expression is a term, and the rest
+     are words */
+  var GOAL_TYPES = [
+    {id: 'word', ar: 'كلمات', en: 'words', def: 10, step: 5, min: 5, max: 100},
+    {id: 'term', ar: 'مصطلحات', en: 'terms', def: 5, step: 1, min: 1, max: 50},
+    {id: 'sentence', ar: 'جمل', en: 'sentences', def: 5, step: 1, min: 1, max: 50}
+  ];
+
+  function goalMeta(id) {
+    for (var i = 0; i < GOAL_TYPES.length; i++) if (GOAL_TYPES[i].id === id) return GOAL_TYPES[i];
+    return GOAL_TYPES[0];
+  }
+
+  function goalTypeOf(w) {
+    if (!w) return 'word';
+    if (wordKind(w) !== 'expression') return 'word';
+    return (w.cat === 'everyday') ? 'sentence' : 'term';
+  }
+
+  /* the goals live in his state, so they survive a reload like everything else */
+  function ensureGoals() {
+    if (!state.goals || typeof state.goals !== 'object') state.goals = {};
+    for (var i = 0; i < GOAL_TYPES.length; i++) {
+      var t = GOAL_TYPES[i], v = parseInt(state.goals[t.id], 10);
+      if (!v) state.goals[t.id] = t.def;
+      else if (v < t.min) state.goals[t.id] = t.min;
+      else if (v > t.max) state.goals[t.id] = t.max;
+    }
+  }
+
+  function goalFor(id) {
+    var t = goalMeta(id);
+    ensureGoals();
+    var v = parseInt(state.goals[t.id], 10);
+    if (!v || v < t.min) v = t.def;
+    if (v > t.max) v = t.max;
+    return v;
+  }
+
+  function goalsTotal() {
+    var n = 0;
+    for (var i = 0; i < GOAL_TYPES.length; i++) n += goalFor(GOAL_TYPES[i].id);
+    return n;
+  }
   var CATS = [{id: 'all', ar: 'الكل'}];
   var DATA_KEY = 'flashcards:v1';
   var THEME_KEY = 'flashcards:theme';
@@ -1203,7 +1261,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v41-2026-12-22';
+  var APP_BUILD = 'v42-2026-12-23';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -1329,6 +1387,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
       known: {},
       srs: {},
       goal: 8,
+      goals: {word: 10, term: 5, sentence: 5},
       history: {},
       rv: {},
       reminder: {on: false, hour: 20, last: ''},
@@ -1348,6 +1407,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
 
   var state = load();
   try { hardenMaps(); } catch (e) {}
+  try { ensureGoals(); } catch (e) {}
 
   function load() {
     var s = null;
@@ -3527,14 +3587,27 @@ function mergeGate(a, b) {
     var html = '<div class="st-grid">'
       + '<div class="st-card"><b>' + num(all.pct) + gx('٪', '%') + '</b><span>' + gx('إجمالي اللي حفظته (' + num(all.known) + ' من ' + num(all.n) + ')', 'Learned in total (' + num(all.known) + ' of ' + num(all.n) + ')') + '</span><div class="st-bar"><i style="width:' + all.pct + '%"></i></div></div>'
       + '<div class="st-card"><b>' + num(s.count || 0) + '</b><span>' + gx('يوم متواصل · أحسن ' + num(s.best || s.count || 0), 'day streak · best ' + num(s.best || s.count || 0)) + '</span></div>'
-      + '<div class="st-card"><b>' + num(today) + '</b><span>' + gx('كارت النهاردة · الهدف ' + num(goalCount()), 'cards today · goal ' + num(goalCount())) + '</span></div>'
+      + '<div class="st-card"><b>' + num(today) + '</b><span>' + gx('كارت النهاردة · الهدف ' + num(goalsTotal()), 'cards today · goal ' + num(goalsTotal())) + '</span></div>'
       + '<div class="st-card"><b>' + num(due) + '</b><span>' + gx('مستحق للمراجعة', 'due for review') + '</span></div>'
       + '<div class="st-card"><b>' + num(seen) + '</b><span>' + gx('كلمة في جدول المراجعة', 'cards in the review schedule') + '</span></div>'
       + '<div class="st-card"><b>' + num(weak) + '</b><span>' + gx('كلمة في الصعبة', 'cards in hard words') + '</span></div>'
       + '</div>'
       + '<div class="st-h">آخر ٧ أيام</div><div class="st-chart" id="stChart"></div>'
       + '<div class="st-h">هدف اليوم</div>'
-      + '<div class="st-goal"><button data-goal="-5" type="button">−</button><span class="g-val" id="gVal">' + num(goalCount()) + '</span><button data-goal="5" type="button">+</button><span style="font-size:12px;color:var(--muted)">كارت في اليوم</span></div>';
+      + (function () {
+        var dn = learnedTodayByType(), rows = '';
+        for (var gi = 0; gi < GOAL_TYPES.length; gi++) {
+          var gt = GOAL_TYPES[gi], gn = dn[gt.id] || 0, gg = goalFor(gt.id);
+          rows += '<div class="st-goal">'
+            + '<button data-goal="' + gt.id + '" data-step="-1" type="button">−</button>'
+            + '<span class="g-val">' + num(gg) + '</span>'
+            + '<button data-goal="' + gt.id + '" data-step="1" type="button">+</button>'
+            + '<span style="font-size:12.5px;font-weight:600">' + gx(gt.ar, gt.en) + '</span>'
+            + '<span style="font-size:12px;color:var(--muted)">' + num(gn) + ' من ' + num(gg) + (gn > gg ? ' · عديت' : '') + '</span>'
+            + '</div>';
+        }
+        return rows;
+      })();
     body.innerHTML = html;
 
     var chart = $id('stChart');
@@ -3558,18 +3631,21 @@ function mergeGate(a, b) {
     }
   }
 
-  function changeGoal(delta) {
-    var g = goalCount() + delta;
-    if (g < 5) g = 5;
-    if (g > 50) g = 50;
-    state.goal = g;
+  function changeGoal(type, dir) {
+    var t = goalMeta(type);
+    ensureGoals();
+    var g = goalFor(t.id) + (dir ? dir * t.step : 0);
+    if (g < t.min) g = t.min;
+    if (g > t.max) g = t.max;
+    state.goals[t.id] = g;
     save();
     renderStats();
     renderStreak();
-    /* the line at the top of the cards is the day's plan: it moves with the
-       goal the moment he changes it, not on the next repaint */
+    /* the plan on the cards moves the moment he changes it, not on the next
+       repaint */
+    try { renderGoalRows(); } catch (e) {}
     renderCards();
-    toast('هدف اليوم بقى ' + num(g) + ' كارت، وبيتطبق من الدفعة الجاية');
+    toast('هدف ' + t.ar + ' بقى ' + num(g) + ' في اليوم');
   }
 
   document.addEventListener('click', function (ev) {
@@ -3581,7 +3657,7 @@ function mergeGate(a, b) {
       return;
     }
     var gb = t.closest('[data-goal]');
-    if (gb) { changeGoal(parseInt(gb.getAttribute('data-goal'), 10) || 0); return; }
+    if (gb) { changeGoal(gb.getAttribute('data-goal'), parseInt(gb.getAttribute('data-step'), 10) || 0); return; }
   });
 
   document.addEventListener('input', function (ev) {
@@ -4308,11 +4384,11 @@ function mergeGate(a, b) {
     while (ks.length > 200) { delete state.learned[ks.shift()]; }
   }
 
-  function learnedToday() {
+  function learnedTodayKeys() {
     /* a card he marked today, whether it was marked before this ledger
        existed (his review schedule records the day) or after */
     var t = todayKey();
-    var seen = Object.create(null), n = 0, k;
+    var seen = Object.create(null), out = [], k;
     var d = state.learned && state.learned[t];
     if (d) {
       for (k in d) {
@@ -4322,7 +4398,7 @@ function mergeGate(a, b) {
         var le = state.srs && state.srs[k];
         if (le && typeof le.reps === 'number' && le.reps > 1 && le.lb !== t) continue;
         seen[k] = 1;
-        n++;
+        out.push(k);
       }
     }
     var srs = state.srs || {};
@@ -4331,9 +4407,24 @@ function mergeGate(a, b) {
       if (!srs[k] || srs[k].lb !== t) continue;
       if (!state.known || !state.known[k]) continue;
       seen[k] = 1;
-      n++;
+      out.push(k);
     }
-    return n;
+    return out;
+  }
+
+  function learnedToday() {
+    return learnedTodayKeys().length;
+  }
+
+  /* the same ledger, split into the three things he counts apart */
+  function learnedTodayByType() {
+    var out = {word: 0, term: 0, sentence: 0};
+    var keys = learnedTodayKeys(), i, f;
+    for (i = 0; i < keys.length; i++) {
+      f = wordByKey(keys[i]);
+      out[f ? goalTypeOf(f.w) : 'word']++;
+    }
+    return out;
   }
 
   function learnedTotal() {
@@ -5116,6 +5207,27 @@ function mergeGate(a, b) {
   var cardArea = document.getElementById('cardArea');
   var bar = document.getElementById('bar');
   var todayMeta = document.getElementById('todayMeta');
+  var goalRowsEl = document.getElementById('goalRows');
+
+  /* the day's plan in the rail: one row per kind, its own number, and the
+     word he asked for when he passes it */
+  function renderGoalRows() {
+    if (!goalRowsEl) return;
+    var done = learnedTodayByType(), html = '';
+    for (var i = 0; i < GOAL_TYPES.length; i++) {
+      var t = GOAL_TYPES[i], n = done[t.id] || 0, g = goalFor(t.id);
+      var pct = g ? Math.min(100, Math.round((n / g) * 100)) : 0;
+      var over = n > g, hit = n >= g;
+      html += '<div class="goal-row' + (hit ? ' hit' : '') + '">'
+        + '<span class="gr-top"><span class="gr-name">' + gx(t.ar, t.en)
+        + (hit ? '<i class="gr-tag">' + gx(over ? 'عديت الهدف' : 'وصلت الهدف', over ? 'over the goal' : 'goal reached') + '</i>' : '')
+        + '</span>'
+        + '<span class="gr-num">' + num(n) + ' من ' + num(g) + '</span></span>'
+        + '<span class="gr-bar"><b style="width:' + pct + '%"></b></span>'
+        + '</div>';
+    }
+    goalRowsEl.innerHTML = html;
+  }
   var todayLabel = document.getElementById('todayLabel');
 
   function dateLine() {
@@ -5174,7 +5286,21 @@ function mergeGate(a, b) {
     /* srsGrade owns the "first time known" transition: it sets known, stamps
        the day he learned it and writes today's ledger. setting known here
        first made that guard false, so the card never counted for today. */
+    var goalsBefore = learnedTodayByType();
     srsGrade(d.cur, 'good');
+    /* crossing one of the day's numbers is worth one line, the way he asked:
+       «انت حفظت كذا من كذا» */
+    try {
+      var goalsAfter = learnedTodayByType();
+      for (var gt2 = 0; gt2 < GOAL_TYPES.length; gt2++) {
+        var tt = GOAL_TYPES[gt2], gg2 = goalFor(tt.id);
+        if (goalsBefore[tt.id] < gg2 && goalsAfter[tt.id] >= gg2) {
+          toast('حفظت ' + num(goalsAfter[tt.id]) + ' من ' + num(gg2) + ' ' + tt.ar
+            + (goalsAfter[tt.id] > gg2 ? ' · عديت الهدف' : ' · وصلت الهدف'));
+          break;
+        }
+      }
+    } catch (e) {}
     bumpStreak();
     stepCard(1);
     /* the card has left its book for the review: every number on the page
@@ -5318,7 +5444,7 @@ function mergeGate(a, b) {
       /* the day's plan belongs to the day, not to one batch of eight: it counts
          what he has actually marked today, so picking another section or coming
          back to the tab never sends it to zero */
-      var goalN = goalCount();
+      var goalN = goalsTotal();
       var doneToday = learnedToday();
       todayMeta.textContent = num(doneToday) + ' من ' + num(goalN) + ' حفظتها';
       bar.style.width = (goalN ? Math.min(100, Math.round((doneToday / goalN) * 100)) : 0) + '%';
@@ -5333,6 +5459,7 @@ function mergeGate(a, b) {
     lc.innerHTML = '<span><b>' + num(learnedToday()) + '</b> ' + gx('كارت حفظته النهاردة', 'cards learned today') + '</span>'
       + '<span><b>' + num(learnedTotal()) + '</b> ' + gx('كارت لحد دلوقتي', 'cards learned so far') + '</span>';
     cardArea.appendChild(lc);
+    try { renderGoalRows(); } catch (e) {}
 
     if (g.phase === 'ask' || g.phase === 'wait') {
       cardArea.appendChild(gatePanel(g));
