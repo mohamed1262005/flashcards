@@ -2,7 +2,7 @@
    The shell is served from the cache first and refreshed in the background;
    the word list tries the network first so a new version lands, and falls
    back to the cached copy when there is none. */
-var CACHE = 'flashcards-v12';
+var CACHE = 'flashcards-v13';
 var PIC_CACHE = 'flashcards-pics-v1';
 var PIC_MAX = 600;   /* the pictures he has seen, capped so the phone never fills up */
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
