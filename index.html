@@ -472,6 +472,15 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .pr-cmp-col.ok b{color:#0d7a63}
 .pr-cmp-col b.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .pr-holdnote{margin:8px 2px 0;font-size:12.5px;font-weight:650;color:#a8352a;text-align:center}
+.pr-micwrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:6px 0 2px}
+.pr-mic{width:64px;height:64px;border-radius:99px;border:none;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 22px rgba(19,32,25,.2);transition:transform .15s ease}
+.pr-mic .i{width:26px;height:26px}
+.pr-mic:hover{transform:translateY(-1px)}
+.pr-mic.listening{animation:micPulse 1.1s ease-in-out infinite}
+@keyframes micPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.pr-mic-lbl{font-size:12.5px;font-weight:600;color:var(--muted)}
+.pr-heard{margin:10px 2px 0;font-size:13px;color:var(--muted);text-align:center}
+.pr-heard b{color:var(--ink);font-size:15px}
 .pr-holdnote[hidden]{display:none}
 .pr-stoprow{display:flex;justify-content:center;margin:-2px 0 8px}
 .pr-stop{border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:12.5px;font-weight:600;padding:8px 12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -1101,6 +1110,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
       <button class="pr-mode" data-mode="spell" type="button">اكتب الكلمة</button>
       <button class="pr-mode" data-mode="listen" type="button">اسمع واكتب</button>
       <button class="pr-mode" data-mode="blank" type="button">أكمل الجملة</button>
+      <button class="pr-mode" data-mode="speak" type="button">انطق بصوتك</button>
     </div>
 
     <div class="pr-row2">
@@ -1297,7 +1307,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v55-2026-12-23';
+  var APP_BUILD = 'v56-2026-12-23';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
@@ -3925,6 +3935,22 @@ function mergeGate(a, b) {
 
   /* --------------------------------------------------- pronunciation check */
   var micTarget = null, micOut = null, micBtn = null, micFallback = null;
+
+  function speakMatch(said, target, ar) {
+    var norm = ar ? normAr : normEn;
+    var a = norm(said), b = norm(target);
+    if (!a || !b) return false;
+    if (a === b) return true;
+    if (b.length > 2 && a.indexOf(b) >= 0) return true;
+    if (a.length > 2 && b.indexOf(a) >= 0 && a.length >= Math.ceil(b.length * 0.75)) return true;
+    var ta = a.split(' '), tb = b.split(' ');
+    if (tb.length > 1) {
+      var hit = 0, i;
+      for (i = 0; i < tb.length; i++) if (ta.indexOf(tb[i]) >= 0) hit++;
+      if (hit / tb.length >= 0.75) return true;
+    }
+    return false;
+  }
 
   function normEn(s) {
     return String(s == null ? '' : s).toLowerCase()
@@ -7279,14 +7305,21 @@ function mergeGate(a, b) {
     var box = el('div', 'pr-card');
     var body = el('div', 'pr-body');
     box.appendChild(body);
-    var headText = q.type === 'blank' ? gx('أكمل الجملة', 'complete the sentence')
+    var headText = q.type === 'speak' ? gx('انطق الكلمة بصوتك', 'say it out loud')
+      : q.type === 'blank' ? gx('أكمل الجملة', 'complete the sentence')
       : q.type === 'choice' ? gx('اختيار من متعدد', 'multiple choice')
       : q.type === 'listen' ? gx('اسمع واكتب', 'listen and write')
       : (dir === 'en2ar' ? gx('اكتب المعنى بالعربي', 'type the meaning in Arabic') : gx('اكتب الكلمة بالإنجليزي', 'type the word in English'));
     body.appendChild(el('div', 'pr-head', gx('سؤال ' + num(pr.i + 1) + ' من ' + num(pr.qs.length) + ' · ' + headText,
                                              'Question ' + num(pr.i + 1) + ' of ' + num(pr.qs.length) + ' · ' + headText)));
 
-    if (q.type === 'blank') {
+    if (q.type === 'speak') {
+      body.appendChild(el('div', 'pr-prompt ltr', esc(w.en)));
+      body.appendChild(el('div', 'pr-hint', dir === 'en2ar'
+        ? gx('انطق معناها بالعربي', 'say its meaning in Arabic')
+        : gx('قولها بصوت عالي · معناها: ', 'say it out loud · it means: ') + esc(w.ar)));
+      body.appendChild(prSpeakBtn('btn btn-soft btn-sm pr-say', gx('اسمعها الأول', 'Hear it first')));
+    } else if (q.type === 'blank') {
       body.appendChild(el('div', 'pr-prompt ltr', esc(prBlank(w))));
       body.appendChild(el('div', 'pr-hint', gx('الكلمة الناقصة معناها: ', 'the missing word means: ') + esc(w.ar)));
     } else if (q.type === 'listen') {
@@ -7345,7 +7378,7 @@ function mergeGate(a, b) {
     var answerNorm = normAnswer(answerValue);
 
     /* his own answer next to the right one, side by side and readable */
-    function showAnswer(mine, typed) {
+    function showAnswer(mine, typed, label) {
       settled = true;
       fb.hidden = false;
       fb.className = 'pr-fb ' + (mine ? 'ok' : 'bad');
@@ -7356,7 +7389,7 @@ function mergeGate(a, b) {
           + '</span><b class="' + ltr + '">' + esc(typed || answerValue) + '</b></div></div>';
       } else {
         cmp = '<div class="pr-cmp">'
-          + '<div class="pr-cmp-col bad"><span>' + gx('أنت كتبت', 'You wrote') + '</span><b class="' + ltr + '">'
+          + '<div class="pr-cmp-col bad"><span>' + (label || gx('أنت كتبت', 'You wrote')) + '</span><b class="' + ltr + '">'
           + (typed ? esc(typed) : gx('مفيش', 'nothing')) + '</b></div>'
           + '<div class="pr-cmp-col ok"><span>' + gx('الصح', 'Right') + '</span><b class="' + ltr + '">'
           + esc(answerValue) + '</b></div></div>';
@@ -7457,10 +7490,126 @@ function mergeGate(a, b) {
       enterHold();
     }
 
+    /* «انطق بصوتك»: he says the word, the browser listens, and the card only
+       passes when what it heard is the word. it shows what it heard so a wrong
+       pass is visible, and says «مش سامعك» when the mic picked up nothing. */
+    function prSpeakUi() {
+      input.style.display = 'none';
+      check.style.display = 'none';
+      skip.style.display = 'none';
+      holdNote.hidden = true;
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      var wrap = el('div', 'pr-micwrap');
+      var heard = el('div', 'pr-heard');
+      var note = el('div', 'pr-holdnote');
+      heard.hidden = true;
+      note.hidden = true;
+      body.appendChild(heard);
+      body.appendChild(wrap);
+      body.appendChild(note);
+      if (!SR) {
+        note.hidden = false;
+        note.textContent = gx('المتصفح ده مش بيدعم التعرّف على الكلام، فالتمرين ده مش هيشتغل عليه. افتحه على كروم، أو اختار «اسمع واكتب».',
+                               'This browser has no speech recognition, so this exercise cannot run here. Open it in Chrome, or pick «listen and write».');
+        return;
+      }
+      var listening = false, rec = null;
+      var mic = el('button', 'pr-mic');
+      mic.type = 'button';
+      mic.innerHTML = '<svg class="i"><use href="#i-mic"></use></svg>';
+      mic.setAttribute('aria-label', gx('اتكلم', 'Speak'));
+      var micLbl = el('div', 'pr-mic-lbl', gx('اضغط واتكلم', 'Tap and speak'));
+      wrap.appendChild(mic);
+      wrap.appendChild(micLbl);
+
+      function idle() {
+        listening = false;
+        mic.classList.remove('listening');
+        micLbl.textContent = gx('اضغط واتكلم', 'Tap and speak');
+      }
+
+      function judge(text) {
+        var said = String(text || '').replace(/\s+/g, ' ').trim();
+        heard.hidden = false;
+        heard.innerHTML = '<span>' + gx('سمعت', 'I heard') + ':</span> <b class="ltr">'
+          + esc(said || gx('مفيش', 'nothing')) + '</b>';
+        if (!said) {
+          heard.hidden = true;
+          note.hidden = false;
+          note.textContent = gx('مش سامعك، قرّب من الميكروفون وجرّب تاني', 'I could not hear you. Move closer to the mic and try again');
+          micLbl.textContent = gx('جرّب تاني', 'Try again');
+          return;
+        }
+        if (speakMatch(said, dir === 'en2ar' ? w.ar : w.en, dir === 'en2ar')) {
+          heard.hidden = true;
+          note.hidden = true;
+          if (!missed) { prBump(w, true); save(); }
+          showAnswer(true, said);
+          wrap.style.display = 'none';
+          micLbl.textContent = gx('اضغط واتكلم', 'Tap and speak');
+          advanceSoon(!missed);
+          return;
+        }
+        heard.hidden = true;
+        missed = true;
+        noteWrong(keyOf(w));
+        prBump(w, false);
+        save();
+        showAnswer(false, said, gx('سمعت', 'I heard'));
+        note.hidden = false;
+        note.textContent = gx('قولها تاني لحد ما تطلع صح', 'Say it again until it comes out right');
+        micLbl.textContent = gx('جرّب تاني', 'Try again');
+      }
+
+      mic.addEventListener('click', function () {
+        if (listening) { try { if (rec) rec.stop(); } catch (e) {} return; }
+        try { rec = new SR(); } catch (e) {
+          note.hidden = false;
+          note.textContent = gx('التعرّف على الكلام مش شغال على المتصفح ده', 'Speech recognition is not available in this browser');
+          return;
+        }
+        rec.lang = dir === 'en2ar' ? 'ar-EG' : 'en-US';
+        rec.interimResults = true;
+        rec.continuous = false;
+        rec.maxAlternatives = 1;
+        var got = '', timer = null;
+        listening = true;
+        mic.classList.add('listening');
+        micLbl.textContent = gx('بسمعك…', 'Listening…');
+        note.hidden = true;
+        heard.hidden = false;
+        heard.innerHTML = '<span>' + gx('بسمعك', 'Listening') + '…</span>';
+        timer = setTimeout(function () { try { rec.stop(); } catch (e) {} }, 8000);
+        rec.onresult = function (ev) {
+          got = '';
+          var i2;
+          for (i2 = 0; i2 < ev.results.length; i2++) got += ' ' + ev.results[i2][0].transcript;
+          heard.innerHTML = '<span>' + gx('بسمعك', 'Listening') + ':</span> <b class="ltr">' + esc(got.trim()) + '</b>';
+        };
+        rec.onerror = function (ev) {
+          clearTimeout(timer);
+          idle();
+          var err = ev && ev.error;
+          note.hidden = false;
+          if (err === 'not-allowed' || err === 'service-not-allowed') {
+            note.textContent = gx('محتاج إذن الميكروفون من إعدادات المتصفح', 'The mic permission is blocked in the browser settings');
+          } else if (err === 'no-speech') {
+            note.textContent = gx('مش سامعك، قرّب من الميكروفون وجرّب تاني', 'I could not hear you. Move closer to the mic and try again');
+          } else {
+            note.textContent = gx('حصلت مشكلة في السماع، جرّب تاني', 'Something went wrong listening, try again');
+          }
+          micLbl.textContent = gx('جرّب تاني', 'Try again');
+        };
+        rec.onend = function () { clearTimeout(timer); idle(); judge(got); };
+        try { rec.start(); } catch (e) { idle(); }
+      });
+    }
+
     if (opts) body.appendChild(opts);
     body.appendChild(fb);
     body.appendChild(input);
     body.appendChild(holdNote);
+    if (q.type === 'speak') prSpeakUi();
     box.appendChild(row);
 
     var stopRow = el('div', 'pr-stoprow');
