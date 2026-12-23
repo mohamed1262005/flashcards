@@ -1307,7 +1307,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v58-2026-12-23';
+  var APP_BUILD = 'v59-2026-12-23';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
@@ -3575,6 +3575,7 @@ function mergeGate(a, b) {
   }
 
   function jumpTo(w) {
+    if (todaySession.active) todaySessionReset();
     var k = keyOf(w);
     /* the search is a detour, not a new place: keep the card he was on */
     var was = state.daily;
@@ -5429,6 +5430,16 @@ function mergeGate(a, b) {
     if (title) title.textContent = gx('اللي حفظته النهاردة', 'Saved today');
     if (sub) sub.textContent = (meta ? gx(meta.ar, meta.en) : gx('كل الأنواع', 'all types')) + ' · ' + num(list.length) + gx(' كارت', ' cards');
     box.innerHTML = '';
+    if (list.length) {
+      var actRow = el('div', 'actions');
+      var goBtn = el('button', 'btn btn-primary btn-sm');
+      goBtn.type = 'button';
+      goBtn.textContent = gx('ذاكرهم', 'Review them');
+      goBtn.setAttribute('aria-label', gx('ذاكرهم واحد ورا التاني', 'go through them one by one'));
+      goBtn.addEventListener('click', function () { startTodaySession(list); });
+      actRow.appendChild(goBtn);
+      box.appendChild(actRow);
+    }
     if (!list.length) {
       box.innerHTML = '<div class="lib-empty">' + gx('لسه محفظتش ' + (meta ? meta.ar : '') + ' النهاردة', 'nothing saved in this type today') + '</div>';
     } else {
@@ -5680,7 +5691,155 @@ function mergeGate(a, b) {
     return box;
   }
 
+  /* «ذاكرهم»: the cards he saved today, one at a time, in the same card he
+     already knows. it is a visit, not a review: nothing is graded, the review
+     queue and the daily card keep their place, and closing it puts him back
+     where he was */
+  var todaySession = {active: false, keys: [], idx: 0, revealed: false, key: ''};
+  var todaySessionStale = false;
+
+  function todaySessionReset() {
+    todaySessionStale = false;
+    todaySession.active = false;
+    todaySession.keys = [];
+    todaySession.idx = 0;
+    todaySession.revealed = false;
+    todaySession.key = '';
+  }
+
+  function startTodaySession(words) {
+    var keys = [], i;
+    for (i = 0; i < (words || []).length; i++) {
+      var k = keyOf(words[i]);
+      if (k && keys.indexOf(k) < 0 && wordByKey(k)) keys.push(k);
+    }
+    if (!keys.length) return;
+    var gs = $id('goalSheet');
+    if (gs) gs.hidden = true;
+    todaySession.active = true;
+    todaySession.keys = keys;
+    todaySession.idx = 0;
+    todaySession.revealed = false;
+    todaySession.key = keys[0];
+    switchTab('cards');
+    renderCards();
+  }
+
+  function endTodaySession(doneN) {
+    todaySessionReset();
+    renderCards();
+    if (doneN) toast(gx('خلصت ' + num(doneN) + ' كارت من اللي حفظتهم النهاردة', 'went through ' + num(doneN) + ' cards you saved today'));
+  }
+
+  function paintTodaySession() {
+    var s = todaySession;
+    while (s.idx < s.keys.length && !wordByKey(s.keys[s.idx])) s.keys.splice(s.idx, 1);
+    var total = s.keys.length;
+    if (!total) { endTodaySession(0); return; }
+    if (s.idx >= total) { endTodaySession(total); return; }
+    var key = s.keys[s.idx];
+    if (s.key !== key) { s.key = key; s.revealed = false; }
+    var w = wordByKey(key).w;
+
+    todayLabel.textContent = gx('ذاكرهم', 'Review them');
+    todayMeta.textContent = num(Math.min(s.idx + 1, total)) + ' من ' + num(total);
+    bar.style.width = (total ? Math.round((s.idx / total) * 100) : 0) + '%';
+    cardArea.innerHTML = '';
+
+    var card = el('div', 'card' + (s.revealed ? ' flip' : '') + (w.ar && w.ar.length > 24 ? ' tight' : (w.ar && w.ar.length > 15 ? ' long' : '')));
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', s.revealed ? 'الترجمة، اضغط للرجوع' : 'الكلمة بالعربي، اضغط لعرض الترجمة');
+
+    if (!s.revealed) {
+      card.innerHTML =
+        (w.kind === 'expression' ? '<span class="kind-chip">مصطلح</span>' : '') +
+        '<span class="eyebrow">' + esc(cardMeta(w)) + '</span>' +
+        '<span class="word-ar">' + esc(w.ar) + '</span>' +
+        '<span class="hint">قولها بالإنجليزي، وبعدين اضغط لعرض الإجابة</span>';
+    } else {
+      card.innerHTML =
+        '<span class="eyebrow">بالإنجليزي</span>' +
+        '<span class="word-en">' + esc(w.en) + '</span>' +
+        (w.exEn ? '<span class="ex-en">' + esc(w.exEn) + '</span>' : '') +
+        (w.exAr ? '<span class="ex-ar">' + esc(w.exAr) + '</span>' : '');
+      if (w.exEn) {
+        var say = el('button', 'say');
+        say.type = 'button';
+        say.setAttribute('aria-label', 'نطق الجملة بالإنجليزي');
+        say.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg> اسمع الجملة';
+        say.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          speak(w.exEn, 'en-US', say);
+        });
+        var sayRow = el('div', 'say-row');
+        sayRow.appendChild(say);
+        card.appendChild(sayRow);
+      }
+    }
+
+    function toggleTodayCard() {
+      if (Date.now() - lastCardPaint < 320) return;
+      s.revealed = !s.revealed;
+      renderCards();
+      if (s.revealed && state.autoSpeak) speak(w.en, 'en-US');
+    }
+    card.addEventListener('click', toggleTodayCard);
+    card.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); toggleTodayCard(); }
+    });
+
+    var picB = pictureBlock(w);
+    if (picB) card.insertBefore(picB, card.firstChild);
+    if (s.revealed) {
+      var mblock = mediaBlock(w);
+      if (mblock) card.insertBefore(mblock, card.firstChild);
+    }
+    var picWrapEl = card.querySelector('.card-pic-wrap');
+    var cardBody = el('div', 'card-body');
+    var kids = Array.prototype.slice.call(card.childNodes);
+    for (var ki = 0; ki < kids.length; ki++) if (!picWrapEl || kids[ki] !== picWrapEl) cardBody.appendChild(kids[ki]);
+    card.appendChild(cardBody);
+    cardArea.appendChild(card);
+    lastCardPaint = Date.now();
+
+    var actions = el('div', 'actions');
+    var speakBtn = el('button', 'btn btn-ghost speak-only');
+    speakBtn.type = 'button';
+    speakBtn.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg>';
+    speakBtn.setAttribute('aria-label', 'نطق الكلمة');
+    speakBtn.addEventListener('click', function () { speak(w.en, 'en-US', speakBtn); });
+    actions.appendChild(speakBtn);
+
+    var nextBtn = el('button', 'btn btn-primary');
+    nextBtn.type = 'button';
+    nextBtn.textContent = s.revealed ? 'التالي' : 'شوف الإجابة';
+    nextBtn.addEventListener('click', function () {
+      if (!s.revealed) {
+        s.revealed = true;
+        renderCards();
+        if (state.autoSpeak) speak(w.en, 'en-US');
+        return;
+      }
+      s.idx++;
+      s.revealed = false;
+      renderCards();
+    });
+    actions.appendChild(nextBtn);
+
+    var doneBtn = el('button', 'btn btn-soft');
+    doneBtn.type = 'button';
+    doneBtn.textContent = 'خلصت';
+    doneBtn.addEventListener('click', function () { endTodaySession(0); });
+    actions.appendChild(doneBtn);
+    cardArea.appendChild(actions);
+
+    var micRow = buildMic(w);
+    if (micRow) cardArea.appendChild(micRow);
+  }
+
   function renderCards() {
+    if (todaySession.active) { paintTodaySession(); return; }
     healSelection();
     try { renderSyncChip(); } catch (e) {}
     var d = ensureDaily();
@@ -7784,7 +7943,9 @@ function mergeGate(a, b) {
     tabTerms.setAttribute('aria-selected', isTerms ? 'true' : 'false');
     if (tabPractice) tabPractice.setAttribute('aria-selected', isPractice ? 'true' : 'false');
     tabReview.setAttribute('aria-selected', isReview ? 'true' : 'false');
+    if (todaySession.active && !isCards) { todaySessionReset(); todaySessionStale = true; }
     paneCards.hidden = !isCards;
+    if (isCards && todaySessionStale) { todaySessionStale = false; renderCards(); }
     paneTerms.hidden = !isTerms;
     if (panePractice) panePractice.hidden = !isPractice;
     paneReview.hidden = !isReview;
