@@ -207,10 +207,7 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 }
 .card:active{transform:scale(.993)}
 .card-pic-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;margin-bottom:2px}
-.card-pic{width:100%;max-width:260px;height:clamp(62px,9vh,80px);object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--surface-2)}
-.pic-swap{border:0;background:none;color:var(--muted);font-family:inherit;font-size:11.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;padding:2px 6px;border-radius:8px}
-.pic-swap:hover{color:var(--accent)}
-.pic-swap .i{width:13px;height:13px}
+.card-pic{width:100%;max-width:100%;height:clamp(120px,19vh,168px);object-fit:cover;border-radius:14px;border:1px solid var(--line);background:var(--surface-2)}
 .card::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold))}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
 .eyebrow{font-size:12px;color:var(--muted);font-weight:500}
@@ -1269,7 +1266,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v46-2026-12-23';
+  var APP_BUILD = 'v47-2026-12-23';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
@@ -1295,7 +1292,8 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     var list = picList(w);
     if (!list.length) return '';
     var i = picPick(w);
-    return (i >= 0 && i < list.length) ? list[i] : '';
+    if (!(i >= 0 && i < list.length)) i = 0;
+    return list[i];
   }
   function swapPicture(w) {
     var list = picList(w);
@@ -1310,27 +1308,15 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     toast(next < 0 ? 'شيلنا الصورة من الكارت ده' : 'صورة تانية');
   }
   function pictureBlock(w) {
-    var list = picList(w);
-    if (!list.length) return null;
     var src = pictureFor(w);
+    if (!src) return null;
     var wrap = el('div', 'card-pic-wrap');
-    if (src) {
-      var im = document.createElement('img');
-      im.className = 'card-pic';
-      im.src = src;
-      im.alt = '';
-      im.addEventListener('error', function () { im.hidden = true; });
-      wrap.appendChild(im);
-    }
-    var sw = el('button', 'pic-swap');
-    sw.type = 'button';
-    sw.innerHTML = '<svg class="i"><use href="#i-refresh"></use></svg> ' + (src ? 'غيّر الصورة' : 'رجّع الصورة');
-    sw.addEventListener('click', function (ev) {
-      ev.stopPropagation();
-      if (ev.preventDefault) ev.preventDefault();
-      swapPicture(w);
-    });
-    wrap.appendChild(sw);
+    var im = document.createElement('img');
+    im.className = 'card-pic';
+    im.src = src;
+    im.alt = '';
+    im.addEventListener('error', function () { wrap.hidden = true; });
+    wrap.appendChild(im);
     return wrap;
   }
 
