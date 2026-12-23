@@ -597,9 +597,9 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   }
 
   .wrap{
-    max-width:1080px;padding:16px 40px 20px;
+    max-width:100%;padding:12px 16px 16px;
     display:grid;grid-template-columns:minmax(0,1fr) auto;
-    column-gap:28px;align-items:center;
+    column-gap:18px;align-items:center;
   }
   .top{grid-column:1;grid-row:1;padding:0 0 14px}
   .tabs{grid-column:2;grid-row:1;margin:0 0 14px;padding:5px;box-shadow:var(--shadow)}
@@ -613,7 +613,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   .icon-btn{width:42px;height:42px;border-radius:13px}
 
   /* --- daily cards: one card on the right, one tidy rail on the left --- */
-  #paneCards:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,330px);column-gap:28px;align-items:start}
+  #paneCards:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,320px);column-gap:16px;align-items:start}
   #paneCards > #cardArea{grid-column:1;grid-row:1}
   #paneCards > .books{grid-column:1;grid-row:2}
   #paneCards > .rail{grid-column:2;grid-row:1;align-self:start;display:flex;flex-direction:column;gap:11px;
@@ -677,8 +677,8 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   /* width:100% is what makes these panes wide: inside .wrap's grid an item
      with auto inline margins is sized to its content, which is how the review
      card ended up a phone-sized box on a 1366 screen */
-  #paneReview{width:100%;max-width:720px;margin-inline:auto}
-  #panePractice{width:100%;max-width:720px;margin-inline:auto}
+  #paneReview{width:100%;max-width:900px;margin-inline:auto}
+  #panePractice{width:100%;max-width:840px;margin-inline:auto}
   #paneTerms{width:100%;max-width:1000px;margin-inline:auto}
   /* the card may use the room; the grade row under it stays a comfortable
      measure instead of spreading to the edges */
@@ -793,7 +793,7 @@ html[dir=ltr] .lang-btn{font-size:12px}
 /* fluid: the laptop layout only when there is room for it, and never a
    horizontal scrollbar at any width or zoom */
 html,body{max-width:100%;overflow-x:clip}
-.wrap{max-width:min(1080px,100%)}
+.wrap{max-width:100%}
 .coll-txt{min-width:0}
 .coll-txt strong,.coll-txt em{white-space:normal;overflow:visible;text-overflow:clip}
 .coll-txt strong{line-height:1.35}
@@ -1268,7 +1268,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v48-2026-12-23';
+  var APP_BUILD = 'v49-2026-12-23';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
