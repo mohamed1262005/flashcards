@@ -207,7 +207,7 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 }
 .card:active{transform:scale(.993)}
 .card-pic-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;margin-bottom:2px}
-.card-pic{width:100%;max-width:100%;height:clamp(120px,19vh,168px);object-fit:cover;border-radius:14px;border:1px solid var(--line);background:var(--surface-2)}
+.card-pic{width:min(100%,clamp(240px,40vh,360px));aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:var(--surface-2)}
 .card::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--gold))}
 .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
 .eyebrow{font-size:12px;color:var(--muted);font-weight:500}
@@ -347,6 +347,12 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .foot{text-align:center;color:var(--muted);font-size:11.5px;padding:26px 10px 6px;line-height:1.9}
 
 /* ---------- the four books, under the card ---------- */
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 2px}
+.quick-btn{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:start;font-family:inherit;cursor:pointer;padding:11px 13px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 1px 2px rgba(19,32,25,.05);transition:border-color .16s ease,box-shadow .16s ease}
+.quick-btn:hover{border-color:var(--accent);box-shadow:0 4px 12px rgba(19,32,25,.10)}
+.quick-btn b{font-size:17px;font-weight:700;color:var(--ink);line-height:1.1}
+.quick-btn span{font-size:11.5px;color:var(--muted)}
+@media (max-width:760px){.quick{grid-template-columns:1fr}}
 .books{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 4px}
 .book{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;
   border:1px solid var(--line);background:linear-gradient(160deg,var(--surface),var(--surface-2));
@@ -597,7 +603,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   }
 
   .wrap{
-    max-width:100%;padding:12px 16px 16px;
+    max-width:min(1240px,100%);padding:14px 20px 18px;
     display:grid;grid-template-columns:minmax(0,1fr) auto;
     column-gap:18px;align-items:center;
   }
@@ -615,7 +621,8 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   /* --- daily cards: one card on the right, one tidy rail on the left --- */
   #paneCards:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,320px);column-gap:16px;align-items:start}
   #paneCards > #cardArea{grid-column:1;grid-row:1}
-  #paneCards > .books{grid-column:1;grid-row:2}
+  #paneCards > .quick{grid-column:1;grid-row:2}
+  #paneCards > .books{grid-column:1;grid-row:3}
   #paneCards > .rail{grid-column:2;grid-row:1;align-self:start;display:flex;flex-direction:column;gap:11px;
     background:linear-gradient(160deg,var(--surface),var(--surface-2));border:1px solid var(--line);
     border-radius:22px;padding:15px;box-shadow:var(--shadow)}
@@ -793,7 +800,7 @@ html[dir=ltr] .lang-btn{font-size:12px}
 /* fluid: the laptop layout only when there is room for it, and never a
    horizontal scrollbar at any width or zoom */
 html,body{max-width:100%;overflow-x:clip}
-.wrap{max-width:100%}
+.wrap{max-width:min(1240px,100%)}
 .coll-txt{min-width:0}
 .coll-txt strong,.coll-txt em{white-space:normal;overflow:visible;text-overflow:clip}
 .coll-txt strong{line-height:1.35}
@@ -856,7 +863,11 @@ html,body{max-width:100%;overflow-x:clip}
 .goal-row .gr-bar b{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .25s ease}
 .goal-row.hit .gr-num{color:var(--accent);font-weight:600}
 .goal-row.hit .gr-bar b{background:var(--gold)}
-button.goal-row{border:0;background:none;padding:0;width:100%;font-family:inherit;text-align:start;cursor:pointer}
+button.goal-row{width:100%;font-family:inherit;text-align:start;cursor:pointer;padding:9px 11px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:0 1px 2px rgba(19,32,25,.05);transition:border-color .16s ease,box-shadow .16s ease,transform .12s ease}
+button.goal-row:hover{border-color:var(--accent);box-shadow:0 3px 10px rgba(19,32,25,.10)}
+button.goal-row:active{transform:scale(.995)}
+button.goal-row::after{content:'';width:7px;height:7px;border-top:1.6px solid var(--muted);border-inline-start:1.6px solid var(--muted);transform:rotate(-45deg);position:absolute;inset-inline-end:12px;top:50%;margin-top:-4px;opacity:.55}
+.goal-row{position:relative;padding-inline-end:26px}
 button.goal-row:hover .gr-name{color:var(--accent)}
 
 .lib-secs-link{align-self:flex-start;margin:2px 2px 0;padding:6px 2px;border:0;background:none;color:var(--accent);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
@@ -1002,6 +1013,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
    </div>
 
     <div id="cardArea"></div>
+    <div class="quick" id="quickRow"></div>
   </section>
 
   <!-- ============ terms ============ -->
@@ -1268,7 +1280,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v49-2026-12-23';
+  var APP_BUILD = 'v50-2026-12-23';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
@@ -3703,6 +3715,7 @@ function mergeGate(a, b) {
     /* the plan on the cards moves the moment he changes it, not on the next
        repaint */
     try { renderGoalRows(); } catch (e) {}
+    try { renderQuick(); } catch (e) {}
     renderCards();
     toast('هدف ' + t.ar + ' بقى ' + num(g) + ' في اليوم');
   }
@@ -5296,7 +5309,7 @@ function mergeGate(a, b) {
     for (i = 0; i < keys.length; i++) {
       f = wordByKey(keys[i]);
       if (!f || !f.w) continue;
-      if (goalTypeOf(f.w) !== id) continue;
+      if (id !== 'all' && goalTypeOf(f.w) !== id) continue;
       out.push(f.w);
     }
     return out;
@@ -5306,8 +5319,11 @@ function mergeGate(a, b) {
     var meta = goalMeta(id), list = goalTodayWords(id);
     var sheet = $id('goalSheet'), title = $id('goalTitle'), sub = $id('goalSub'), box = $id('goalList');
     if (!sheet || !box) return;
+    var gb = $id('goalBack'), gc = $id('goalClose');
+    if (gb) gb.onclick = function () { sheet.hidden = true; };
+    if (gc) gc.onclick = function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); sheet.hidden = true; };
     if (title) title.textContent = gx('اللي حفظته النهاردة', 'Saved today');
-    if (sub) sub.textContent = (meta ? gx(meta.ar, meta.en) : '') + ' · ' + num(list.length) + gx(' كارت', ' cards');
+    if (sub) sub.textContent = (meta ? gx(meta.ar, meta.en) : gx('كل الأنواع', 'all types')) + ' · ' + num(list.length) + gx(' كارت', ' cards');
     box.innerHTML = '';
     if (!list.length) {
       box.innerHTML = '<div class="lib-empty">' + gx('لسه محفظتش ' + (meta ? meta.ar : '') + ' النهاردة', 'nothing saved in this type today') + '</div>';
@@ -5327,6 +5343,33 @@ function mergeGate(a, b) {
     closeSheet();
     sheet.hidden = false;
   }
+
+  /* the room under the card, put to work: what is waiting for him, what he
+     saved today, and a way straight into practice */
+  function renderQuick() {
+    var box = $id('quickRow');
+    if (!box) return;
+    var due = 0, todayN = 0;
+    try { due = dueCount(); } catch (e) {}
+    try { todayN = learnedTodayKeys().length; } catch (e) {}
+    box.innerHTML = '';
+    function mk(n, label, fn) {
+      var b = el('button', 'quick-btn', '');
+      b.type = 'button';
+      b.innerHTML = '<b>' + num(n) + '</b><span>' + label + '</span>';
+      b.addEventListener('click', fn);
+      box.appendChild(b);
+      return b;
+    }
+    mk(due, gx('مستني المراجعة', 'waiting in review'), function () { switchTab('review'); });
+    mk(todayN, gx('حفظت النهاردة · اضغط تشوفهم', 'saved today · tap to see them'), function () { openGoalList('all'); });
+    var b3 = el('button', 'quick-btn', '');
+    b3.type = 'button';
+    b3.innerHTML = '<b>' + gx('جرّب', 'Practice') + '</b><span>' + gx('امتحن نفسك في اللي حفظته', 'test yourself on what you saved') + '</span>';
+    b3.addEventListener('click', function () { switchTab('practice'); });
+    box.appendChild(b3);
+  }
+  try { renderQuick(); } catch (e) {}
 
   if (goalRowsEl) {
     goalRowsEl.addEventListener('click', function (ev) {
@@ -5574,6 +5617,7 @@ function mergeGate(a, b) {
       + '<span><b>' + num(learnedTotal()) + '</b> ' + gx('كارت لحد دلوقتي', 'cards learned so far') + '</span>';
     cardArea.appendChild(lc);
     try { renderGoalRows(); } catch (e) {}
+    try { renderQuick(); } catch (e) {}
 
     if (g.phase === 'ask' || g.phase === 'wait') {
       cardArea.appendChild(gatePanel(g));
