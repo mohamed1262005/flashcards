@@ -1269,7 +1269,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v45-2026-12-23';
+  var APP_BUILD = 'v46-2026-12-23';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
@@ -1310,18 +1310,21 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     toast(next < 0 ? 'شيلنا الصورة من الكارت ده' : 'صورة تانية');
   }
   function pictureBlock(w) {
+    var list = picList(w);
+    if (!list.length) return null;
     var src = pictureFor(w);
-    if (!src) return null;
     var wrap = el('div', 'card-pic-wrap');
-    var im = document.createElement('img');
-    im.className = 'card-pic';
-    im.src = src;
-    im.alt = '';
-    im.addEventListener('error', function () { wrap.hidden = true; });
-    wrap.appendChild(im);
+    if (src) {
+      var im = document.createElement('img');
+      im.className = 'card-pic';
+      im.src = src;
+      im.alt = '';
+      im.addEventListener('error', function () { im.hidden = true; });
+      wrap.appendChild(im);
+    }
     var sw = el('button', 'pic-swap');
     sw.type = 'button';
-    sw.innerHTML = '<svg class="i"><use href="#i-refresh"></use></svg> غيّر الصورة';
+    sw.innerHTML = '<svg class="i"><use href="#i-refresh"></use></svg> ' + (src ? 'غيّر الصورة' : 'رجّع الصورة');
     sw.addEventListener('click', function (ev) {
       ev.stopPropagation();
       if (ev.preventDefault) ev.preventDefault();
