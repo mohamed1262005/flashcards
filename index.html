@@ -1264,7 +1264,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v43-2026-12-23';
+  var APP_BUILD = 'v44-2026-12-23';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
@@ -5695,7 +5695,7 @@ function mergeGate(a, b) {
       var delWordBtn = el('button', 'btn btn-ghost btn-sm');
       delWordBtn.type = 'button';
       delWordBtn.innerHTML = '<svg class="i"><use href="#i-trash"></use></svg> حذف';
-      delWordBtn.addEventListener('click', function () { removeWord(w.id); });
+      delWordBtn.addEventListener('click', function () { removeWord(keyOf(w)); });
       tools.appendChild(editBtn);
       tools.appendChild(delWordBtn);
       cardArea.appendChild(tools);
@@ -6011,8 +6011,10 @@ function mergeGate(a, b) {
       state.hidden = state.hidden || {};
       state.hidden[id] = true;
       var dd0 = state.daily;
+      var pos0 = 0;
       if (dd0 && Array.isArray(dd0.ids)) {
         var p0 = dd0.ids.indexOf(id);
+        if (p0 > -1) pos0 = p0;
         if (p0 > -1) {
           dd0.ids.splice(p0, 1);
           if (dd0.idx > p0) dd0.idx--;
@@ -6020,9 +6022,34 @@ function mergeGate(a, b) {
         }
       }
       if (dd0 && dd0.cur === id) dd0.cur = null;
+      /* it must leave the review set too, or it comes back tomorrow */
+      var rv0 = state.review, rvAt = -1;
+      if (rv0 && Array.isArray(rv0.ids)) {
+        rvAt = rv0.ids.indexOf(id);
+        if (rvAt > -1) {
+          rv0.ids.splice(rvAt, 1);
+          if (rv0.idx > rvAt) rv0.idx--;
+          if (rv0.idx > rv0.ids.length) rv0.idx = rv0.ids.length;
+        }
+      }
       save();
       renderCards(); renderBooks(); renderDecks();
-      toast('اتشال من الكروت');
+      try { renderReview(); } catch (e) {}
+      toast('اتشال من الكروت', 'تراجع', function () {
+        delete state.hidden[id];
+        var d1 = state.daily;
+        if (d1 && Array.isArray(d1.ids) && d1.ids.indexOf(id) < 0) {
+          d1.ids.splice(Math.min(pos0, d1.ids.length), 0, id);
+          if (d1.idx > pos0) d1.idx++;
+        }
+        if (rvAt > -1 && state.review && Array.isArray(state.review.ids) && state.review.ids.indexOf(id) < 0) {
+          state.review.ids.splice(Math.min(rvAt, state.review.ids.length), 0, id);
+          if (state.review.idx > rvAt) state.review.idx++;
+        }
+        save();
+        renderCards(); renderBooks(); renderDecks();
+        try { renderReview(); } catch (e) {}
+      });
       return;
     }
     var removed = state.words.splice(i, 1)[0];
