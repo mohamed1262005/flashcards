@@ -2,9 +2,20 @@
    The shell is served from the cache first and refreshed in the background;
    the word list tries the network first so a new version lands, and falls
    back to the cached copy when there is none. */
-var CACHE = 'flashcards-v11';
+var CACHE = 'flashcards-v12';
+var PIC_CACHE = 'flashcards-pics-v1';
+var PIC_MAX = 600;   /* the pictures he has seen, capped so the phone never fills up */
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 var DATA = ['./cards.json'];
+
+/* keep the picture cache bounded: the oldest entries go first */
+function trimPics(c) {
+  c.keys().then(function (keys) {
+    var over = keys.length - PIC_MAX;
+    if (over <= 0) return;
+    for (var i = 0; i < over; i++) c.delete(keys[i]);
+  }).catch(function () {});
+}
 
 function put(req, res) {
   if (!res || !res.ok) return;
@@ -34,6 +45,26 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url;
   try { url = new URL(req.url); } catch (err) { return; }
+  /* the pictures live on Wikimedia. once a card with a picture has been
+     opened that picture stays on the device, so it still shows with no
+     internet instead of turning into an empty box */
+  if (url.hostname === 'upload.wikimedia.org') {
+    e.respondWith(
+      caches.open(PIC_CACHE).then(function (c) {
+        return c.match(req).then(function (hit) {
+          if (hit) return hit;
+          return fetch(req).then(function (res) {
+            if (res && (res.ok || res.type === 'opaque')) {
+              c.put(req, res.clone()).then(function () { trimPics(c); }).catch(function () {});
+            }
+            return res;
+          });
+        });
+      })
+    );
+    return;
+  }
+
   if (url.origin !== location.origin) return;
 
   /* the worker itself and the page are always asked for fresh: a deploy has
