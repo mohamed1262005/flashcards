@@ -200,9 +200,9 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 
 /* word card */
 .card{
-  width:100%;min-height:300px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);
-  box-shadow:var(--shadow-lg);padding:30px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:12px;text-align:center;cursor:pointer;color:inherit;position:relative;overflow:hidden;margin-bottom:14px;
+  width:100%;min-height:200px;border-radius:var(--r);background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);padding:24px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:11px;text-align:center;cursor:pointer;color:inherit;position:relative;overflow:hidden;margin-bottom:12px;
   transition:transform .15s ease;
 }
 .card:active{transform:scale(.993)}
@@ -549,7 +549,7 @@ html[data-theme=dark] .brand-mark{background:linear-gradient(150deg,var(--accent
 html[data-theme=dark] .deck[aria-selected=true]{background:linear-gradient(160deg,var(--accent),#2ba98b);color:#04211a}
 .decks.subs .deck{background:var(--surface)}
 .decks.subs .deck[aria-selected=true]{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px rgba(13,122,99,.16)}
-.card{background:radial-gradient(120% 80% at 50% -20%, var(--surface-2) 0%, rgba(0,0,0,0) 62%), var(--surface);padding:34px 24px 30px;gap:13px}
+.card{background:radial-gradient(120% 80% at 50% -20%, var(--surface-2) 0%, rgba(0,0,0,0) 62%), var(--surface);padding:26px 22px 24px;gap:12px}
 .card::before{height:4px;background:linear-gradient(90deg,var(--accent) 0%,var(--gold) 60%,rgba(193,150,60,.25) 100%)}
 .eyebrow{font-size:11.5px;letter-spacing:.6px;opacity:.85}
 .kind-chip{position:absolute;top:14px;inset-inline-start:14px;font-size:10.5px;font-weight:700;letter-spacing:.4px;padding:4px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);border:1px solid rgba(13,122,99,.14)}
@@ -572,7 +572,7 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   .wrap{max-width:660px;padding:20px 20px 0}
   #paneReview .actions,#paneReview .nav,#paneReview .mic-block{max-width:620px;margin-inline:auto}
   #paneReview .nav .rv-stop{flex:0 0 auto;min-width:210px}
-  .card{min-height:340px}
+  .card{min-height:220px}
   .word-ar{font-size:56px}
   .word-en{font-size:44px}
   .ex-en{font-size:17px}
@@ -708,7 +708,10 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   .top{padding:0 0 10px}
   .tabs{margin:0 0 10px}
   #paneCards .coll{margin-bottom:8px}
-  .card{min-height:clamp(230px,33vh,300px);padding:26px 28px;margin-bottom:10px;border-radius:24px}
+  .card{min-height:clamp(185px,24vh,225px);padding:22px 26px;margin-bottom:10px;border-radius:24px}
+  .learn-count{margin:8px 0 10px}
+  #cardArea .word-tools{margin-top:8px}
+  #cardArea .nav{padding-top:2px}
   .word-ar{font-size:60px}
   .word-en{font-size:48px}
   .ex-en{font-size:17px}
@@ -1261,7 +1264,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v42-2026-12-23';
+  var APP_BUILD = 'v43-2026-12-23';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
 
