@@ -856,6 +856,8 @@ html,body{max-width:100%;overflow-x:clip}
 .goal-row .gr-bar b{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .25s ease}
 .goal-row.hit .gr-num{color:var(--accent);font-weight:600}
 .goal-row.hit .gr-bar b{background:var(--gold)}
+button.goal-row{border:0;background:none;padding:0;width:100%;font-family:inherit;text-align:start;cursor:pointer}
+button.goal-row:hover .gr-name{color:var(--accent)}
 
 .lib-secs-link{align-self:flex-start;margin:2px 2px 0;padding:6px 2px;border:0;background:none;color:var(--accent);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
 .review-start{display:flex;gap:8px;flex-wrap:wrap}
@@ -1266,7 +1268,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v47-2026-12-23';
+  var APP_BUILD = 'v48-2026-12-23';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
@@ -5275,16 +5277,71 @@ function mergeGate(a, b) {
       var t = GOAL_TYPES[i], n = done[t.id] || 0, g = goalFor(t.id);
       var pct = g ? Math.min(100, Math.round((n / g) * 100)) : 0;
       var over = n > g, hit = n >= g;
-      html += '<div class="goal-row' + (hit ? ' hit' : '') + '">'
+      html += '<button type="button" class="goal-row' + (hit ? ' hit' : '') + '" data-goal="' + t.id + '">'
         + '<span class="gr-top"><span class="gr-name">' + gx(t.ar, t.en)
-        + (hit ? '<i class="gr-tag">' + gx(over ? 'عديت الهدف' : 'وصلت الهدف', over ? 'over the goal' : 'goal reached') + '</i>' : '')
+        + (hit ? '<i class="gr-tag">' + gx(over ? 'أكتر من الهدف' : 'الهدف اكتمل', over ? 'over the goal' : 'goal met') + '</i>' : '')
         + '</span>'
         + '<span class="gr-num">' + num(n) + ' من ' + num(g) + '</span></span>'
         + '<span class="gr-bar"><b style="width:' + pct + '%"></b></span>'
-        + '</div>';
+        + '</button>';
     }
     goalRowsEl.innerHTML = html;
   }
+
+  /* one of the day's three numbers is a door: it opens the cards he saved
+     today in that type so he can go through them right there. they stay in
+     المراجعة as well, this only brings them closer */
+  function goalTodayWords(id) {
+    var keys = learnedTodayKeys(), out = [], i, f;
+    for (i = 0; i < keys.length; i++) {
+      f = wordByKey(keys[i]);
+      if (!f || !f.w) continue;
+      if (goalTypeOf(f.w) !== id) continue;
+      out.push(f.w);
+    }
+    return out;
+  }
+
+  function openGoalList(id) {
+    var meta = goalMeta(id), list = goalTodayWords(id);
+    var sheet = $id('goalSheet'), title = $id('goalTitle'), sub = $id('goalSub'), box = $id('goalList');
+    if (!sheet || !box) return;
+    if (title) title.textContent = gx('اللي حفظته النهاردة', 'Saved today');
+    if (sub) sub.textContent = (meta ? gx(meta.ar, meta.en) : '') + ' · ' + num(list.length) + gx(' كارت', ' cards');
+    box.innerHTML = '';
+    if (!list.length) {
+      box.innerHTML = '<div class="lib-empty">' + gx('لسه محفظتش ' + (meta ? meta.ar : '') + ' النهاردة', 'nothing saved in this type today') + '</div>';
+    } else {
+      for (var i = 0; i < list.length; i++) (function (w) {
+        var b = el('button', 'lib-row', '');
+        b.type = 'button';
+        b.innerHTML = '<span><strong>' + esc(w.en) + '</strong><br><span>' + esc(w.ar) + '</span></span>'
+          + '<span class="lib-cat">' + esc(catLabel(w.cat) || srcLabel(wordSrc(w))) + '</span>';
+        b.addEventListener('click', function () {
+          sheet.hidden = true;
+          jumpTo(w);
+        });
+        box.appendChild(b);
+      })(list[i]);
+    }
+    closeSheet();
+    sheet.hidden = false;
+  }
+
+  if (goalRowsEl) {
+    goalRowsEl.addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('.goal-row') : null;
+      if (!b) return;
+      var gid = b.getAttribute('data-goal');
+      if (gid) openGoalList(gid);
+    });
+  }
+  (function () {
+    var gs = $id('goalSheet'), gb = $id('goalBack'), gc = $id('goalClose');
+    if (gs && gb) gb.addEventListener('click', function () { gs.hidden = true; });
+    if (gs && gc) gc.addEventListener('click', function () { gs.hidden = true; });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && gs) gs.hidden = true; });
+  })();
   var todayLabel = document.getElementById('todayLabel');
 
   function dateLine() {
@@ -8158,6 +8215,23 @@ function mergeGate(a, b) {
       <div id="libResults" class="lib-results"></div>
     </div>
   </div>
+  <!-- ============ today's saved cards, one list per goal ============ -->
+  <div class="sheet-wrap" id="goalSheet" hidden>
+    <div class="sheet-back" id="goalBack"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="goalTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="goalTitle">اللي حفظته النهاردة</h2>
+          <p id="goalSub"></p>
+        </div>
+        <button class="icon-btn" id="goalClose" type="button" aria-label="إغلاق">
+          <svg class="i"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div id="goalList" class="lib-results"></div>
+    </div>
+  </div>
+
   <!-- ============ account + sync ============ -->
   <div class="sheet-wrap" id="acctSheet" hidden>
     <div class="sheet-back" id="acctBack"></div>
