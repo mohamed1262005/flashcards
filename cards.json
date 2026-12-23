@@ -1,7 +1,7 @@
 {
- "version": 70,
- "updated": "2026-12-21",
- "count": 1634,
+ "version": 71,
+ "updated": "2026-12-23",
+ "count": 1656,
  "categories": [
   {
    "id": "basics",
@@ -102,6 +102,10 @@
   {
    "id": "books",
    "ar": "الكتب والقراءة"
+  },
+  {
+   "id": "social",
+   "ar": "وسائل التواصل والترفيه الرقمي"
   }
  ],
  "words": [
@@ -17248,6 +17252,226 @@
    "sub": "الكتب والقراءة",
    "kind": "expression",
    "src": "taleek"
+  },
+  {
+   "en": "social media",
+   "ar": "وسائل التواصل الاجتماعي",
+   "exEn": "Social media takes too much of my time.",
+   "exAr": "وسائل التواصل الاجتماعي بتاخد وقتي كله.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "profile",
+   "ar": "ملف شخصي",
+   "exEn": "I changed my profile picture today.",
+   "exAr": "غيّرت صورة ملفي الشخصي النهاردة.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "comment",
+   "ar": "تعليق",
+   "exEn": "She left a nice comment on my photo.",
+   "exAr": "سابت تعليق لطيف على صورتي.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "like",
+   "ar": "إعجاب",
+   "exEn": "Give the video a like if you enjoyed it.",
+   "exAr": "اعمل لايك للفيديو لو عجبك.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "share",
+   "ar": "مشاركة",
+   "exEn": "Thanks for the share, it helped a lot.",
+   "exAr": "شكرًا على المشاركة، ساعدت كتير.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "follow",
+   "ar": "يتابع",
+   "exEn": "Follow the channel to see new videos.",
+   "exAr": "تابع القناة علشان تشوف الفيديوهات الجديدة.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "follower",
+   "ar": "متابع",
+   "exEn": "He has ten thousand followers now.",
+   "exAr": "بقى عنده عشرة آلاف متابع دلوقتي.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "message",
+   "ar": "رسالة",
+   "exEn": "Send me a message when you arrive.",
+   "exAr": "ابعتلي رسالة لما توصل.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "chat",
+   "ar": "محادثة",
+   "exEn": "We had a long chat last night.",
+   "exAr": "كان بينا محادثة طويلة امبارح بالليل.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "emoji",
+   "ar": "رموز تعبيرية",
+   "exEn": "He answered with a laughing emoji.",
+   "exAr": "رد بإيموجي بيضحك.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "video",
+   "ar": "فيديو",
+   "exEn": "The video went viral in one night.",
+   "exAr": "الفيديو انتشر في ليلة.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "selfie",
+   "ar": "صورة ذاتية",
+   "exEn": "She took a selfie in front of the school.",
+   "exAr": "خدت سيلفي قدام المدرسة.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "upload",
+   "ar": "يرفع",
+   "exEn": "Upload the file before midnight.",
+   "exAr": "ارفع الملف قبل نص الليل.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "hashtag",
+   "ar": "الوسم",
+   "exEn": "Add a hashtag so people can find it.",
+   "exAr": "حط هاشتاج علشان الناس تلاقيه.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "tag",
+   "ar": "إشارة",
+   "exEn": "Tag me in the photo, please.",
+   "exAr": "اعمل لي إشارة في الصورة لو سمحت.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "friend request",
+   "ar": "طلب صداقة",
+   "exEn": "I sent him a friend request yesterday.",
+   "exAr": "بعتله طلب صداقة امبارح.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "group",
+   "ar": "مجموعة",
+   "exEn": "We made a group for the class.",
+   "exAr": "عملنا مجموعة للفصل.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "channel",
+   "ar": "قناة",
+   "exEn": "The school channel posts every week.",
+   "exAr": "قناة المدرسة بتنزل كل أسبوع.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "online",
+   "ar": "متصل بالإنترنت",
+   "exEn": "I am online most of the evening.",
+   "exAr": "بكون أونلاين معظم الليل.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "offline",
+   "ar": "غير متصل",
+   "exEn": "The app works offline too.",
+   "exAr": "التطبيق بيشتغل أوفلاين كمان.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "go viral",
+   "ar": "ينتشر بسرعة",
+   "exEn": "The funny video went viral overnight.",
+   "exAr": "الفيديو المضحك انتشر في ليلة.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "technology",
+   "ar": "تكنولوجيا",
+   "exEn": "Technology is a good servant but a bad master.",
+   "exAr": "التكنولوجيا خادم مفيد لكن سيد خطير.",
+   "cat": "social",
+   "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
   }
  ],
  "sources": [
@@ -17303,4 +17527,3 @@
   }
  ]
 }
-
