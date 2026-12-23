@@ -1296,7 +1296,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v52-2026-12-23';
+  var APP_BUILD = 'v53-2026-12-23';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
@@ -5812,10 +5812,12 @@ function mergeGate(a, b) {
     /* على اللاب الصورة تاخد ناحية والكلام ناحية، فالاثنين يبقوا كبار
        والكارت يطول من غير ما حاجة تقع تحت الشاشة */
     var picWrapEl = card.querySelector('.card-pic-wrap');
-    if (picWrapEl) {
+    {
+      /* every card gets the same body wrapper: with a picture it sits beside
+         it, without one it stays the centred stack he knows */
       var cardBody = el('div', 'card-body');
       var kids = Array.prototype.slice.call(card.childNodes);
-      for (var ki = 0; ki < kids.length; ki++) if (kids[ki] !== picWrapEl) cardBody.appendChild(kids[ki]);
+      for (var ki = 0; ki < kids.length; ki++) if (!picWrapEl || kids[ki] !== picWrapEl) cardBody.appendChild(kids[ki]);
       card.appendChild(cardBody);
     }
     card.addEventListener('click', toggleCard);
