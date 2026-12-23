@@ -633,9 +633,9 @@ html[data-theme=dark] .btn-primary{background:linear-gradient(160deg,var(--accen
   .card-col > #cardArea{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
   .card-col > #cardArea > .card{flex:1 1 auto;min-height:0;margin-bottom:10px}
   .card-col > .quick{margin-top:auto}
-  .card-col > #cardArea > .card{flex-direction:row;align-items:center;gap:20px;padding:20px 22px}
-  .card-col > #cardArea > .card > .card-pic-wrap{flex:0 0 auto;width:min(44%,330px);margin:0}
-  .card-col > #cardArea > .card > .card-pic-wrap .card-pic{width:100%;height:auto;aspect-ratio:1/1;max-height:100%}
+  .card-col > #cardArea > .card{flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:18px 22px}
+  .card-col > #cardArea > .card > .card-pic-wrap{width:100%;margin:0;flex:0 0 auto}
+  .card-col > #cardArea > .card > .card-pic-wrap .card-pic{width:auto;height:min(38vh,255px);max-width:100%;max-height:100%;aspect-ratio:1/1}
   #paneCards > .books{grid-column:1;grid-row:2}
   #paneCards > .rail{grid-column:2;grid-row:1;align-self:stretch;display:flex;flex-direction:column;gap:11px;
     background:linear-gradient(160deg,var(--surface),var(--surface-2));border:1px solid var(--line);
@@ -1296,7 +1296,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v53-2026-12-23';
+  var APP_BUILD = 'v54-2026-12-23';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
