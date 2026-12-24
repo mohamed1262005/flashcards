@@ -1,7 +1,7 @@
 {
- "version": 71,
- "updated": "2026-12-23",
- "count": 1656,
+ "version": 72,
+ "updated": "2026-12-24",
+ "count": 1678,
  "categories": [
   {
    "id": "basics",
@@ -106,6 +106,10 @@
   {
    "id": "social",
    "ar": "وسائل التواصل والترفيه الرقمي"
+  },
+  {
+   "id": "events",
+   "ar": "الفعاليات والمهرجانات والكرنفالات"
   }
  ],
  "words": [
@@ -17470,6 +17474,226 @@
    "exAr": "التكنولوجيا خادم مفيد لكن سيد خطير.",
    "cat": "social",
    "sub": "وسائل التواصل والترفيه الرقمي",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "event",
+   "ar": "حدث",
+   "exEn": "The city hosts a big event every spring.",
+   "exAr": "المدينة بتنظّم حدث كبير كل ربيع.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "celebration",
+   "ar": "احتفال",
+   "exEn": "The whole town joined the celebration.",
+   "exAr": "البلد كلها شاركت في الاحتفال.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "fair",
+   "ar": "معرض أو سوق",
+   "exEn": "There was a book fair in the hall.",
+   "exAr": "كان فيه معرض كتاب في القاعة.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "parade",
+   "ar": "موكب",
+   "exEn": "The parade moved slowly down the street.",
+   "exAr": "الموكب مشي ببطء في الشارع.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "fireworks",
+   "ar": "ألعاب نارية",
+   "exEn": "The fireworks lit up the sky.",
+   "exAr": "الألعاب النارية نوّرت السما.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "stage",
+   "ar": "منصة",
+   "exEn": "The band played on a big stage.",
+   "exAr": "الفرقة عزفت على منصة كبيرة.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "concert",
+   "ar": "حفل موسيقي",
+   "exEn": "We went to a concert last night.",
+   "exAr": "رحنا حفل موسيقي امبارح.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "performance",
+   "ar": "عرض",
+   "exEn": "Her performance was the best of the night.",
+   "exAr": "عرضها كان أحسن حاجة في الليلة.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "costume",
+   "ar": "زي تنكري",
+   "exEn": "He wore a funny costume to the party.",
+   "exAr": "لبس زي مضحك في الحفلة.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "mask",
+   "ar": "قناع",
+   "exEn": "The dancers wore colorful masks.",
+   "exAr": "الراقصين لبسوا أقنعة ملوّنة.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "crowd",
+   "ar": "حشد",
+   "exEn": "A huge crowd filled the square.",
+   "exAr": "حشد ضخم ملا الميدان.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "organizer",
+   "ar": "منظّم",
+   "exEn": "The organizers worked all day.",
+   "exAr": "المنظمين اشتغلوا اليوم كله.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "booth",
+   "ar": "كشك أو جناح",
+   "exEn": "There were food booths everywhere.",
+   "exAr": "كان فيه أكشاك أكل في كل مكان.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "decoration",
+   "ar": "زينة",
+   "exEn": "The decorations made the street look bright.",
+   "exAr": "الزينة خلّت الشارع شكله منوّر.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "flag",
+   "ar": "علم",
+   "exEn": "Flags hung from every window.",
+   "exAr": "الأعلام كانت معلّقة في كل شباك.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "tradition",
+   "ar": "تقليد",
+   "exEn": "Sharing food is an old tradition.",
+   "exAr": "مشاركة الأكل تقليد قديم.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "culture",
+   "ar": "ثقافة",
+   "exEn": "The festival shows our culture.",
+   "exAr": "المهرجان بيورّي ثقافتنا.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "ceremony",
+   "ar": "مراسم",
+   "exEn": "The closing ceremony started at nine.",
+   "exAr": "مراسم الختام بدأت الساعة تسعة.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "speech",
+   "ar": "خطاب",
+   "exEn": "The mayor gave a short speech.",
+   "exAr": "العمدة ألقى خطاب قصير.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "annual",
+   "ar": "سنوي",
+   "exEn": "It is an annual festival.",
+   "exAr": "ده مهرجان سنوي.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "steal the show",
+   "ar": "يسرق الأضواء",
+   "exEn": "The little violinist stole the show.",
+   "exAr": "عازفة الكمان الصغيرة سرقت الأضواء.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "fairground",
+   "ar": "أرض المعرض",
+   "exEn": "The fairground was full of booths.",
+   "exAr": "أرض المعرض كانت مليانة أكشاك.",
+   "cat": "events",
+   "sub": "الفعاليات والمهرجانات والكرنفالات",
    "kind": "word",
    "src": "taleek"
   }
