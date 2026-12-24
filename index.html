@@ -14,7 +14,8 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all';this.onload=null">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <script>
   // set the theme before the first paint so nothing flashes
   try {
@@ -909,6 +910,27 @@ button.goal-row:hover .gr-name{color:var(--accent)}
 .sheet{max-height:min(84vh, calc(100dvh - 18px));-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   padding-bottom:calc(22px + env(safe-area-inset-bottom, 0px))}
 body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
+/* the phone is the screen he studies on: the card keeps its picture, fits
+   the screen he is on, and the buttons that move him stay under his thumb */
+@media (max-width:560px){
+  .top{padding:6px 0 8px;gap:5px}
+  .brand p{display:none}
+  .brand h1{font-size:17px}
+  .tabs{padding:4px;gap:4px}
+  .tab{padding:7px 4px;font-size:10.5px;gap:3px}
+  .tab svg.i{width:13px;height:13px}
+  #cardArea .card{padding:12px 12px 10px;gap:7px;min-height:0}
+  #cardArea .card-pic-wrap{flex:0 0 auto;height:clamp(118px,23vh,190px);width:100%;margin:0 0 4px}
+  #cardArea .card-pic{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;object-fit:cover;border-radius:14px}
+  #cardArea .card-body{gap:4px}
+  #cardArea .word-ar{font-size:clamp(30px,9vw,40px);line-height:1.15}
+  #cardArea .card.long .word-ar{font-size:clamp(25px,7.6vw,34px)}
+  #cardArea .card.tight .word-ar{font-size:clamp(21px,6.4vw,29px)}
+  #cardArea .eyebrow{font-size:10px;line-height:1.35}
+  #cardArea .hint{font-size:10.5px}
+  #cardArea > .actions{margin-top:8px}
+  #cardArea .card.answered .card-pic-wrap{display:none}
+}
 </style>
 </head>
 <body>
@@ -1307,7 +1329,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v62-2026-12-24';
+  var APP_BUILD = 'v63-2026-12-24';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
@@ -5718,7 +5740,7 @@ function mergeGate(a, b) {
      English, the app tells him right or wrong, and it moves on by itself.
      nothing is graded and nothing is written to his schedule: the review
      queue and the daily card keep their place */
-  var todaySession = {active: false, keys: [], idx: 0, right: 0, wrong: 0, answered: false, ok: false, typed: '', done: false, timer: null};
+  var todaySession = {active: false, keys: [], idx: 0, right: 0, wrong: 0, answered: false, ok: false, typed: '', done: false, timer: null, missed: [], total: 0};
   var todaySessionStale = false;
 
   function todaySessionReset() {
@@ -5733,6 +5755,8 @@ function mergeGate(a, b) {
     todaySession.ok = false;
     todaySession.typed = '';
     todaySession.done = false;
+    todaySession.missed = [];
+    todaySession.total = 0;
   }
 
   function startTodaySession(words) {
@@ -5747,6 +5771,8 @@ function mergeGate(a, b) {
     todaySessionReset();
     todaySession.active = true;
     todaySession.keys = keys;
+    todaySession.total = keys.length;
+    todaySession.missed = [];
     switchTab('cards');
     renderCards();
   }
@@ -5785,9 +5811,32 @@ function mergeGate(a, b) {
     s.answered = true;
     s.ok = ok;
     s.typed = String(value || '');
-    if (ok) s.right++; else s.wrong++;
+    if (ok) {
+      s.right++;
+      renderCards();
+      todayAdvanceIn(560);
+      return;
+    }
+    /* a wrong answer keeps him on the card: it shows what he wrote beside the
+       right word, waits for him to read it, and puts the same card back at the
+       end of the set so he meets it again before the set is over */
+    s.wrong++;
+    if (s.missed.indexOf(w.en) < 0) s.missed.push(w.en);
+    s.keys.push(s.keys[s.idx]);
     renderCards();
-    todayAdvanceIn(ok ? 560 : 1700);
+  }
+
+  /* «كمّل» after a wrong answer: he decides when the next card comes */
+  function todayContinue() {
+    var s = todaySession;
+    if (!s.active || s.done) return;
+    if (s.timer) { clearTimeout(s.timer); s.timer = null; }
+    s.idx++;
+    s.answered = false;
+    s.ok = false;
+    s.typed = '';
+    if (s.idx >= s.keys.length) s.done = true;
+    renderCards();
   }
 
   function paintTodaySession() {
@@ -5803,9 +5852,12 @@ function mergeGate(a, b) {
     if (s.done) {
       todayMeta.textContent = num(total) + ' من ' + num(total);
       bar.style.width = '100%';
+      var firstTotal = s.total || total;
+      var firstRight = Math.max(0, firstTotal - s.missed.length);
       var box = el('div', 'pr-score');
-      box.innerHTML = '<div class="big">' + num(s.right) + ' / ' + num(total) + '</div>'
-        + '<p>' + gx('صح ' + num(s.right) + ' من ' + num(total), 'right ' + num(s.right) + ' of ' + num(total)) + '</p>';
+      box.innerHTML = '<div class="big">' + num(firstRight) + ' / ' + num(firstTotal) + '</div>'
+        + '<p>' + gx('صح ' + num(firstRight) + ' من ' + num(firstTotal), 'right ' + num(firstRight) + ' of ' + num(firstTotal)) + '</p>'
+        + (s.missed.length ? '<p class="missed">' + gx('غلطت في: ' + s.missed.join('، '), 'missed: ' + s.missed.join(', ')) + '</p>' : '');
       cardArea.appendChild(box);
       var acts = el('div', 'pr-result-actions');
       var backBtn = el('button', 'btn btn-primary');
@@ -5814,11 +5866,11 @@ function mergeGate(a, b) {
       backBtn.addEventListener('click', function () { endTodaySession(); });
       acts.appendChild(backBtn);
       cardArea.appendChild(acts);
-      if (!s.timer) {
+      if (!s.missed.length && !s.timer) {
         s.timer = setTimeout(function () {
           s.timer = null;
           if (s.active && s.done) endTodaySession();
-        }, 6000);
+        }, 9000);
       }
       return;
     }
@@ -5828,7 +5880,7 @@ function mergeGate(a, b) {
     todayMeta.textContent = num(s.idx + 1) + ' من ' + num(total);
     bar.style.width = (total ? Math.round((s.idx / total) * 100) : 0) + '%';
 
-    var card = el('div', 'card' + (w.ar && w.ar.length > 24 ? ' tight' : (w.ar && w.ar.length > 15 ? ' long' : '')));
+    var card = el('div', 'card' + (w.ar && w.ar.length > 24 ? ' tight' : (w.ar && w.ar.length > 15 ? ' long' : '')) + (s.answered ? ' answered' : ''));
     card.innerHTML =
       (w.kind === 'expression' ? '<span class="kind-chip">مصطلح</span>' : '') +
       '<span class="eyebrow">' + esc(cardMeta(w)) + '</span>' +
@@ -5886,6 +5938,25 @@ function mergeGate(a, b) {
       input.addEventListener('keydown', function (ev) {
         if (ev.key === 'Enter') { ev.preventDefault(); submitTodayAnswer(input.value); }
       });
+    } else if (!s.ok) {
+      /* he answered wrong: the card stays until he says he has read the answer */
+      var nextBtn = el('button', 'btn btn-primary');
+      nextBtn.type = 'button';
+      nextBtn.textContent = gx('كمّل', 'Continue');
+      nextBtn.addEventListener('click', function () { todayContinue(); });
+      actions.appendChild(nextBtn);
+      var tok = s.idx + '|' + s.typed;
+      var onKey = function (ev) {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        if (!todaySession.active || !todaySession.answered || todaySession.ok || (todaySession.idx + '|' + todaySession.typed) !== tok) {
+          document.removeEventListener('keydown', onKey);
+          return;
+        }
+        ev.preventDefault();
+        document.removeEventListener('keydown', onKey);
+        todayContinue();
+      };
+      document.addEventListener('keydown', onKey);
     }
     var quit = el('button', 'btn btn-soft');
     quit.type = 'button';
@@ -8533,7 +8604,7 @@ function mergeGate(a, b) {
      let go of the worker and take the new page once */
   function checkBuild() {
     if (typeof fetch !== 'function') return;
-    fetch('index.html?probe=' + Date.now(), {cache: 'no-store'}).then(function (r) {
+    fetch('index.html?probe=' + Date.now(), {cache: 'no-cache'}).then(function (r) {
       return r && r.ok ? r.text() : '';
     }).then(function (t) {
       var m = /APP_BUILD\s*=\s*'([^']+)'/.exec(t || '');
@@ -8562,7 +8633,7 @@ function mergeGate(a, b) {
     window.addEventListener('load', function () {
       /* the version in the URL is the escape hatch: a worker left over from
          an older visit has never seen this address, so it goes to the site */
-      navigator.serviceWorker.register('sw.js?v=11').then(function (reg) {
+      navigator.serviceWorker.register('sw.js?v=12').then(function (reg) {
         try { reg.update(); } catch (e) {}
       }).catch(function () {});
       var swapped = false;
