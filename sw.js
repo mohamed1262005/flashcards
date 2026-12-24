@@ -2,7 +2,8 @@
    The shell is served from the cache first and refreshed in the background;
    the word list tries the network first so a new version lands, and falls
    back to the cached copy when there is none. */
-var CACHE = 'flashcards-v13';
+var CACHE = 'flashcards-v14';
+var FONTS = 'flashcards-fonts-v1';
 var PIC_CACHE = 'flashcards-pics-v1';
 var PIC_MAX = 600;   /* the pictures he has seen, capped so the phone never fills up */
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
@@ -35,7 +36,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k !== CACHE && k !== FONTS && k !== PIC_CACHE; }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
@@ -65,7 +66,21 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  if (url.origin !== location.origin) return;
+  /* the typeface comes from Google: once it is on the device the page keeps
+    the same look with no signal, and it never waits on the network */
+ if (/(^|\.)fonts\.googleapis\.com$/.test(url.hostname) || /(^|\.)fonts\.gstatic\.com$/.test(url.hostname)) {
+ e.respondWith(
+ caches.open(FONTS).then(function (c) {
+ return c.match(req).then(function (hit) {
+ if (hit) return hit;
+ return fetch(req).then(function (res) { if (res) { c.put(req, res.clone()).catch(function () {}); } return res; })
+ .catch(function () { return hit || Response.error(); });
+ });
+ })
+ );
+ return;
+ }
+ if (url.origin !== location.origin) return;
 
   /* the worker itself and the page are always asked for fresh: a deploy has
      to reach him on the next load, not on the one after a cache window */
