@@ -355,6 +355,8 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 
 .foot{text-align:center;color:var(--muted);font-size:11.5px;padding:26px 10px 6px;line-height:1.9}
 
+.menu-btn{display:none}
+
 /* ---------- the four books, under the card ---------- */
 .quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 2px}
 .quick-btn{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:start;font-family:inherit;cursor:pointer;padding:11px 13px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 1px 2px rgba(19,32,25,.05);transition:border-color .16s ease,box-shadow .16s ease}
@@ -993,6 +995,45 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
   .quick-btn{padding:6px 7px;border-radius:11px}
   .quick-btn b{font-size:13px}
   .quick-btn span{font-size:9.5px}
+
+  /* the card column owns its own height: it never squeezes the card into a
+     shorter box, and a visible verdict line wraps onto its own row instead of
+     stretching the buttons next to it. this is what kept the row tidy on the
+     phone even when the viewport is short. */
+  .card-col{height:auto;min-height:0}
+  #cardArea{flex:0 0 auto;min-height:0}
+  .card-col > #cardArea > .card{flex:0 0 auto;margin-bottom:0}
+  #cardArea .card{overflow:hidden}
+  #cardArea > .actions{align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
+  #cardArea > .actions .btn{flex:1 1 0;min-width:0;height:50px;min-height:50px;padding:0 6px;font-size:13px;line-height:1.1;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:normal}
+  #cardArea > .actions .btn.speak-only{flex:0 0 48px;height:50px;padding:0}
+  /* the mic block stops being a box inside the row: its button joins the row
+     and a visible verdict line drops onto its own full-width line below, so
+     the row never grows and the buttons never stretch */
+  #cardArea > .actions .mic-block{display:contents}
+  #cardArea > .actions .mic-block .btn-mic{flex:1 1 0;order:1}
+  #cardArea > .actions .btn{order:2}
+  #cardArea > .actions .btn.speak-only{order:3}
+  #cardArea > .actions .mic-block .btn-mic{flex:1 1 0;height:50px;min-height:50px;font-size:12px;padding:0 6px;line-height:1.1}
+  #cardArea > .actions .mic-block .mic-out{flex:1 1 100%;order:9;margin-top:2px}
+  .card-col > .quick{margin-top:0}
+
+  /* phone shell: one menu button instead of a strip of tabs, a header that
+     takes one line, and a card screen that fits without scrolling to the
+     green button */
+  .tabs{display:none}
+  #menuBtn{display:inline-flex}
+  #statsBtn,#searchBtn,#langBtn,#themeBtn{display:none}
+  .top{padding:4px 0 6px;gap:8px}
+  .top .icon-btn{width:40px;height:40px;border-radius:12px}
+  .brand h1{font-size:17px}
+  #cardArea .card-pic-wrap{height:clamp(72px,16vh,132px)}
+  #cardArea .word-ar{font-size:clamp(24px,7.2vw,32px)}
+  #cardArea .card.long .word-ar{font-size:clamp(20px,6vw,26px)}
+  #cardArea .card.tight .word-ar{font-size:clamp(17px,5vw,22px)}
+  #cardArea .ex-en{font-size:13.5px}
+  #cardArea .ex-ar{font-size:12.5px}
+  #cardArea .say-row .say{height:40px;padding:0 6px}
 }
 </style>
 </head>
@@ -1027,6 +1068,9 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
 <div class="wrap">
 
   <header class="top">
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="القائمة">
+      <svg class="i"><use href="#i-list"></use></svg>
+    </button>
     <div class="brand">
       <button class="brand-mark" id="settingsBtn" type="button" aria-label="الإعدادات">
         <svg class="i"><use href="#i-gear"></use></svg>
@@ -1393,7 +1437,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v69-2026-12-26';
+  var APP_BUILD = 'v72-2026-12-26';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
@@ -3884,6 +3928,76 @@ function mergeGate(a, b) {
       if (s2) s2.hidden = true;
     }
   });
+
+  /* القائمة: الشاشة على الموبايل بقت شاشة تطبيق، فالتنقل بقى من زرار واحد
+     بدل شريط تابات واخد مكان من الكارت */
+  function renderMenu() {
+    var box = $id('menuBody');
+    if (!box) return;
+    box.innerHTML = '';
+    var tabs = document.querySelectorAll('.tabs .tab');
+    var i;
+    for (i = 0; i < tabs.length; i++) {
+      (function (tab) {
+        var b = el('button', 'src-row', '');
+        b.type = 'button';
+        var icon = tab.querySelector('svg');
+        var label = String(tab.textContent || '').replace(/\s+/g, ' ').trim();
+        b.innerHTML = '<span class="src-ico">' + (icon ? icon.outerHTML : '') + '</span>'
+          + '<span class="src-txt"><strong>' + esc(label) + '</strong></span>'
+          + (tab.getAttribute('aria-selected') === 'true' ? '<span class="src-n v-tick"><svg class="i"><use href="#i-check"></use></svg></span>' : '');
+        b.addEventListener('click', function () {
+          var sm = $id('menuSheet');
+          if (sm) sm.hidden = true;
+          tab.click();
+        });
+        box.appendChild(b);
+      })(tabs[i]);
+    }
+    function act(id, label, iconId, fn) {
+      var b = el('button', 'src-row', '');
+      b.type = 'button';
+      b.innerHTML = '<span class="src-ico"><svg class="i"><use href="#' + iconId + '"></use></svg></span>'
+        + '<span class="src-txt"><strong>' + esc(label) + '</strong></span>';
+      b.addEventListener('click', function () {
+        var sm = $id('menuSheet');
+        if (sm) sm.hidden = true;
+        fn();
+      });
+      box.appendChild(b);
+    }
+    act('statsBtn', gx('إحصائياتي', 'My stats'), 'i-chart', function () { openStats(); });
+    act('searchBtn', gx('بحث في الكلمات', 'Search words'), 'i-search', function () { openSearch(); });
+    act('settingsBtn', gx('الإعدادات', 'Settings'), 'i-gear', function () { openSettings(); });
+    act('themeBtn', gx('تغيير المظهر', 'Change theme'), 'i-moon', function () {
+      var tb = document.getElementById('themeBtn');
+      if (tb) tb.click();
+    });
+    act('langBtn', gx('English', 'العربية'), 'i-list', function () {
+      var lb = document.getElementById('langBtn');
+      if (lb) lb.click();
+    });
+  }
+
+  function openMenu() {
+    var sheet = $id('menuSheet');
+    if (!sheet) return;
+    renderMenu();
+    sheet.hidden = false;
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#menuClose') || t.closest('#menuBack')) {
+      var ms = $id('menuSheet');
+      if (ms) ms.hidden = true;
+    }
+  });
+  (function () {
+    var mb = document.getElementById('menuBtn');
+    if (mb) mb.addEventListener('click', function () { openMenu(); });
+  })();
 
   var PICCREDITS = [["social media","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Social_media_Icons_On_The_Home_Screen_of_an_Android_Phone.jpg"],
     ["profile","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Screenshot_of_my_Mastodon_profile_page.jpg"],
@@ -9078,6 +9192,22 @@ function mergeGate(a, b) {
         </button>
       </div>
       <div class="src-list" id="settingsBody"></div>
+    </div>
+  </div>
+
+  <div class="sheet-wrap" id="menuSheet" hidden>
+    <div class="sheet-back" id="menuBack"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="menuTitle">القائمة</h2>
+          <p id="menuSub">كل حاجة في مكان واحد</p>
+        </div>
+        <button class="icon-btn" id="menuClose" type="button" aria-label="إغلاق">
+          <svg class="i"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="src-list" id="menuBody"></div>
     </div>
   </div>
 
