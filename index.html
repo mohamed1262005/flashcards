@@ -930,6 +930,23 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
   #cardArea .hint{font-size:10.5px}
   #cardArea > .actions{margin-top:8px}
   #cardArea .card.answered .card-pic-wrap{display:none}
+  /* one row of controls, all the same height: the green one, the mic and the
+     speaker line up instead of each standing at its own height */
+  #cardArea > .actions{display:flex;gap:8px;align-items:stretch}
+  #cardArea > .actions .btn{flex:1 1 0;min-width:0;min-height:58px;padding:10px 6px;font-size:14px;line-height:1.15}
+  #cardArea > .actions .btn.speak-only{flex:0 0 56px;padding:0;min-height:58px}
+  #cardArea > .actions .mic-block{flex:1 1 0;min-width:0;align-items:stretch}
+  #cardArea > .actions .mic-block .btn-mic{height:100%;min-height:0;font-size:12.5px;padding:8px 6px;line-height:1.2}
+  /* the answer panel fills the card: it used to shrink to its text and float
+     in the middle, which read as a box jammed against one edge */
+  #cardArea .pr-fb{width:100%;align-self:stretch;max-width:100%}
+  #cardArea .pr-fb .pr-cmp-col{min-width:0}
+  #cardArea .pr-fb .pr-cmp-col b{overflow-wrap:anywhere}
+  /* the three side cards sit in one compact row so the card owns the screen */
+  .card-col > .quick{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 0}
+  .quick-btn{padding:7px 8px;border-radius:12px;gap:1px}
+  .quick-btn b{font-size:14px}
+  .quick-btn span{font-size:10px;line-height:1.2}
 }
 </style>
 </head>
@@ -1329,7 +1346,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v63-2026-12-24';
+  var APP_BUILD = 'v64-2026-12-25';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
