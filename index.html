@@ -7335,14 +7335,14 @@ function mergeGate(a, b) {
         sayMic.setAttribute('aria-label', 'انطق الجملة وأنا أصحح');
         sayMic.innerHTML = '<svg class="i"><use href="#i-mic"></use></svg> انطق الجملة';
         var sayOut = el('div', 'mic-out');
-        sayOut.style.display         sayMic.addEventListener('click', function (ev) {
+        sayOut.style.display = 'none';
+        sayMic.addEventListener('click', function (ev) {
           ev.stopPropagation();
           micStart(w.exEn, sayMic, sayOut, keyOf(w));
         });
         sayRow.appendChild(sayMic);
         card.appendChild(sayRow);
         card.appendChild(sayOut);
-(sayOut);
       }
     }
 
