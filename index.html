@@ -570,7 +570,7 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .mic-mark.ok{color:#1f7a45;border-color:#b9dfc4;background:#f2fbf4}
 .mic-mark.no{color:#a8352a;border-color:#f0c9c1;background:#fff4f1}
 .mic-target,.mic-best{margin-top:6px;font-size:12.5px;color:var(--muted);width:100%}
-.mic-target b{color:var(--ink);font-size:13.5px}
+.mic-target b{color:var(--ink);font-size:13.5px;display:inline-block;direction:ltr;unicode-bidi:isolate}
 
 /* ---------- premium pass (v1.8) ---------- */
 :root{--r:26px; --shadow-lg:0 18px 44px rgba(19,32,25,.10), 0 2px 6px rgba(19,32,25,.04)}
@@ -1393,7 +1393,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v68-2026-12-26';
+  var APP_BUILD = 'v69-2026-12-26';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
