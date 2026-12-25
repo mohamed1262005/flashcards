@@ -1447,7 +1447,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v75-2026-12-26';
+  var APP_BUILD = 'v76-2026-12-26';
 
   /* the reset link arrives in the address bar, and this page reloads itself
      when a newer build is on the site: keep the token before that can throw
@@ -1856,6 +1856,9 @@ function mergeStates(local, remote) {
 
   out.goal = (typeof L.goal === 'number' && L.goal) ? L.goal : (R.goal || 8);
   out.autoSpeak = (typeof L.autoSpeak === 'boolean') ? L.autoSpeak : (typeof R.autoSpeak === 'boolean' ? R.autoSpeak : true);
+  /* the voice belongs to the device, not to the account: a merge must never
+     drop the one he picked here or hand him the other phone's voice */
+  out.voice = (typeof L.voice === 'string' && L.voice) ? L.voice : (typeof R.voice === 'string' ? R.voice : '');
   out.reminder = L.reminder || R.reminder || {on: false, hour: 20, last: ''};
   /* the section and its sub-topic travel together. taking cat from one
      device and sub from the other can point at a section that does not
@@ -2080,7 +2083,7 @@ function mergeGate(a, b) {
     if (/invalid login credentials/i.test(m)) return 'الإيميل أو كلمة السر غلط';
     if (/already registered|already been registered/i.test(m)) return 'الإيميل ده مسجل قبل كده، اعمل تسجيل دخول';
     if (/password should be at least|weak password/i.test(m)) return 'كلمة السر قصيرة، ٦ حروف على الأقل';
-    if (/unable to validate email|invalid email/i.test(m)) return 'الإيميل مش صحيح';
+    if (/unable to validate email|invalid email|is invalid/i.test(m)) return 'الإيميل مش صحيح';
     if (/abort|aborted|timeout|timed out/i.test(m)) return 'السيرفر خد وقت طويل، جرّب المزامنة تاني';
     if (/failed to fetch|networkerror|load failed/i.test(m)) return 'مفيش نت دلوقتي، هنزامن أول ما يرجع';
     if (/invalid refresh token|refresh token not found|invalid_grant|jwt expired|token has expired/i.test(m)) return gx('انتهت الجلسة. سجّل الدخول من جديد بنفس الإيميل.', 'Your session ended. Sign in again with the same email.');
@@ -3264,9 +3267,9 @@ function mergeGate(a, b) {
     var want = String(lang || '').slice(0, 2).toLowerCase();
     var exact = String(lang || '').toLowerCase();
     /* the voice he picked on this device, when the device still has it */
-    if (want === 'en' && state.voice) {
-      var chosen = voiceByURI(state.voice);
-      if (chosen) return chosen;
+    if (want === 'en') {
+      var eff = effectiveVoice();
+      if (eff) return eff;
     }
     var list = [];
     for (var i = 0; i < voices.length; i++) {
@@ -3937,11 +3940,10 @@ function mergeGate(a, b) {
     var vr = el('button', 'src-row', '');
     vr.type = 'button';
     vr.setAttribute('data-toggle', 'voice');
-    var curV = state.voice ? voiceByURI(state.voice) : null;
-    var vWhy = !state.voice
-      ? gx('الجهاز بيختار أنسب صوت', 'the device picks the best one')
-      : (curV ? esc(curV.name || '') + ' · ' + voiceAccent(curV)
-              : gx('الصوت اللي اخترته مش موجود على الجهاز ده', 'the voice you picked is not on this device'));
+    var curV = effectiveVoice();
+    var vWhy = curV
+      ? voiceAccent(curV) + ' · ' + esc(curV.name || '')
+      : gx('الجهاز لسه بيجهّز الأصوات', 'the device is still loading its voices');
     vr.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-mic"></use></svg></span>'
       + '<span class="src-txt"><strong>' + gx('صوت النطق', 'Pronunciation voice') + '</strong><em>' + vWhy + '</em></span>'
       + '<span class="src-n">›</span>';
@@ -4004,21 +4006,46 @@ function mergeGate(a, b) {
     return out;
   }
 
+  /* two voices, not a list: the best American and the best British voice this
+     device has. he picks one, it stays picked, and American is the default */
+  function accentVoice(prefix) {
+    var list = englishVoices();
+    var good = /google|microsoft|samantha|karen|daniel|alex|aria|jenny|guy/i;
+    var best = null;
+    for (var i = 0; i < list.length; i++) {
+      var l = String(list[i].lang || '').toLowerCase();
+      if (l.indexOf(prefix) !== 0) continue;
+      if (!best) best = list[i];
+      else if (good.test(list[i].name || '') && !good.test(best.name || '')) best = list[i];
+    }
+    return best;
+  }
+
+  function effectiveVoice() {
+    var chosen = state.voice ? voiceByURI(state.voice) : null;
+    if (chosen) return chosen;
+    return accentVoice('en-us') || accentVoice('en-gb') || null;
+  }
+
   function renderVoice() {
     var box = $id('voiceBody');
     if (!box) return;
     loadVoices();
     box.innerHTML = '';
-    var list = englishVoices();
+    var us = accentVoice('en-us');
+    var gb = accentVoice('en-gb');
+    var cur = effectiveVoice();
+    var curIsGb = !!(cur && String(cur.lang || '').toLowerCase().indexOf('en-gb') === 0);
 
-    function row(uri, name, sub, on) {
+    function row(voice, label, sub, on) {
       var b = el('button', 'src-row', '');
       b.type = 'button';
+      if (!voice) b.disabled = true;
       b.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-sound"></use></svg></span>'
-        + '<span class="src-txt"><strong>' + esc(name) + '</strong><em>' + esc(sub) + '</em></span>'
+        + '<span class="src-txt"><strong>' + esc(label) + '</strong><em>' + esc(sub) + '</em></span>'
         + (on ? '<span class="src-n v-tick"><svg class="i"><use href="#i-check"></use></svg></span>' : '<span class="src-n"></span>');
-      b.addEventListener('click', function () {
-        state.voice = uri;
+      if (voice) b.addEventListener('click', function () {
+        state.voice = voice.voiceURI || voice.name;
         save();
         renderVoice();
         renderSettings();
@@ -4027,14 +4054,10 @@ function mergeGate(a, b) {
       box.appendChild(b);
     }
 
-    row('', gx('تلقائي', 'Automatic'), gx('الجهاز بيختار أنسب صوت إنجليزي', 'the device picks the best English voice'), !state.voice);
-    for (var i = 0; i < list.length; i++) {
-      var v = list[i];
-      var uri = v.voiceURI || v.name;
-      row(uri, v.name || '', voiceAccent(v), !!state.voice && (v.voiceURI === state.voice || v.name === state.voice));
-    }
+    row(us, gx('أمريكي', 'American'), us ? (us.name || '') : gx('الجهاز ماعندهوش صوت أمريكي', 'this device has no American voice'), !curIsGb);
+    row(gb, gx('بريطاني', 'British'), gb ? (gb.name || '') : gx('الجهاز ماعندهوش صوت بريطاني', 'this device has no British voice'), curIsGb);
 
-    if (!list.length) {
+    if (!us && !gb) {
       box.appendChild(el('p', 'sheet-note', gx('الجهاز لسه بيجهّز الأصوات. استنى لحظة وافتح الشاشة تاني، أو دوس «حدّث».', 'This device is still loading its voices. Wait a moment and open this again, or tap Refresh.')));
       var rb = el('button', 'btn btn-soft btn-sm', gx('حدّث', 'Refresh'));
       rb.type = 'button';
