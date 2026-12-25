@@ -1437,7 +1437,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v72-2026-12-26';
+  var APP_BUILD = 'v73-2026-12-26';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
@@ -2328,7 +2328,7 @@ function mergeGate(a, b) {
     row.appendChild(inBtn);
     row.appendChild(upBtn);
     body.appendChild(status);
-    box.appendChild(row);
+    body.appendChild(row);
 
     function creds() {
       var e = (email.value || '').trim();
