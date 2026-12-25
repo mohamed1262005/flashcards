@@ -1448,7 +1448,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v77-2026-12-26';
+  var APP_BUILD = 'v78-2026-12-26';
 
   /* the reset link arrives in the address bar, and this page reloads itself
      when a newer build is on the site: keep the token before that can throw
@@ -4683,6 +4683,17 @@ function mergeGate(a, b) {
     micTarget = String(target || '');
     micKey = key || null;
     micBtn = btn; micOut = out;
+    /* one verdict at a time: a new attempt clears whatever the other mic on
+       this card left on the screen */
+    try {
+      var olds = document.querySelectorAll('#cardArea .mic-out');
+      for (var oi = 0; oi < olds.length; oi++) {
+        if (olds[oi] === out) continue;
+        olds[oi].innerHTML = '';
+        olds[oi].className = 'mic-out';
+        olds[oi].style.display = 'none';
+      }
+    } catch (e) {}
     btn.disabled = true;
     btn.classList.add('rec');
     /* while he is saying it the answer must be off the screen: he reads it
