@@ -361,6 +361,8 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .quick-btn:hover{border-color:var(--accent);box-shadow:0 4px 12px rgba(19,32,25,.10)}
 .quick-btn b{font-size:17px;font-weight:700;color:var(--ink);line-height:1.1}
 .quick-btn span{font-size:11.5px;color:var(--muted)}
+.src-n.v-tick{color:var(--accent);display:inline-flex;align-items:center}
+.src-n.v-tick .i{width:16px;height:16px}
 .dose{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:12px 0 0;padding:10px 13px;border:1px solid var(--accent);border-radius:14px;background:linear-gradient(180deg,var(--surface),var(--surface-2));font-family:inherit;text-align:start;cursor:pointer;box-shadow:0 1px 2px rgba(19,32,25,.05)}
 .dose[hidden]{display:none}
 .dose-t{display:flex;flex-direction:column;gap:1px;min-width:0}
@@ -1384,7 +1386,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v66-2026-12-25';
+  var APP_BUILD = 'v67-2026-12-26';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
@@ -1573,6 +1575,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
       media: {},
       streak: {count: 0, last: '', day: '', done: 0},
       autoSpeak: true,
+      voice: '',
       daily: null,
       gate: null,
       review: null,
@@ -1596,6 +1599,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     if (!s.streak || typeof s.streak !== 'object') s.streak = {count: 0, last: '', day: '', done: 0};
     if (typeof s.src !== 'string' || !s.src) s.src = (s.cat === 'shifra') ? 'shifra' : 'taleek';
     if (typeof s.autoSpeak !== 'boolean') s.autoSpeak = true;
+    if (typeof s.voice !== 'string') s.voice = '';
     if (!s.edits || typeof s.edits !== 'object') s.edits = {};
     if (typeof s.goal !== 'number' || s.goal < 5 || s.goal > 50) s.goal = 8;
     if (!s.history || typeof s.history !== 'object') s.history = {};
@@ -3056,9 +3060,22 @@ function mergeGate(a, b) {
     }
   }
 
+  function voiceByURI(uri) {
+    if (!uri) return null;
+    for (var i = 0; i < voices.length; i++) {
+      if (voices[i].voiceURI === uri || voices[i].name === uri) return voices[i];
+    }
+    return null;
+  }
+
   function pickVoice(lang) {
     var want = String(lang || '').slice(0, 2).toLowerCase();
     var exact = String(lang || '').toLowerCase();
+    /* the voice he picked on this device, when the device still has it */
+    if (want === 'en' && state.voice) {
+      var chosen = voiceByURI(state.voice);
+      if (chosen) return chosen;
+    }
     var list = [];
     for (var i = 0; i < voices.length; i++) {
       if (String(voices[i].lang || '').toLowerCase().indexOf(want) === 0) list.push(voices[i]);
@@ -3725,6 +3742,19 @@ function mergeGate(a, b) {
       + '<span class="switch' + (state.autoSpeak ? ' on' : '') + '"></span>';
     box.appendChild(tg);
 
+    var vr = el('button', 'src-row', '');
+    vr.type = 'button';
+    vr.setAttribute('data-toggle', 'voice');
+    var curV = state.voice ? voiceByURI(state.voice) : null;
+    var vWhy = !state.voice
+      ? gx('الجهاز بيختار أنسب صوت', 'the device picks the best one')
+      : (curV ? esc(curV.name || '') + ' · ' + voiceAccent(curV)
+              : gx('الصوت اللي اخترته مش موجود على الجهاز ده', 'the voice you picked is not on this device'));
+    vr.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-mic"></use></svg></span>'
+      + '<span class="src-txt"><strong>' + gx('صوت النطق', 'Pronunciation voice') + '</strong><em>' + vWhy + '</em></span>'
+      + '<span class="src-n">›</span>';
+    box.appendChild(vr);
+
     var weak = weakList();
     var rw = el('button', 'src-row', '');
     rw.type = 'button';
@@ -3748,6 +3778,102 @@ function mergeGate(a, b) {
     renderSettings();
     sheet.hidden = false;
   }
+
+  /* الأصوات: من أصوات الجهاز نفسه، مفيش تحميل ولا تسجيل لصوت حد */
+  function voiceAccent(v) {
+    var l = String((v && v.lang) || '').toLowerCase();
+    if (l.indexOf('en-us') === 0) return gx('أمريكي', 'American');
+    if (l.indexOf('en-gb') === 0) return gx('بريطاني', 'British');
+    if (l.indexOf('en-au') === 0) return gx('أسترالي', 'Australian');
+    if (l.indexOf('en-in') === 0) return gx('هندي', 'Indian');
+    if (l.indexOf('en') === 0) return gx('إنجليزي', 'English');
+    return l || gx('صوت', 'voice');
+  }
+
+  function englishVoices() {
+    var out = [], i, seen = Object.create(null);
+    for (i = 0; i < voices.length; i++) {
+      var v = voices[i];
+      if (!v || String(v.lang || '').toLowerCase().indexOf('en') !== 0) continue;
+      var k = (v.name || '') + '|' + (v.lang || '');
+      if (seen[k]) continue;
+      seen[k] = 1;
+      out.push(v);
+    }
+    out.sort(function (a, b) {
+      function rank(x) {
+        var l = String(x.lang || '').toLowerCase();
+        return l.indexOf('en-us') === 0 ? 0 : l.indexOf('en-gb') === 0 ? 1 : 2;
+      }
+      var d = rank(a) - rank(b);
+      if (d) return d;
+      return String(a.name || '').localeCompare(String(b.name || ''));
+    });
+    return out;
+  }
+
+  function renderVoice() {
+    var box = $id('voiceBody');
+    if (!box) return;
+    loadVoices();
+    box.innerHTML = '';
+    var list = englishVoices();
+
+    function row(uri, name, sub, on) {
+      var b = el('button', 'src-row', '');
+      b.type = 'button';
+      b.innerHTML = '<span class="src-ico"><svg class="i"><use href="#i-sound"></use></svg></span>'
+        + '<span class="src-txt"><strong>' + esc(name) + '</strong><em>' + esc(sub) + '</em></span>'
+        + (on ? '<span class="src-n v-tick"><svg class="i"><use href="#i-check"></use></svg></span>' : '<span class="src-n"></span>');
+      b.addEventListener('click', function () {
+        state.voice = uri;
+        save();
+        renderVoice();
+        renderSettings();
+        speak('A good mentor saves you years.', 'en-US');
+      });
+      box.appendChild(b);
+    }
+
+    row('', gx('تلقائي', 'Automatic'), gx('الجهاز بيختار أنسب صوت إنجليزي', 'the device picks the best English voice'), !state.voice);
+    for (var i = 0; i < list.length; i++) {
+      var v = list[i];
+      var uri = v.voiceURI || v.name;
+      row(uri, v.name || '', voiceAccent(v), !!state.voice && (v.voiceURI === state.voice || v.name === state.voice));
+    }
+
+    if (!list.length) {
+      box.appendChild(el('p', 'sheet-note', gx('الجهاز لسه بيجهّز الأصوات. استنى لحظة وافتح الشاشة تاني، أو دوس «حدّث».', 'This device is still loading its voices. Wait a moment and open this again, or tap Refresh.')));
+      var rb = el('button', 'btn btn-soft btn-sm', gx('حدّث', 'Refresh'));
+      rb.type = 'button';
+      rb.addEventListener('click', function () { loadVoices(); renderVoice(); });
+      box.appendChild(rb);
+    }
+  }
+
+  function openVoice() {
+    var sheet = $id('voiceSheet');
+    if (!sheet) return;
+    var ss = $id('settingsSheet');
+    if (ss) ss.hidden = true;
+    renderVoice();
+    sheet.hidden = false;
+    /* the voice list lands after the first paint on most phones */
+    if (!englishVoices().length && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.onvoiceschanged = function () { loadVoices(); renderVoice(); };
+      } catch (e) {}
+    }
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#voiceClose') || t.closest('#voiceBack')) {
+      var s2 = $id('voiceSheet');
+      if (s2) s2.hidden = true;
+    }
+  });
 
   var PICCREDITS = [["social media","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Social_media_Icons_On_The_Home_Screen_of_an_Android_Phone.jpg"],
     ["profile","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Screenshot_of_my_Mastodon_profile_page.jpg"],
@@ -4321,7 +4447,7 @@ function mergeGate(a, b) {
       u.rate = lang.indexOf('en') === 0 ? 0.9 : 0.95;
       u.pitch = 1;
       var voice = v || pickVoice(lang);
-      if (voice) u.voice = voice;
+      if (voice) { u.voice = voice; if (voice.lang) u.lang = voice.lang; }
 
       var started = false;
       u.onstart = function () { started = true; if (btn) btn.classList.add('speaking'); };
@@ -5483,6 +5609,7 @@ function mergeGate(a, b) {
       else if (kind === 'reminder') { askReminder(); }
       else if (kind === 'account') { closeSheet(); var ss = $id('settingsSheet'); if (ss) ss.hidden = true; openAccount(); }
       else if (kind === 'credits') { closeSheet(); var ss0 = $id('settingsSheet'); if (ss0) ss0.hidden = true; openCredits(); }
+      else if (kind === 'voice') { closeSheet(); var sv = $id('settingsSheet'); if (sv) sv.hidden = true; openVoice(); }
       return;
     }
     if (t.closest('[data-action="search"]')) { openSearch(); return; }
@@ -8887,6 +9014,22 @@ function mergeGate(a, b) {
         </button>
       </div>
       <div class="src-list" id="settingsBody"></div>
+    </div>
+  </div>
+
+  <div class="sheet-wrap" id="voiceSheet" hidden>
+    <div class="sheet-back" id="voiceBack"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="voiceTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="voiceTitle">صوت النطق</h2>
+          <p id="voiceSub">اختار صوت إنجليزي واضح، وهيفضل محفوظ على الجهاز</p>
+        </div>
+        <button class="icon-btn" id="voiceClose" type="button" aria-label="إغلاق">
+          <svg class="i"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="src-list" id="voiceBody"></div>
     </div>
   </div>
 
