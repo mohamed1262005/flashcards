@@ -1034,6 +1034,15 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
   #cardArea .ex-en{font-size:13.5px}
   #cardArea .ex-ar{font-size:12.5px}
   #cardArea .say-row .say{height:40px;padding:0 6px}
+
+  /* the library on the phone is two book cards to a row, so each book reads
+     as a card instead of a full-width row; his book's parts row and the
+     browse-sections link keep the whole width under the grid */
+  .lib-card .books{grid-template-columns:1fr 1fr;gap:8px}
+  .lib-card .book{flex-direction:column;align-items:stretch;justify-content:space-between;gap:7px;min-height:66px;padding:10px 11px}
+  .lib-card .book-name{white-space:normal;line-height:1.3;overflow-wrap:anywhere;font-size:13.5px}
+  .lib-card .book-n{align-self:flex-start;font-size:11.5px;padding:2px 8px}
+  .lib-card .lib-parts,.lib-card .lib-secs-link{grid-column:1 / -1}
 }
 </style>
 </head>
@@ -1437,7 +1446,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v73-2026-12-26';
+  var APP_BUILD = 'v74-2026-12-26';
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
