@@ -119,6 +119,7 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .acct-who{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13.5px}
 .acct-who svg{width:16px;height:16px;color:var(--accent)}
 .acct-note{margin:12px 4px 0;font-size:12px;color:var(--muted);line-height:1.75}
+.acct-forgot{display:block;width:100%;margin:10px 0 0;padding:8px 2px;border:0;background:none;color:var(--accent);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;text-align:center}
 .acct-status{margin-top:10px;font-size:12.5px;color:var(--muted);min-height:18px;display:flex;align-items:center;gap:8px;line-height:1.5}
 .acct-status .spin{width:13px;height:13px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite;flex:none}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -1446,7 +1447,20 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v74-2026-12-26';
+  var APP_BUILD = 'v75-2026-12-26';
+
+  /* the reset link arrives in the address bar, and this page reloads itself
+     when a newer build is on the site: keep the token before that can throw
+     it away, and let the reset screen pick it up after the reload */
+  var RECOVER_KEY = 'flashcards:recover';
+  (function () {
+    var h = String(location.hash || '').replace(/^#/, '');
+    if (h && h.indexOf('type=recovery') >= 0) {
+      try { sessionStorage.setItem(RECOVER_KEY, h); } catch (e) {}
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
+  })();
+
   var CARDS_URL = 'https://mohamed1262005.github.io/flashcards/cards.json';
   var CARDS_KEY = 'flashcards:cards';
   var IMG_URL = 'https://mohamed1262005.github.io/flashcards/images.json';
@@ -2383,7 +2397,103 @@ function mergeGate(a, b) {
     upBtn.addEventListener('click', function () { startAuth('up'); });
 
     body.appendChild(el('p', 'acct-note', 'أول ما تسجل دخول، الكلمات والتقدم اللي على الجهاز بيتضم لحسابك ومش بيتشال. ولو سجلت من جهاز تاني هتلاقي نفس الكلمات والتقدم.'));
+    var forgot = el('button', 'acct-forgot', gx('نسيت كلمة السر؟', 'Forgot your password?'));
+    forgot.type = 'button';
+    forgot.addEventListener('click', function () { startRecover(email); });
+    body.appendChild(forgot);
   }
+
+  /* a forgotten password is the one thing that can lock him out of his own
+     progress: the app asks supabase to mail a link, and that link comes back
+     here, where the token in the address bar opens a screen for a new
+     password and signs him in with it in the same breath */
+  var recoverToken = '';
+
+  function startRecover(emailInput) {
+    if (authBusy) return;
+    var e = ((emailInput && emailInput.value) || '').trim();
+    if (!e || e.indexOf('@') < 0) { toast('اكتب إيميلك الأول وبعدين دوس نسيت كلمة السر'); return; }
+    acctDraft = {email: e, password: (acctDraft && acctDraft.password) || ''};
+    authBusy = true;
+    syncInfo.error = '';
+    renderAccount();
+    api('/auth/v1/recover', {method: 'POST', body: {email: e}}).then(function () {
+      authBusy = false;
+      renderAccount();
+      toast('لو الإيميل ده مسجل، هيوصلك رابط تغيير كلمة السر');
+    }).catch(function (err) {
+      authBusy = false;
+      syncInfo.error = friendly(err);
+      renderAccount();
+      toast(friendly(err));
+    });
+  }
+
+  function readRecovery() {
+    var h = '';
+    try { h = sessionStorage.getItem(RECOVER_KEY) || ''; } catch (e) {}
+    if (!h || h.indexOf('type=recovery') < 0) return '';
+    var p = {};
+    h.split('&').forEach(function (kv) {
+      var i = kv.indexOf('=');
+      if (i > 0) { try { p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); } catch (e) {} }
+    });
+    return p.type === 'recovery' ? (p.access_token || '') : '';
+  }
+
+  function openReset(tok) {
+    recoverToken = tok;
+    var sheet = $id('resetSheet');
+    if (!sheet) return;
+    var msg = $id('resetMsg');
+    if (msg) { msg.textContent = ''; msg.className = 'acct-status'; }
+    var p1 = $id('resetPass'), p2 = $id('resetPass2');
+    if (p1) p1.value = '';
+    if (p2) p2.value = '';
+    sheet.hidden = false;
+  }
+
+  function closeReset() {
+    var sheet = $id('resetSheet');
+    if (sheet) sheet.hidden = true;
+    try { sessionStorage.removeItem(RECOVER_KEY); } catch (e) {}
+  }
+
+  function saveNewPassword() {
+    var p1 = $id('resetPass'), p2 = $id('resetPass2'), msg = $id('resetMsg'), btn = $id('resetSave');
+    var pw = (p1 && p1.value) || '';
+    var pw2 = (p2 && p2.value) || '';
+    function say(t, bad) { if (!msg) return; msg.textContent = t; msg.className = 'acct-status' + (bad ? ' err' : ''); }
+    if (pw.length < 6) { say('كلمة السر ٦ حروف على الأقل', true); return; }
+    if (pw !== pw2) { say('الكلمتين مش زي بعض', true); return; }
+    if (!recoverToken) { say('الرابط ده انتهت صلاحيته، اطلب رابط جديد من شاشة الحساب', true); return; }
+    if (btn) { btn.disabled = true; btn.textContent = 'بنحفظ...'; }
+    api('/auth/v1/user', {method: 'PUT', token: recoverToken, body: {password: pw}}).then(function (u) {
+      var em = (u && u.email) || '';
+      if (btn) { btn.disabled = false; btn.textContent = 'حفظ كلمة السر'; }
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      recoverToken = '';
+      closeReset();
+      if (!em) { say('اتغيرت كلمة السر، سجّل دخولك بالإيميل ده', false); openAccount(); return; }
+      authBusy = true;
+      return signIn(em, pw).then(function () {
+        authBusy = false;
+        acctDraft = null;
+        syncInfo.error = '';
+        syncInfo.autoClose = true;
+        renderAccount();
+        toast('اتغيرت كلمة السر، وسجلنا دخولك');
+        closeAccount();
+        switchTab('cards');
+        return syncNow(true);
+      });
+    }).catch(function (err) {
+      if (btn) { btn.disabled = false; btn.textContent = 'حفظ كلمة السر'; }
+      authBusy = false;
+      say(friendly(err), true);
+    });
+  }
+
 
   function syncOnOpen() {
     if (!signedIn()) return;
@@ -2401,6 +2511,25 @@ function mergeGate(a, b) {
     }
   });
   syncOnOpen();
+
+  (function () {
+    /* the sheets live at the end of the page, so this waits for them */
+    function armReset() {
+      var rb = document.getElementById('resetSave');
+      if (rb) rb.addEventListener('click', saveNewPassword);
+      var r2 = document.getElementById('resetPass2');
+      if (r2) r2.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); saveNewPassword(); } });
+      document.addEventListener('click', function (ev) {
+        var t = ev.target;
+        if (!t || !t.closest) return;
+        if (t.closest('#resetClose') || t.closest('#resetBack')) closeReset();
+      });
+      var tok = readRecovery();
+      if (tok) openReset(tok);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', armReset);
+    else armReset();
+  })();
 
   /* ------------------------------------------------------------------
      a sheet or a panel sits on top of the page: the page behind must not
@@ -9073,6 +9202,7 @@ function mergeGate(a, b) {
     }).then(function (t) {
       var m = /APP_BUILD\s*=\s*'([^']+)'/.exec(t || '');
       if (!m || !m[1] || m[1] === APP_BUILD) return;
+      try { if (sessionStorage.getItem('flashcards:recover')) return; } catch (e) {}
       var took = false;
       try { took = sessionStorage.getItem('fc:build') === m[1]; } catch (e) {}
       if (took) return;
@@ -9325,6 +9455,33 @@ function mergeGate(a, b) {
   </div>
 
   <!-- ============ account + sync ============ -->
+  <div class="sheet-wrap" id="resetSheet" hidden>
+    <div class="sheet-back" id="resetBack"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+      <div class="sheet-head">
+        <div>
+          <h2 id="resetTitle">كلمة سر جديدة</h2>
+          <p id="resetSub">اكتب كلمة سر جديدة لحسابك</p>
+        </div>
+        <button class="icon-btn" id="resetClose" type="button" aria-label="إغلاق">
+          <svg class="i"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="field">
+        <label for="resetPass">كلمة السر الجديدة</label>
+        <input id="resetPass" type="password" class="ltr" dir="ltr" autocomplete="new-password" placeholder="٦ حروف على الأقل">
+      </div>
+      <div class="field">
+        <label for="resetPass2">تأكيد كلمة السر</label>
+        <input id="resetPass2" type="password" class="ltr" dir="ltr" autocomplete="new-password" placeholder="اكتبها تاني">
+      </div>
+      <div class="acct-status" id="resetMsg"></div>
+      <div class="add-actions">
+        <button class="btn btn-primary btn-sm" id="resetSave" type="button">حفظ كلمة السر</button>
+      </div>
+    </div>
+  </div>
+
   <div class="sheet-wrap" id="acctSheet" hidden>
     <div class="sheet-back" id="acctBack"></div>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="acctTitle">
