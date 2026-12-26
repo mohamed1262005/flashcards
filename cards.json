@@ -1,7 +1,7 @@
 {
- "version": 73,
- "updated": "2026-12-25",
- "count": 1755,
+ "version": 74,
+ "updated": "2026-12-26",
+ "count": 1797,
  "categories": [
   {
    "id": "basics",
@@ -114,6 +114,10 @@
   {
    "id": "dialogue7",
    "ar": "الحلقة ٧: قلق ديفيد والعلبة"
+  },
+  {
+   "id": "animals",
+   "ar": "الحيوانات والحيوانات الأليفة"
   }
  ],
  "words": [
@@ -18470,6 +18474,426 @@
    "sub": "كلام الشارع",
    "kind": "expression",
    "src": "dialogue"
+  },
+  {
+   "en": "animal",
+   "ar": "حيوان",
+   "exEn": "The zoo has animals from every country.",
+   "exAr": "حديقة الحيوانات فيها حيوانات من كل بلد.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "pet",
+   "ar": "حيوان أليف",
+   "exEn": "My pet sleeps next to my bed.",
+   "exAr": "حيواني الأليف بينام جنب سريري.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "dog",
+   "ar": "كلب",
+   "exEn": "The dog waits for me at the door.",
+   "exAr": "الكلب بيستنيني على الباب.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "cat",
+   "ar": "قطة",
+   "exEn": "The cat sits on my lap every evening.",
+   "exAr": "القطة بتقعد على حجري كل ليلة.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "rabbit",
+   "ar": "أرنب",
+   "exEn": "The rabbit eats carrots in the morning.",
+   "exAr": "الأرنب بياكل جزر الصبح.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "hamster",
+   "ar": "هامستر",
+   "exEn": "The hamster runs in its wheel all night.",
+   "exAr": "الهامستر بيجري في عجلته طول الليل.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "bird",
+   "ar": "طائر",
+   "exEn": "A bird built a nest on our window.",
+   "exAr": "طائر بنى عش على شباكنا.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "parrot",
+   "ar": "بغبغان",
+   "exEn": "The parrot copies everything you say.",
+   "exAr": "البغبغان بيقلد كل حاجة تقولها.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "horse",
+   "ar": "حصان",
+   "exEn": "The horse runs fast in the field.",
+   "exAr": "الحصان بيجري بسرعة في الأرض.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "cow",
+   "ar": "بقرة",
+   "exEn": "The cow gives us milk every day.",
+   "exAr": "البقرة بتدينا لبن كل يوم.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "sheep",
+   "ar": "خروف، غنم",
+   "exEn": "The sheep eat grass on the hill.",
+   "exAr": "الغنم بياكل عشب على التل.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "goat",
+   "ar": "عنز، ماعز",
+   "exEn": "The goat climbed on the wall.",
+   "exAr": "العنز طلعت على الحيطة.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "chicken",
+   "ar": "دجاجة",
+   "exEn": "The chicken lays an egg every morning.",
+   "exAr": "الدجاجة بتبيض بيضة كل صبح.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "duck",
+   "ar": "بطة",
+   "exEn": "The duck swims in the small lake.",
+   "exAr": "البطة بتعوم في البحيرة الصغيرة.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "lion",
+   "ar": "أسد",
+   "exEn": "The lion sleeps most of the day.",
+   "exAr": "الأسد بينام معظم اليوم.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "tiger",
+   "ar": "نمر",
+   "exEn": "The tiger has orange and black stripes.",
+   "exAr": "النمر عنده خطوط برتقالي وأسود.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "monkey",
+   "ar": "قرد",
+   "exEn": "The monkey took my banana.",
+   "exAr": "القرد خد الموزة بتاعتي.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "elephant",
+   "ar": "فيل",
+   "exEn": "The elephant drinks a lot of water.",
+   "exAr": "الفيل بيشرب مية كتير.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "zoo",
+   "ar": "حديقة حيوانات",
+   "exEn": "We took the children to the zoo.",
+   "exAr": "ودينا العيال لحديقة الحيوانات.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "farm",
+   "ar": "مزرعة",
+   "exEn": "My uncle has a small farm outside the city.",
+   "exAr": "عمي عنده مزرعة صغيرة بره المدينة.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "wild",
+   "ar": "بري",
+   "exEn": "Wild animals should stay far from people.",
+   "exAr": "الحيوانات البرية لازم تفضل بعيدة عن الناس.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "domestic",
+   "ar": "أليف، منزلي",
+   "exEn": "Domestic animals live with people.",
+   "exAr": "الحيوانات الأليفة بتعيش مع الناس.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "vet",
+   "ar": "طبيب بيطري",
+   "exEn": "The vet checked my cat this morning.",
+   "exAr": "الطبيب البيطري كشف على قطتي الصبح.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "veterinarian",
+   "ar": "طبيب بيطري (الكلمة الكاملة)",
+   "exEn": "A veterinarian studies animals for years.",
+   "exAr": "الطبيب البيطري بيدرس الحيوانات سنين.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "feed",
+   "ar": "يطعم",
+   "exEn": "I feed the fish twice a day.",
+   "exAr": "بطعم السمك مرتين في اليوم.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "cage",
+   "ar": "قفص",
+   "exEn": "The bird sleeps in a small cage.",
+   "exAr": "الطائر بينام في قفص صغير.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "tail",
+   "ar": "ذيل",
+   "exEn": "The dog moves its tail when it is happy.",
+   "exAr": "الكلب بيحرك ذيله لما يكون مبسوط.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "paw",
+   "ar": "كف الحيوان",
+   "exEn": "The cat put its paw on my hand.",
+   "exAr": "القطة حطت كفها على إيدي.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "bark",
+   "ar": "ينبح",
+   "exEn": "The dog barks at every car.",
+   "exAr": "الكلب بينبح على كل عربية.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "meow",
+   "ar": "ينونو (صوت القطة)",
+   "exEn": "The cat meows when she is hungry.",
+   "exAr": "القطة بتنونو لما تكون جعانة.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "purr",
+   "ar": "يخرخر (صوت القطة المرتاحة)",
+   "exEn": "The cat purrs when you touch her head.",
+   "exAr": "القطة بتخرخر لما تلمس راسها.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "roar",
+   "ar": "يزأر",
+   "exEn": "The lion roars at night.",
+   "exAr": "الأسد بيزأر بالليل.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "chirp",
+   "ar": "يزقزق",
+   "exEn": "The birds chirp early in the morning.",
+   "exAr": "العصافير بتزقزق بدري الصبح.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "loyal",
+   "ar": "وفي",
+   "exEn": "A dog is a loyal friend.",
+   "exAr": "الكلب صديق وفي.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "word",
+   "src": "taleek"
+  },
+  {
+   "en": "dark horse",
+   "ar": "شخص هادي محدش عامله حساب وفجأة يكسب",
+   "exEn": "Sam was a dark horse and won the race.",
+   "exAr": "سام كان الشخص اللي محدش عامله حساب وكسب السباق.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "no one saw that coming",
+   "ar": "محدش كان متوقع ده",
+   "exEn": "He won the whole thing, no one saw that coming.",
+   "exAr": "كسب كل حاجة، ومحدش كان متوقع ده.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "part of the family",
+   "ar": "جزء من العيلة",
+   "exEn": "Our cat is part of the family now.",
+   "exAr": "قطتنا بقت جزء من العيلة.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "loyal friend",
+   "ar": "صديق وفي",
+   "exEn": "A dog is a loyal friend to the end.",
+   "exAr": "الكلب صديق وفي لآخر يوم.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "take the dog for a walk",
+   "ar": "يخرج الكلب يتمشى",
+   "exEn": "I take the dog for a walk before work.",
+   "exAr": "بخرج الكلب يتمشى قبل الشغل.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "feed the animals",
+   "ar": "يطعم الحيوانات",
+   "exEn": "The children feed the animals on the farm.",
+   "exAr": "العيال بتطعم الحيوانات في المزرعة.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "keep a pet",
+   "ar": "يربي حيوان أليف",
+   "exEn": "Many families keep a pet at home.",
+   "exAr": "عائلات كتير بتربي حيوان أليف في البيت.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "expression",
+   "src": "taleek"
+  },
+  {
+   "en": "the true measure of a man",
+   "ar": "المقياس الحقيقي للإنسان",
+   "exEn": "The true measure of a man is how he treats someone who can do nothing for him.",
+   "exAr": "المقياس الحقيقي للإنسان هو إزاي بيعامل حد مش هيقدر يفيده بحاجة.",
+   "cat": "animals",
+   "sub": "الحيوانات والحيوانات الأليفة",
+   "kind": "expression",
+   "src": "taleek"
   }
  ],
  "sources": [
