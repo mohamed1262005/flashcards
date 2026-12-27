@@ -1448,7 +1448,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v80-2026-12-27';
+  var APP_BUILD = 'v81-2026-12-27';
 
   /* the reset link arrives in the address bar, and this page reloads itself
      when a newer build is on the site: keep the token before that can throw
@@ -8943,7 +8943,7 @@ function mergeGate(a, b) {
     var status = err && err.status;
     var msg = String((err && err.message) || '');
     if (status === 401) {
-      chatNotice('auth', 'المحادثة محتاجة تكون مسجل دخول. سجّل من «كلماتي ← الحساب» وهيشتغل على طول.');
+      chatNotice('auth', 'المحادثة محتاجة تسجيل دخول. من «الإعدادات ← الحساب والمزامنة» سجّل دخولك، والمحادثة هتشتغل على طول.');
       return;
     }
     if (status === 503 || msg === 'no_key') {
@@ -9161,6 +9161,13 @@ function mergeGate(a, b) {
     if (!chatInputEl) return;
     var text = String(chatInputEl.value || '').trim();
     if (!text) { chatMicStart(chatMicFill); return; }
+    /* signed out there is nobody to answer: keep what he typed in the box and
+       say why, instead of swallowing the message */
+    if (!signedIn()) {
+      chatFail({status: 401});
+      toast('المحادثة محتاجة تسجيل دخول');
+      return;
+    }
     chatInputEl.value = '';
     chatPush('me', text);
     chatAsk(false);
