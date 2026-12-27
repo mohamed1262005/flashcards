@@ -938,7 +938,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
   .tabs{padding:4px;gap:4px}
   .tab{padding:7px 4px;font-size:10.5px;gap:3px}
   .tab svg.i{width:13px;height:13px}
-  #cardArea .card{padding:12px 12px 10px;gap:7px;min-height:0}
+  #cardArea .card{padding:12px 12px 10px;gap:7px;min-height:clamp(196px,42vh,260px)}
   #cardArea .card-pic-wrap{flex:0 0 auto;height:clamp(118px,23vh,190px);width:100%;margin:0 0 4px}
   #cardArea .card-pic{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;object-fit:cover;border-radius:14px}
   #cardArea .card-body{gap:4px}
@@ -1448,7 +1448,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v78-2026-12-26';
+  var APP_BUILD = 'v79-2026-12-27';
 
   /* the reset link arrives in the address bar, and this page reloads itself
      when a newer build is on the site: keep the token before that can throw
@@ -3247,7 +3247,7 @@ function mergeGate(a, b) {
       try { window.speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) {}
     }
     /* Safari hands the voices over late, and sometimes never says so: keep asking for a few seconds */
-    if (!inAppSpeech && !voicesReady) {
+    if (!voicesReady) {
       var voiceTries = 0;
       var voiceTimer = setInterval(function () {
         loadVoices();
@@ -4679,7 +4679,7 @@ function mergeGate(a, b) {
     micReset();
   }
 
-  function micStart(target, btn, out, key) {
+  function micStart(target, btn, out, key, hide) {
     micTarget = String(target || '');
     micKey = key || null;
     micBtn = btn; micOut = out;
@@ -4696,9 +4696,9 @@ function mergeGate(a, b) {
     } catch (e) {}
     btn.disabled = true;
     btn.classList.add('rec');
-    /* while he is saying it the answer must be off the screen: he reads it
-       instead of recalling it otherwise */
-    try { document.body.classList.add('mic-rec'); } catch (e) {}
+    /* hiding the answer belongs to the review drill only: in memorisation he
+       reads the word and repeats it, so nothing is covered */
+    if (hide) { try { document.body.classList.add('mic-rec'); } catch (e) {} }
     micSay('wait', gx('بسمعك… انطقه بالإنجليزي من غير ما تشوفه', 'Listening… say it in English without looking'));
     var host = window.AndroidHost;
     if (host && typeof host.listen === 'function') {
@@ -4769,7 +4769,7 @@ function mergeGate(a, b) {
   var importBtn = document.getElementById('importBtn');
   if (importBtn) importBtn.addEventListener('click', function (ev) { ev.preventDefault(); doImport(); });
 
-  function buildMic(w) {
+  function buildMic(w, hide) {
     var wrap = el('div', 'mic-block');
     var btn = el('button', 'btn btn-mic');
     btn.type = 'button';
@@ -4778,7 +4778,7 @@ function mergeGate(a, b) {
     out.style.display = 'none';
     btn.addEventListener('click', function (ev) {
       ev.stopPropagation();
-      micStart(w.en, btn, out, keyOf(w));
+      micStart(w.en, btn, out, keyOf(w), hide);
     });
     wrap.appendChild(btn);
     wrap.appendChild(out);
@@ -4813,21 +4813,21 @@ function mergeGate(a, b) {
     if (!voicesReady) loadVoices();
 
     var v = pickVoice(lang);
-    if (lang.indexOf('ar') === 0 && voicesReady && !v) {
-      toast('صوت عربي مش متاح على الجهاز، جرّب النطق الإنجليزي');
-      return;
-    }
+    /* a missing voice is a reason to let the device pick one, never a reason
+       to stay silent: the old early return here is what made the app look
+       broken on a phone whose voice list came back empty */
+    var wantAr = lang.indexOf('ar') === 0;
 
     try { window.speechSynthesis.cancel(); } catch (e) {}
 
-    var tries = 0;
+    var tries = 0, noVoice = false;
 
     function attempt() {
       var u = new SpeechSynthesisUtterance(text);
       u.lang = lang;
       u.rate = lang.indexOf('en') === 0 ? 0.9 : 0.95;
       u.pitch = 1;
-      var voice = v || pickVoice(lang);
+      var voice = noVoice ? null : (v || pickVoice(lang));
       if (voice) { u.voice = voice; if (voice.lang) u.lang = voice.lang; }
 
       var started = false;
@@ -4838,14 +4838,16 @@ function mergeGate(a, b) {
       try { window.speechSynthesis.speak(u); } catch (e) {}
       try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch (e) {}
 
-      /* iOS can drop the very first utterance; if nothing started, say it once more */
-      if (inAppSpeech) return;
+      /* a device can drop the first utterance, and a pinned voice can be the
+         reason it does: try again with the device default, then say out loud
+         that the sound is the problem instead of doing nothing */
       setTimeout(function () {
-        if (started || tries >= 1) return;
-        tries++;
+        if (started) return;
         try { window.speechSynthesis.cancel(); } catch (e) {}
-        attempt();
-      }, 450);
+        if (tries === 0) { tries = 1; noVoice = true; attempt(); return; }
+        if (tries === 1) { tries = 2; try { window.speechSynthesis.resume(); } catch (e) {} attempt(); return; }
+        toast(wantAr ? 'النطق مش شغال على الجهاز ده دلوقتي، جرّب تقفل التطبيق وتفتحه' : 'النطق مش راضي يشتغل، اقفل التطبيق وافتحه تاني');
+      }, 900);
     }
 
     attempt();
@@ -6798,7 +6800,7 @@ function mergeGate(a, b) {
         sayOut.style.display = 'none';
         sayMic.addEventListener('click', function (ev) {
           ev.stopPropagation();
-          micStart(w.exEn, sayMic, sayOut, keyOf(w));
+          micStart(w.exEn, sayMic, sayOut, keyOf(w), inReview);
         });
         sayRow.appendChild(sayMic);
         card.appendChild(sayRow);
@@ -6901,9 +6903,9 @@ function mergeGate(a, b) {
       actions.appendChild(speakBtn);
       actions.appendChild(knownBtn);
     }
-    if (!inReview) actions.appendChild(buildMic(w));
+    if (!inReview) actions.appendChild(buildMic(w, false));
     cardArea.appendChild(actions);
-    if (inReview) cardArea.appendChild(buildMic(w));
+    if (inReview) cardArea.appendChild(buildMic(w, true));
 
     {
       /* تعديل وحذف على الكارت نفسه: مكانين ثابتين مهما كان طول الكارت */
@@ -7655,7 +7657,7 @@ function mergeGate(a, b) {
         sayOut.style.display = 'none';
         sayMic.addEventListener('click', function (ev) {
           ev.stopPropagation();
-          micStart(w.exEn, sayMic, sayOut, keyOf(w));
+          micStart(w.exEn, sayMic, sayOut, keyOf(w), true);
         });
         sayRow.appendChild(sayMic);
         card.appendChild(sayRow);
@@ -7719,7 +7721,7 @@ function mergeGate(a, b) {
     actions.appendChild(gb);
     actions.appendChild(eb);
     reviewArea.appendChild(actions);
-    reviewArea.appendChild(buildMic(w));
+    reviewArea.appendChild(buildMic(w, true));
 
     var nav = el('div', 'nav');
     var counter = el('div', 'counter', 'الكارت ' + num(r.idx + 1) + ' من ' + num(total));
