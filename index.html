@@ -1448,7 +1448,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v79-2026-12-27';
+  var APP_BUILD = 'v80-2026-12-27';
 
   /* the reset link arrives in the address bar, and this page reloads itself
      when a newer build is on the site: keep the token before that can throw
@@ -4817,6 +4817,13 @@ function mergeGate(a, b) {
        to stay silent: the old early return here is what made the app look
        broken on a phone whose voice list came back empty */
     var wantAr = lang.indexOf('ar') === 0;
+    /* Arabic read by an English voice is gibberish, which is worse than
+       silence: for Arabic keep the old guard, and let English use the
+       device default instead */
+    if (wantAr && !v) {
+      toast('صوت عربي مش متاح على الجهاز، جرّب النطق الإنجليزي');
+      return;
+    }
 
     try { window.speechSynthesis.cancel(); } catch (e) {}
 
