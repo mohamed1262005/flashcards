@@ -1,6 +1,6 @@
 {
- "version": 74,
- "updated": "2026-12-26",
+ "version": 75,
+ "updated": "2026-12-28",
  "count": 1797,
  "categories": [
   {
@@ -593,7 +593,7 @@
    "kind": "expression",
    "origCat": "religion",
    "origSub": "الدين",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "practicing",
@@ -603,7 +603,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "head to",
@@ -649,7 +649,7 @@
    "kind": "expression",
    "origCat": "religion",
    "origSub": "الدين",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "blessing",
@@ -659,7 +659,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "Do you mind if I…?",
@@ -681,7 +681,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "impose",
@@ -881,7 +881,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "in the same boat",
@@ -989,7 +989,7 @@
    "kind": "expression",
    "origCat": "religion",
    "origSub": "الدين",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "by the way",
@@ -1087,7 +1087,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "arranged marriage",
@@ -1109,7 +1109,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "Sunday best",
@@ -1121,7 +1121,7 @@
    "kind": "expression",
    "origCat": "religion",
    "origSub": "الدين",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "service",
@@ -1131,7 +1131,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "startle",
@@ -1175,7 +1175,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "curiosity killed the cat",
@@ -1247,7 +1247,7 @@
    "kind": "expression",
    "origCat": "religion",
    "origSub": "الدين",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "I'll be right back",
@@ -1269,7 +1269,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "hold the fort",
@@ -1317,7 +1317,7 @@
    "kind": "expression",
    "origCat": "religion",
    "origSub": "الدين",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "behind closed doors",
@@ -1339,7 +1339,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "come on in",
@@ -1571,7 +1571,7 @@
    "kind": "expression",
    "origCat": "religion",
    "origSub": "الدين",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "unplug",
@@ -1605,7 +1605,7 @@
    "kind": "expression",
    "origCat": "religion",
    "origSub": "الدين",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "get back on your feet",
@@ -1629,7 +1629,7 @@
    "kind": "expression",
    "origCat": "religion",
    "origSub": "الدين",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "run into",
@@ -1651,7 +1651,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "give in to temptation",
@@ -1663,7 +1663,7 @@
    "kind": "expression",
    "origCat": "religion",
    "origSub": "الدين",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "dirty money",
@@ -1699,7 +1699,7 @@
    "kind": "expression",
    "origCat": "religion",
    "origSub": "الدين",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "pastor",
@@ -1709,7 +1709,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "God works in mysterious ways",
@@ -1721,7 +1721,7 @@
    "kind": "expression",
    "origCat": "religion",
    "origSub": "الدين",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "coincidence",
@@ -1743,7 +1743,7 @@
    "kind": "expression",
    "origCat": "religion",
    "origSub": "الدين",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "bad blood",
@@ -1873,7 +1873,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "parish",
@@ -1883,7 +1883,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "count on",
@@ -1917,7 +1917,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "congregation",
@@ -1927,7 +1927,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "synagogue",
@@ -1937,7 +1937,7 @@
    "cat": "religion",
    "sub": "الدين",
    "kind": "word",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "Abrahamic house",
@@ -1949,7 +1949,7 @@
    "kind": "expression",
    "origCat": "religion",
    "origSub": "الدين",
-   "src": "taleek"
+   "src": "dialogue"
   },
   {
    "en": "shoulder to shoulder",
