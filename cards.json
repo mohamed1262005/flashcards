@@ -1,7 +1,7 @@
 {
- "version": 75,
+ "version": 76,
  "updated": "2026-12-28",
- "count": 1797,
+ "count": 1830,
  "categories": [
   {
    "id": "basics",
@@ -18894,7 +18894,337 @@
    "sub": "الحيوانات والحيوانات الأليفة",
    "kind": "expression",
    "src": "taleek"
-  }
+  },
+ {
+  "en": "weather",
+  "ar": "الطقس",
+  "exEn": "The weather is nice today.",
+  "exAr": "الجو حلو النهارده.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "season",
+  "ar": "فصل من فصول السنة، أو موسم",
+  "exEn": "Summer is my favourite season.",
+  "exAr": "الصيف فصلي المفضل.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "spring",
+  "ar": "الربيع",
+  "exEn": "Flowers come out in spring.",
+  "exAr": "الورد بيطلع في الربيع.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "summer",
+  "ar": "الصيف",
+  "exEn": "We swim every day in summer.",
+  "exAr": "بنسرح كل يوم في الصيف.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "autumn",
+  "ar": "الخريف (بريطاني، الـ n آخرها سايلنت)",
+  "exEn": "The leaves fall in autumn.",
+  "exAr": "الورق بيقع في الخريف.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "fall",
+  "ar": "الخريف (أمريكي)",
+  "exEn": "Fall is short and cool here.",
+  "exAr": "الخريف هنا قصير وبارد شوية.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "winter",
+  "ar": "الشتاء",
+  "exEn": "It gets dark early in winter.",
+  "exAr": "بيظلم بدري في الشتاء.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "sunny",
+  "ar": "مشمس",
+  "exEn": "It was sunny and warm on Monday.",
+  "exAr": "كان مشمس ودافئ يوم الاتنين.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "cloudy",
+  "ar": "غائم",
+  "exEn": "It is cloudy but not raining.",
+  "exAr": "الجو غائم بس مش بيمطر.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "rainy",
+  "ar": "ممطر",
+  "exEn": "Take the umbrella on rainy days.",
+  "exAr": "خد المظلة في الأيام الممطرة.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "storm",
+  "ar": "عاصفة",
+  "exEn": "A storm hit the city at night.",
+  "exAr": "عاصفة ضربت المدينة بالليل.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "thunder",
+  "ar": "رعد",
+  "exEn": "The thunder was loud all night.",
+  "exAr": "الرعد كان عالي طول الليل.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "lightning",
+  "ar": "برق",
+  "exEn": "Lightning lit up the sky.",
+  "exAr": "البرق نوّر السما.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "windy",
+  "ar": "عاصف، فيه هوا",
+  "exEn": "It is windy, hold your coat.",
+  "exAr": "الجو عاصف، امسك معطفك.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "hot",
+  "ar": "حار",
+  "exEn": "It is hot today.",
+  "exAr": "الجو حر النهارده.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "warm",
+  "ar": "دافئ",
+  "exEn": "The water is warm, come in.",
+  "exAr": "المية دافئة، تعالى.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "cool",
+  "ar": "معتدل البرودة، جو لطيف",
+  "exEn": "The evening is cool and nice.",
+  "exAr": "بالليل الجو معتدل ولطيف.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "fresh",
+  "ar": "منعش، أبرد شوية من الدافئ",
+  "exEn": "The air is fresh after the rain.",
+  "exAr": "الهوا منعش بعد المطر.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "chilly",
+  "ar": "ساقع، أبرد من الدافئ",
+  "exEn": "It is chilly, wear a jacket.",
+  "exAr": "الجو ساقع، البس جاكيت.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "cold",
+  "ar": "بارد",
+  "exEn": "It was cold and windy on Thursday.",
+  "exAr": "كان بارد وعاصف يوم الخميس.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "temperature",
+  "ar": "درجة الحرارة",
+  "exEn": "The temperature dropped at night.",
+  "exAr": "درجة الحرارة نزلت بالليل.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "forecast",
+  "ar": "نشرة الطقس",
+  "exEn": "The forecast says it will rain.",
+  "exAr": "نشرة الطقس بتقول هتمطر.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "umbrella",
+  "ar": "شمسية، مظلة",
+  "exEn": "I took my umbrella to work.",
+  "exAr": "أخدت المظلة معايا الشغل.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "ice",
+  "ar": "جليد، مية متجمدة",
+  "exEn": "There is ice on the ground.",
+  "exAr": "في جليد على الأرض.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "snow",
+  "ar": "تلج",
+  "exEn": "Snow covered the whole street.",
+  "exAr": "التلج غطّى الشارع كله.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "fog",
+  "ar": "ضباب",
+  "exEn": "The fog was thick this morning.",
+  "exAr": "الضباب كان تقيل الصبح.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "rainbow",
+  "ar": "قوس قزح",
+  "exEn": "We saw a beautiful rainbow.",
+  "exAr": "شوفنا قوس قزح جميل.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "climate",
+  "ar": "المناخ",
+  "exEn": "The climate in Egypt is hot and dry.",
+  "exAr": "المناخ في مصر حار وجاف.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "dry",
+  "ar": "جاف",
+  "exEn": "The air is dry in summer.",
+  "exAr": "الهوا جاف في الصيف.",
+  "cat": "nature",
+  "sub": "الطقس والفصول",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "under the weather",
+  "ar": "تعبان شوية، مش في أحسن حالاته",
+  "exEn": "I feel under the weather today.",
+  "exAr": "حاسس إني تعبان شوية النهارده.",
+  "cat": "expressions",
+  "sub": "الطقس والفصول",
+  "kind": "expression",
+  "src": "taleek"
+ },
+ {
+  "en": "It's hot today",
+  "ar": "الجو حر النهارده",
+  "exEn": "It's hot today, open the window.",
+  "exAr": "الجو حر النهارده، افتح الشباك.",
+  "cat": "expressions",
+  "sub": "الطقس والفصول",
+  "kind": "expression",
+  "src": "taleek"
+ },
+ {
+  "en": "It's freezing out",
+  "ar": "الجو ساقع جدًا بره",
+  "exEn": "It's freezing out, wear something warm.",
+  "exAr": "الجو ساقع جدًا بره، البس حاجة دافية.",
+  "cat": "expressions",
+  "sub": "الطقس والفصول",
+  "kind": "expression",
+  "src": "taleek"
+ },
+ {
+  "en": "It's raining heavily",
+  "ar": "الدنيا بتمطر بغزارة",
+  "exEn": "It's raining heavily, wait a bit.",
+  "exAr": "الدنيا بتمطر بغزارة، استنى شوية.",
+  "cat": "expressions",
+  "sub": "الطقس والفصول",
+  "kind": "expression",
+  "src": "taleek"
+ }
  ],
  "sources": [
   {
