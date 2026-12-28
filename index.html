@@ -251,6 +251,13 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .nav-btn:disabled{opacity:.35;cursor:default}
 .nav-btn svg.i{width:17px;height:17px}
 .counter{font-size:13px;color:var(--muted)}
+.rv-groups{display:grid;gap:8px;width:100%}
+.rv-group{display:grid;gap:7px;padding:10px 11px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-align:start}
+.rv-group.empty{opacity:.7}
+.rv-g-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.rv-g-head b{font-size:13.5px;font-weight:700}
+.rv-g-head em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.mem-line{margin:8px 2px 0;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
 .rv-stats{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:12.5px;margin:-2px 2px 10px}
 .rv-stats b{color:var(--ink);font-weight:700;font-size:13px}
 .nav .rv-stop{font-size:12.5px;padding:6px 12px;min-height:34px}
@@ -1179,6 +1186,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     <div class="card-col">
       <div id="cardArea"></div>
       <button class="dose" id="doseRow" type="button" hidden></button>
+      <div class="mem-line" id="memLine" hidden></div>
       <div class="quick" id="quickRow"></div>
     </div>
   </section>
@@ -1448,7 +1456,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v81-2026-12-27';
+  var APP_BUILD = 'v82-2026-12-28';
 
   /* the reset link arrives in the address bar, and this page reloads itself
      when a newer build is on the site: keep the token before that can throw
@@ -6172,6 +6180,21 @@ function mergeGate(a, b) {
     box.innerHTML = '<span class="dose-t"><strong>' + gx('ورد النهاردة', "Today's dose") + '</strong><em>'
       + parts.join(' · ') + '</em></span><span class="dose-go">' + gx('ابدأ', 'Start') + '</span>';
     box.onclick = startDose;
+    renderMemLine();
+  }
+
+  /* the three numbers he counts, on the main screen, so he sees where he
+     stands without opening the review */
+  function renderMemLine() {
+    var line = $id('memLine');
+    if (!line) return;
+    var c = learnedByType();
+    var any = c.word + c.term + c.sentence;
+    line.hidden = !any;
+    line.textContent = any
+      ? gx('حفظت ' + num(c.word) + ' كلمة · ' + num(c.term) + ' مصطلح · ' + num(c.sentence) + ' جملة',
+           'Memorised ' + num(c.word) + ' words · ' + num(c.term) + ' terms · ' + num(c.sentence) + ' sentences')
+      : '';
   }
 
   function startDose() {
@@ -7345,6 +7368,32 @@ function mergeGate(a, b) {
     return due;
   }
 
+  /* what he has actually memorised, told apart the way he counts it */
+  function learnedByType() {
+    var out = {word: 0, term: 0, sentence: 0}, k, f;
+    for (k in state.known) {
+      if (!state.known[k]) continue;
+      f = wordByKey(k);
+      if (!f || !f.w) continue;
+      if (isHidden(f.w)) continue;
+      out[goalTypeOf(f.w)]++;
+    }
+    return out;
+  }
+
+  /* the review has two doors: words on their own, and terms together with
+     sentences, because that is how he thinks about them */
+  function reviewPoolGroup(group) {
+    var pool = reviewPool();
+    if (!group || group === 'all') return pool;
+    return pool.filter(function (k) {
+      var f = wordByKey(k);
+      if (!f || !f.w) return false;
+      var t = goalTypeOf(f.w);
+      return group === 'words' ? t === 'word' : (t === 'term' || t === 'sentence');
+    });
+  }
+
   function ensureReview() {
     var key = todayKey();
     var r = state.review;
@@ -7465,7 +7514,7 @@ function mergeGate(a, b) {
        out of the way then too: one way back in, never two */
     var finished = !!(r.ids.length && r.idx >= r.ids.length);
     if (startWrap) startWrap.hidden = finished || (hasSet && !paused);
-    if (finished || (hasSet && !paused)) return;   /* nothing sits above his card */
+    if (hasSet && !paused) return;   /* nothing sits above his card */
 
     if (paused) {
       var goOn = el('button', 'btn btn-primary btn-sm');
@@ -7477,7 +7526,9 @@ function mergeGate(a, b) {
       return;
     }
 
-    if (r.ids.length) {
+    /* a finished set is behind him: the panel above carries its way back in,
+       so the panel here offers the groups again instead of only a restart */
+    if (r.ids.length && !finished) {
       var again = el('button', 'btn btn-ghost btn-sm');
       again.type = 'button';
       again.setAttribute('data-bucket', 'restart');
@@ -7487,11 +7538,32 @@ function mergeGate(a, b) {
     }
 
     if (pool.length) {
-      var go = el('button', 'btn btn-primary btn-sm');
-      go.type = 'button';
-      go.setAttribute('data-bucket', 'today');
-      go.innerHTML = gx('ابدأ المراجعة · ' + num(pool.length) + ' كارت', 'Start review · ' + num(pool.length) + ' cards');
-      reviewBuckets.appendChild(go);
+      /* two groups, each with its own count, so he can take words on their
+         own or terms and sentences together */
+      var c = learnedByType();
+      var wN = reviewPoolGroup('words').length;
+      var rN = reviewPoolGroup('rest').length;
+      var groups = el('div', 'rv-groups');
+      function groupCard(id, title, sub, n) {
+        var box2 = el('div', 'rv-group' + (n ? '' : ' empty'));
+        box2.innerHTML = '<div class="rv-g-head"><b>' + esc(title) + '</b><em>' + esc(sub) + '</em></div>';
+        var b2 = el('button', 'btn btn-primary btn-sm');
+        b2.type = 'button';
+        b2.setAttribute('data-bucket', id);
+        b2.disabled = !n;
+        b2.innerHTML = n ? gx('ابدأ · ' + num(n) + ' كارت', 'Start · ' + n + ' cards') : gx('مفيش مستحق', 'nothing due');
+        box2.appendChild(b2);
+        groups.appendChild(box2);
+      }
+      groupCard('words', gx('كلمات', 'Words'), gx('حفظت ' + num(c.word) + ' كلمة', c.word + ' words learned'), wN);
+      groupCard('rest', gx('مصطلحات وجمل', 'Terms and sentences'),
+        gx('حفظت ' + num(c.term) + ' مصطلح و' + num(c.sentence) + ' جملة', c.term + ' terms · ' + c.sentence + ' sentences'), rN);
+      reviewBuckets.appendChild(groups);
+      var allBtn = el('button', 'btn btn-ghost btn-sm', '');
+      allBtn.type = 'button';
+      allBtn.setAttribute('data-bucket', 'today');
+      allBtn.innerHTML = gx('راجع الكل · ' + num(pool.length) + ' كارت', 'Review everything · ' + num(pool.length) + ' cards');
+      reviewBuckets.appendChild(allBtn);
       return;
     }
 
@@ -7520,12 +7592,13 @@ function mergeGate(a, b) {
     renderReview();
   }
 
-  function startReview(size) {
-    var pool = reviewPool();
+  function startReview(size, group) {
+    var pool = reviewPoolGroup(group || 'all');
     var n = Math.min(size, pool.length);
     var r = ensureReview();
     r.size = size;
     r.bucket = '';
+    r.group = group || 'all';
     r.ids = seededShuffle(pool, Math.floor(Math.random() * 2147483647)).slice(0, n);
     r.idx = 0;
     r.revealed = false;
@@ -7539,8 +7612,11 @@ function mergeGate(a, b) {
     var box = document.getElementById('reviewStats');
     if (!box) return;
     var n = reviewedToday();
-    box.innerHTML = '<span><b>' + num(learnedTotal()) + '</b> ' + gx('كارت حفظته', 'learned') + '</span>'
-      + '<span><b>' + num(n) + '</b> ' + gx('كارت راجعته النهاردة', 'reviewed today') + '</span>';
+    var c = learnedByType();
+    box.innerHTML = '<span><b>' + num(c.word) + '</b> ' + gx('كلمة حفظتها', 'words learned') + '</span>'
+      + '<span><b>' + num(c.term) + '</b> ' + gx('مصطلح', 'terms') + '</span>'
+      + '<span><b>' + num(c.sentence) + '</b> ' + gx('جملة', 'sentences') + '</span>'
+      + '<span><b>' + num(n) + '</b> ' + gx('راجعته النهاردة', 'reviewed today') + '</span>';
   }
 
   /* how many he has reviewed today. the counter arrived after he had already
@@ -7575,7 +7651,7 @@ function mergeGate(a, b) {
     var r = ensureReview();
     var seen = Object.create(null), i;
     for (i = 0; i < r.ids.length; i++) seen[r.ids[i]] = 1;
-    var more = reviewPool().filter(function (x) { return !seen[x]; });
+    var more = reviewPoolGroup(r.group).filter(function (x) { return !seen[x]; });
     if (!more.length) return false;
     r.ids = r.ids.concat(more);
     r.size = r.ids.length;
@@ -7788,7 +7864,8 @@ function mergeGate(a, b) {
       while (b && b !== reviewBuckets && !b.getAttribute('data-bucket')) b = b.parentNode;
       if (!b || !b.getAttribute || !b.getAttribute('data-bucket')) return;
       var which = b.getAttribute('data-bucket');
-      if (which === 'today') { startReview(reviewPool().length || 20); return; }
+      if (which === 'today') { startReview(reviewPool().length || 20, 'all'); return; }
+      if (which === 'words' || which === 'rest') { startReview(reviewPoolGroup(which).length || 20, which); return; }
       if (which === 'ahead') { startBucket('twenty'); return; }
       if (which === 'restart') { var rr = ensureReview(); rr.idx = 0; rr.revealed = false; rr.paused = false; save(); renderReview(); return; }
       if (which === 'resume') { var rp = ensureReview(); rp.paused = false; save(); renderReview(); return; }
