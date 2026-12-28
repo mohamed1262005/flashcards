@@ -1456,7 +1456,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v82-2026-12-28';
+  var APP_BUILD = 'v83-2026-12-28';
 
   /* the reset link arrives in the address bar, and this page reloads itself
      when a newer build is on the site: keep the token before that can throw
@@ -5004,7 +5004,11 @@ function mergeGate(a, b) {
 
   /* his saved state keys cards by the bare english word: move every map onto
      the new keys once, keeping every entry, instead of dropping progress */
-  var KEYV = 2;
+  var KEYV = 3;
+  /* cards that moved to another book keep their progress: their old key is
+     renamed once, with the card, instead of starting over in the new book */
+  var MOVED_KEYS = {"taleek|Abrahamic house": "dialogue|Abrahamic house", "taleek|God works in mysterious ways": "dialogue|God works in mysterious ways", "taleek|Sunday best": "dialogue|Sunday best", "taleek|a blessing in disguise": "dialogue|a blessing in disguise", "taleek|ablution": "dialogue|ablution", "taleek|answer to my prayer": "dialogue|answer to my prayer", "taleek|beliefs": "dialogue|beliefs", "taleek|blessing": "dialogue|blessing", "taleek|clergy": "dialogue|clergy", "taleek|congregation": "dialogue|congregation", "taleek|congregational": "dialogue|congregational", "taleek|cross a sacred line": "dialogue|cross a sacred line", "taleek|devout": "dialogue|devout", "taleek|give in to temptation": "dialogue|give in to temptation", "taleek|keep the faith": "dialogue|keep the faith", "taleek|lean on your faith": "dialogue|lean on your faith", "taleek|mass": "dialogue|mass", "taleek|multi-faith": "dialogue|multi-faith", "taleek|observant": "dialogue|observant", "taleek|observe the Sabbath": "dialogue|observe the Sabbath", "taleek|parish": "dialogue|parish", "taleek|pastor": "dialogue|pastor", "taleek|people of faith": "dialogue|people of faith", "taleek|practice what you preach": "dialogue|practice what you preach", "taleek|practicing": "dialogue|practicing", "taleek|religious accommodation": "dialogue|religious accommodation", "taleek|say grace": "dialogue|say grace", "taleek|scripture": "dialogue|scripture", "taleek|sermon": "dialogue|sermon", "taleek|service": "dialogue|service", "taleek|synagogue": "dialogue|synagogue"};
+  function movedKey(k) { return MOVED_KEYS[k] || k; }
   var wordKeyMapCache = null;
   function wordKeyMap() {
     if (wordKeyMapCache) return wordKeyMapCache;
@@ -5028,13 +5032,13 @@ function mergeGate(a, b) {
       if (!m || typeof m !== 'object') return out;
       for (var kk in m) {
         if (!Object.prototype.hasOwnProperty.call(m, kk)) continue;
-        out[map[kk] || kk] = m[kk];
+        out[movedKey(map[kk] || kk)] = m[kk];
       }
       return out;
     }
     function renList(a) {
       if (!Array.isArray(a)) return a;
-      return a.map(function (x) { return map[x] || x; });
+      return a.map(function (x) { return movedKey(map[x] || x); });
     }
     st.known = ren(st.known);
     st.srs = ren(st.srs);
@@ -5048,8 +5052,8 @@ function mergeGate(a, b) {
     if (st.practice && st.practice.sched) st.practice.sched = ren(st.practice.sched);
     if (st.daily) {
       st.daily.ids = renList(st.daily.ids) || [];
-      if (st.daily.cur) st.daily.cur = map[st.daily.cur] || st.daily.cur;
-      if (st.daily.revKey) st.daily.revKey = map[st.daily.revKey] || st.daily.revKey;
+      if (st.daily.cur) st.daily.cur = movedKey(map[st.daily.cur] || st.daily.cur);
+      if (st.daily.revKey) st.daily.revKey = movedKey(map[st.daily.revKey] || st.daily.revKey);
     }
     if (st.gate) st.gate.ids = renList(st.gate.ids) || [];
     if (st.review) st.review.ids = renList(st.review.ids) || [];
