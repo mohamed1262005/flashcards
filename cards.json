@@ -1,7 +1,7 @@
 {
- "version": 76,
- "updated": "2026-12-28",
- "count": 1830,
+ "version": 77,
+ "updated": "2026-12-30",
+ "count": 1893,
  "categories": [
   {
    "id": "basics",
@@ -19222,6 +19222,636 @@
   "exAr": "الدنيا بتمطر بغزارة، استنى شوية.",
   "cat": "expressions",
   "sub": "الطقس والفصول",
+  "kind": "expression",
+  "src": "taleek"
+ },
+ {
+  "en": "mountain",
+  "ar": "جبل",
+  "exEn": "We climbed the mountain before sunrise.",
+  "exAr": "طلعنا الجبل قبل ما الشمس تطلع.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "valley",
+  "ar": "وادي",
+  "exEn": "A small river runs through the valley.",
+  "exAr": "نهر صغير بيعدي في الوادي.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "desert",
+  "ar": "صحراء",
+  "exEn": "The desert gets very cold at night.",
+  "exAr": "الصحرا بتبقى ساقعة جدًا بالليل.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "island",
+  "ar": "جزيرة",
+  "exEn": "They spent a week on a small island.",
+  "exAr": "قعدوا أسبوع على جزيرة صغيرة.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "beach",
+  "ar": "شاطئ",
+  "exEn": "We walked on the beach after lunch.",
+  "exAr": "اتمشينا على الشاطئ بعد الغدا.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "forest",
+  "ar": "غابة",
+  "exEn": "The forest is full of tall trees.",
+  "exAr": "الغابة مليانة شجر عالي.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "jungle",
+  "ar": "أدغال",
+  "exEn": "It is hard to walk inside the jungle.",
+  "exAr": "صعب تمشي جوه الأدغال.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "river",
+  "ar": "نهر",
+  "exEn": "The river is wide and deep here.",
+  "exAr": "النهر هنا عريض وعميق.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "waterfall",
+  "ar": "شلال",
+  "exEn": "We heard the waterfall from far away.",
+  "exAr": "سمعنا الشلال من بعيد.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "lake",
+  "ar": "بحيرة",
+  "exEn": "The lake was calm and clear.",
+  "exAr": "البحيرة كانت هادية وصافية.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "cave",
+  "ar": "كهف",
+  "exEn": "They explored a hidden cave.",
+  "exAr": "استكشفوا كهف مستخبي.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "canyon",
+  "ar": "وادي عميق ضيق بجوانب صخرية",
+  "exEn": "The canyon is narrow and very deep.",
+  "exAr": "الوادي العميق ضيق وعميق جدًا.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "cliff",
+  "ar": "جرف، حافة صخرية عالية",
+  "exEn": "He stood on the cliff above the sea.",
+  "exAr": "وقف على الجرف اللي فوق البحر.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "hill",
+  "ar": "تل",
+  "exEn": "Their house is on a green hill.",
+  "exAr": "بيتهم على تل أخضر.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "volcano",
+  "ar": "بركان",
+  "exEn": "The volcano has not erupted for years.",
+  "exAr": "البركان ماثارش من سنين.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "glacier",
+  "ar": "نهر جليدي (نطقها جليشر أو جليجر)",
+  "exEn": "The glacier moves very slowly.",
+  "exAr": "النهر الجليدي بيتحرك ببطء شديد.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "bay",
+  "ar": "خليج",
+  "exEn": "Boats were safe inside the bay.",
+  "exAr": "المراكب كانت في أمان جوه الخليج.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "peninsula",
+  "ar": "شبه جزيرة (أرض محاطة بالمية من تلات جهات)",
+  "exEn": "A small peninsula sits at the end of the road.",
+  "exAr": "شبه جزيرة صغيرة في آخر الطريق.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "swamp",
+  "ar": "مستنقع",
+  "exEn": "Mosquitoes love the swamp.",
+  "exAr": "الناموس بيحب المستنقع.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "oasis",
+  "ar": "واحة",
+  "exEn": "We found water at the oasis.",
+  "exAr": "لقينا مية عند الواحة.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "plateau",
+  "ar": "هضبة",
+  "exEn": "The plateau is flat and high.",
+  "exAr": "الهضبة مستوية وعالية.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "cave entrance",
+  "ar": "مدخل الكهف",
+  "exEn": "The cave entrance was dark.",
+  "exAr": "مدخل الكهف كان ضلمة.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "hot spring",
+  "ar": "نبع ساخن",
+  "exEn": "The hot spring is warm all year.",
+  "exAr": "النبع الساخن دافي طول السنة.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "sand dune",
+  "ar": "كثيب رملي",
+  "exEn": "The sand dune moved with the wind.",
+  "exAr": "الكثيب الرملي اتحرك مع الهوا.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "savanna",
+  "ar": "سهول عشبية (سافانا)",
+  "exEn": "Lions live on the savanna.",
+  "exAr": "السباع عايشة في السافانا.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "rainforest",
+  "ar": "غابة استوائية ممطرة",
+  "exEn": "The rainforest gets rain almost every day.",
+  "exAr": "الغابة الاستوائية بتمطر تقريبًا كل يوم.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "reef",
+  "ar": "شعاب مرجانية",
+  "exEn": "Fish hide inside the reef.",
+  "exAr": "السمك بيستخبى جوه الشعاب المرجانية.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "countryside",
+  "ar": "الريف",
+  "exEn": "Life in the countryside is quiet.",
+  "exAr": "الحياة في الريف هادية.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "meadow",
+  "ar": "مرج أخضر واسع",
+  "exEn": "Cows were eating in the meadow.",
+  "exAr": "البقر كان بيرعى في المرج.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "blog",
+  "ar": "مدونة",
+  "exEn": "She wrote a funny blog about the trip.",
+  "exAr": "كتبت مدونة مضحكة عن الرحلة.",
+  "cat": "nature",
+  "sub": "الأماكن الطبيعية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "make a mountain out of a molehill",
+  "ar": "يعمل من الحبة قبة، يكبر الموضوع",
+  "exEn": "It's a small scratch, don't make a mountain out of a molehill.",
+  "exAr": "ده خدش صغير، ما تعملش من الحبة قبة.",
+  "cat": "expressions",
+  "sub": "الأماكن الطبيعية",
+  "kind": "expression",
+  "src": "taleek"
+ },
+ {
+  "en": "pollution",
+  "ar": "تلوث",
+  "exEn": "Air pollution is worse in big cities.",
+  "exAr": "تلوث الهوا أسوأ في المدن الكبيرة.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "waste",
+  "ar": "نفايات، هدر",
+  "exEn": "We should not waste water.",
+  "exAr": "ما ينفعش نهدر المية.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "trash",
+  "ar": "قمامة (أمريكي)",
+  "exEn": "Put the trash in the bin.",
+  "exAr": "حط القمامة في السلة.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "garbage",
+  "ar": "قمامة (أمريكي)",
+  "exEn": "The garbage smells bad in summer.",
+  "exAr": "القمامة ريحتها وحشة في الصيف.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "recycle",
+  "ar": "يعيد التدوير",
+  "exEn": "We recycle plastic and paper.",
+  "exAr": "بنعيد تدوير البلاستيك والورق.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "reuse",
+  "ar": "يعيد الاستخدام",
+  "exEn": "Reuse the bottle instead of buying a new one.",
+  "exAr": "عيد استخدام الأزازة بدل ما تشتري واحدة جديدة.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "reduce",
+  "ar": "يقلل",
+  "exEn": "Reduce how much you buy.",
+  "exAr": "قلل اللي بتشتريه.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "landfill",
+  "ar": "مكب نفايات",
+  "exEn": "Everything ends up in a landfill.",
+  "exAr": "كل حاجة بتروح في الآخر لمكب نفايات.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "plastic",
+  "ar": "بلاستيك",
+  "exEn": "Plastic bags are the worst.",
+  "exAr": "أكياس البلاستيك أسوأ حاجة.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "carbon footprint",
+  "ar": "البصمة الكربونية",
+  "exEn": "Flying has a big carbon footprint.",
+  "exAr": "الطيران بصمته الكربونية كبيرة.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "renewable energy",
+  "ar": "طاقة متجددة",
+  "exEn": "Renewable energy comes from the sun and the wind.",
+  "exAr": "الطاقة المتجددة بتيجي من الشمس والهوا.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "solar power",
+  "ar": "طاقة شمسية",
+  "exEn": "They put solar power panels on the roof.",
+  "exAr": "ركبوا ألواح طاقة شمسية على السطح.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "wind power",
+  "ar": "طاقة رياح",
+  "exEn": "Wind power is cheap in this area.",
+  "exAr": "طاقة الرياح رخيصة في المنطقة دي.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "fossil fuels",
+  "ar": "الوقود الأحفوري (بترول وفحم وغاز)",
+  "exEn": "Fossil fuels produce a lot of carbon.",
+  "exAr": "الوقود الأحفوري بينتج كربون كتير.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "greenhouse gases",
+  "ar": "غازات الاحتباس الحراري",
+  "exEn": "Greenhouse gases keep the heat in the air.",
+  "exAr": "غازات الاحتباس الحراري بتحتفظ بالحرارة في الهوا.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "global warming",
+  "ar": "الاحتباس الحراري",
+  "exEn": "Global warming makes summers hotter.",
+  "exAr": "الاحتباس الحراري بيخلي الصيف أحر.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "drought",
+  "ar": "جفاف",
+  "exEn": "The drought lasted two years.",
+  "exAr": "الجفاف كمل سنتين.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "flood",
+  "ar": "فيضان",
+  "exEn": "The flood covered the whole street.",
+  "exAr": "الفيضان غطّى الشارع كله.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "endangered species",
+  "ar": "أنواع مهددة بالانقراض",
+  "exEn": "The panda is an endangered species.",
+  "exAr": "الباندا من الأنواع المهددة بالانقراض.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "species",
+  "ar": "نوع / أنواع (نفس الشكل مفرد وجمع)",
+  "exEn": "Many species live in the reef.",
+  "exAr": "أنواع كتير عايشة في الشعاب.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "habitat",
+  "ar": "موطن طبيعي",
+  "exEn": "The forest is their natural habitat.",
+  "exAr": "الغابة موطنهم الطبيعي.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "deforestation",
+  "ar": "إزالة الغابات",
+  "exEn": "Deforestation destroys animal homes.",
+  "exAr": "إزالة الغابات بتدمر بيوت الحيوانات.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "overfishing",
+  "ar": "الصيد الجائر",
+  "exEn": "Overfishing leaves the sea empty.",
+  "exAr": "الصيد الجائر بيسيب البحر فاضي.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "air quality",
+  "ar": "جودة الهواء",
+  "exEn": "Air quality is bad near the factory.",
+  "exAr": "جودة الهوا وحشة جنب المصنع.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "water pollution",
+  "ar": "تلوث المياه",
+  "exEn": "Water pollution kills the fish.",
+  "exAr": "تلوث المية بيقتل السمك.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "noise pollution",
+  "ar": "تلوث الضوضاء",
+  "exEn": "Noise pollution makes the city tiring.",
+  "exAr": "تلوث الضوضاء بيخلي المدينة متعبة.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "conservation",
+  "ar": "الحفاظ على البيئة",
+  "exEn": "Conservation protects the natural places.",
+  "exAr": "الحفاظ على البيئة بيحمي الأماكن الطبيعية.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "biodiversity",
+  "ar": "التنوع البيولوجي",
+  "exEn": "The reef has amazing biodiversity.",
+  "exAr": "الشعاب فيها تنوع بيولوجي مدهش.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "sustainability",
+  "ar": "الاستدامة",
+  "exEn": "Sustainability means using less so it lasts.",
+  "exAr": "الاستدامة يعني نستخدم أقل عشان تفضل.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "eco-friendly",
+  "ar": "صديق للبيئة",
+  "exEn": "She buys eco-friendly clothes now.",
+  "exAr": "بقت بتشتري هدوم صديقة للبيئة.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "litter",
+  "ar": "قمامة مرمية بإهمال في الشارع",
+  "exEn": "There was litter all over the beach.",
+  "exAr": "كان في قمامة مرمية على الشاطئ كله.",
+  "cat": "nature",
+  "sub": "المشكلات البيئية",
+  "kind": "word",
+  "src": "taleek"
+ },
+ {
+  "en": "a drop in the ocean",
+  "ar": "نقطة في المحيط، حاجة لا تُذكر",
+  "exEn": "One person recycling is a drop in the ocean.",
+  "exAr": "شخص واحد بيعيد التدوير نقطة في المحيط.",
+  "cat": "expressions",
+  "sub": "المشكلات البيئية",
   "kind": "expression",
   "src": "taleek"
  }
