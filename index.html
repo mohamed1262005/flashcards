@@ -262,6 +262,22 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .rv-stats b{color:var(--ink);font-weight:700;font-size:13px}
 .nav .rv-stop{font-size:12.5px;padding:6px 12px;min-height:34px}
 
+.cs-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.cs-auto{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.cs-now{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.cs-now h3{margin:0 0 4px;font-size:15px}
+.cs-now .cs-note{font-size:12px;color:var(--muted);line-height:1.7}
+.cs-item{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px}
+.cs-item.on{border-color:var(--accent);box-shadow:var(--shadow)}
+.cs-num{width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.cs-body{flex:1;min-width:0}
+.cs-title{font-size:13.5px;font-weight:600;margin-bottom:2px}
+.cs-lines{font-size:12px;color:var(--muted);line-height:1.9;direction:ltr;text-align:left}
+.cs-shad{display:grid;gap:6px;margin-top:8px}
+.cs-shad .cs-line{display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--surface-2);border-radius:10px;padding:7px 9px}
+.cs-shad .cs-line span{font-size:13px;direction:ltr;text-align:left;flex:1}
+.cs-shad .cs-line .btn{min-height:32px;font-size:12px;padding:6px 10px}
+.cs-mic-out{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.7}
 /* done panel */
 .done{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);padding:34px 22px;text-align:center;margin-bottom:14px}
 .done-ic{width:60px;height:60px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin:0 auto 16px}
@@ -1126,6 +1142,9 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
     <button class="tab" role="tab" id="tabGoal" aria-selected="false" aria-controls="paneGoal">
       <svg class="i"><use href="#i-up"></use></svg> الهدف
     </button>
+    <button class="tab" role="tab" id="tabListen" aria-selected="false" aria-controls="paneListen">
+      <svg class="i"><use href="#i-sound"></use></svg> اسمع وانت ماشي
+    </button>
 <!-- chat:tab:start -->
     <button class="tab" role="tab" id="tabChat" aria-selected="false" aria-controls="paneChat">
       <svg class="i"><use href="#i-chat"></use></svg> محادثة
@@ -1327,6 +1346,22 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
       <div class="goal-pace" id="goalPace"></div>
     </div>
   </section>
+  <section class="pane" id="paneListen" role="tabpanel" aria-labelledby="tabListen" hidden>
+    <div class="row-head">
+      <h2>اسمع وانت ماشي</h2>
+      <div class="meta" id="csMeta">كونكتد سبيتش · ١٢ بلوك</div>
+    </div>
+    <div class="cs-bar">
+      <button class="btn btn-primary btn-sm" id="csPlay" type="button">اسمتع</button>
+      <button class="btn btn-ghost btn-sm" id="csPrev" type="button">اللي فات</button>
+      <button class="btn btn-ghost btn-sm" id="csNext" type="button">اللي بعده</button>
+      <button class="btn btn-ghost btn-sm" id="csAgain" type="button">كرر البلوك</button>
+      <label class="cs-auto"><input type="checkbox" id="csAuto" checked> يكمّل لوحده</label>
+    </div>
+    <div class="cs-now" id="csNow"></div>
+    <div class="cs-list" id="csList"></div>
+    <audio id="csAudio" preload="none"></audio>
+  </section>
 <!-- chat:pane:start -->
   <section class="pane" id="paneChat" role="tabpanel" aria-labelledby="tabChat" hidden>
     <div class="row-head">
@@ -1456,7 +1491,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v85-2026-12-30';
+  var APP_BUILD = 'v86-2027-01-01';
 
   /* the reset link arrives in the address bar, and this page reloads itself
      when a newer build is on the site: keep the token before that can throw
@@ -8812,12 +8847,169 @@ function mergeGate(a, b) {
   var tabGoal = document.getElementById('tabGoal');
   var paneGoal = document.getElementById('paneGoal');
 
+
+  /* ------------------------------------------------------------------
+     connected speech: دروس صوتية قصيرة، تشغيل متتابع، وقولها ورايا
+  ------------------------------------------------------------------ */
+  var CS_AUDIO_BASE = 'https://mohamed1262005.github.io/flashcards/audio/';
+  var CS_BLOCKS = [{"id": "cs-b01", "t": "الكلمة بتلزق في اللي بعدها", "note": "linking: آخر صوت يلزق في أول اللي بعده", "lines": ["turn it off", "an apple a day", "pick it up", "come on in"]}, {"id": "cs-b02", "t": "أصوات بتتضاف من مفيش", "note": "linking: /j/ /w/ /r/ بين صوتين متحركين", "lines": ["I agree", "go on", "far away", "two apples", "she asked"]}, {"id": "cs-b03", "t": "الكلمات الصغيرة بتتاكل", "note": "reduction: to / for / of / and / can بتتحول لصوت قصير", "lines": ["want to go", "a cup of tea", "bread and butter", "can you help me"]}, {"id": "cs-b04", "t": "الاختصارات في الكلام السريع", "note": "gonna / wanna / gotta / kinda / dunno", "lines": ["I'm gonna call you", "I wanna try", "I gotta go", "I dunno yet"]}, {"id": "cs-b05", "t": "حروف بتختفي", "note": "elision: صوت بيختفي بين صوتين صعبين", "lines": ["next day", "must be", "asked her", "first time", "last night"]}, {"id": "cs-b06", "t": "أصوات بتتغير", "note": "assimilation + flap T: didja / doncha / wader", "lines": ["did you eat", "don't you think", "would you like", "a lot of", "better water"]}, {"id": "cs-b07", "t": "المطار", "note": "موقف: المطار", "lines": ["Can I see your passport?", "Are you checking any bags?", "Your flight's been delayed", "Could you put your bag on the belt?", "Have a good flight"]}, {"id": "cs-b08", "t": "الكافيه والمطعم", "note": "موقف: الطلب والحساب", "lines": ["Can I get a coffee to go?", "What do you recommend?", "Could we get the bill, please?", "Is this seat taken?", "I'll have the same"]}, {"id": "cs-b09", "t": "الشغل: اجتماع سريع", "note": "موقف: اجتماع قصير", "lines": ["Where are we on this?", "I'll get back to you", "Can you walk me through it?", "Let's circle back later", "I'm on it"]}, {"id": "cs-b10", "t": "مقابلة عمل", "note": "موقف: انترفيو", "lines": ["Tell me about yourself", "I've been working in this field for three years", "What does a typical day look like?", "I'd say my strongest point is", "Do you have any questions for me?"]}, {"id": "cs-b11", "t": "كلام الشارع والأصحاب", "note": "موقف: كلام سريع بين أصحاب", "lines": ["What are you up to?", "I'm just heading out", "Wanna grab something to eat?", "Sounds good to me", "Catch you later"]}, {"id": "cs-b12", "t": "التليفون والمواعيد", "note": "موقف: مكالمة وتأجيل ميعاد", "lines": ["Can you hear me?", "I'm calling about my appointment", "Could we push it to tomorrow?", "Sorry, you're breaking up", "Let me call you back"]}];
+  var csState = {i: 0, auto: true, playing: false};
+
+  function csEl(id) { return document.getElementById(id); }
+  function csBlock() { return CS_BLOCKS[csState.i] || CS_BLOCKS[0]; }
+  function csUrl(b) { return CS_AUDIO_BASE + b.id + '.mp3'; }
+
+  function csSay(msg) {
+    var now = csEl('csNow');
+    if (!now) return;
+    now.innerHTML = '<div class="cs-note">' + esc(msg) + '</div>';
+  }
+
+  function csMarkPlaying(on) {
+    csState.playing = !!on;
+    var b = csEl('csPlay');
+    if (b) b.innerHTML = on ? gx('وقف', 'Pause') : gx('اسمع', 'Play');
+  }
+
+  function csPlay(i) {
+    var a = csEl('csAudio');
+    if (!a) return;
+    if (typeof i === 'number' && i >= 0 && i < CS_BLOCKS.length) csState.i = i;
+    var b = csBlock();
+    csRenderList();
+    csNowBlock();
+    if (a.getAttribute('src') !== csUrl(b)) a.setAttribute('src', csUrl(b));
+    try {
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function () { csMarkPlaying(false); csSay(gx('مش قادر أشغّل الصوت. اتأكد إن الكليب موجود.', 'Could not play the clip.')); });
+    } catch (e) { csMarkPlaying(false); }
+    csMarkPlaying(true);
+    try {
+      if ('mediaSession' in navigator) {
+        navigator.mediaSession.metadata = new (window.MediaMetadata || function () {})({title: b.t, artist: 'فلاش كاردز', album: 'اسمع وانت ماشي'});
+        navigator.mediaSession.playbackState = 'playing';
+      }
+    } catch (e) {}
+  }
+
+  function csStop() {
+    var a = csEl('csAudio');
+    if (a) { try { a.pause(); } catch (e) {} }
+    csMarkPlaying(false);
+    try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused'; } catch (e) {}
+  }
+
+  function csNext() { csPlay(Math.min(csState.i + 1, CS_BLOCKS.length - 1)); }
+  function csPrev() { csPlay(Math.max(csState.i - 1, 0)); }
+
+  function csNowBlock() {
+    var now = csEl('csNow');
+    if (!now) return;
+    var b = csBlock();
+    now.innerHTML = '<h3>' + esc(b.t) + '</h3><div class="cs-note">' + esc(b.note) + '</div>'
+      + '<div class="cs-lines">' + b.lines.map(function (l) { return esc(l); }).join(' · ') + '</div>';
+  }
+
+  function csRenderList() {
+    var box = csEl('csList');
+    if (!box) return;
+    box.innerHTML = '';
+    CS_BLOCKS.forEach(function (b, idx) {
+      var item = el('div', 'cs-item' + (idx === csState.i ? ' on' : ''));
+      var num = el('div', 'cs-num', String(idx + 1));
+      var body = el('div', 'cs-body');
+      var title = el('div', 'cs-title', b.t);
+      var lines = el('div', 'cs-lines', b.lines.join(' · '));
+      body.appendChild(title);
+      if (idx !== csState.i) body.appendChild(lines);
+      if (idx === csState.i) {
+        var shad = el('div', 'cs-shad');
+        b.lines.forEach(function (line) {
+          var row = el('div', 'cs-line');
+          var sp = el('span', '', line);
+          var mic = el('button', 'btn btn-ghost');
+          mic.type = 'button';
+          mic.innerHTML = gx('قولها ورايا', 'Say it back');
+          var out = el('div', 'cs-mic-out');
+          mic.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            try { micStart(line, mic, out, 'cs:' + b.id, false); } catch (e) { out.textContent = gx('الميك مش متاح', 'Mic unavailable'); }
+          });
+          row.appendChild(sp);
+          row.appendChild(mic);
+          shad.appendChild(row);
+          shad.appendChild(out);
+        });
+        body.appendChild(shad);
+      }
+      var go = el('button', 'btn btn-ghost btn-sm');
+      go.type = 'button';
+      go.innerHTML = gx('شغّل', 'Play');
+      go.addEventListener('click', function (ev) { ev.stopPropagation(); csPlay(idx); });
+      item.appendChild(num);
+      item.appendChild(body);
+      item.appendChild(go);
+      box.appendChild(item);
+    });
+  }
+
+  function renderListen() {
+    var a = csEl('csAudio');
+    if (a && !a.__csWired) {
+      a.__csWired = true;
+      a.addEventListener('ended', function () {
+        if (csState.auto && csState.i < CS_BLOCKS.length - 1) { csPlay(csState.i + 1); return; }
+        csMarkPlaying(false);
+      });
+      a.addEventListener('error', function () {
+        csMarkPlaying(false);
+        csSay(gx('الكليب ده لسه مش متحمّل على الموقع.', 'This clip is not on the site yet.'));
+      });
+      a.addEventListener('play', function () { csMarkPlaying(true); });
+      a.addEventListener('pause', function () { csMarkPlaying(false); });
+    }
+    var play = csEl('csPlay');
+    if (play && !play.__csWired) {
+      play.__csWired = true;
+      play.addEventListener('click', function () {
+        var au = csEl('csAudio');
+        if (au && !au.paused) { csStop(); return; }
+        csPlay(csState.i);
+      });
+    }
+    var prev = csEl('csPrev'), next = csEl('csNext'), again = csEl('csAgain'), auto = csEl('csAuto');
+    if (prev && !prev.__csWired) { prev.__csWired = true; prev.addEventListener('click', csPrev); }
+    if (next && !next.__csWired) { next.__csWired = true; next.addEventListener('click', csNext); }
+    if (again && !again.__csWired) {
+      again.__csWired = true;
+      again.addEventListener('click', function () { var au = csEl('csAudio'); if (au) { try { au.currentTime = 0; } catch (e) {} } csPlay(csState.i); });
+    }
+    if (auto && !auto.__csWired) {
+      auto.__csWired = true;
+      auto.checked = csState.auto;
+      auto.addEventListener('change', function () { csState.auto = !!auto.checked; });
+    }
+    if ('mediaSession' in navigator && !window.__csMedia) {
+      window.__csMedia = true;
+      try {
+        navigator.mediaSession.setActionHandler('play', function () { csPlay(csState.i); });
+        navigator.mediaSession.setActionHandler('pause', csStop);
+        navigator.mediaSession.setActionHandler('nexttrack', csNext);
+        navigator.mediaSession.setActionHandler('previoustrack', csPrev);
+      } catch (e) {}
+    }
+    csNowBlock();
+    csRenderList();
+    csMarkPlaying(csState.playing);
+  }
+
   function switchTab(name) {
     var isCards = name === 'cards';
     var isTerms = name === 'terms';
     var isPractice = name === 'practice';
     var isReview = name === 'review';
     var isGoal = name === 'goal';
+    var isListen = name === 'listen';
     tabCards.setAttribute('aria-selected', isCards ? 'true' : 'false');
     tabTerms.setAttribute('aria-selected', isTerms ? 'true' : 'false');
     if (tabPractice) tabPractice.setAttribute('aria-selected', isPractice ? 'true' : 'false');
@@ -8832,6 +9024,11 @@ function mergeGate(a, b) {
     if (tabGoal) tabGoal.setAttribute('aria-selected', isGoal ? 'true' : 'false');
     if (paneGoal) paneGoal.hidden = !isGoal;
     if (isGoal) renderGoal();
+    var tabListen = document.getElementById('tabListen');
+    var paneListen = document.getElementById('paneListen');
+    if (tabListen) tabListen.setAttribute('aria-selected', isListen ? 'true' : 'false');
+    if (paneListen) paneListen.hidden = !isListen;
+    if (isListen) { try { renderListen(); } catch (e) {} }
     if (isTerms) renderTerms();
     if (isPractice) renderPractice();
     try { prChrome(); } catch (e) {}
@@ -8841,6 +9038,10 @@ function mergeGate(a, b) {
     window.scrollTo({top: 0, behavior: 'smooth'});
   }
 
+  (function () {
+    var tl = document.getElementById('tabListen');
+    if (tl) tl.addEventListener('click', function () { switchTab('listen'); });
+  })();
   tabCards.addEventListener('click', function () { switchTab('cards'); });
   tabTerms.addEventListener('click', function () { switchTab('terms'); });
   if (tabPractice) tabPractice.addEventListener('click', function () { switchTab('practice'); });
