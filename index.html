@@ -1491,7 +1491,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v86-2027-01-01';
+  var APP_BUILD = 'v87-2027-01-01';
 
   /* the reset link arrives in the address bar, and this page reloads itself
      when a newer build is on the site: keep the token before that can throw
@@ -8871,6 +8871,29 @@ function mergeGate(a, b) {
     if (b) b.innerHTML = on ? gx('وقف', 'Pause') : gx('اسمع', 'Play');
   }
 
+  /* the clip ships in the repo as base64 so it survives any host that refuses
+     binary uploads: decode it once, keep the object url, play that */
+  var csUrls = {};
+  function csDecode(txt) {
+    var bin = atob(txt.replace(/\s+/g, ''));
+    var u8 = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([u8], {type: 'audio/mpeg'}));
+  }
+  function csLoad(b) {
+    if (csUrls[b.id]) return Promise.resolve(csUrls[b.id]);
+    return fetch(CS_AUDIO_BASE + b.id + '.b64', {cache: 'force-cache'}).then(function (r) {
+      if (!r.ok) throw new Error('missing ' + r.status);
+      return r.text();
+    }).then(function (t) {
+      csUrls[b.id] = csDecode(t);
+      return csUrls[b.id];
+    }).catch(function () {
+      /* a real mp3 dropped in the same folder wins if there is one */
+      return CS_AUDIO_BASE + b.id + '.mp3';
+    });
+  }
+
   function csPlay(i) {
     var a = csEl('csAudio');
     if (!a) return;
@@ -8878,12 +8901,14 @@ function mergeGate(a, b) {
     var b = csBlock();
     csRenderList();
     csNowBlock();
-    if (a.getAttribute('src') !== csUrl(b)) a.setAttribute('src', csUrl(b));
-    try {
-      var pr = a.play();
-      if (pr && pr.catch) pr.catch(function () { csMarkPlaying(false); csSay(gx('مش قادر أشغّل الصوت. اتأكد إن الكليب موجود.', 'Could not play the clip.')); });
-    } catch (e) { csMarkPlaying(false); }
     csMarkPlaying(true);
+    csLoad(b).then(function (src) {
+      if (a.getAttribute('src') !== src) a.setAttribute('src', src);
+      try {
+        var pr = a.play();
+        if (pr && pr.catch) pr.catch(function () { csMarkPlaying(false); csSay(gx('مش قادر أشغّل الصوت. اتأكد إن الكليب موجود.', 'Could not play the clip.')); });
+      } catch (e) { csMarkPlaying(false); }
+    });
     try {
       if ('mediaSession' in navigator) {
         navigator.mediaSession.metadata = new (window.MediaMetadata || function () {})({title: b.t, artist: 'فلاش كاردز', album: 'اسمع وانت ماشي'});
