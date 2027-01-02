@@ -1500,7 +1500,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v89-2027-01-02';
+  var APP_BUILD = 'v90-2027-01-02';
 
   /* the reset link arrives in the address bar, and this page reloads itself
      when a newer build is on the site: keep the token before that can throw
@@ -6804,11 +6804,16 @@ function mergeGate(a, b) {
   }
   function csMountSentences(card, w) {
     if (!card || !w || !w.en) return;
-    var key = csNormKey(w.en);
+    var key = csNormKey(w.en), csTries = 0;
     function put(map) {
       var list = map && map[key];
       if (!list || !list.length) return;
-      if (!card.isConnected || card.querySelector('.cs-sent-btn')) return;
+      if (card.querySelector('.cs-sent-btn')) return;
+      /* the card is still being built when this runs: wait for it to land */
+      if (!card.isConnected) {
+        if (csTries++ < 30) setTimeout(function () { put(map); }, 100);
+        return;
+      }
       var btn = el('button', 'say cs-sent-btn');
       btn.type = 'button';
       btn.setAttribute('aria-label', 'جمل من Tatoeba');
@@ -6823,7 +6828,7 @@ function mergeGate(a, b) {
       r2.appendChild(btn);
       card.appendChild(r2);
     }
-    if (CS_SENT) { put(CS_SENT); return; }
+    if (CS_SENT) { setTimeout(function () { put(CS_SENT); }, 0); return; }
     csLoadSentences().then(put);
   }
 
