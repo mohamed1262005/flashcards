@@ -571,6 +571,16 @@ body.sheet-open .sheet{overflow:auto;touch-action:pan-y;max-height:84vh}
 .pr-result-actions{display:flex;gap:10px;margin-bottom:16px}
 .pr-empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:26px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.8}
 .say-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.cs-sent{display:block;width:100%;margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--soft,rgba(0,0,0,.035));text-align:start}
+.cs-sent-head{font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.cs-sent-row{padding:7px 0;border-top:1px solid var(--line,rgba(0,0,0,.07))}
+.cs-sent-row:first-of-type{border-top:0;padding-top:0}
+.cs-sent-en{display:block;font-size:14.5px;line-height:1.55;direction:ltr;text-align:start}
+.cs-sent-ar{display:block;font-size:13px;line-height:1.6;color:var(--muted);margin-top:2px}
+.cs-sent-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:5px}
+.cs-sent-tools .say{margin-top:0}
+.cs-sent-link{font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.cs-sent-foot{margin-top:7px;font-size:11.5px;color:var(--muted)}
 .backup-row{display:flex;gap:10px;margin:14px 0 6px}
 .backup-row[hidden]{display:none}
 .backup-row .btn{flex:1}
@@ -1001,6 +1011,10 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
   #cardArea .say-row{width:100%;gap:6px;margin-top:5px;flex-wrap:nowrap;justify-content:stretch}
   #cardArea .say-row .say{flex:1 1 0;min-width:0;justify-content:center;margin-top:0;padding:8px 6px;font-size:12px;font-weight:650;border-radius:10px;gap:5px;white-space:nowrap}
   #cardArea .say-row .say svg.i{width:14px;height:14px}
+  #cardArea .cs-sent{padding:8px 10px;margin-top:8px}
+  #cardArea .cs-sent-en{font-size:13px}
+  #cardArea .cs-sent-ar{font-size:12px}
+  #cardArea .cs-sent-tools .say{height:34px;padding:0 10px;font-size:12px}
   #cardArea .mic-out{width:100%;align-self:stretch;margin-top:6px;padding:8px 10px;font-size:12.5px;line-height:1.55;border-radius:11px;gap:6px}
   #cardArea .mic-out .verdict{font-size:11.5px;padding:2px 9px}
   #cardArea .mic-out .heard{font-size:12px}
@@ -1491,7 +1505,7 @@ body.sheet-open .sheet{max-height:min(84vh, calc(100dvh - 18px))}
      the app reads it every time it opens, keeps a copy on the device,
      and keeps working from that copy when there is no internet
   ------------------------------------------------------------------ */
-  var APP_BUILD = 'v87-2027-01-01';
+  var APP_BUILD = 'v88-2027-01-02';
 
   /* the reset link arrives in the address bar, and this page reloads itself
      when a newer build is on the site: keep the token before that can throw
@@ -6696,6 +6710,75 @@ function mergeGate(a, b) {
     }
   }
 
+  /* ---- جمل Tatoeba: ٣ أمثلة حقيقية لكل كلمة ---- */
+  var CS_SENT = null, CS_SENT_WAIT = null;
+  function csNormKey(v) {
+    return String(v || '').toLowerCase()
+      .replace(/[\u2026]+/g, ' ')
+      .replace(/[!?.,;:]+$/, '')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function csLoadSentences() {
+    if (CS_SENT || CS_SENT_WAIT) return CS_SENT_WAIT;
+    CS_SENT_WAIT = fetch('sentences.json', { cache: 'force-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { CS_SENT = (j && j.sentences) || {}; return CS_SENT; })
+      .catch(function () { CS_SENT = {}; return CS_SENT; });
+    return CS_SENT_WAIT;
+  }
+  function csSentenceBlock(w, list) {
+    var box = el('div', 'cs-sent');
+    box.addEventListener('click', function (ev) { ev.stopPropagation(); });
+    var head = el('div', 'cs-sent-head');
+    head.textContent = 'جمل من Tatoeba';
+    box.appendChild(head);
+    list.forEach(function (it) {
+      var row = el('div', 'cs-sent-row');
+      var en = el('div', 'cs-sent-en');
+      en.textContent = it.en;
+      row.appendChild(en);
+      if (it.ar) {
+        var ar = el('div', 'cs-sent-ar');
+        ar.textContent = it.ar;
+        row.appendChild(ar);
+      }
+      var tools = el('div', 'cs-sent-tools');
+      var play = el('button', 'say');
+      play.type = 'button';
+      play.setAttribute('aria-label', 'اسمع الجملة في سياق');
+      play.innerHTML = '<svg class="i"><use href="#i-sound"></use></svg> اسمعها في سياق';
+      play.addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        speak(it.en, 'en-US', play);
+      });
+      tools.appendChild(play);
+      var link = el('a', 'cs-sent-link');
+      link.href = 'https://tatoeba.org/en/sentences/show/' + it.id;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'الجملة على Tatoeba';
+      tools.appendChild(link);
+      row.appendChild(tools);
+      box.appendChild(row);
+    });
+    var foot = el('div', 'cs-sent-foot');
+    foot.textContent = 'الجمل من Tatoeba · رخصة CC BY 2.0 FR · الصوت آلي';
+    box.appendChild(foot);
+    return box;
+  }
+  function csMountSentences(card, w) {
+    if (!card || !w || !w.en) return;
+    var key = csNormKey(w.en);
+    function put(map) {
+      var list = map && map[key];
+      if (!list || !list.length) return;
+      if (!card.isConnected || card.querySelector('.cs-sent')) return;
+      card.appendChild(csSentenceBlock(w, list));
+    }
+    if (CS_SENT) { put(CS_SENT); return; }
+    csLoadSentences().then(put);
+  }
+
   function renderCards() {
     if (todaySession.active) { paintTodaySession(); return; }
     healSelection();
@@ -6875,6 +6958,7 @@ function mergeGate(a, b) {
         card.appendChild(sayRow);
         card.appendChild(sayOut);
       }
+      csMountSentences(card, w);
     }
     /* the card he opened from search carries its own close, in the same
        style as every other close in the app */
@@ -7785,6 +7869,7 @@ function mergeGate(a, b) {
         card.appendChild(sayRow);
         card.appendChild(sayOut);
       }
+      csMountSentences(card, w);
     }
 
     function toggleCard() {
